@@ -149,7 +149,7 @@ body:has(#timers:not([hidden])){padding-bottom:calc(170px + env(safe-area-inset-
 .ph-empty{display:grid;place-items:center;background:#fff6cc;padding:8px;text-align:center;font-weight:800;font-size:14px;color:#6d5800}
 .art .tags2{position:absolute;top:6px;left:6px}.art .tags2 .tag{box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .tags2{display:inline-flex;gap:4px;flex:none}.tags2 .tag{min-width:48px}.tags2 .tag small{left:0;right:0;text-align:center;bottom:2px}.tags2 .tag{padding-bottom:8px}
-.artw{position:relative;display:flex}.artw>.art{flex:1;min-width:0}.spchk{position:absolute;top:6px;right:6px;z-index:2;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:#fff;color:#151515;font-size:16px;line-height:1;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.2)}.artw .art .ok{right:48px}.art .also{display:block;margin:0 0 6px;padding:3px 8px;border:2px dashed var(--green);border-radius:8px;color:var(--green);font-size:12px;font-weight:700;line-height:1.2}
+.artw{position:relative;display:flex;content-visibility:auto;contain-intrinsic-size:auto 330px}.artw>.art{flex:1;min-width:0}.spchk{position:absolute;top:6px;right:6px;z-index:2;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:#fff;color:#151515;font-size:16px;line-height:1;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.2)}.artw .art .ok{right:48px}.art .also{display:block;margin:0 0 6px;padding:3px 8px;border:2px dashed var(--green);border-radius:8px;color:var(--green);font-size:12px;font-weight:700;line-height:1.2}
 .art .ok{position:absolute;top:8px;right:8px;background:var(--green);color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:999px}
 .art.on{border-color:var(--red);box-shadow:0 0 0 3px var(--red)}
 .art .body{display:flex;flex-direction:column;gap:2px;padding:8px 10px 10px}
@@ -1810,6 +1810,7 @@ function lsSet(k, v) {
   try { localStorage.removeItem("panierfute.webphotos3"); localStorage.setItem(k, v); return true; } catch (e) { return false; }
 }
 function save(sync = true) {
+  spGen++;
   if (sync) S.t = Date.now(); // only real changes count for the phone <-> computer sync
   lsSet(KEY, JSON.stringify(S));
   if (sync && Sync.on()) { clearTimeout(saveTimer); saveTimer = setTimeout(() => syncNow(), 2500); }
@@ -1894,7 +1895,15 @@ const setSync = () => updateAIBadge();
 const toast = (t, ms) => { const el = $("#toast"); el.textContent = t; el.style.display = "block"; clearTimeout(toast.k); toast.k = setTimeout(() => (el.style.display = "none"), ms || 2600); };
 
 // ---------- derived data ----------
+// Kept until the next change (save) or new flyers: every page asks for it, often hundreds of times while sorting recipes
+let spGen = 0, spCache = null;
 function allSpecials() {
+  const ck = [spGen, SPEC, S, SPEC ? SPEC.items.length : 0, S.extra.length, today()];
+  if (spCache && spCache.k.every((v, i) => v === ck[i])) return spCache.v;
+  spCache = { k: ck, v: allSpecialsNow() };
+  return spCache.v;
+}
+function allSpecialsNow() {
   // the store filters apply to every source (flyers read by the AI too): frozen chopped spinach is not baby spinach
   const dw = dropWeek(), dm = dropMags();
   const base = (SPEC ? SPEC.items : []).filter((x) => !Flipp.excluded(x.ing, x.txt) && !dm.includes(x.mag));
@@ -1936,10 +1945,10 @@ function ranked() {
     const bonus = S.aime[r.id] === 1 ? 15 : S.aime[r.id] === -1 ? -1000 : (likeK.has(r.k) && r.k !== "ia" ? 3 : 0) + (likeP.has(r.p) ? 3 : 0) + (r.ia ? 3 : 0);
     return { r, s, rank: s.save + bonus };
   }).sort((a, b) => b.rank - a.rank);
-  rankCache = { key, v, ix };
+  rankCache = { key, v, ix, byId: new Map(v.map((x) => [x.r.id, x])) };
   return v;
 }
-const scoreOf = (id) => (ranked().find((x) => x.r.id === id) || {}).s || { save: 0, hits: [] };
+const scoreOf = (id) => { ranked(); const x = rankCache.byId.get(id); return (x && x.s) || { save: 0, hits: [] }; };
 const dayName = (d) => L.DAYS[(((d + S.reg.debut) % 7) + 7) % 7];
 const isCol = (id) => String(id).startsWith("c-");
 const colCfg = () => ({ pers: S.colCfg.pers || S.reg.pers, jours: S.colCfg.jours || 5, rpj: S.colCfg.rpj || 1 });
@@ -2009,6 +2018,13 @@ function render(v) {
 }
 
 // ---------- SPECIALS ----------
+// how many recipes and snacks use each ingredient (counted once, not for every special)
+function ingUse() {
+  const n = REC.length + "/" + COL.length;
+  if (ingUse.c && ingUse.c.n === n) return ingUse.c;
+  const count = (list) => { const m = {}; for (const r of list) for (const id of new Set(r.i.map((i) => i[0]))) m[id] = (m[id] || 0) + 1; return m; };
+  return (ingUse.c = { n, rec: count(REC), col: count(COL) });
+}
 function rSpec() {
   const items = allSpecials().filter((sp) => sp.perso || !S.reg.stores.length || S.reg.stores.includes(sp.mag)); // unchecked stores are hidden
   L.setWeek(items, ING, S.reg.stores);
@@ -2016,8 +2032,8 @@ function rSpec() {
   const rows = items.map((sp) => {
     const ing = ING[sp.ing];
     const c = ing ? L.cote(sp, ing) : null;
-    const n = ing ? REC.filter((r) => r.i.some((i) => i[0] === sp.ing)).length : 0;
-    const nc = ing ? COL.filter((r) => r.i.some((i) => i[0] === sp.ing)).length : 0;
+    const n = ing ? (ingUse().rec[sp.ing] || 0) : 0;
+    const nc = ing ? (ingUse().col[sp.ing] || 0) : 0;
     const pu = ing ? L.unitPrice(sp, ing) : null;
     return { sp, ing, c, w: ing ? (sp.mag === "Costco" ? costcoWeek(sp) : L.weekCote(sp, ing)) : null, costco: sp.mag === "Costco", n, nc, on: S.reg.stores.includes(sp.mag), h: pu ? L.histInfo(sp.ing, pu) : null };
   }).sort((a, b) => (b.c || 0) + (b.w || 0) - (a.c || 0) - (a.w || 0) || (b.c || 0) - (a.c || 0));
@@ -2048,6 +2064,7 @@ function rSpec() {
     Walmart: "https://www.circulaire-en-ligne.ca/circulaire-walmart/speciaux-promotions-rabais-semaine", Adonis: "https://www.circulaire-en-ligne.ca/circulaire-adonis", Bonanza: "https://bonanzalalumiere.com/pages/circulaire", Costco: "https://www.costco.ca/fr/coupons.html", "Marché Tradition": "https://www.marchestradition.com/fr/circulaire/" };
   const hot = rows.filter((x) => x.c >= 8), rest = rows.filter((x) => !(x.c >= 8));
   const exp = SPEC && SPEC.fin < now;
+  rSpec.list = () => shown.map(row).join(""); // the detailed list is drawn when it is opened
   $("#v-speciaux").innerHTML = `
   <div class="split"><div>
     ${(() => { const f = flyerState(); return f.ok ? "" : `<div class="warn"${f.lvl === "err" ? ' style="background:#fde3e1;border-color:#d4241b;color:#8a1510"' : ""}>${f.lvl === "err" ? "⚠️ " : ""}${f.txt}.${SPEC && SPEC.debut ? ` Tu vois encore les spéciaux du ${frDate(SPEC.debut)} au ${frDate(SPEC.fin)}.` : ""}${f.lvl === "err" || f.drop ? ` <button class="btn sm red" id="dropGo" style="margin-top:6px">Déposer la circulaire moi-même</button>` : ""}</div>`; })()}
@@ -2064,7 +2081,7 @@ function rSpec() {
     ${selBar}
     ${costcoBox()}
     <div class="flyer">${shown.map((x) => `<div class="artw">${card(x)}${x.sp.k ? `<button class="spchk" data-spchk="${esc(x.sp.k)}" aria-label="Vérifier ce spécial" title="Vérifier ce spécial">${x.sp.fix === "ia" ? "🤖" : x.sp.fix ? "✎" : S.spChk && S.spChk.wk === spWk() && S.spChk.ok[x.sp.k] ? "✓" : "🔍"}</button>` : ""}</div>`).join("") || (S.store === "Costco" ? "" : `<p class="mute">Aucun spécial pour ce magasin cette semaine.</p>`)}</div>
-    <details style="margin-top:14px"><summary>Voir en liste détaillée (historique des prix)</summary>${shown.map(row).join("")}</details>
+    <details id="specList" style="margin-top:14px"><summary>Voir en liste détaillée (historique des prix)</summary></details>
   </div><div>
     <h2 style="margin-top:8px">Historique des prix (12 mois)</h2>
     <div class="card" style="margin-bottom:8px">
@@ -2218,7 +2235,8 @@ async function autoCheckSpecials() {
   if (pick.length) await aiCheckSpecials(pick.map((x) => x.sp.k), true);
 }
 const opts = (a, b, v) => { let s = ""; for (let i = a; i <= b; i++) s += `<option value="${i}" ${i === Number(v) ? "selected" : ""}>${i}</option>`; return s; };
-const frDate = (d) => new Date(d + "T12:00").toLocaleDateString("fr-CA", { day: "numeric", month: "long" });
+const FRDATE = new Intl.DateTimeFormat("fr-CA", { day: "numeric", month: "long" });
+const frDate = (d) => FRDATE.format(new Date(d + "T12:00"));
 
 
 // ---------- SETTINGS ----------
@@ -5818,6 +5836,9 @@ document.addEventListener("click", (e) => {
     navigator.clipboard.writeText(txt).then(() => toast("Liste copiée"), () => toast("Copie impossible ici"));
   }
 });
+document.addEventListener("toggle", (e) => {
+  const d = e.target; if (d.id === "specList" && d.open && !d.dataset.done && rSpec.list) { d.dataset.done = "1"; d.insertAdjacentHTML("beforeend", rSpec.list()); }
+}, true);
 document.addEventListener("change", (e) => {
   if (e.target.id === "spU") { const b = $("#spQteBox"); if (b) b.hidden = ["lb", "kg", "100g"].includes(e.target.value); return; }
   if (e.target.id === "profSel") { profOpen = false; return loadProfile(Number(e.target.value) || 0); }

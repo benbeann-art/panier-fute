@@ -2792,10 +2792,25 @@ function rHome() {
 }
 
 // ---------- MENU ----------
+// The snacks chosen in Collations, in the week's menu: which one each day, and when to make them
+const menuCols = () => (S.col || []).filter((id) => BYID[id]);
+function colMenuBox() {
+  const cols = menuCols(); if (!cols.length) return "";
+  const c = colCfg();
+  return `<h2>Collations de la semaine</h2>
+    <p class="small mute" style="margin:0 0 8px">${c.pers} personne${c.pers > 1 ? "s" : ""} × ${c.jours} jours × ${c.rpj} collation${c.rpj > 1 ? "s" : ""} par jour (à changer en haut de l'onglet Collations). Les collations au four se font d'avance, les fruits et légumes se coupent le matin.</p>
+    ${cols.map((id) => { const r = BYID[id];
+      return `<div class="cook"><button class="thumb" data-open="${r.id}" aria-label="Voir la recette">${pic(r)}</button><div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
+      <div class="small mute">À préparer : <b>${(r.g || []).includes("a_l_avance") ? dayName(-1) + " (avant la semaine)" : "le matin même (ou la veille)"}</b> · ${L.portions(c)} collations · ≈ ${L.FR(recipeCost(r), 2)} $</div>
+      ${isCooked(r.id) ? `<button class="btn sm" data-uncook="${r.id}" title="Annuler">✓ Préparée</button>` : `<button class="btn sm red" data-cooked="${r.id}">C'est préparé</button>`}
+      <button class="btn sm" data-coltg="${r.id}">Retirer</button></div></div>`; }).join("")}
+    <p style="margin:8px 0 0"><button class="btn sm" data-go="collations">+ Ajouter une collation</button></p>`;
+}
+const colOfDay = (d) => { const cols = menuCols(); return cols.length && d < colCfg().jours ? BYID[cols[d % cols.length]] : null; };
 function rMenu() {
   const plan = L.planWeek(S.menu, BYID, mealsOf);
   if (!S.menu.length) {
-    $("#v-menu").innerHTML = `<h1>Menu de la semaine</h1><div class="empty"><p>Aucune recette choisie.</p>
+    $("#v-menu").innerHTML = `<h1>Menu de la semaine</h1>${menuCols().length ? colMenuBox() + "<h2>Repas</h2>" : ""}<div class="empty"><p>Aucune recette choisie.</p>
       <p class="mute small">L'app choisit des recettes variées qui utilisent le plus de spéciaux et que tu aimes. Par défaut, chaque recette est pour ${S.reg.pers} personnes, ${S.reg.jours} jours, ${S.reg.rpj} repas par jour (réglable dans chaque recette et dans Réglages → Ma famille). Ça couvre les 7 soupers et les 7 dîners.</p>
       ${expiryBox()}<div class="row" style="justify-content:center"><button class="btn red" data-go="menu-auto">Choisir automatiquement</button><button class="btn" data-go="recettes">Choisir moi-même</button></div></div>`;
     return;
@@ -2807,10 +2822,13 @@ function rMenu() {
       <span>${r ? esc(r.n) : "À choisir"}${r && lunch ? `<i>${LUNCH[r.l][0]}${r.l === "froid" ? " · sac réfrigérant" : ""}</i>` : ""}</span></button>`;
   };
   const goal = Number(S.kcalJour) || 0;
-  const dayKcal = (d) => { let k = 0, n = 0; for (const i of [d * 2, d * 2 + 1]) { const r = BYID[plan.slots[i]]; if (r) { const x = kcalOf(r); if (x.ok) { k += x.k; n++; } } } return n ? k : 0; };
+  const dayKcal = (d) => { let k = 0, n = 0; for (const i of [d * 2, d * 2 + 1]) { const r = BYID[plan.slots[i]]; if (r) { const x = kcalOf(r); if (x.ok) { k += x.k; n++; } } }
+    const cr = colOfDay(d); if (cr && n) { const x = kcalOf(cr); if (x.ok) k += x.k * colCfg().rpj; } return n ? k : 0; };
   const kcalLine = (d) => { const k = dayKcal(d); if (!k) return ""; const left = goal - k;
-    return `<p class="small" style="margin:4px 0 0">≈ ${k} cal (dîner + souper)${goal ? ` · <span style="color:${left < 300 ? "var(--red)" : "var(--green)"}">reste ${Math.max(0, left)} pour le déjeuner et les collations</span>` : ""}</p>`; };
-  const days = [...Array(7)].map((_, d) => `<div class="day"><h3>${dayName(d)}</h3>${cell(d * 2)}${cell(d * 2 + 1)}${kcalLine(d)}</div>`).join("");
+    const wc = !!colOfDay(d);
+    return `<p class="small" style="margin:4px 0 0">≈ ${k} cal (dîner + souper${wc ? " + collation" : ""})${goal ? ` · <span style="color:${left < 300 ? "var(--red)" : "var(--green)"}">reste ${Math.max(0, left)} pour le déjeuner${wc ? "" : " et les collations"}</span>` : ""}</p>`; };
+  const colLine = (d) => { const r = colOfDay(d); return r ? `<button class="meal" data-open="${r.id}" style="min-height:0"><b>Collation</b><span>${esc(r.n)}</span></button>` : ""; };
+  const days = [...Array(7)].map((_, d) => `<div class="day"><h3>${dayName(d)}</h3>${cell(d * 2)}${cell(d * 2 + 1)}${colLine(d)}${kcalLine(d)}</div>`).join("");
   const cooks = plan.info.map((x) => {
     const r = BYID[x.id];
     const when = x.cook.day < 0 ? dayName(-1) + " soir (avant le début)" : dayName(x.cook.day) + " soir";
@@ -2828,6 +2846,7 @@ function rMenu() {
       <button class="btn" data-go="epicerie">Voir la liste d'épicerie</button><button class="btn sm" data-go="menu-clear">Recommencer</button></div>
     <div class="days">${days}</div>
     <h2>Quoi cuisiner, et quand</h2>${cooks}
+    ${colMenuBox()}
     ${frigoBox()}
     ${plan.unused.length ? `<p class="small mute">${plan.unused.length} recette(s) en trop pour cette semaine (pas dans la liste d'épicerie, gardées pour la semaine prochaine) : ${plan.unused.map((id) => esc(BYID[id].n)).join(", ")}.</p>` : ""}`;
 }
@@ -2842,7 +2861,7 @@ function recipeCost(r) {
   }
   return c;
 }
-const menuCost = () => weekMenu().reduce((t, id) => t + (BYID[id] ? recipeCost(BYID[id]) : 0), 0);
+const menuCost = () => weekMenu().concat(menuCols()).reduce((t, id) => t + (BYID[id] ? recipeCost(BYID[id]) : 0), 0);
 function autoMenu(opts) {
   opts = opts || {};
   let menu = S.menu.slice();
@@ -3036,7 +3055,7 @@ function useRecipe(r) {
 // recipes of the menu that fit this week (the ones "in excess" wait for next week and are not bought now)
 function weekMenu() { const un = new Set(L.planWeek(S.menu, BYID, mealsOf).unused || []); return S.menu.filter((id) => !un.has(id)); }
 function fullList() {
-  const list = L.buildList(weekMenu().filter((id) => !isCooked(id)).concat(S.col.filter((id) => BYID[id])), BYID, ING, cfgOf, ajustOf), by = Object.fromEntries(list.map((it) => [it.id, it]));
+  const list = L.buildList(weekMenu().filter((id) => !isCooked(id)).concat(S.col.filter((id) => BYID[id] && !isCooked(id))), BYID, ING, cfgOf, ajustOf), by = Object.fromEntries(list.map((it) => [it.id, it]));
   for (const e of S.extras) {
     ensureCustom(e);
     const c = CAT[e.k], linked = c && c.link && ING[c.link];
@@ -3185,7 +3204,7 @@ function rList() {
     ? `${ch.stores.length} magasins : chaque arrêt de plus te fait sauver au moins ${S.reg.pen} $ (réglable dans Réglages).`
     : `Un seul magasin : les autres ne te feraient pas sauver assez (au moins ${S.reg.pen} $) pour valoir le déplacement.`;
   $("#v-epicerie").innerHTML = `<h1>Liste d'épicerie</h1>
-    ${addBox()}<p class="lead">${weekMenu().length ? `Pour ${weekMenu().length} recettes (quantités ajustées) ` : ""}${S.col.length ? `${weekMenu().length ? "+ " : "Pour "}${S.col.length} sorte${S.col.length > 1 ? "s" : ""} de collations ` : ""}${S.extras.length ? `${S.menu.length ? "+ " : ""}${S.extras.length} article(s) ajouté(s) à la main. ` : ""} Touche un article quand tu l'as déjà à la maison ou qu'il est dans le panier : il descend en bas.</p>
+    ${addBox()}<p class="lead">${weekMenu().length ? `Pour ${weekMenu().length} recettes (quantités ajustées) ` : ""}${(() => { const n = S.col.filter((id) => BYID[id] && !isCooked(id)).length; return n ? `${weekMenu().length ? "+ " : "Pour "}${n} sorte${n > 1 ? "s" : ""} de collations ` : ""; })()}${S.extras.length ? `${S.menu.length ? "+ " : ""}${S.extras.length} article(s) ajouté(s) à la main. ` : ""} Touche un article quand tu l'as déjà à la maison ou qu'il est dans le panier : il descend en bas.</p>
     ${!todo.length && !checkItems.length ? "" : `<div class="sum"><div><span class="small mute">Où aller</span><b>${ch.stores.map(esc).join(" + ")}</b></div>
       <div><span class="small mute">Total de l'épicerie (avec taxes)</span><b>${L.FR(ch.cost + taxOf(list, ch))} $</b>${taxOf(list, ch) > 0 ? `<span class="small mute">dont ${L.FR(taxOf(list, ch))} $ de taxes</span>` : ""}</div>
       <div><span class="small mute">Sauvé grâce aux spéciaux</span><b style="color:var(--green)">${L.FR(Math.max(0, saved), 0)} $</b></div></div>
@@ -3718,7 +3737,7 @@ function openRec(id) {
       ${aj ? `<div class="small" style="margin-top:8px"><b>Ajusté par l'IA</b> (quantités marquées « IA »)${aj.conseils && aj.conseils.length ? " :<ul style='margin:4px 0 0;padding-left:18px'>" + aj.conseils.map((t) => `<li>${esc(toF(t))}</li>`).join("") + "</ul>" : "."} <button class="btn sm" id="adjOff" style="margin-top:6px">Revenir au calcul normal</button></div>` : ""}
     </div>`}
     ${r.tmp ? `<div class="warn" style="margin:0 0 10px"><b>Proposition de l'IA</b> : pas encore dans l'app. <button class="btn sm red" data-keep="${r.id}" style="margin-left:6px">Garder dans l'app</button></div>` : ""}
-    <div class="row">${r.col ? `<button class="btn ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans la liste d'épicerie (retirer)" : "+ Ajouter à la liste d'épicerie"}</button>` : `<button class="btn ${on ? "" : "red"}" data-tg="${r.id}">${on ? "✓ Dans le menu et la liste (retirer)" : "+ Ajouter au menu et à la liste d'épicerie"}</button>`}
+    <div class="row">${r.col ? `<button class="btn ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans le menu et la liste (retirer)" : "+ Ajouter au menu et à la liste d'épicerie"}</button>` : `<button class="btn ${on ? "" : "red"}" data-tg="${r.id}">${on ? "✓ Dans le menu et la liste (retirer)" : "+ Ajouter au menu et à la liste d'épicerie"}</button>`}
       <button class="btn sm" data-like="1" aria-pressed="${like === 1}" style="${like === 1 ? "background:var(--green);border-color:var(--green);color:#fff" : ""}">J'aime</button>
       <button class="btn sm" data-like="-1" aria-pressed="${like === -1}" style="${like === -1 ? "background:var(--ink);color:var(--bg)" : ""}">Pas pour nous</button></div>
     <p class="small mute" style="margin:8px 0 0">${r.col ? esc(r.keep || "") + " Sans noix ni arachides." : LUNCH[r.l][1] + " Se garde 3 jours au frigo ; au-delà, congeler."}</p>
@@ -3780,8 +3799,8 @@ function rCol() {
     ${hidden.length ? `<details class="card" style="margin-top:16px"><summary>Collations enlevées (${hidden.length})</summary>${hidden.map((r) => `<div class="xrow"><span>${esc(r.n)}</span><button class="btn sm" data-colshow="${r.id}">Remettre</button></div>`).join("")}</details>` : ""}`;
 }
 function toggleCol(id) {
-  if (S.col.includes(id)) { S.col = S.col.filter((x) => x !== id); toast("Retirée de la liste d'épicerie"); }
-  else { S.col = S.col.concat(id); toast("Ajoutée : ses ingrédients sont dans la liste d'épicerie"); }
+  if (S.col.includes(id)) { S.col = S.col.filter((x) => x !== id); toast("Retirée du menu et de la liste d'épicerie"); }
+  else { S.col = S.col.concat(id); toast("Ajoutée au menu de la semaine et à la liste d'épicerie"); }
   save(); updateBadge(); afterChange();
 }
 // Snack ingredients the GitHub robot did not read yet: read them live once per week

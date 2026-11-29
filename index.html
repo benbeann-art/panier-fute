@@ -2288,6 +2288,9 @@ function rReg() {
       </div>
       <label class="f" for="budget">Budget d'épicerie par semaine (0 = pas de budget)</label>
       <div class="row"><input type="number" id="budget" min="0" step="5" value="${Number(S.reg.budget) || 0}" style="width:120px" inputmode="numeric"> <span>$</span></div>
+      <label class="f" for="fourX">Mon four cuit plus lentement</label>
+      <select id="fourX">${[[1, "Normal (temps des recettes)"], [1.25, "Un peu lent : × 1,25"], [1.5, "Lent : × 1,5"], [1.75, "× 1,75"], [2, "Très lent : × 2"], [2.25, "× 2,25"], [2.5, "× 2,5"]].map(([v, t]) => `<option value="${v}" ${Number(S.reg.fourX || 1) === v ? "selected" : ""}>${t}</option>`).join("")}</select>
+      <p class="small mute" style="margin:4px 0 0">Les temps de cuisson <b>au four</b> des étapes et des minuteries sont multipliés. Ex. : des biscuits de 14 min qui prennent 30 min chez toi = × 2. Un thermomètre de four (environ 10 $) dit si ton four chauffe moins que ce qu'il affiche.</p>
       <fieldset style="margin-top:12px"><legend class="f" style="margin:0">Allergies et aliments interdits (cachés partout)</legend>
         <div class="grid2">${Object.entries(BANS).map(([k, v]) => `<label class="chk"><input type="checkbox" data-ban="${k}" ${(S.reg.ban || []).includes(k) ? "checked" : ""}>${v[0]}</label>`).join("")}</div>
         <p class="small mute">Vérifie toujours les étiquettes : l'app se base sur les ingrédients de ses recettes.</p></fieldset>
@@ -4293,6 +4296,31 @@ function withMissing(r) {
   s.splice(end, 0, ...tail);
   return Object.assign({}, r, { s });
 }
+// A slow oven: oven cooking times × S.reg.fourX (not the stove top, not resting or cooling times)
+function ovenAdj(steps) {
+  const f = Number(S.reg.fourX) || 1; if (f === 1) return steps;
+  const rnd = (m) => (m * f < 10 ? Math.round(m * f) : Math.round((m * f) / 5) * 5);
+  const fmt = (m) => (m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : "") : m + " min");
+  // one pass: "6 à 8 h", "1 h 30", "12 à 14 min" and "25 min" are each read once
+  const scale = (t) => t.replace(/(\d+) ?à ?(\d+) ?h\b|(\d+) ?h(?: ?(\d\d?)\b(?! ?°))?(?: ?min)?|(\d+) ?(?:à|-) ?(\d+) ?min|(\d+) ?min/g, (m, ha, hb, h, hm, a, b, one) => {
+    if (ha) return fmt(rnd(+ha * 60)) + " à " + fmt(rnd(+hb * 60));
+    if (h) return fmt(rnd(+h * 60 + (+hm || 0)));
+    if (a) { const x = rnd(+a), y = rnd(+b); return x >= 60 || y >= 60 ? fmt(x) + " à " + fmt(y) : x + " à " + y + " min"; }
+    return fmt(rnd(+one)); });
+  const OVEN = /\bfour\b|\b(2[5-9]\d|[34]\d\d|500) ?°F/i; // an oven temperature, not a meat's inside temperature
+  const STOVE = /poêle|casserole|chaudron|marmite|wok|feu (vif|moyen|doux)|à feu|bouill|mijot|micro-ondes|mijoteuse|autocuiseur|barbecue|bbq|eau|pâtes|macaroni|spaghetti|nouilles|émiett|faire revenir|sauter|saisir|faire fondre|blanchir|frire|friteuse/i;
+  let oven = false;
+  return steps.map((t) => {
+    t = String(t);
+    if (/mijoteuse|autocuiseur|instant pot|barbecue|\bbbq\b/i.test(t)) return t; // the whole step is not in the oven
+    return t.split(/(?<=[.!;]) /).map((sen) => {
+      if (OVEN.test(sen)) oven = true;
+      if (!oven || STOVE.test(sen)) return sen;
+      if (!/cuire|cuisson|rôtir|gratiner|dorer|griller|enfourner|au four/i.test(sen) || /reposer|refroidir|tiédir|égoutter|mariner|attendre|décongeler/i.test(sen) || !/\d ?(min|h)\b/.test(sen)) return sen;
+      return scale(sen).replace(/([.!;]?)$/, " (four lent)$1");
+    }).join(" ");
+  });
+}
 function stepsOf(r) {
   if (!r.s.some((t) => /\{[=+][a-z_]+(@[\d.]+)?\}/.test(t))) r = Object.assign({}, r, { s: autoTokens(r) });
   r = withMissing(r);
@@ -4319,7 +4347,7 @@ function stepsOf(r) {
   const pk = S.vraieCit && q.citrouille_puree ? [
     `Vraie citrouille, à faire en premier : préchauffer le four à 375 °F. Couper la citrouille (${freshPumpkinTxt(q.citrouille_puree).replace(/^.*soit ≈ /, "≈ ").replace(" de citrouille entière", "")}) en deux, enlever les graines et la filasse, et la mettre face coupée vers le bas sur une plaque. Cuire 45 à 60 min, jusqu'à ce que la chair soit bien tendre sous la fourchette.`,
     `Laisser tiédir 15 min. Vider la chair avec une cuillère et la réduire en purée au mélangeur ou au pilon. Si la purée est très liquide, la laisser égoutter 30 min dans une passoire. Mesurer ${cupTxt("citrouille_fraiche", q.citrouille_puree * PUMPKIN_CAN_G)} de purée pour la recette (le surplus se congèle 3 mois).`] : [];
-  return pk.concat(r.s.map((t) => String(t).replace(/\{Σ([a-z_,]+)\}/g, (m, ids) => (sum(ids.split(",")) ? `(${sum(ids.split(","))})` : "")).replace(/\{=([a-z_]+)(?:@([\d.]+))?\}/g, (m, id, f) => (qty(id, f && +f) ? `(${qty(id, f && +f)})` : "")).replace(/\{\+([a-z_]+)\}/g, (m, id) => (qty(id) ? `${nm(id)} (${qty(id)})` : nm(id))).replace(/ +([.,])/g, "$1").replace(/ {2,}/g, " ")).map((t) => toF(unAbbr(t))));
+  return ovenAdj(pk.concat(r.s.map((t) => String(t).replace(/\{Σ([a-z_,]+)\}/g, (m, ids) => (sum(ids.split(",")) ? `(${sum(ids.split(","))})` : "")).replace(/\{=([a-z_]+)(?:@([\d.]+))?\}/g, (m, id, f) => (qty(id, f && +f) ? `(${qty(id, f && +f)})` : "")).replace(/\{\+([a-z_]+)\}/g, (m, id) => (qty(id) ? `${nm(id)} (${qty(id)})` : nm(id))).replace(/ +([.,])/g, "$1").replace(/ {2,}/g, " ")).map((t) => toF(unAbbr(t)))));
 }
 function openCook(id) {
   cook = { id, i: 0, done: {} };
@@ -5934,6 +5962,7 @@ document.addEventListener("change", (e) => {
   if (t.dataset.ban !== undefined) { const b = t.dataset.ban; S.reg.ban = t.checked ? [...new Set((S.reg.ban || []).concat(b))] : (S.reg.ban || []).filter((x) => x !== b); S.menu = S.menu.filter((id) => !BYID[id] || !isBanned(BYID[id])); S.col = (S.col || []).filter((id) => !BYID[id] || !isBanned(BYID[id])); rankCache = null; save(); return; }
   if (t.id === "sumMonth") { sumMonth = t.value; const sb = $("#sumHost"); if (sb) sb.innerHTML = summaryBox(); return; }
   if (t.id === "budget") { S.reg.budget = Math.max(0, Number(t.value) || 0); save(); return; }
+  if (t.id === "fourX") { S.reg.fourX = Number(t.value) || 1; save(); toast(S.reg.fourX > 1 ? `Temps au four × ${L.FR(S.reg.fourX, 2).replace(/,?0+$/, "")} dans toutes les recettes` : "Temps au four normaux"); return; }
   if (t.id === "regAuto") { AIS.regAuto = t.checked; saveAI(); return; }
   if (t.id === "histAuto") { AIS.histAuto = t.checked; saveAI(); return; }
   if (t.id === "aiPhotos") { AIS.photos = t.value; saveAI(); return; }

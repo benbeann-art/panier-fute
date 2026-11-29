@@ -4159,16 +4159,18 @@ function meatCut(r, id) {
 }
 function prepList(r) {
   const out = { veg: [], meat: [], spices: [], cans: [], other: [] };
+  const PKS = ["cannelle", "gingembre_moulu", "muscade", "girofle"], pkMix = r.s.some((t) => /\{Σ/.test(t)); let pkQ = 0; const pkN = [];
   for (const [id, q] of L.scaleRecipe(r, ING, cfgOf(r.id), ajustOf(r.id))) {
     const ing = ING[id]; if (!ing) continue;
     const name = ing.n.split(" (")[0], qt = L.fmtQty(ing, q, ing.u !== "u"); // whole eggs, apples… like in the steps
     if (PREP[id]) out.veg.push(`${name} (${qt}) : ${PREP[id]}`);
     else if (ing.r === "Viandes" || ing.r === "Poissons et fruits de mer") out.meat.push(`${name} (${qt}) : ${meatCut(r, id)}`);
-    else if (ing.u === "ct" || ing.u === "cs") out.spices.push(`${name} : ${qt}`);
+    else if (ing.u === "ct" || ing.u === "cs") { out.spices.push(`${name} : ${qt}`); if (pkMix && PKS.includes(id)) { pkQ += q; pkN.push(name.toLowerCase()); } }
     else if (id === "citrouille_puree" && S.vraieCit) out.other.push(`Purée de vraie citrouille : ${cupTxt("citrouille_fraiche", q * PUMPKIN_CAN_G)} (préparée aux étapes 1 et 2)`);
     else if (/conserve/i.test(ing.n)) out.cans.push(`${name} (${qt}) : ouvrir${/pois|lentilles|haricots/.test(id) ? ", rincer et égoutter" : ""}`);
     else out.other.push(`${name} : ${qt}`);
   }
+  if (pkQ) out.spices.push(`OU, à la place de ${pkN.join(", ").replace(/, ([^,]*)$/, " et $1")} : épices pour tarte à la citrouille toutes prêtes (Club House) : ${L.fmtQty(ING.cannelle, pkQ)}`);
   return out;
 }
 let cook = null; // {id, i, done:{}}

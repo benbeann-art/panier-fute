@@ -2801,7 +2801,7 @@ function colMenuBox() {
     <p class="small mute" style="margin:0 0 8px">${c.pers} personne${c.pers > 1 ? "s" : ""} × ${c.jours} jours × ${c.rpj} collation${c.rpj > 1 ? "s" : ""} par jour (à changer en haut de l'onglet Collations). Les collations au four se font d'avance, les fruits et légumes se coupent le matin.</p>
     ${cols.map((id) => { const r = BYID[id];
       return `<div class="cook"><button class="thumb" data-open="${r.id}" aria-label="Voir la recette">${pic(r)}</button><div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
-      <div class="small mute">À préparer : <b>${(r.g || []).includes("a_l_avance") ? dayName(-1) + " (avant la semaine)" : "le matin même (ou la veille)"}</b> · ${L.portions(c)} collations · ≈ ${L.FR(recipeCost(r), 2)} $</div>
+      <div class="small mute">À préparer : <b>${(r.g || []).includes("a_l_avance") ? dayName(-1) + " (avant la semaine)" : "le matin même (ou la veille)"}</b> · ${L.portions(c)} collations${(() => { const n = nutrition(r); return kcalOf(r).ok && n.kcal ? ` · <b>${Math.round(n.kcal / 10) * 10} cal</b> chacune` : ""; })()} · ≈ ${L.FR(recipeCost(r), 2)} $</div>
       ${isCooked(r.id) ? `<button class="btn sm" data-uncook="${r.id}" title="Annuler">✓ Préparée</button>` : `<button class="btn sm red" data-cooked="${r.id}">C'est préparé</button>`}
       <button class="btn sm" data-coltg="${r.id}">Retirer</button></div></div>`; }).join("")}
     <p style="margin:8px 0 0"><button class="btn sm" data-go="collations">+ Ajouter une collation</button></p>`;
@@ -3751,6 +3751,7 @@ function openRec(id) {
     <h3 style="margin:22px 0 4px;font-weight:900">Étapes</h3>
     <p class="small mute" style="margin:0 0 8px">${r.col ? "Les étapes sont écrites pour 12 collations ; les quantités entre parenthèses suivent ton nombre de collations." : "Les étapes sont écrites pour 12 portions ; pour une plus grosse recette, prends une plus grande casserole ou cuis en 2 fois."}</p>
     <div class="row" style="margin:0 0 8px"><label class="chk"><input type="checkbox" id="awake" ${wakeOn ? "checked" : ""}>Garder l'écran allumé pendant que je cuisine</label></div>
+    ${r.i.some((l) => l[0] === "citrouille_puree") ? `<div class="row" style="margin:0 0 8px"><label class="chk"><input type="checkbox" id="vraieCit" data-rid="${r.id}" ${S.vraieCit ? "checked" : ""}>J'utilise une vraie citrouille (sa cuisson s'ajoute au début des étapes)</label></div>` : ""}
     <ol class="steps">${stepsOf(r).map((t, i) => `<li>${esc(t)}${stepTimes(t).map((sec) => `<button class="tbtn" data-timer="${sec}" data-tlabel="${esc(r.n.slice(0, 40))} — étape ${i + 1}">Minuterie ${fmtDur(sec)}</button>`).join("")}</li>`).join("")}</ol>
     <p class="small mute">Les minuteries continuent même si tu changes d'onglet dans l'app. Une alarme sonne et le cell vibre à la fin.</p>`;
   $("#sheet").classList.add("on");
@@ -3778,9 +3779,9 @@ function rCol() {
     .sort((a, b) => (ix[b][0].cote || 0) - (ix[a][0].cote || 0));
   const card = (x) => { const r = x.r, on = S.col.includes(r.id);
     return `<article class="rec"><button class="pic" data-open="${r.id}" aria-label="Voir la collation">${pic(r)}</button><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
-      <div class="chips"><span class="chip">${esc(r.sc)}</span><span class="chip">${fmtTime(r.t)}</span>${(r.g || []).includes("a_l_avance") ? `<span class="chip">À faire d'avance</span>` : ""}
+      <div class="chips"><span class="chip">${esc(r.sc)}</span><span class="chip">${fmtTime(r.t)}</span>${(() => { const n = nutrition(r); return kcalOf(r).ok && n.kcal ? `<span class="chip"><b>${Math.round(n.kcal / 10) * 10} cal</b> · ${Math.round(n.prot)} g prot.</span>` : ""; })()}${(r.g || []).includes("a_l_avance") ? `<span class="chip">À faire d'avance</span>` : ""}
       ${x.h.slice(0, 3).map((h) => `<span class="chip sp">${esc(ING[h.k].n.split(" (")[0])} ${noteTxt(h.sp.cote)}/10 · ${esc(h.sp.mag)}</span>`).join("")}</div>
-      <p class="small mute" style="margin:6px 0 0">${esc(r.keep || "")}</p>
+      <p class="small mute" style="margin:6px 0 0">${esc(String(r.keep || "").split(/(?<=\.) /)[0])}</p>
       <div class="foot"><span class="small">${x.s.save > 0.3 ? `<span class="save">−${L.FR(x.s.save, 2)} $</span> avec les spéciaux` : x.h.length ? `<span class="save">En spécial</span>` : `<span class="mute">Pas de spécial</span>`}</span>
       <span class="row" style="gap:6px"><button class="btn sm" data-colhide="${r.id}" title="Ne plus me la proposer">Enlever</button>
       <button class="btn sm ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans ma liste" : "+ Ajouter"}</button></span></div></article>`; };
@@ -4160,10 +4161,11 @@ function prepList(r) {
   const out = { veg: [], meat: [], spices: [], cans: [], other: [] };
   for (const [id, q] of L.scaleRecipe(r, ING, cfgOf(r.id), ajustOf(r.id))) {
     const ing = ING[id]; if (!ing) continue;
-    const name = ing.n.split(" (")[0], qt = L.fmtQty(ing, q, true);
+    const name = ing.n.split(" (")[0], qt = L.fmtQty(ing, q, ing.u !== "u"); // whole eggs, apples… like in the steps
     if (PREP[id]) out.veg.push(`${name} (${qt}) : ${PREP[id]}`);
     else if (ing.r === "Viandes" || ing.r === "Poissons et fruits de mer") out.meat.push(`${name} (${qt}) : ${meatCut(r, id)}`);
     else if (ing.u === "ct" || ing.u === "cs") out.spices.push(`${name} : ${qt}`);
+    else if (id === "citrouille_puree" && S.vraieCit) out.other.push(`Purée de vraie citrouille : ${cupTxt("citrouille_fraiche", q * PUMPKIN_CAN_G)} (préparée aux étapes 1 et 2)`);
     else if (/conserve/i.test(ing.n)) out.cans.push(`${name} (${qt}) : ouvrir${/pois|lentilles|haricots/.test(id) ? ", rincer et égoutter" : ""}`);
     else out.other.push(`${name} : ${qt}`);
   }
@@ -4304,6 +4306,7 @@ function stepsOf(r) {
   const qty = (id, f) => {
     const g = ING[id]; if (!g || q[id] == null) return "";
     const v = q[id] * (f || 1);
+    if (id === "citrouille_puree" && S.vraieCit) return `${cupTxt("citrouille_fraiche", v * PUMPKIN_CAN_G)} de la purée de vraie citrouille`;
     if (id === "citrouille_puree") { const n = Math.max(1, Math.ceil(v - 0.05)); return `${v < 0.95 ? (v < 0.4 ? "⅓ de" : v < 0.6 ? "la moitié de" : "⅔ de") + " la boîte" : n + (n > 1 ? " boîtes" : " boîte")}, ou ${freshPumpkinTxt(v)}`; }
     if (g.u === "u" && /conserve|\(\d+ ?(ml|g)\)/i.test(g.n)) { const n = f ? Math.max(1, Math.round(v)) : Math.ceil(v); return n + (n > 1 ? " boîtes" : " boîte"); }
     const c = g.u === "g" ? cupTxt(id, v) : "";
@@ -4311,7 +4314,10 @@ function stepsOf(r) {
   };
   const nm = (id) => { const g = ING[id]; if (!g) return id; const n = g.n.split(" (")[0]; return n.charAt(0).toLowerCase() + n.slice(1); };
   const sum = (ids) => { const g = ING[ids[0]]; let v = 0; for (const id of ids) v += q[id] || 0; return g && v ? String(L.fmtQty(g, v)) : ""; };
-  return r.s.map((t) => String(t).replace(/\{Σ([a-z_,]+)\}/g, (m, ids) => (sum(ids.split(",")) ? `(${sum(ids.split(","))})` : "")).replace(/\{=([a-z_]+)(?:@([\d.]+))?\}/g, (m, id, f) => (qty(id, f && +f) ? `(${qty(id, f && +f)})` : "")).replace(/\{\+([a-z_]+)\}/g, (m, id) => (qty(id) ? `${nm(id)} (${qty(id)})` : nm(id))).replace(/ +([.,])/g, "$1").replace(/ {2,}/g, " ")).map((t) => toF(unAbbr(t)));
+  const pk = S.vraieCit && q.citrouille_puree ? [
+    `Vraie citrouille, à faire en premier : préchauffer le four à 375 °F. Couper la citrouille (${freshPumpkinTxt(q.citrouille_puree).replace(/^.*soit ≈ /, "≈ ").replace(" de citrouille entière", "")}) en deux, enlever les graines et la filasse, et la mettre face coupée vers le bas sur une plaque. Cuire 45 à 60 min, jusqu'à ce que la chair soit bien tendre sous la fourchette.`,
+    `Laisser tiédir 15 min. Vider la chair avec une cuillère et la réduire en purée au mélangeur ou au pilon. Si la purée est très liquide, la laisser égoutter 30 min dans une passoire. Mesurer ${cupTxt("citrouille_fraiche", q.citrouille_puree * PUMPKIN_CAN_G)} de purée pour la recette (le surplus se congèle 3 mois).`] : [];
+  return pk.concat(r.s.map((t) => String(t).replace(/\{Σ([a-z_,]+)\}/g, (m, ids) => (sum(ids.split(",")) ? `(${sum(ids.split(","))})` : "")).replace(/\{=([a-z_]+)(?:@([\d.]+))?\}/g, (m, id, f) => (qty(id, f && +f) ? `(${qty(id, f && +f)})` : "")).replace(/\{\+([a-z_]+)\}/g, (m, id) => (qty(id) ? `${nm(id)} (${qty(id)})` : nm(id))).replace(/ +([.,])/g, "$1").replace(/ {2,}/g, " ")).map((t) => toF(unAbbr(t))));
 }
 function openCook(id) {
   cook = { id, i: 0, done: {} };
@@ -5910,6 +5916,7 @@ document.addEventListener("change", (e) => {
   if (t.id === "aiMain") { AIS.main = t.value; saveAI(); updateAIBadge(); return; }
   if (t.id === "aiAuto") { AIS.auto = t.checked; saveAI(); return; }
   if (t.dataset.xp !== undefined) { const ex = S.extras[Number(t.dataset.xp)]; if (ex) { ex.p = Math.max(0, Number(t.value) || 0); ensureCustom(ex); rankCache = null; save(); rList(); } return; }
+  if (t.id === "vraieCit") { S.vraieCit = t.checked; save(); toast(t.checked ? "Les étapes commencent par la cuisson de la citrouille" : "Les étapes utilisent la boîte de purée"); return openRec(t.dataset.rid); }
   if (t.id === "awake") { keepAwake(t.checked); toast(t.checked ? "L'écran restera allumé" : "Écran normal"); return; }
   if (t.id === "invPhoto" && t.files && t.files.length) return readFridgePhotos([...t.files].slice(0, 6), S.invTab || "frigo");
   if (t.id === "costcoShots" && t.files && t.files.length) { const f = [...t.files].slice(0, 6); t.value = ""; return readCostcoShots(f); }

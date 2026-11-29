@@ -3744,7 +3744,7 @@ function openRec(id) {
     ${(() => { const n = nutrition(r), x = kcalOf(r); return `<p class="small" style="margin:10px 0 0"><b>Par portion (environ) :</b> ${Math.round(n.kcal / 10) * 10} calories · ${Math.round(n.prot)} g de protéines${x.w && !r.col ? ` · une assiette d'environ ${x.w} g` : ""}${isMince(r) ? ` <span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">Minceur</span>` : ""}</p>`; })()}
     <button class="btn red" id="cookGo" style="margin-top:12px;width:100%">Mode cuisine pas à pas</button>
     <h3 style="margin:22px 0 4px;font-weight:900">Ingrédients</h3>
-    <ul class="ings">${lines.map(([k, q, isAj]) => { const sp = ix[k]; return `<li><span>${esc(ING[k].n)}${sp ? ` <span class="tag mini ${noteCls(sp[0].cote)}">${noteTxt(sp[0].cote)}</span> <span class="small mute">${esc(sp[0].mag)}</span>` : ""}</span><span class="q">${L.fmtQty(ING[k], q, true)}${isAj ? ` <span class="chip sp">IA</span>` : ""}</span></li>`; }).join("")}</ul>
+    <ul class="ings">${lines.map(([k, q, isAj]) => { const sp = ix[k]; return `<li><span>${esc(ING[k].n)}${sp ? ` <span class="tag mini ${noteCls(sp[0].cote)}">${noteTxt(sp[0].cote)}</span> <span class="small mute">${esc(sp[0].mag)}</span>` : ""}</span><span class="q">${L.fmtQty(ING[k], q, k !== "oeufs")}${ING[k].u === "g" && cupTxt(k, q) ? `<br><span class="small mute">${cupTxt(k, q)}</span>` : ""}${isAj ? ` <span class="chip sp">IA</span>` : ""}</span></li>`; }).join("")}</ul>
     <h3 style="margin:22px 0 4px;font-weight:900">Étapes</h3>
     <p class="small mute" style="margin:0 0 8px">${r.col ? "Les étapes sont écrites pour 12 collations ; les quantités entre parenthèses suivent ton nombre de collations." : "Les étapes sont écrites pour 12 portions ; pour une plus grosse recette, prends une plus grande casserole ou cuis en 2 fois."}</p>
     <div class="row" style="margin:0 0 8px"><label class="chk"><input type="checkbox" id="awake" ${wakeOn ? "checked" : ""}>Garder l'écran allumé pendant que je cuisine</label></div>
@@ -4167,6 +4167,25 @@ function prepList(r) {
   return out;
 }
 let cook = null; // {id, i, done:{}}
+// Dry ingredients measured with a cup at home: grams also written in cups (or spoons for small amounts). Grams per cup, spooned and leveled.
+const CUP_G = { farine: 130, farine_ble: 125, avoine: 90, riz: 185, riz_basmati: 185, riz_arborio: 200, couscous: 175, quinoa: 170, orge: 200, chapelure: 110,
+  mozzarella: 110, cheddar: 110, parmesan: 100, gruyere: 110, feta: 150, fromage_grains: 150, ricotta: 250, creme_sure: 240, yogourt: 245, beurre: 227, beurre_tournesol: 250,
+  raisins_secs: 150, dattes: 150, graines_tournesol: 140, graines_citrouille: 140, graines_lin: 110, mais_eclater: 200, semoule_mais: 160,
+  petits_pois: 145, mais: 165, edamame: 150, bleuets: 150, olives: 135, macaroni: 105, pates: 90 };
+function cupTxt(id, g) {
+  const per = CUP_G[id]; if (!per || !(g >= 3)) return "";
+  const t = g / per, FR_ = (n) => String(n).replace(".", ",");
+  if (t >= 0.23) {
+    const fr = [[0, ""], [0.25, "¼"], [1 / 3, "⅓"], [0.5, "½"], [2 / 3, "⅔"], [0.75, "¾"], [1, ""]];
+    let w = Math.floor(t), best = fr[0]; for (const f of fr) if (Math.abs(t - w - f[0]) < Math.abs(t - w - best[0])) best = f;
+    if (best[0] === 1) { w++; best = fr[0]; }
+    const txt = (w ? w + (best[1] ? " " : "") : "") + best[1];
+    return txt + (w >= 2 ? " tasses" : " tasse"); // French: plural from 2
+  }
+  const cs = t * 16;
+  if (cs >= 1) { const r = Math.round(cs * 2) / 2; return FR_(r).replace(",5", " ½").replace(/^0 /, "") + " c. à soupe"; }
+  const ct = Math.max(0.5, Math.round(cs * 3 * 2) / 2); return FR_(ct).replace(",5", " ½").replace(/^0 /, "") + " c. à thé";
+}
 // Steps with the quantities for the chosen number of people: {=id} -> "(quantity)", {+id} -> "name (quantity)"
 const FMAP = { 57: 135, 63: 145, 70: 158, 71: 160, 74: 165, 82: 180, 85: 185, 88: 190, 120: 250, 150: 300, 160: 325, 180: 350, 190: 375, 200: 400, 210: 425, 220: 425, 230: 450 };
 // Fahrenheit only, also for imported or AI-adjusted recipes
@@ -4280,7 +4299,8 @@ function stepsOf(r) {
     const g = ING[id]; if (!g || q[id] == null) return "";
     const v = q[id] * (f || 1);
     if (g.u === "u" && /conserve|\(\d+ ?(ml|g)\)/i.test(g.n)) { const n = f ? Math.max(1, Math.round(v)) : Math.ceil(v); return n + (n > 1 ? " boîtes" : " boîte"); }
-    return String(L.fmtQty(g, v)).replace(/ \((≈[^()]*)\)/g, ", $1");
+    const c = g.u === "g" ? cupTxt(id, v) : "";
+    return String(L.fmtQty(g, v)).replace(/ \((≈[^()]*)\)/g, ", $1") + (c ? ", " + c : "");
   };
   const nm = (id) => { const g = ING[id]; if (!g) return id; const n = g.n.split(" (")[0]; return n.charAt(0).toLowerCase() + n.slice(1); };
   return r.s.map((t) => String(t).replace(/\{=([a-z_]+)(?:@([\d.]+))?\}/g, (m, id, f) => (qty(id, f && +f) ? `(${qty(id, f && +f)})` : "")).replace(/\{\+([a-z_]+)\}/g, (m, id) => (qty(id) ? `${nm(id)} (${qty(id)})` : nm(id))).replace(/ +([.,])/g, "$1").replace(/ {2,}/g, " ")).map((t) => toF(unAbbr(t)));

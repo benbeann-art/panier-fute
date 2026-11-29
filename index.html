@@ -4427,21 +4427,48 @@ function stepTimes(t) {
 const fmtDur = (sec) => { sec = Math.max(0, Math.round(sec)); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
   return h ? `${h} h ${String(m).padStart(2, "0")}` : m >= 10 || !s ? `${m} min${s && m < 10 ? " " + s + " s" : ""}` : `${m}:${String(s).padStart(2, "0")}`; };
 const clock = (sec) => { sec = Math.max(0, Math.ceil(sec)); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0"); };
-let audioCtx = null;
+let audioCtx = null, beepWav = null;
+// a short alarm sound made once (no file to download): used when the phone has put the Web Audio sound to sleep
+function alarmWav() {
+  if (beepWav) return beepWav;
+  const rate = 22050, n = Math.round(rate * 3), d = new DataView(new ArrayBuffer(44 + n * 2));
+  const w = (o, t) => { for (let i = 0; i < t.length; i++) d.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, "RIFF"); d.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+  d.setUint32(24, rate, true); d.setUint32(28, rate * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, "data"); d.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const t = i / rate, k = Math.floor(t / 0.5), on = t - k * 0.5 < 0.4, f = k % 2 ? 660 : 880;
+    d.setInt16(44 + i * 2, on ? Math.sin(2 * Math.PI * f * t) * 0.6 * 32767 : 0, true); }
+  return (beepWav = URL.createObjectURL(new Blob([d], { type: "audio/wav" })));
+}
 function beep() {
-  try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  const play = () => {
     for (let i = 0; i < 6; i++) {
       const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t0 = audioCtx.currentTime + i * 0.5;
       o.frequency.value = i % 2 ? 660 : 880; o.connect(g); g.connect(audioCtx.destination);
-      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.4, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.4);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.4);
       o.start(t0); o.stop(t0 + 0.42);
     }
-  } catch (e) {}
+  };
+  const fallback = () => { try { const a = new Audio(alarmWav()); a.volume = 1; a.play().catch(() => {}); } catch (e) {} };
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    // the phone puts the sound to sleep after a while: wake it up first, else play the sound file
+    if (audioCtx.state === "running") play();
+    else audioCtx.resume().then(() => (audioCtx.state === "running" ? play() : fallback())).catch(fallback);
+  } catch (e) { fallback(); }
   try { navigator.vibrate && navigator.vibrate([400, 200, 400, 200, 800]); } catch (e) {}
+}
+// the notification goes through the app's service worker: it rings with the phone's notification sound, even screen off
+function timerNotify(label) {
+  try {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const o = { body: label, icon: "icon-192.png", tag: "minuterie", renotify: true, requireInteraction: true, vibrate: [400, 200, 400, 200, 800], silent: false };
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then((r) => r.showNotification("Minuterie terminée", o)).catch(() => new Notification("Minuterie terminée", o));
+    else new Notification("Minuterie terminée", o);
+  } catch (e) {}
 }
 function startTimer(sec, label) {
   try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {} // unlock sound on this tap
+  try { const a = new Audio(alarmWav()); a.volume = 0; a.play().then(() => a.pause()).catch(() => {}); } catch (e) {} // and the sound file too
   try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch (e) {}
   TIMERS.push({ id: Date.now(), label, end: Date.now() + sec * 1000, total: sec });
   saveTimers(); keepAwake(true); renderTimers();
@@ -4459,7 +4486,7 @@ setInterval(() => {
   if (!TIMERS.length) return;
   for (const t of TIMERS) if (!t.rang && t.end <= Date.now()) {
     t.rang = true; saveTimers(); beep(); toast("Minuterie terminée : " + t.label);
-    try { if ("Notification" in window && Notification.permission === "granted") new Notification("Minuterie terminée", { body: t.label, icon: "icon-192.png" }); } catch (e) {}
+    timerNotify(t.label);
   }
   for (const t of TIMERS) if (t.rang && !t.rang2 && Date.now() - t.end > 30000) { t.rang2 = true; beep(); } // reminder after 30 s
   renderTimers();

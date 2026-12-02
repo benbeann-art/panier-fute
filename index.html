@@ -4336,6 +4336,23 @@ function ovenAdj(steps) {
     }).join(" ");
   });
 }
+// where to put the oven rack, said right where the oven temperature is set
+function rackAdj(r, steps) {
+  const all = (r.n + " " + steps.join(" ")).toLowerCase();
+  const TEMP = /\b(2[5-9]\d|[34]\d\d|500) ?°f/i, GRIL = /sous le gril|gril du four|à broil|\bbroil/i;
+  let rack;
+  if (/tarte|quiche|pizza|abaisse/.test(all)) rack = "Grille dans le tiers du bas du four : la croûte cuit mieux.";
+  else if (/poulet entier|dinde entière|rôti de|jambon (à l'os|entier)|cocotte|fèves au lard|pain de viande|chaudron|rôtissoire/.test(all)) rack = "Grille dans le tiers du bas du four : le plat est haut.";
+  else if (/(2|deux|3|trois) plaques/.test(all)) rack = "Une grille dans le tiers du haut et une dans le tiers du bas ; inverser les plaques à mi-cuisson.";
+  else rack = "Grille au milieu du four.";
+  let done = false;
+  return steps.map((t) => String(t).split(/(?<=[.!;]) /).map((sen) => {
+    if (GRIL.test(sen) && !/grille en haut/i.test(sen)) return sen.replace(/([.!;:]?)$/, " (grille en haut, à environ 15 cm de l'élément)$1");
+    if (done || /mijoteuse/i.test(sen)) return sen;
+    if (/préchauffer (le )?four/i.test(sen) || (TEMP.test(sen) && /four|cuire|rôtir|gratiner|enfourner/i.test(sen))) { done = true; return (/[.!;:]$/.test(sen) ? sen : sen + ".") + " " + rack; }
+    return sen;
+  }).join(" "));
+}
 function stepsOf(r) {
   if (!r.s.some((t) => /\{[=+][a-z_]+(@[\d.]+)?\}/.test(t))) r = Object.assign({}, r, { s: autoTokens(r) });
   r = withMissing(r);
@@ -4362,7 +4379,7 @@ function stepsOf(r) {
   const pk = S.vraieCit && q.citrouille_puree ? [
     `Vraie citrouille, à faire en premier : préchauffer le four à 375 °F. Couper la citrouille (${freshPumpkinTxt(q.citrouille_puree).replace(/^.*soit ≈ /, "≈ ").replace(" de citrouille entière", "")}) en deux, enlever les graines et la filasse, et la mettre face coupée vers le bas sur une plaque. Cuire 45 à 60 min, jusqu'à ce que la chair soit bien tendre sous la fourchette.`,
     `Laisser tiédir 15 min. Vider la chair avec une cuillère et la réduire en purée au mélangeur ou au pilon. Si la purée est très liquide, la laisser égoutter 30 min dans une passoire. Mesurer ${cupTxt("citrouille_fraiche", q.citrouille_puree * PUMPKIN_CAN_G)} de purée pour la recette (le surplus se congèle 3 mois).`] : [];
-  return ovenAdj(pk.concat(r.s.map((t) => String(t).replace(/\{Σ([a-z_,]+)\}/g, (m, ids) => (sum(ids.split(",")) ? `(${sum(ids.split(","))})` : "")).replace(/\{=([a-z_]+)(?:@([\d.]+))?\}/g, (m, id, f) => (qty(id, f && +f) ? `(${qty(id, f && +f)})` : "")).replace(/\{\+([a-z_]+)\}/g, (m, id) => (qty(id) ? `${nm(id)} (${qty(id)})` : nm(id))).replace(/ +([.,])/g, "$1").replace(/ {2,}/g, " ")).map((t) => toF(unAbbr(t)))));
+  return rackAdj(r, ovenAdj(pk.concat(r.s.map((t) => String(t).replace(/\{Σ([a-z_,]+)\}/g, (m, ids) => (sum(ids.split(",")) ? `(${sum(ids.split(","))})` : "")).replace(/\{=([a-z_]+)(?:@([\d.]+))?\}/g, (m, id, f) => (qty(id, f && +f) ? `(${qty(id, f && +f)})` : "")).replace(/\{\+([a-z_]+)\}/g, (m, id) => (qty(id) ? `${nm(id)} (${qty(id)})` : nm(id))).replace(/ +([.,])/g, "$1").replace(/ {2,}/g, " ")).map((t) => toF(unAbbr(t))))));
 }
 function openCook(id) {
   cook = { id, i: 0, done: {} };

@@ -1633,6 +1633,8 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
       if (fix && fix.skip) continue;
       const perU = ing.u === "u" && String(ing.n || "").match(/\((\d+(?:[.,]\d+)?)\s*(g|ml)\)/i);
       let s = (ff && ff.qte > 0 ? { qte: ff.qte, unite: ff.unite } : null) || sizeOf(r, ing.u) || (perU ? sizeOf(r, perU[2].toLowerCase() === "ml" ? "ml" : "g") : null) || (fix && fix.qte ? fix : null);
+      // the size printed in small letters on the flyer photo, read by the robot (OCR): "calibre gros 30 un."
+      if (!s && r.ocr) s = sizeOf(Object.assign({}, r, { name: r.name + " | " + r.ocr }), ing.u) || (perU ? sizeOf(Object.assign({}, r, { name: r.name + " | " + r.ocr }), perU[2].toLowerCase() === "ml" ? "ml" : "g") : null);
       if (s && fix && s === fix && ing.u === "g" && perLbNotKg(r.prix, s, ing)) s = { qte: 1, unite: "lb" }; // "2,49 $" read as per kg but it is per lb
       let guessed = !!(s && fix && s === fix && fix.guess) || !!(s && s.g);
       if (s && fix && s === fix && fix.one) { const pm = String(r.pre || "").match(/^\s*(\d+)\s*(?:\/|pour\b)/i); if (pm && Number(pm[1]) > 1) s = { qte: fix.qte * Number(pm[1]), unite: fix.unite }; } // the size of one package, for "5/25 $"

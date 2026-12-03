@@ -1,0 +1,32 @@
+name: Test lecture des photos (OCR)
+
+# Reads the small print on this week's flyer photos and prints what it finds. Writes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Région"
+        default: "mtl"
+      max:
+        description: "Nombre de photos"
+        default: "80"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-fra imagemagick > /dev/null
+      - name: Lire les photos de la semaine
+        run: |
+          git fetch -q origin data
+          W=$(git show origin/data:data/flyers/${{ github.event.inputs.region }}/index.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).sort().pop()))')
+          git show origin/data:data/flyers/${{ github.event.inputs.region }}/$W.json > /tmp/week.json
+          node robot/ocr.mjs --test=/tmp/week.json --max=${{ github.event.inputs.max }}

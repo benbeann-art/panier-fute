@@ -2,7 +2,7 @@
 Bœuf haché mi-maigre 2000g; Oignons 3u; Champignons 454g; Bouillon de bœuf 750ml; Fécule de maïs 2cs; Sauce Worcestershire 2cs; Pommes de terre 2000g; Haricots verts 600g; Sel 3ct; Poivre 1ct
 1. Peler les pommes de terre (2,0 kg), les cuire 20 min dans l'eau salée et les piler avec un peu d'eau de cuisson. Cuire les haricots verts (600 g) à la vapeur 5 à 7 min.
 2. Former 12 galettes avec le bœuf haché (2,0 kg, ≈ 4,4 lb), saler (3 c. à thé) et poivrer (1 c. à thé). Les dorer à la poêle 5 min de chaque côté (160 °F). Réserver.
-3. Dans la même poêle, cuire les oignons (3) émincés et les champignons (450 g) tranchés 8 min. Ajouter le bouillon de bœuf (750 ml), la sauce Worcestershire (2 c. à soupe) et la fécule (2 c. à soupe) délayée dans un peu d'eau froide. Bouillir 2 min.
+3. Dans la même poêle, cuire les oignons (3) émincés et les champignons (455 g) tranchés 8 min. Ajouter le bouillon de bœuf (750 ml), la sauce Worcestershire (2 c. à soupe) et la fécule (2 c. à soupe) délayée dans un peu d'eau froide. Bouillir 2 min.
 4. Remettre les galettes dans la sauce 2 min.
 5. Servir avec les pommes de terre et les haricots verts.
 ### q0399-boeuf-brais-la-bire-et-oignons | Bœuf braisé à la bière et oignons | Au four | t130
@@ -17,7 +17,7 @@ Jambon cuit 2000g; Ananas en morceaux 2u; Cassonade 3cs; Moutarde de Dijon 2cs; 
 3. Couvrir et cuire 45 min, en arrosant le jambon à mi-cuisson. Saler (3 c. à thé) et poivrer (1 c. à thé).
 ### q0401-omelette-au-four-jambon-fromage-et-lgumes | Omelette au four jambon, fromage et légumes | Au four | t60
 Œufs 24u; Jambon cuit 500g; Poivrons 2u; Oignons 1u; Champignons 227g; Cheddar 300g; Lait 250ml; Pain tranché de blé entier 12u; Sel 3ct; Poivre 1ct
-1. Préchauffer le four à 350 °F. Grille au milieu du four. Couper le jambon (500 g), le poivron (2), l'oignon (1) et les champignons (230 g) en dés et les répartir dans 2 plats huilés.
+1. Préchauffer le four à 350 °F. Grille au milieu du four. Couper le jambon (500 g), le poivron (2), l'oignon (1) et les champignons (225 g) en dés et les répartir dans 2 plats huilés.
 2. Battre les œufs (24) avec le lait (250 ml), le sel (3 c. à thé) et le poivre (1 c. à thé), et verser sur le tout. Couvrir de cheddar (300 g, 2 ¾ tasses) râpé.
 3. Cuire 30 min, jusqu'à ce que les œufs soient pris.
 4. Griller le pain (12) (2 à 3 min) et servir avec l'omelette.
@@ -44,7 +44,7 @@ Filets de tilapia 2000g; Chapelure 250g; Œufs 2u; Pommes de terre 2000g; Huile 
 4. Servir avec les citrons (2) en quartiers.
 ### q0405-club-sandwich-poulet-bacon-style-resto | Club sandwich poulet-bacon (style resto) | Sandwichs | t20
 Poitrines de poulet désossées 1200g; Bacon 375g; Pain tranché de blé entier 36u; Laitue romaine 1u; Tomates 4u; Mayonnaise 6cs
-1. Cuire le poulet (1,2 kg, ≈ 2,6 lb) pendant environ 12 à 15 min (165 °F) et le bacon (380 g) (5 à 7 min). Griller le pain (36).
+1. Cuire le poulet (1,2 kg, ≈ 2,6 lb) pendant environ 12 à 15 min (165 °F) et le bacon (375 g) (5 à 7 min). Griller le pain (36).
 2. Tartiner le pain de mayonnaise (6 c. à soupe). Monter en 3 étages : mayo, poulet, laitue (1) / bacon, tomate (4). Couper en 4.
 ### q0406-gudille-aux-oeufs | Guédille aux œufs | Sandwichs | t20
 Œufs 18u; Pains à sous-marin 12u; Mayonnaise 8cs; Céleri 150g; Laitue romaine 1u; Oignons verts 1u

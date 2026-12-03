@@ -13,8 +13,8 @@ Jambon cuit 800g; Pains ciabatta 12u; Cheddar 400g; Pommes 3u; Moutarde de Dijon
 3. Servir avec les pains ciabatta (12).
 ### q0417-panini-vg-aux-lgumes-grills-et-feta | Panini végé aux légumes grillés et feta | Sandwichs | t20
 Pains ciabatta 12u; Courgettes 3u; Poivrons 3u; Aubergines 1u; Feta 300g; Pesto au basilic 250ml; Huile d'olive 3cs
-1. Huiler les plaques ou le plat avec l'huile d'olive (3 c. à soupe).
-2. Griller les légumes (courgettes (3), poivrons (3), aubergines (1)) tranchés à la poêle ou au four à 425 °F, 8 à 10 min. Grille au milieu du four.
+1. Préchauffer le four à 425 °F (ou chauffer une poêle). Grille au milieu du four. Huiler une plaque avec une partie de l'huile d'olive (3 c. à soupe).
+2. Griller les légumes (courgettes (3), poivrons (3), aubergines (1)) tranchés, badigeonnés du reste de l'huile, à la poêle ou au four 8 à 10 min.
 3. Garnir les pains (12) de pesto (250 ml), légumes et feta (300 g, 2 tasses) ; griller 4 à 5 min à la poêle, en pressant.
 ### q0418-burgers-de-boeuf-classiques-frites-au-four | Burgers de bœuf classiques, frites au four | Sandwichs | t45
 Bœuf haché mi-maigre 2000g; Pains à hamburger 12u; Chapelure 60g; Œufs 1u; Pommes de terre 2000g; Huile végétale 4cs; Cheddar 300g; Laitue romaine 1u; Tomates 4u; Ketchup 4cs; Moutarde de Dijon 2cs
@@ -32,7 +32,7 @@ Bœuf haché mi-maigre 2000g; Pains à hamburger 12u; Chapelure 60g; Œufs 1u; P
 3. Huiler les plaques ou le plat avec l'huile végétale (4 c. à soupe).
 4. Couper les pommes de terre (2,0 kg) en frites, les étaler sur les plaques huilées et les cuire au four à 425 °F 35 min, en les retournant à mi-cuisson. Commencer par les frites : elles sont plus longues.
 5. Cuire à la poêle ou au BBQ environ 4 à 5 min de chaque côté (160 °F au centre).
-6. Garnir de bacon (380 g) croustillant et cheddar (300 g, 2 ¾ tasses) fondu.
+6. Garnir de bacon (375 g) croustillant et cheddar (300 g, 2 ¾ tasses) fondu.
 7. Au moment de servir, garnir avec la laitue romaine (1).
 8. Servir avec les pains à hamburger (12).
 ### q0420-burgers-de-boeuf-bbq-et-oignons-caramliss-frites-au-four | Burgers de bœuf BBQ et oignons caramélisés, frites au four | Sandwichs | t45
@@ -61,7 +61,7 @@ Dinde hachée 2000g; Pains à hamburger 12u; Chapelure 60g; Œufs 1u; Pommes de 
 3. Huiler les plaques ou le plat avec l'huile végétale (4 c. à soupe).
 4. Couper les pommes de terre (2,0 kg) en frites, les étaler sur les plaques huilées et les cuire au four à 425 °F 35 min, en les retournant à mi-cuisson. Commencer par les frites : elles sont plus longues.
 5. Cuire à la poêle ou au BBQ environ 6 à 7 min de chaque côté (165 °F au centre).
-6. Garnir de bacon (380 g) croustillant et cheddar (300 g, 2 ¾ tasses) fondu.
+6. Garnir de bacon (375 g) croustillant et cheddar (300 g, 2 ¾ tasses) fondu.
 7. Au moment de servir, garnir avec la laitue romaine (1).
 8. Servir avec les pains à hamburger (12).
 ### q0423-burgers-de-dinde-bbq-et-oignons-caramliss-frites-au-four | Burgers de dinde BBQ et oignons caramélisés, frites au four | Sandwichs | t45
@@ -93,8 +93,8 @@ Spaghettis 1500g; Tomates en dés en conserve 3u; Ail 4u; Basilic séché 3ct; H
 5. Mélanger les pâtes avec la sauce, en ajoutant un peu d'eau de cuisson au besoin. Pour le lunch, ajouter un filet d'eau avant de réchauffer.
 ### q0426-spaghetti-al-pomodoro-tomates-et-basilic-au-poulet | Spaghetti al pomodoro (tomates et basilic) au poulet | Pâtes | t30
 Spaghettis 1500g; Tomates en dés en conserve 3u; Ail 4u; Basilic séché 3ct; Huile d'olive 4cs; Sucre 1cs; Poitrines de poulet désossées 1500g; Sel 3ct; Poivre 1ct
-1. Couper le poulet (1,5 kg, ≈ 3,3 lb) en cubes et le dorer 6 à 8 min dans une grande poêle avec un filet d'huile (4 c. à soupe) (165 °F). Réserver.
-2. Dans une grande casserole, chauffer l'huile d'olive à feu doux et cuire l'ail (4 gousses) haché 1 min.
+1. Couper le poulet (1,5 kg, ≈ 3,3 lb) en cubes et le dorer 6 à 8 min dans une grande poêle avec un filet d'huile (1 c. à soupe) (165 °F). Réserver.
+2. Dans une grande casserole, chauffer le reste de l'huile d'olive à feu doux et cuire l'ail (4 gousses) haché 1 min.
 3. Ajouter les tomates en dés (3 boîtes) et le sucre (1 c. à soupe), saler (3 c. à thé) et poivrer (1 c. à thé). Mijoter 20 min à feu moyen-doux.
 4. Ajouter le basilic (3 c. à thé).
 5. Cuire les spaghettis (1,5 kg) al dente (environ 10 à 12 min) dans une grande casserole d'eau bouillante salée. Garder 250 ml d'eau de cuisson et égoutter.

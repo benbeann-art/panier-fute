@@ -2,20 +2,20 @@
 Flocons d'avoine 300g; Graines de tournesol décortiquées non salées 100g; Graines de citrouille décortiquées non salées 80g; Raisins secs 100g; Miel 8cs; Beurre de graines de tournesol 150g; Extrait de vanille pure 1ct; Cannelle 1ct; Sel 0.25ct
 1. Préchauffer le four à 350 °F. Grille au milieu du four. Tapisser un moule de 23 x 33 cm de papier parchemin.
 2. Dans une casserole, chauffer doucement le miel (13¼ c. à soupe) et le beurre de graines de tournesol (250 g, 1 tasse) 2 min en brassant. Hors du feu, ajouter la vanille (1½ c. à thé), la cannelle (1½ c. à thé) et le sel (½ c. à thé).
-3. Dans un grand bol, mélanger les flocons d'avoine (500 g, 5 ½ tasses), les graines de tournesol (170 g, 1 ¼ tasse), les graines de citrouille (130 g, 1 tasse) et les raisins secs (170 g, 1 tasse). Verser le mélange chaud dessus et bien mélanger.
+3. Dans un grand bol, mélanger les flocons d'avoine (500 g, 5 ½ tasses), les graines de tournesol (165 g, 1 ¼ tasse), les graines de citrouille (135 g, 1 tasse) et les raisins secs (165 g, 1 tasse). Verser le mélange chaud dessus et bien mélanger.
 4. Presser fermement dans le moule avec le fond d'une tasse. Cuire 18 à 20 min, jusqu'à ce que les bords soient dorés.
 5. Laisser refroidir complètement dans le moule (au moins 1 h) avant de couper 12 barres.
 ### c-galettes-l-avoine-et-aux-bananes | Galettes à l'avoine et aux bananes | Collations | t25
 Bananes 450g; Flocons d'avoine 200g; Raisins secs 80g; Cannelle 1ct
 1. Préchauffer le four à 350 °F. Grille au milieu du four. Tapisser une plaque de papier parchemin.
-2. Dans un bol, écraser les bananes (750 g) à la fourchette. Ajouter les flocons d'avoine (330 g, 3 ⅔ tasses), les raisins secs (130 g, 1 tasse) et la cannelle (1½ c. à thé), et bien mélanger.
+2. Dans un bol, écraser les bananes (750 g) à la fourchette. Ajouter les flocons d'avoine (335 g, 3 ⅔ tasses), les raisins secs (135 g, 1 tasse) et la cannelle (1½ c. à thé), et bien mélanger.
 3. Former 24 petites galettes avec une cuillère et les aplatir un peu.
 4. Cuire 15 min, jusqu'à ce que le dessous soit doré. Laisser refroidir sur la plaque.
 ### c-pain-aux-bananes-sant | Pain aux bananes santé | Collations | t70
 Bananes 450g; Farine de blé entier 250g; Œufs 2u; Huile végétale 4cs; Miel 4cs; Yogourt nature 125g; Bicarbonate de soude 1ct; Poudre à pâte 1ct; Cannelle 1ct; Extrait de vanille pure 1ct
 1. Préchauffer le four à 350 °F. Grille au milieu du four. Huiler un moule à pain.
 2. Dans un grand bol, écraser les bananes (750 g). Ajouter les œufs (4), l'huile (6¾ c. à soupe), le miel (6¾ c. à soupe), le yogourt (210 g, ¾ tasse) et la vanille (1½ c. à thé), et bien mélanger.
-3. Ajouter la farine de blé entier (420 g, 3 ⅓ tasses), le bicarbonate de soude (1½ c. à thé), la poudre à pâte (1½ c. à thé) et la cannelle (1½ c. à thé). Mélanger juste assez.
+3. Ajouter la farine de blé entier (415 g, 3 ⅓ tasses), le bicarbonate de soude (1½ c. à thé), la poudre à pâte (1½ c. à thé) et la cannelle (1½ c. à thé). Mélanger juste assez.
 4. Verser dans le moule et cuire 55 min, jusqu'à ce qu'un cure-dent ressorte propre.
 5. Laisser refroidir complètement, puis couper en 12 tranches.
 ### c-pois-chiches-rtis-croustillants | Pois chiches rôtis croustillants | Collations | t45
@@ -28,7 +28,7 @@ Pois chiches en conserve 3u; Huile d'olive 2cs; Paprika 2ct; Cumin moulu 1ct; Se
 ### c-edamames-rtis | Edamames rôtis | Collations | t30
 Edamames écossés surgelés 500g; Huile d'olive 1cs; Sel 0.5ct
 1. Préchauffer le four à 400 °F. Grille au milieu du four. Tapisser une plaque de papier parchemin.
-2. Dégeler les edamames (830 g, 5 ½ tasses) sous l'eau froide et bien les sécher dans un linge.
+2. Dégeler les edamames (835 g, 5 ½ tasses) sous l'eau froide et bien les sécher dans un linge.
 3. Sur la plaque, les mélanger avec l'huile d'olive (1¾ c. à soupe) et le sel (¾ c. à thé).
 4. Cuire 20 à 25 min en brassant à mi-cuisson, jusqu'à ce qu'ils soient dorés et croquants. Laisser refroidir.
 ### c-chips-de-pommes-la-cannelle | Chips de pommes à la cannelle | Collations | t120
@@ -45,7 +45,7 @@ Chou kale 300g; Huile d'olive 1cs; Sel 0.5ct
 4. Cuire 15 à 20 min, jusqu'à ce qu'elles soient croustillantes mais encore vertes. Laisser refroidir.
 ### c-mas-souffl-maison | Maïs soufflé maison | Collations | t15
 Maïs à éclater 200g; Huile végétale 2cs; Sel 1ct
-1. Dans une grande casserole, chauffer l'huile (3¼ c. à soupe) à feu moyen-vif avec 3 grains de maïs à éclater (330 g, 1 ⅔ tasse).
+1. Dans une grande casserole, chauffer l'huile (3¼ c. à soupe) à feu moyen-vif avec 3 grains de maïs à éclater (335 g, 1 ⅔ tasse).
 2. Quand les 3 grains éclatent, ajouter le reste du maïs à éclater, couvrir et retirer du feu 30 s.
 3. Remettre sur le feu et secouer la casserole souvent, environ 2 à 3 min. Retirer du feu quand on entend 2 à 3 s entre les éclatements.
 4. Saler (1½ c. à thé), laisser refroidir et répartir dans 12 sacs.
@@ -61,18 +61,18 @@ Pommes 2u; Flocons d'avoine 200g; Farine de blé entier 100g; Œufs 1u; Sirop d'
 1. Préchauffer le four à 350 °F. Grille au milieu du four. Tapisser une plaque de papier parchemin.
 2. Râper les pommes (4) avec la pelure.
 3. Dans un bol, fouetter l'œuf (2), le sirop d'érable (100 ml) et l'huile (5 c. à soupe). Ajouter les pommes râpées.
-4. Ajouter les flocons d'avoine (330 g, 3 ⅔ tasses), la farine de blé entier (170 g, 1 ⅓ tasse), la cannelle (1½ c. à thé) et la poudre à pâte (1½ c. à thé), et mélanger. Pas besoin d'eau : les pommes râpées donnent le liquide. La pâte doit être épaisse et collante ; si elle s'effrite, ajouter 2 à 3 c. à soupe de lait ou d'eau.
+4. Ajouter les flocons d'avoine (335 g, 3 ⅔ tasses), la farine de blé entier (165 g, 1 ⅓ tasse), la cannelle (1½ c. à thé) et la poudre à pâte (1½ c. à thé), et mélanger. Pas besoin d'eau : les pommes râpées donnent le liquide. La pâte doit être épaisse et collante ; si elle s'effrite, ajouter 2 à 3 c. à soupe de lait ou d'eau.
 5. Former 24 petits biscuits avec une cuillère et cuire 12 à 14 min, jusqu'à ce que le dessous soit doré.
 ### c-muffins-citrouille-avoine | Muffins à la citrouille et à l'avoine | Collations | t40
 Purée de citrouille en conserve 0.5u; Farine de blé entier 200g; Flocons d'avoine 100g; Œufs 2u; Sirop d'érable 80ml; Huile végétale 4cs; Yogourt nature 125g; Poudre à pâte 2ct; Bicarbonate de soude 0.5ct; Cannelle 1.5ct; Gingembre moulu 0.5ct; Muscade moulue 0.25ct; Clou de girofle moulu 0.25ct; Extrait de vanille pure 1ct
 1. Préchauffer le four à 375 °F. Grille dans le tiers du bas du four : la croûte cuit mieux. Huiler 12 moules à muffins.
-2. Dans un grand bol, fouetter la purée de citrouille (1 boîte, ou 3 ¼ tasses de purée de vraie citrouille, soit ≈ 1,5 kg de citrouille entière), les œufs (4), le sirop d'érable (130 ml), l'huile (6¾ c. à soupe), le yogourt (210 g, ¾ tasse) et la vanille (1½ c. à thé).
-3. Dans un autre bol, mélanger la farine de blé entier (330 g, 2 ⅔ tasses), les flocons d'avoine (170 g, 1 ¾ tasse), la poudre à pâte (3 c. à thé), le bicarbonate de soude (¾ c. à thé) et les épices : cannelle (2¼ c. à thé), gingembre moulu (¾ c. à thé), muscade (½ c. à thé) et clou de girofle (½ c. à thé). Ou, à la place de ces épices séparées : des épices pour tarte à la citrouille toutes prêtes (4 c. à thé), comme celles de Club House.
+2. Dans un grand bol, fouetter la purée de citrouille (1 boîte, ou 3 ¼ tasses de purée de vraie citrouille, soit ≈ 1,5 kg de citrouille entière), les œufs (4), le sirop d'érable (135 ml), l'huile (6¾ c. à soupe), le yogourt (210 g, ¾ tasse) et la vanille (1½ c. à thé).
+3. Dans un autre bol, mélanger la farine de blé entier (335 g, 2 ⅔ tasses), les flocons d'avoine (165 g, 1 ¾ tasse), la poudre à pâte (3 c. à thé), le bicarbonate de soude (¾ c. à thé) et les épices : cannelle (2¼ c. à thé), gingembre moulu (¾ c. à thé), muscade (½ c. à thé) et clou de girofle (½ c. à thé). Ou, à la place de ces épices séparées : des épices pour tarte à la citrouille toutes prêtes (4 c. à thé), comme celles de Club House.
 4. Verser les ingrédients secs dans le premier bol et mélanger juste assez.
 5. Remplir les moules et cuire 20 à 22 min, jusqu'à ce qu'un cure-dent ressorte propre. Laisser refroidir sur une grille.
 ### c-biscuits-citrouille-avoine | Biscuits moelleux citrouille et avoine | Collations | t30
 Purée de citrouille en conserve 0.33u; Flocons d'avoine 200g; Farine de blé entier 100g; Œufs 1u; Sirop d'érable 60ml; Huile végétale 3cs; Raisins secs 75g; Poudre à pâte 1ct; Cannelle 1ct; Gingembre moulu 0.5ct; Muscade moulue 0.25ct
 1. Préchauffer le four à 350 °F. Grille dans le tiers du bas du four : la croûte cuit mieux. Tapisser une plaque de papier parchemin.
 2. Dans un bol, fouetter la purée de citrouille (la moitié de la boîte, ou 1 ⅔ tasse de purée de vraie citrouille, soit ≈ 1 kg de citrouille entière), l'œuf (2), le sirop d'érable (100 ml) et l'huile (5 c. à soupe).
-3. Ajouter les flocons d'avoine (330 g, 3 ⅔ tasses), la farine de blé entier (170 g, 1 ⅓ tasse), la poudre à pâte (1½ c. à thé), la cannelle (1½ c. à thé), le gingembre moulu (¾ c. à thé), la muscade (½ c. à thé) et les raisins secs (130 g, ¾ tasse), et mélanger. Ou, à la place de ces épices séparées : des épices pour tarte à la citrouille toutes prêtes (2¾ c. à thé), comme celles de Club House. Pas besoin d'eau : la purée de citrouille et le sirop donnent le liquide. La pâte doit être épaisse et collante ; si elle s'effrite, ajouter 2 à 3 c. à soupe de lait ou d'eau.
+3. Ajouter les flocons d'avoine (335 g, 3 ⅔ tasses), la farine de blé entier (165 g, 1 ⅓ tasse), la poudre à pâte (1½ c. à thé), la cannelle (1½ c. à thé), le gingembre moulu (¾ c. à thé), la muscade (½ c. à thé) et les raisins secs (125 g, ¾ tasse), et mélanger. Ou, à la place de ces épices séparées : des épices pour tarte à la citrouille toutes prêtes (2¾ c. à thé), comme celles de Club House. Pas besoin d'eau : la purée de citrouille et le sirop donnent le liquide. La pâte doit être épaisse et collante ; si elle s'effrite, ajouter 2 à 3 c. à soupe de lait ou d'eau.
 4. Former 24 petits biscuits avec une cuillère, les aplatir un peu et cuire 12 à 14 min, jusqu'à ce que le dessous soit doré.

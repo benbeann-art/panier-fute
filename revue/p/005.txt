@@ -3,7 +3,7 @@ Filets de saumon 2000g; Pâtes courtes 1500g; Pesto au basilic 380ml; Tomates ce
 1. Cuire les pâtes (1,5 kg, 16 ⅔ tasses) al dente (environ 10 à 12 min), réserver 250 ml d'eau de cuisson.
 2. Cuire le saumon (2,0 kg, ≈ 4,4 lb) en portions environ 12 à 15 min, jusqu'à ce que la chair se défasse à la fourchette (158 °F). Saler (2 c. à thé) et poivrer (1 c. à thé).
 3. Chauffer l'huile d'olive (3 c. à soupe) dans une grande poêle ou une casserole, à feu moyen.
-4. Sauter la courgette (3) en dés et l'ail (3 gousses) 4 min, ajouter les tomates cerises (680 g) coupées en deux et les épinards (280 g) 2 min.
+4. Sauter la courgette (3) en dés et l'ail (3 gousses) 4 min, ajouter les tomates cerises (680 g) coupées en deux et les épinards (285 g) 2 min.
 5. Mélanger pâtes, légumes, les filets de saumon, pesto (380 ml), jus de citron (1) et un peu d'eau de cuisson. Garnir de parmesan (120 g, 1 ¼ tasse).
 ### 039-riz-frit-au-poulet | Riz frit au poulet | Sautés et riz | t30
 Poitrines de poulet désossées 2000g; Riz blanc à grains longs 900g; Œufs 6u; Petits pois surgelés 500g; Carottes 300g; Oignons verts 2u; Oignons 1u; Ail 4u; Sauce soya 7cs; Huile végétale 5cs; Huile de sésame 1cs; Poivre 1ct
@@ -49,7 +49,7 @@ Tofu ferme 3u; Riz blanc à grains longs 900g; Œufs 6u; Petits pois surgelés 5
 ### 045-soupe-repas-au-poulet-et-nouilles | Soupe-repas au poulet et nouilles | Soupes et chilis | t50
 Poitrines de poulet désossées 1200g; Nouilles aux œufs 500g; Bouillon de poulet 3600ml; Carottes 400g; Céleri 300g; Oignons 2u; Ail 3u; Thym séché 1ct; Feuilles de laurier 2u; Persil frais 1u; Sel 2ct; Poivre 1ct; Huile végétale 2cs
 1. Chauffer l'huile (2 c. à soupe) dans une grande poêle ou une casserole, à feu moyen-vif.
-2. Couper les poitrines de poulet désossées (1,2 kg, ≈ 2,6 lb) en cubes de 2 cm et les dorer à feu vif en 2 ou 3 fois, pendant environ 6 à 8 min, jusqu'à cuisson complète (165 °F à cœur).
+2. Couper les poitrines de poulet désossées (1,2 kg, ≈ 2,6 lb) en cubes de 2 cm et les dorer à feu vif en 2 ou 3 fois, pendant environ 6 à 8 min, jusqu'à cuisson complète (165 °F à cœur). Réserver.
 3. Ajouter carottes (400 g), céleri (300 g), oignon (2) et ail (3 gousses), cuire 5 min. Ajouter le bouillon (3,6 L), le thym (1 c. à thé) et le laurier (2), mijoter 20 min. Ajouter les nouilles (500 g) les 8 dernières minutes.
 4. Remettre le poulet dans la soupe.
 5. Goûter et assaisonner avec le sel (2 c. à thé) et le poivre (1 c. à thé). Remplir le thermos d'eau bouillante 5 min avant d'y verser la soupe très chaude.
@@ -57,7 +57,7 @@ Poitrines de poulet désossées 1200g; Nouilles aux œufs 500g; Bouillon de poul
 ### 046-soupe-repas-aux-hauts-de-cuisse-de-poulet-et-nouilles | Soupe-repas aux hauts de cuisse de poulet et nouilles | Soupes et chilis | t50
 Hauts de cuisse de poulet désossés 1200g; Nouilles aux œufs 500g; Bouillon de poulet 3600ml; Carottes 400g; Céleri 300g; Oignons 2u; Ail 3u; Thym séché 1ct; Feuilles de laurier 2u; Persil frais 1u; Sel 2ct; Poivre 1ct; Huile végétale 2cs
 1. Chauffer l'huile (2 c. à soupe) dans une grande poêle ou une casserole, à feu moyen-vif.
-2. Couper les hauts de cuisse de poulet désossés (1,2 kg, ≈ 2,6 lb) en cubes de 2 cm et les dorer à feu vif en 2 ou 3 fois, pendant environ 8 à 10 min, jusqu'à cuisson complète (165 °F à cœur).
+2. Couper les hauts de cuisse de poulet désossés (1,2 kg, ≈ 2,6 lb) en cubes de 2 cm et les dorer à feu vif en 2 ou 3 fois, pendant environ 8 à 10 min, jusqu'à cuisson complète (165 °F à cœur). Réserver.
 3. Ajouter carottes (400 g), céleri (300 g), oignon (2) et ail (3 gousses), cuire 5 min. Ajouter le bouillon (3,6 L), le thym (1 c. à thé) et le laurier (2), mijoter 20 min. Ajouter les nouilles (500 g) les 8 dernières minutes.
 4. Remettre le poulet dans la soupe.
 5. Goûter et assaisonner avec le sel (2 c. à thé) et le poivre (1 c. à thé). Remplir le thermos d'eau bouillante 5 min avant d'y verser la soupe très chaude.
@@ -73,7 +73,7 @@ Dinde hachée 1200g; Nouilles aux œufs 500g; Bouillon de poulet 3600ml; Carotte
 ### 048-minestrone-aux-saucisses | Minestrone aux saucisses | Soupes et chilis | t50
 Saucisses 1200g; Pâtes courtes 400g; Tomates en dés en conserve 2u; Bouillon de poulet 2700ml; Haricots rouges en conserve 1u; Carottes 300g; Céleri 200g; Courgettes 2u; Oignons 2u; Ail 4u; Épinards 142g; Fines herbes italiennes 3ct; Sel 2ct; Parmesan râpé 100g; Huile d'olive 2cs
 1. Chauffer l'huile d'olive (2 c. à soupe) dans une grande poêle ou une casserole, à feu moyen.
-2. Couper les saucisses (1,2 kg, ≈ 2,6 lb) en rondelles et les dorer à feu vif en 2 ou 3 fois, pendant environ 6 à 8 min, jusqu'à cuisson complète (160 °F à cœur).
+2. Couper les saucisses (1,2 kg, ≈ 2,6 lb) en rondelles et les dorer à feu vif en 2 ou 3 fois, pendant environ 6 à 8 min, jusqu'à cuisson complète (160 °F à cœur). Réserver.
 3. Ajouter les légumes (carottes (300 g), céleri (200 g), courgettes (2), oignons (2)) et l'ail (4 gousses) 5 min, puis les tomates (2 boîtes), le bouillon (2,7 L), les haricots (1 boîte) et les herbes (3 c. à thé). Mijoter 25 min, ajouter les pâtes (400 g, 4 ½ tasses) et les épinards (140 g) les 10 dernières minutes.
 4. Remettre les saucisses dans la soupe.
 5. Goûter et assaisonner avec le sel (2 c. à thé). Remplir le thermos d'eau bouillante 5 min avant d'y verser la soupe très chaude.

@@ -37,7 +37,7 @@ Haricots noirs en conserve 4u; Haricots rouges en conserve 2u; Tomates en dés e
 Bœuf haché mi-maigre 2000g; Spaghettis 1500g; Tomates en dés en conserve 2u; Sauce tomate / passata 1360ml; Pâte de tomate 1u; Oignons 2u; Carottes 300g; Céleri 200g; Champignons 454g; Ail 4u; Fines herbes italiennes 3ct; Feuilles de laurier 2u; Sucre 1cs; Sel 3ct; Poivre 1ct; Huile d'olive 2cs; Parmesan râpé 150g
 1. Chauffer l'huile d'olive (2 c. à soupe) dans une grande poêle ou une casserole, à feu moyen.
 2. Dorer le bœuf haché (2,0 kg, ≈ 4,4 lb) en l'émiettant, 8 à 10 min, jusqu'à ce qu'il ne soit plus rosé (température interne 160 °F). Retirer l'excédent de gras.
-3. Ajouter l'oignon (2), la carotte (300 g), le céleri (200 g) et les champignons (450 g) hachés. Cuire 8 min.
+3. Ajouter l'oignon (2), la carotte (300 g), le céleri (200 g) et les champignons (455 g) hachés. Cuire 8 min.
 4. Ajouter l'ail (4 gousses), la pâte de tomate (1 boîte), les tomates (2 boîtes), la sauce (1,4 L), les herbes (3 c. à thé), le laurier (2) et le sucre (1 c. à soupe). Mijoter 45 min à feu doux. Saler (3 c. à thé) et poivrer (1 c. à thé).
 5. Cuire les spaghettis (1,5 kg) al dente (environ 10 à 12 min) dans l'eau salée. Pour les lunchs, garder la sauce à part et mélanger le matin.
 6. Servir avec le parmesan (150 g, 1 ½ tasse).
@@ -45,7 +45,7 @@ Bœuf haché mi-maigre 2000g; Spaghettis 1500g; Tomates en dés en conserve 2u; 
 Porc haché 2000g; Spaghettis 1500g; Tomates en dés en conserve 2u; Sauce tomate / passata 1360ml; Pâte de tomate 1u; Oignons 2u; Carottes 300g; Céleri 200g; Champignons 454g; Ail 4u; Fines herbes italiennes 3ct; Feuilles de laurier 2u; Sucre 1cs; Sel 3ct; Poivre 1ct; Huile d'olive 2cs; Parmesan râpé 150g
 1. Chauffer l'huile d'olive (2 c. à soupe) dans une grande poêle ou une casserole, à feu moyen.
 2. Dorer le porc haché (2,0 kg, ≈ 4,4 lb) en l'émiettant, 8 à 10 min, jusqu'à ce qu'il ne soit plus rosé (température interne 160 °F). Retirer l'excédent de gras.
-3. Ajouter l'oignon (2), la carotte (300 g), le céleri (200 g) et les champignons (450 g) hachés. Cuire 8 min.
+3. Ajouter l'oignon (2), la carotte (300 g), le céleri (200 g) et les champignons (455 g) hachés. Cuire 8 min.
 4. Ajouter l'ail (4 gousses), la pâte de tomate (1 boîte), les tomates (2 boîtes), la sauce (1,4 L), les herbes (3 c. à thé), le laurier (2) et le sucre (1 c. à soupe). Mijoter 45 min à feu doux. Saler (3 c. à thé) et poivrer (1 c. à thé).
 5. Cuire les spaghettis (1,5 kg) al dente (environ 10 à 12 min) dans l'eau salée. Pour les lunchs, garder la sauce à part et mélanger le matin.
 6. Servir avec le parmesan (150 g, 1 ½ tasse).
@@ -53,7 +53,7 @@ Porc haché 2000g; Spaghettis 1500g; Tomates en dés en conserve 2u; Sauce tomat
 Dinde hachée 2000g; Spaghettis 1500g; Tomates en dés en conserve 2u; Sauce tomate / passata 1360ml; Pâte de tomate 1u; Oignons 2u; Carottes 300g; Céleri 200g; Champignons 454g; Ail 4u; Fines herbes italiennes 3ct; Feuilles de laurier 2u; Sucre 1cs; Sel 3ct; Poivre 1ct; Huile d'olive 2cs; Parmesan râpé 150g
 1. Chauffer l'huile d'olive (2 c. à soupe) dans une grande poêle ou une casserole, à feu moyen.
 2. Dorer la dinde hachée (2,0 kg, ≈ 4,4 lb) en l'émiettant, 8 à 10 min, jusqu'à ce qu'elle ne soit plus rosée (température interne 165 °F). Retirer l'excédent de gras.
-3. Ajouter l'oignon (2), la carotte (300 g), le céleri (200 g) et les champignons (450 g) hachés. Cuire 8 min.
+3. Ajouter l'oignon (2), la carotte (300 g), le céleri (200 g) et les champignons (455 g) hachés. Cuire 8 min.
 4. Ajouter l'ail (4 gousses), la pâte de tomate (1 boîte), les tomates (2 boîtes), la sauce (1,4 L), les herbes (3 c. à thé), le laurier (2) et le sucre (1 c. à soupe). Mijoter 45 min à feu doux. Saler (3 c. à thé) et poivrer (1 c. à thé).
 5. Cuire les spaghettis (1,5 kg) al dente (environ 10 à 12 min) dans l'eau salée. Pour les lunchs, garder la sauce à part et mélanger le matin.
 6. Servir avec le parmesan (150 g, 1 ½ tasse).
@@ -61,7 +61,7 @@ Dinde hachée 2000g; Spaghettis 1500g; Tomates en dés en conserve 2u; Sauce tom
 Saucisses 2000g; Spaghettis 1500g; Tomates en dés en conserve 2u; Sauce tomate / passata 1360ml; Pâte de tomate 1u; Oignons 2u; Carottes 300g; Céleri 200g; Champignons 454g; Ail 4u; Fines herbes italiennes 3ct; Feuilles de laurier 2u; Sucre 1cs; Sel 3ct; Poivre 1ct; Huile d'olive 2cs; Parmesan râpé 150g
 1. Chauffer l'huile d'olive (2 c. à soupe) dans une grande poêle ou une casserole, à feu moyen.
 2. Couper les saucisses (2,0 kg, ≈ 4,4 lb) en rondelles et les dorer à feu vif en 2 ou 3 fois, pendant environ 6 à 8 min, jusqu'à cuisson complète (160 °F à cœur).
-3. Ajouter l'oignon (2), la carotte (300 g), le céleri (200 g) et les champignons (450 g) hachés. Cuire 8 min.
+3. Ajouter l'oignon (2), la carotte (300 g), le céleri (200 g) et les champignons (455 g) hachés. Cuire 8 min.
 4. Ajouter l'ail (4 gousses), la pâte de tomate (1 boîte), les tomates (2 boîtes), la sauce (1,4 L), les herbes (3 c. à thé), le laurier (2) et le sucre (1 c. à soupe). Mijoter 45 min à feu doux. Saler (3 c. à thé) et poivrer (1 c. à thé).
 5. Cuire les spaghettis (1,5 kg) al dente (environ 10 à 12 min) dans l'eau salée. Pour les lunchs, garder la sauce à part et mélanger le matin.
 6. Servir avec le parmesan (150 g, 1 ½ tasse).

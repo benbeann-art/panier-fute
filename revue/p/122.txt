@@ -29,10 +29,10 @@ Crevettes crues décortiquées 1800g; Riz blanc à grains longs 900g; Limes 3u; 
 3. Réchauffer les haricots noirs (2 boîtes) rincés et le maïs (500 g, 3 tasses) 5 min.
 4. Monter les bols : riz, crevettes, haricots et maïs, laitue (1) émincée, salsa (430 ml), cheddar (250 g, 2 ¼ tasses) râpé et un quartier de lime.
 ### sg054-bols-burrito-aux-haricots-noirs-riz-a-la-lime-sans-gluten | Bols burrito aux haricots noirs, riz à la lime (sans gluten) | Mexicain | t35
-Haricots noirs en conserve 4u; Riz blanc à grains longs 900g; Limes 3u; Coriandre fraîche 1u; Maïs en crème 2u; Maïs en grains surgelé 500g; Salsa 430ml; Laitue romaine 1u; Cheddar 250g; Cumin moulu 2ct; Assaisonnement au chili 3ct; Sel 2ct
+Haricots noirs en conserve 4u; Riz blanc à grains longs 900g; Limes 3u; Coriandre fraîche 1u; Maïs en grains surgelé 1100g; Salsa 430ml; Laitue romaine 1u; Cheddar 250g; Cumin moulu 2ct; Assaisonnement au chili 3ct; Sel 2ct
 1. Cuire le riz (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Ajouter le jus d'une lime (3) et la coriandre (1) hachée.
 2. Ajouter les haricots noirs rincés et égouttés (4 boîtes) et réchauffer 5 min. Ajouter le cumin (2 c. à thé), la poudre chili (3 c. à thé) et le sel (2 c. à thé).
-3. Réchauffer le maïs en conserve (2 boîtes) égoutté et le maïs (500 g, 3 tasses) 5 min.
+3. Réchauffer le maïs (1,1 kg, 6 ⅔ tasses) 5 min.
 4. Monter les bols : riz, haricots et maïs, laitue (1) émincée, salsa (430 ml), cheddar (250 g, 2 ¼ tasses) râpé et un quartier de lime.
 ### sg055-bols-burrito-a-la-dinde-hachee-riz-a-la-lime-sans-gluten | Bols burrito à la dinde hachée, riz à la lime (sans gluten) | Mexicain | t35
 Dinde hachée 2000g; Riz blanc à grains longs 900g; Limes 3u; Coriandre fraîche 1u; Haricots noirs en conserve 2u; Maïs en grains surgelé 500g; Salsa 430ml; Laitue romaine 1u; Cheddar 250g; Huile végétale 2cs; Cumin moulu 2ct; Assaisonnement au chili 3ct; Sel 2ct
@@ -51,7 +51,7 @@ Filets de saumon 1800g; Parmesan râpé 150g; Persil frais 1u; Ail 3u; Citrons 2
 Filets de saumon 1800g; Sirop d'érable 125ml; Sauce tamari sans gluten 4cs; Moutarde de Dijon 2cs; Ail 2u; Riz blanc à grains longs 900g; Brocoli 3u; Huile végétale 1cs
 1. Préchauffer le four à 400 °F. Grille au milieu du four. Tapisser une plaque de papier parchemin.
 2. Cuire le riz (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Laisser reposer 5 min.
-3. Mélanger le sirop d'érable (130 ml), la sauce tamari (4 c. à soupe), la moutarde (2 c. à soupe) et l'ail (2 gousses) râpé.
+3. Mélanger le sirop d'érable (125 ml), la sauce tamari (4 c. à soupe), la moutarde (2 c. à soupe) et l'ail (2 gousses) râpé.
 4. Déposer les filets de saumon (1,8 kg, ≈ 4,0 lb) sur la plaque, badigeonner de sauce et cuire au four 12 à 15 min, jusqu'à ce que la chair se défasse à la fourchette (158 °F), en badigeonnant encore à mi-cuisson.
 5. Cuire le brocoli (3) en bouquets 4 à 5 min à la vapeur, puis le mélanger avec l'huile (1 c. à soupe). Servir avec le riz.
 ### sg058-truite-au-four-croute-de-parmesan-et-herbes-sans-chapelure-r | Truite au four, croûte de parmesan et herbes (sans chapelure), riz et haricots verts | Poisson | t35
@@ -61,3 +61,10 @@ Filets de truite 1800g; Parmesan râpé 150g; Persil frais 1u; Ail 3u; Citrons 2
 3. Mélanger le parmesan (150 g, 1 ½ tasse) râpé, le persil (1) et l'ail (3 gousses) hachés, le zeste des citrons (2), l'huile d'olive (3 c. à soupe), le sel (2 c. à thé) et le poivre (1 c. à thé).
 4. Déposer les filets de truite (1,8 kg, ≈ 4,0 lb) sur la plaque, couvrir du mélange et cuire au four 12 à 15 min, jusqu'à ce que la chair se défasse à la fourchette (158 °F).
 5. Cuire les haricots verts (800 g) 5 à 6 min dans l'eau bouillante salée. Servir avec le jus des citrons.
+### sg059-truite-erable-et-tamari-riz-et-brocoli-sans-gluten | Truite érable et tamari, riz et brocoli (sans gluten) | Poisson | t35
+Filets de truite 1800g; Sirop d'érable 125ml; Sauce tamari sans gluten 4cs; Moutarde de Dijon 2cs; Ail 2u; Riz blanc à grains longs 900g; Brocoli 3u; Huile végétale 1cs
+1. Préchauffer le four à 400 °F. Grille au milieu du four. Tapisser une plaque de papier parchemin.
+2. Cuire le riz (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Laisser reposer 5 min.
+3. Mélanger le sirop d'érable (125 ml), la sauce tamari (4 c. à soupe), la moutarde (2 c. à soupe) et l'ail (2 gousses) râpé.
+4. Déposer les filets de truite (1,8 kg, ≈ 4,0 lb) sur la plaque, badigeonner de sauce et cuire au four 12 à 15 min, jusqu'à ce que la chair se défasse à la fourchette (158 °F), en badigeonnant encore à mi-cuisson.
+5. Cuire le brocoli (3) en bouquets 4 à 5 min à la vapeur, puis le mélanger avec l'huile (1 c. à soupe). Servir avec le riz.

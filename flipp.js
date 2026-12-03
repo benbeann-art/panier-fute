@@ -340,8 +340,8 @@
   const NUM = (s) => Number(String(s).replace(",", "."));
   // about how many per pound, for fruits and vegetables counted by the unit
   // the most one fruit or vegetable costs, even on special
-  const MAXEACH = { oignon: 1.5, orange: 2, pomme: 2, poire: 2, clementine: 1, citron: 1.5, lime: 1, tomate: 2.5, concombre: 3.5, poivron: 3.5, avocat: 3.5, courgette: 3, poireau: 3, laitue: 5, brocoli: 5, chou_fleur: 6 };
-  const EACH_LB = { ail: 90, orange: 2, pomme: 3, poire: 2.5, clementine: 6, citron: 4, lime: 7, concombre: 1.5, poivron: 2.5, oignon: 3, tomate: 3, avocat: 2.5, courgette: 2, aubergine: 1, brocoli: 1.5, chou_fleur: 0.5, laitue: 1, poireau: 2.5 };
+  const MAXEACH = { oignon: 1.5, orange: 2, pomme: 2, poire: 2, clementine: 1, citron: 1.5, lime: 1, concombre: 3.5, poivron: 3.5, avocat: 3.5, poireau: 3, laitue: 5, brocoli: 5, chou_fleur: 6 };
+  const EACH_LB = { ail: 90, orange: 2, pomme: 3, poire: 2.5, clementine: 6, citron: 4, lime: 7, concombre: 1.5, poivron: 2.5, oignon: 3, avocat: 2.5, brocoli: 1.5, chou_fleur: 0.5, laitue: 1, poireau: 2.5 };
   function sizeOf(r, ingU) {
     const post = norm(r.post), nm = norm(r.name);
     const pm = String(r.pre || "").match(/^\s*(\d+)\s*(?:\/|pour\b)/i);
@@ -436,6 +436,9 @@
       if (!ff && r.ing === "concombre" && s.unite === "u" && /\bmini/i.test(r.name) && !/\d\s*(g|kg|lb)\b/i.test(r.name)) s = { ...s, qte: Math.max(1, Math.round((s.qte / 3) * 100) / 100) };
       const shown = ing.u === "u" && ["lb", "kg", "g", "ml", "L"].includes(s.unite) ? String(Math.round(s.qte * 100) / 100).replace(".", ",") + " " + s.unite : ""; // "5 lb" bag, shown as such
       if (ing.u === "u" && (s.unite === "lb" || s.unite === "kg") && EACH_LB[r.ing]) { const n = s.qte * (s.unite === "kg" ? 2.2046 : 1) * EACH_LB[r.ing]; s = { qte: n >= 1.5 ? Math.round(n) : Math.max(0.25, Math.round(n * 4) / 4), unite: "u" }; } // a small bag of florets is part of a head
+      // "Oignons ou carottes, avocat Hass sac de 2 lb 0,99 $": the bag is the onions and carrots; the avocado is 0,99 $ each.
+      // Several products in the name, and the price is about one unit's usual price: one unit, not a bag of them
+      if (!ff && ing.u === "u" && s.unite === "u" && EACH_LB[r.ing] && / ou |, /.test(norm(r.name) === r.name ? r.name : String(r.name).toLowerCase()) && ing.p > 0 && r.prix <= ing.p * 1.5 && r.prix / s.qte < ing.p * 0.3) s = { qte: 1, unite: "u" };
       // sold by the unit of a known size ("Tofu ferme (454 g)", "Thon (170 g)"): a 1,25 kg pack = 2.75 units
       const per = ing.u === "u" && String(ing.n || "").match(/\((\d+(?:[.,]\d+)?)\s*(g|ml)\)/i);
       if (per && ["g", "kg", "lb", "ml", "L"].includes(s.unite)) {

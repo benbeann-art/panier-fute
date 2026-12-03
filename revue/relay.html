@@ -1,0 +1,4 @@
+<!DOCTYPE html><meta charset="utf-8"><script>
+const p = new URLSearchParams(location.search).get("p") || "01";
+fetch("partie" + p + ".txt").then(r => r.text()).then(t => (window.opener || window.parent).postMessage({ pfPart: p, text: t }, "*"));
+</script>

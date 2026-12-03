@@ -1,0 +1,833 @@
+c-muffins-citrouille-avoine|11|Muffins à la citrouille et à l'avoine|purée de citrouille en conserve, farine de blé entier, flocons d'avoine, œufs
+c-biscuits-citrouille-avoine|12|Biscuits moelleux citrouille et avoine|purée de citrouille en conserve, flocons d'avoine, farine de blé entier, œufs
+c-pain-citrouille-sante|10|Pain à la citrouille santé|purée de citrouille en conserve, farine de blé entier, œufs, sirop d'érable
+c-gateau-citrouille|12|Gâteau à la citrouille, glaçage au fromage à la crème|purée de citrouille en conserve, farine tout usage, œufs, fromage à la crème
+c-tarte-citrouille|12|Tarte à la citrouille maison|pâte à tarte, purée de citrouille en conserve, œufs, lait
+c-graines-citrouille-roties|13|Graines de citrouille rôties (huile et sel)|graines de citrouille fraîches
+258-wrap-dinde-hache-teriyaki|02|Wrap dinde hachée teriyaki|tortillas de blé, dinde hachée, sauce teriyaki, chou vert
+259-wrap-dinde-hache-teriyaki-sur-pita|00|Wrap dinde hachée teriyaki sur pita|pains pitas, dinde hachée, sauce teriyaki, chou vert
+260-poulet-gnral-tao-riz-et-brocoli|02|Poulet général Tao, riz et brocoli|poitrines de poulet désossées, riz blanc à grains longs, brocoli, sauce hoisin
+261-hauts-de-cuisse-gnral-tao-riz-et-brocoli|02|Hauts de cuisse général Tao, riz et brocoli|hauts de cuisse de poulet désossés, riz blanc à grains longs, brocoli, sauce hoisin
+262-porc-gnral-tao-riz-et-brocoli|00|Porc général Tao, riz et brocoli|filet de porc, riz blanc à grains longs, brocoli, sauce hoisin
+263-tofu-gnral-tao-riz-et-brocoli|02|Tofu général Tao, riz et brocoli|tofu ferme, riz blanc à grains longs, brocoli, sauce hoisin
+264-crevettes-gnral-tao-riz-et-brocoli|00|Crevettes général Tao, riz et brocoli|crevettes crues décortiquées, riz blanc à grains longs, brocoli, sauce hoisin
+265-poulet-l-aigre-douce-et-ananas|01|Poulet à l'aigre-douce et ananas|poitrines de poulet désossées, riz blanc à grains longs, ananas en morceaux, poivrons
+266-porc-l-aigre-douce-et-ananas|01|Porc à l'aigre-douce et ananas|filet de porc, riz blanc à grains longs, ananas en morceaux, poivrons
+267-crevettes-l-aigre-douce-et-ananas|03|Crevettes à l'aigre-douce et ananas|crevettes crues décortiquées, riz blanc à grains longs, ananas en morceaux, poivrons
+268-tofu-l-aigre-douce-et-ananas|01|Tofu à l'aigre-douce et ananas|tofu ferme, riz blanc à grains longs, ananas en morceaux, poivrons
+269-hauts-de-cuisse-de-poulet-l-aigre-douce-et-ananas|02|Hauts de cuisse de poulet à l'aigre-douce et ananas|hauts de cuisse de poulet désossés, riz blanc à grains longs, ananas en morceaux, poivrons
+270-penne-arrabbiata-aux-saucisses|00|Penne arrabbiata aux saucisses|saucisses, pâtes courtes, tomates en dés en conserve, sauce tomate / passata
+271-penne-arrabbiata-au-poulet|03|Penne arrabbiata au poulet|poitrines de poulet désossées, pâtes courtes, tomates en dés en conserve, sauce tomate / passata
+272-penne-arrabbiata-aux-crevettes|03|Penne arrabbiata aux crevettes|crevettes crues décortiquées, pâtes courtes, tomates en dés en conserve, sauce tomate / passata
+273-penne-arrabbiata-aux-pois-chiches|00|Penne arrabbiata aux pois chiches|pois chiches en conserve, pâtes courtes, tomates en dés en conserve, sauce tomate / passata
+274-penne-arrabbiata-au-buf-hach|03|Penne arrabbiata au bœuf haché|bœuf haché mi-maigre, pâtes courtes, tomates en dés en conserve, sauce tomate / passata
+275-gratin-de-ptes-sauce-rose-au-poulet|03|Gratin de pâtes sauce rosée au poulet|poitrines de poulet désossées, pâtes courtes, sauce tomate / passata, crème 15 % à cuisson
+276-gratin-de-ptes-sauce-rose-au-jambon|02|Gratin de pâtes sauce rosée au jambon|jambon cuit, pâtes courtes, sauce tomate / passata, crème 15 % à cuisson
+277-gratin-de-ptes-sauce-rose-aux-saucisses|00|Gratin de pâtes sauce rosée aux saucisses|saucisses, pâtes courtes, sauce tomate / passata, crème 15 % à cuisson
+278-gratin-de-ptes-sauce-rose-au-buf-hach|01|Gratin de pâtes sauce rosée au bœuf haché|bœuf haché mi-maigre, pâtes courtes, sauce tomate / passata, crème 15 % à cuisson
+279-gratin-de-ptes-sauce-rose-aux-crevettes|03|Gratin de pâtes sauce rosée aux crevettes|crevettes crues décortiquées, pâtes courtes, sauce tomate / passata, crème 15 % à cuisson
+280-gratin-de-ptes-sauce-rose-la-dinde-hache|02|Gratin de pâtes sauce rosée à la dinde hachée|dinde hachée, pâtes courtes, sauce tomate / passata, crème 15 % à cuisson
+281-burritos-rouls-de-buf-hach-se-conglent|01|Burritos roulés de bœuf haché (se congèlent)|bœuf haché mi-maigre, tortillas de blé, riz blanc à grains longs, haricots rouges en conserve
+282-burritos-rouls-de-poulet-se-conglent|03|Burritos roulés de poulet (se congèlent)|poitrines de poulet désossées, tortillas de blé, riz blanc à grains longs, haricots rouges en conserve
+283-burritos-rouls-de-haricots-noirs-se-conglent|02|Burritos roulés de haricots noirs (se congèlent)|haricots noirs en conserve, tortillas de blé, riz blanc à grains longs, haricots rouges en conserve
+284-burritos-rouls-de-dinde-hache-se-conglent|00|Burritos roulés de dinde hachée (se congèlent)|dinde hachée, tortillas de blé, riz blanc à grains longs, haricots rouges en conserve
+285-burritos-rouls-de-porc-hach-se-conglent|03|Burritos roulés de porc haché (se congèlent)|porc haché, tortillas de blé, riz blanc à grains longs, haricots rouges en conserve
+286-chili-blanc-au-poulet|01|Chili blanc au poulet|poitrines de poulet désossées, haricots noirs en conserve, pois chiches en conserve, maïs en grains surgelé
+287-chili-blanc-aux-hauts-de-cuisse-de-poulet|00|Chili blanc aux hauts de cuisse de poulet|hauts de cuisse de poulet désossés, haricots noirs en conserve, pois chiches en conserve, maïs en grains surgelé
+288-chili-blanc-la-dinde-hache|03|Chili blanc à la dinde hachée|dinde hachée, haricots noirs en conserve, pois chiches en conserve, maïs en grains surgelé
+289-hauts-de-cuisse-de-poulet-la-cacciatore|01|Hauts de cuisse de poulet à la cacciatore|hauts de cuisse de poulet désossés, pâtes courtes, tomates en dés en conserve, champignons
+290-pilons-de-poulet-la-cacciatore|00|Pilons de poulet à la cacciatore|pilons de poulet, pâtes courtes, tomates en dés en conserve, champignons
+291-poulet-la-cacciatore|01|Poulet à la cacciatore|poitrines de poulet désossées, pâtes courtes, tomates en dés en conserve, champignons
+292-ptes-carbonara-crmeuses-au-bacon-et-petits-pois|00|Pâtes carbonara crémeuses au bacon et petits pois|bacon, spaghettis, œufs, crème 15 % à cuisson
+293-ptes-carbonara-crmeuses-au-jambon-et-petits-pois|00|Pâtes carbonara crémeuses au jambon et petits pois|jambon cuit, spaghettis, œufs, crème 15 % à cuisson
+294-ptes-cajun-crmeuses-au-poulet|00|Pâtes cajun crémeuses au poulet|poitrines de poulet désossées, pâtes courtes, crème 15 % à cuisson, parmesan râpé
+295-ptes-cajun-crmeuses-aux-crevettes|02|Pâtes cajun crémeuses aux crevettes|crevettes crues décortiquées, pâtes courtes, crème 15 % à cuisson, parmesan râpé
+296-ptes-cajun-crmeuses-aux-saucisses|01|Pâtes cajun crémeuses aux saucisses|saucisses, pâtes courtes, crème 15 % à cuisson, parmesan râpé
+297-ptes-cajun-crmeuses-au-saumon|01|Pâtes cajun crémeuses au saumon|filets de saumon, pâtes courtes, crème 15 % à cuisson, parmesan râpé
+298-ragot-de-boulettes-la-qubcoise-pommes-de-terre|01|Ragoût de boulettes à la québécoise, pommes de terre|porc haché, chapelure, œufs, oignons
+q0001-ragot-de-boeuf-classique-lgumes-racines|02|Ragoût de bœuf classique, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0002-ragot-de-boeuf-classique-pommes-de-terre-et-carottes|03|Ragoût de bœuf classique, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0003-ragot-de-boeuf-classique-patates-douces-et-panais|03|Ragoût de bœuf classique, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0004-ragot-de-boeuf-classique-orge-et-lgumes|03|Ragoût de bœuf classique, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0005-ragot-de-boeuf-classique-pois-verts-et-carottes-sur-pure|03|Ragoût de bœuf classique, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0006-ragot-de-boeuf-classique-et-grands-pres|03|Ragoût de bœuf classique et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0007-ragot-de-boeuf-classique-sur-nouilles-aux-oeufs|00|Ragoût de bœuf classique sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0008-ragot-de-boeuf-classique-la-mijoteuse|03|Ragoût de bœuf classique à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0009-ragot-de-boeuf-classique-l-autocuiseur|02|Ragoût de bœuf classique à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0010-ragot-de-boeuf-la-bire-lgumes-racines|02|Ragoût de bœuf à la bière, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0011-ragot-de-boeuf-la-bire-pommes-de-terre-et-carottes|02|Ragoût de bœuf à la bière, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0012-ragot-de-boeuf-la-bire-patates-douces-et-panais|02|Ragoût de bœuf à la bière, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0013-ragot-de-boeuf-la-bire-orge-et-lgumes|03|Ragoût de bœuf à la bière, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0014-ragot-de-boeuf-la-bire-pois-verts-et-carottes-sur-pure|02|Ragoût de bœuf à la bière, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0015-ragot-de-boeuf-la-bire-et-grands-pres|02|Ragoût de bœuf à la bière et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0016-ragot-de-boeuf-la-bire-sur-nouilles-aux-oeufs|00|Ragoût de bœuf à la bière sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0017-ragot-de-boeuf-la-bire-la-mijoteuse|03|Ragoût de bœuf à la bière à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0018-ragot-de-boeuf-la-bire-l-autocuiseur|02|Ragoût de bœuf à la bière à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0019-ragot-de-boeuf-au-vin-rouge-lgumes-racines|02|Ragoût de bœuf au vin rouge, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0020-ragot-de-boeuf-au-vin-rouge-pommes-de-terre-et-carottes|01|Ragoût de bœuf au vin rouge, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0021-ragot-de-boeuf-au-vin-rouge-patates-douces-et-panais|01|Ragoût de bœuf au vin rouge, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0022-ragot-de-boeuf-au-vin-rouge-orge-et-lgumes|03|Ragoût de bœuf au vin rouge, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0023-ragot-de-boeuf-au-vin-rouge-pois-verts-et-carottes-sur-pure|03|Ragoût de bœuf au vin rouge, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0024-ragot-de-boeuf-au-vin-rouge-et-grands-pres|03|Ragoût de bœuf au vin rouge et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0025-ragot-de-boeuf-au-vin-rouge-sur-nouilles-aux-oeufs|00|Ragoût de bœuf au vin rouge sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0026-ragot-de-boeuf-au-vin-rouge-la-mijoteuse|01|Ragoût de bœuf au vin rouge à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0027-ragot-de-boeuf-au-vin-rouge-l-autocuiseur|00|Ragoût de bœuf au vin rouge à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0028-ragot-de-boeuf-l-rable-lgumes-racines|01|Ragoût de bœuf à l'érable, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0029-ragot-de-boeuf-l-rable-pommes-de-terre-et-carottes|01|Ragoût de bœuf à l'érable, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0030-ragot-de-boeuf-l-rable-patates-douces-et-panais|00|Ragoût de bœuf à l'érable, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0031-ragot-de-boeuf-l-rable-orge-et-lgumes|01|Ragoût de bœuf à l'érable, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0032-ragot-de-boeuf-l-rable-pois-verts-et-carottes-sur-pure|00|Ragoût de bœuf à l'érable, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0033-ragot-de-boeuf-l-rable-et-grands-pres|00|Ragoût de bœuf à l'érable et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0034-ragot-de-boeuf-l-rable-sur-nouilles-aux-oeufs|01|Ragoût de bœuf à l'érable sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0035-ragot-de-boeuf-l-rable-la-mijoteuse|02|Ragoût de bœuf à l'érable à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0036-ragot-de-boeuf-l-rable-l-autocuiseur|03|Ragoût de bœuf à l'érable à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0037-ragot-de-boeuf-aux-champignons-sauce-brune-lgumes-racines|00|Ragoût de bœuf aux champignons, sauce brune, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0038-ragot-de-boeuf-aux-champignons-sauce-brune-pommes-de-terre-e|01|Ragoût de bœuf aux champignons, sauce brune, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0039-ragot-de-boeuf-aux-champignons-sauce-brune-patates-douces-et|02|Ragoût de bœuf aux champignons, sauce brune, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0040-ragot-de-boeuf-aux-champignons-sauce-brune-orge-et-lgumes|03|Ragoût de bœuf aux champignons, sauce brune, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0041-ragot-de-boeuf-aux-champignons-sauce-brune-pois-verts-et-car|01|Ragoût de bœuf aux champignons, sauce brune, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0042-ragot-de-boeuf-aux-champignons-sauce-brune-et-grands-pres|01|Ragoût de bœuf aux champignons, sauce brune et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0043-ragot-de-boeuf-aux-champignons-sauce-brune-sur-nouilles-aux|00|Ragoût de bœuf aux champignons, sauce brune sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0044-ragot-de-boeuf-aux-champignons-sauce-brune-la-mijoteuse|03|Ragoût de bœuf aux champignons, sauce brune à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0045-ragot-de-boeuf-aux-champignons-sauce-brune-l-autocuiseur|00|Ragoût de bœuf aux champignons, sauce brune à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0046-ragot-de-boeuf-l-ancienne-farine-grille-lgumes-racines|01|Ragoût de bœuf à l'ancienne, farine grillée, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0047-ragot-de-boeuf-l-ancienne-farine-grille-pommes-de-terre-et-c|02|Ragoût de bœuf à l'ancienne, farine grillée, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0048-ragot-de-boeuf-l-ancienne-farine-grille-patates-douces-et-pa|02|Ragoût de bœuf à l'ancienne, farine grillée, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0049-ragot-de-boeuf-l-ancienne-farine-grille-orge-et-lgumes|00|Ragoût de bœuf à l'ancienne, farine grillée, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0050-ragot-de-boeuf-l-ancienne-farine-grille-pois-verts-et-carott|02|Ragoût de bœuf à l'ancienne, farine grillée, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0051-ragot-de-boeuf-l-ancienne-farine-grille-et-grands-pres|03|Ragoût de bœuf à l'ancienne, farine grillée et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0052-ragot-de-boeuf-l-ancienne-farine-grille-sur-nouilles-aux-oeu|02|Ragoût de bœuf à l'ancienne, farine grillée sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0053-ragot-de-boeuf-l-ancienne-farine-grille-la-mijoteuse|00|Ragoût de bœuf à l'ancienne, farine grillée à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0054-ragot-de-boeuf-l-ancienne-farine-grille-l-autocuiseur|03|Ragoût de bœuf à l'ancienne, farine grillée à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0055-ragot-de-boeuf-au-paprika-fum-et-poivrons-lgumes-racines|02|Ragoût de bœuf au paprika fumé et poivrons, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0056-ragot-de-boeuf-au-paprika-fum-et-poivrons-pommes-de-terre-et|03|Ragoût de bœuf au paprika fumé et poivrons, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0057-ragot-de-boeuf-au-paprika-fum-et-poivrons-patates-douces-et|03|Ragoût de bœuf au paprika fumé et poivrons, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0058-ragot-de-boeuf-au-paprika-fum-et-poivrons-orge-et-lgumes|00|Ragoût de bœuf au paprika fumé et poivrons, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0059-ragot-de-boeuf-au-paprika-fum-et-poivrons-pois-verts-et-caro|01|Ragoût de bœuf au paprika fumé et poivrons, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0060-ragot-de-boeuf-au-paprika-fum-et-poivrons-et-grands-pres|00|Ragoût de bœuf au paprika fumé et poivrons et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0061-ragot-de-boeuf-au-paprika-fum-et-poivrons-sur-nouilles-aux-o|00|Ragoût de bœuf au paprika fumé et poivrons sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0062-ragot-de-boeuf-au-paprika-fum-et-poivrons-la-mijoteuse|01|Ragoût de bœuf au paprika fumé et poivrons à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0063-ragot-de-boeuf-au-paprika-fum-et-poivrons-l-autocuiseur|01|Ragoût de bœuf au paprika fumé et poivrons à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0064-ragot-de-boeuf-l-irlandaise-lgumes-racines|00|Ragoût de bœuf à l'irlandaise, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0065-ragot-de-boeuf-l-irlandaise-pommes-de-terre-et-carottes|03|Ragoût de bœuf à l'irlandaise, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0066-ragot-de-boeuf-l-irlandaise-patates-douces-et-panais|01|Ragoût de bœuf à l'irlandaise, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0067-ragot-de-boeuf-l-irlandaise-orge-et-lgumes|01|Ragoût de bœuf à l'irlandaise, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0068-ragot-de-boeuf-l-irlandaise-pois-verts-et-carottes-sur-pure|03|Ragoût de bœuf à l'irlandaise, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0069-ragot-de-boeuf-l-irlandaise-et-grands-pres|03|Ragoût de bœuf à l'irlandaise et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0070-ragot-de-boeuf-l-irlandaise-sur-nouilles-aux-oeufs|02|Ragoût de bœuf à l'irlandaise sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0071-ragot-de-boeuf-l-irlandaise-la-mijoteuse|03|Ragoût de bœuf à l'irlandaise à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0072-ragot-de-boeuf-l-irlandaise-l-autocuiseur|02|Ragoût de bœuf à l'irlandaise à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0073-ragot-de-boeuf-pic-chili-et-haricots-lgumes-racines|01|Ragoût de bœuf épicé, chili et haricots, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0074-ragot-de-boeuf-pic-chili-et-haricots-pommes-de-terre-et-caro|00|Ragoût de bœuf épicé, chili et haricots, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0075-ragot-de-boeuf-pic-chili-et-haricots-patates-douces-et-panai|00|Ragoût de bœuf épicé, chili et haricots, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0076-ragot-de-boeuf-pic-chili-et-haricots-orge-et-lgumes|03|Ragoût de bœuf épicé, chili et haricots, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0077-ragot-de-boeuf-pic-chili-et-haricots-pois-verts-et-carottes|03|Ragoût de bœuf épicé, chili et haricots, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0078-ragot-de-boeuf-pic-chili-et-haricots-et-grands-pres|03|Ragoût de bœuf épicé, chili et haricots et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0079-ragot-de-boeuf-pic-chili-et-haricots-sur-nouilles-aux-oeufs|01|Ragoût de bœuf épicé, chili et haricots sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0080-ragot-de-boeuf-pic-chili-et-haricots-la-mijoteuse|02|Ragoût de bœuf épicé, chili et haricots à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0081-ragot-de-boeuf-pic-chili-et-haricots-l-autocuiseur|03|Ragoût de bœuf épicé, chili et haricots à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0082-ragot-de-boeuf-l-italienne-lgumes-racines|02|Ragoût de bœuf à l'italienne, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0083-ragot-de-boeuf-l-italienne-pommes-de-terre-et-carottes|00|Ragoût de bœuf à l'italienne, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0084-ragot-de-boeuf-l-italienne-patates-douces-et-panais|00|Ragoût de bœuf à l'italienne, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0085-ragot-de-boeuf-l-italienne-orge-et-lgumes|01|Ragoût de bœuf à l'italienne, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0086-ragot-de-boeuf-l-italienne-pois-verts-et-carottes-sur-pure|03|Ragoût de bœuf à l'italienne, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0087-ragot-de-boeuf-l-italienne-et-grands-pres|00|Ragoût de bœuf à l'italienne et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0088-ragot-de-boeuf-l-italienne-sur-nouilles-aux-oeufs|02|Ragoût de bœuf à l'italienne sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0089-ragot-de-boeuf-l-italienne-la-mijoteuse|02|Ragoût de bœuf à l'italienne à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0090-ragot-de-boeuf-l-italienne-l-autocuiseur|03|Ragoût de bœuf à l'italienne à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0091-ragot-de-boeuf-la-provenale-lgumes-racines|02|Ragoût de bœuf à la provençale, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0092-ragot-de-boeuf-la-provenale-pommes-de-terre-et-carottes|01|Ragoût de bœuf à la provençale, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0093-ragot-de-boeuf-la-provenale-patates-douces-et-panais|00|Ragoût de bœuf à la provençale, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0094-ragot-de-boeuf-la-provenale-orge-et-lgumes|00|Ragoût de bœuf à la provençale, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0095-ragot-de-boeuf-la-provenale-pois-verts-et-carottes-sur-pure|02|Ragoût de bœuf à la provençale, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0096-ragot-de-boeuf-la-provenale-et-grands-pres|02|Ragoût de bœuf à la provençale et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0097-ragot-de-boeuf-la-provenale-sur-nouilles-aux-oeufs|02|Ragoût de bœuf à la provençale sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0098-ragot-de-boeuf-la-provenale-la-mijoteuse|00|Ragoût de bœuf à la provençale à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0099-ragot-de-boeuf-la-provenale-l-autocuiseur|01|Ragoût de bœuf à la provençale à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0100-ragot-de-boeuf-bbq-fum-lgumes-racines|01|Ragoût de bœuf BBQ fumé, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0101-ragot-de-boeuf-bbq-fum-pommes-de-terre-et-carottes|02|Ragoût de bœuf BBQ fumé, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0102-ragot-de-boeuf-bbq-fum-patates-douces-et-panais|01|Ragoût de bœuf BBQ fumé, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0103-ragot-de-boeuf-bbq-fum-orge-et-lgumes|01|Ragoût de bœuf BBQ fumé, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0104-ragot-de-boeuf-bbq-fum-pois-verts-et-carottes-sur-pure|02|Ragoût de bœuf BBQ fumé, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0105-ragot-de-boeuf-bbq-fum-et-grands-pres|02|Ragoût de bœuf BBQ fumé et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0106-ragot-de-boeuf-bbq-fum-sur-nouilles-aux-oeufs|02|Ragoût de bœuf BBQ fumé sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0107-ragot-de-boeuf-bbq-fum-la-mijoteuse|02|Ragoût de bœuf BBQ fumé à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0108-ragot-de-boeuf-bbq-fum-l-autocuiseur|00|Ragoût de bœuf BBQ fumé à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0109-ragot-de-boeuf-crmeux-la-moutarde-lgumes-racines|03|Ragoût de bœuf crémeux à la moutarde, légumes-racines|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0110-ragot-de-boeuf-crmeux-la-moutarde-pommes-de-terre-et-carotte|02|Ragoût de bœuf crémeux à la moutarde, pommes de terre et carottes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0111-ragot-de-boeuf-crmeux-la-moutarde-patates-douces-et-panais|00|Ragoût de bœuf crémeux à la moutarde, patates douces et panais|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0112-ragot-de-boeuf-crmeux-la-moutarde-orge-et-lgumes|00|Ragoût de bœuf crémeux à la moutarde, orge et légumes|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0113-ragot-de-boeuf-crmeux-la-moutarde-pois-verts-et-carottes-sur|02|Ragoût de bœuf crémeux à la moutarde, pois verts et carottes, sur purée|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0114-ragot-de-boeuf-crmeux-la-moutarde-et-grands-pres|02|Ragoût de bœuf crémeux à la moutarde et grands-pères|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0115-ragot-de-boeuf-crmeux-la-moutarde-sur-nouilles-aux-oeufs|00|Ragoût de bœuf crémeux à la moutarde sur nouilles aux œufs|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0116-ragot-de-boeuf-crmeux-la-moutarde-la-mijoteuse|01|Ragoût de bœuf crémeux à la moutarde à la mijoteuse|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0117-ragot-de-boeuf-crmeux-la-moutarde-l-autocuiseur|00|Ragoût de bœuf crémeux à la moutarde à l'autocuiseur|cubes de bœuf à ragoût, oignons, ail, farine tout usage
+q0118-ragot-de-porc-classique-pommes-de-terre-et-carottes|02|Ragoût de porc classique, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0119-ragot-de-porc-classique-lgumes-racines|00|Ragoût de porc classique, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0120-ragot-de-porc-classique-sur-nouilles-aux-oeufs|03|Ragoût de porc classique sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0121-ragot-de-porc-classique-la-mijoteuse|03|Ragoût de porc classique à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0122-ragot-de-porc-classique-patates-douces-et-panais|00|Ragoût de porc classique, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0123-ragot-de-poulet-classique-pommes-de-terre-et-carottes|03|Ragoût de poulet classique, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0124-ragot-de-poulet-classique-sur-nouilles-aux-oeufs|00|Ragoût de poulet classique sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0125-ragot-de-poulet-classique-la-mijoteuse|03|Ragoût de poulet classique à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0126-ragot-de-poulet-classique-et-grands-pres|01|Ragoût de poulet classique et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0127-ragot-de-porc-la-bire-pommes-de-terre-et-carottes|00|Ragoût de porc à la bière, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0128-ragot-de-porc-la-bire-lgumes-racines|03|Ragoût de porc à la bière, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0129-ragot-de-porc-la-bire-sur-nouilles-aux-oeufs|03|Ragoût de porc à la bière sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0130-ragot-de-porc-la-bire-la-mijoteuse|02|Ragoût de porc à la bière à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0131-ragot-de-porc-la-bire-patates-douces-et-panais|02|Ragoût de porc à la bière, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0132-ragot-de-poulet-la-bire-pommes-de-terre-et-carottes|00|Ragoût de poulet à la bière, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0133-ragot-de-poulet-la-bire-sur-nouilles-aux-oeufs|02|Ragoût de poulet à la bière sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0134-ragot-de-poulet-la-bire-la-mijoteuse|03|Ragoût de poulet à la bière à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0135-ragot-de-poulet-la-bire-et-grands-pres|01|Ragoût de poulet à la bière et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0136-ragot-de-porc-au-vin-rouge-pommes-de-terre-et-carottes|01|Ragoût de porc au vin rouge, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0137-ragot-de-porc-au-vin-rouge-lgumes-racines|02|Ragoût de porc au vin rouge, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0138-ragot-de-porc-au-vin-rouge-sur-nouilles-aux-oeufs|02|Ragoût de porc au vin rouge sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0139-ragot-de-porc-au-vin-rouge-la-mijoteuse|02|Ragoût de porc au vin rouge à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0140-ragot-de-porc-au-vin-rouge-patates-douces-et-panais|00|Ragoût de porc au vin rouge, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0141-ragot-de-poulet-au-vin-rouge-pommes-de-terre-et-carottes|01|Ragoût de poulet au vin rouge, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0142-ragot-de-poulet-au-vin-rouge-sur-nouilles-aux-oeufs|01|Ragoût de poulet au vin rouge sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0143-ragot-de-poulet-au-vin-rouge-la-mijoteuse|00|Ragoût de poulet au vin rouge à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0144-ragot-de-poulet-au-vin-rouge-et-grands-pres|03|Ragoût de poulet au vin rouge et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0145-ragot-de-porc-l-rable-pommes-de-terre-et-carottes|02|Ragoût de porc à l'érable, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0146-ragot-de-porc-l-rable-lgumes-racines|03|Ragoût de porc à l'érable, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0147-ragot-de-porc-l-rable-sur-nouilles-aux-oeufs|01|Ragoût de porc à l'érable sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0148-ragot-de-porc-l-rable-la-mijoteuse|02|Ragoût de porc à l'érable à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0149-ragot-de-porc-l-rable-patates-douces-et-panais|01|Ragoût de porc à l'érable, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0150-ragot-de-poulet-l-rable-pommes-de-terre-et-carottes|03|Ragoût de poulet à l'érable, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0151-ragot-de-poulet-l-rable-sur-nouilles-aux-oeufs|02|Ragoût de poulet à l'érable sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0152-ragot-de-poulet-l-rable-la-mijoteuse|02|Ragoût de poulet à l'érable à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0153-ragot-de-poulet-l-rable-et-grands-pres|02|Ragoût de poulet à l'érable et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0154-ragot-de-porc-aux-champignons-sauce-brune-pommes-de-terre-et|02|Ragoût de porc aux champignons, sauce brune, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0155-ragot-de-porc-aux-champignons-sauce-brune-lgumes-racines|02|Ragoût de porc aux champignons, sauce brune, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0156-ragot-de-porc-aux-champignons-sauce-brune-sur-nouilles-aux-o|00|Ragoût de porc aux champignons, sauce brune sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0157-ragot-de-porc-aux-champignons-sauce-brune-la-mijoteuse|03|Ragoût de porc aux champignons, sauce brune à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0158-ragot-de-porc-aux-champignons-sauce-brune-patates-douces-et|02|Ragoût de porc aux champignons, sauce brune, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0159-ragot-de-poulet-aux-champignons-sauce-brune-pommes-de-terre|03|Ragoût de poulet aux champignons, sauce brune, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0160-ragot-de-poulet-aux-champignons-sauce-brune-sur-nouilles-aux|00|Ragoût de poulet aux champignons, sauce brune sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0161-ragot-de-poulet-aux-champignons-sauce-brune-la-mijoteuse|03|Ragoût de poulet aux champignons, sauce brune à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0162-ragot-de-poulet-aux-champignons-sauce-brune-et-grands-pres|03|Ragoût de poulet aux champignons, sauce brune et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0163-ragot-de-porc-l-ancienne-farine-grille-pommes-de-terre-et-ca|03|Ragoût de porc à l'ancienne, farine grillée, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0164-ragot-de-porc-l-ancienne-farine-grille-lgumes-racines|02|Ragoût de porc à l'ancienne, farine grillée, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0165-ragot-de-porc-l-ancienne-farine-grille-sur-nouilles-aux-oeuf|00|Ragoût de porc à l'ancienne, farine grillée sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0166-ragot-de-porc-l-ancienne-farine-grille-la-mijoteuse|01|Ragoût de porc à l'ancienne, farine grillée à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0167-ragot-de-porc-l-ancienne-farine-grille-patates-douces-et-pan|00|Ragoût de porc à l'ancienne, farine grillée, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0168-ragot-de-poulet-l-ancienne-farine-grille-pommes-de-terre-et|03|Ragoût de poulet à l'ancienne, farine grillée, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0169-ragot-de-poulet-l-ancienne-farine-grille-sur-nouilles-aux-oe|01|Ragoût de poulet à l'ancienne, farine grillée sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0170-ragot-de-poulet-l-ancienne-farine-grille-la-mijoteuse|00|Ragoût de poulet à l'ancienne, farine grillée à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0171-ragot-de-poulet-l-ancienne-farine-grille-et-grands-pres|00|Ragoût de poulet à l'ancienne, farine grillée et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0172-ragot-de-porc-au-paprika-fum-et-poivrons-pommes-de-terre-et|01|Ragoût de porc au paprika fumé et poivrons, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0173-ragot-de-porc-au-paprika-fum-et-poivrons-lgumes-racines|03|Ragoût de porc au paprika fumé et poivrons, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0174-ragot-de-porc-au-paprika-fum-et-poivrons-sur-nouilles-aux-oe|02|Ragoût de porc au paprika fumé et poivrons sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0175-ragot-de-porc-au-paprika-fum-et-poivrons-la-mijoteuse|01|Ragoût de porc au paprika fumé et poivrons à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0176-ragot-de-porc-au-paprika-fum-et-poivrons-patates-douces-et-p|01|Ragoût de porc au paprika fumé et poivrons, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0177-ragot-de-poulet-au-paprika-fum-et-poivrons-pommes-de-terre-e|02|Ragoût de poulet au paprika fumé et poivrons, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0178-ragot-de-poulet-au-paprika-fum-et-poivrons-sur-nouilles-aux|00|Ragoût de poulet au paprika fumé et poivrons sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0179-ragot-de-poulet-au-paprika-fum-et-poivrons-la-mijoteuse|03|Ragoût de poulet au paprika fumé et poivrons à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0180-ragot-de-poulet-au-paprika-fum-et-poivrons-et-grands-pres|00|Ragoût de poulet au paprika fumé et poivrons et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0181-ragot-de-porc-l-irlandaise-pommes-de-terre-et-carottes|00|Ragoût de porc à l'irlandaise, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0182-ragot-de-porc-l-irlandaise-lgumes-racines|02|Ragoût de porc à l'irlandaise, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0183-ragot-de-porc-l-irlandaise-sur-nouilles-aux-oeufs|02|Ragoût de porc à l'irlandaise sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0184-ragot-de-porc-l-irlandaise-la-mijoteuse|00|Ragoût de porc à l'irlandaise à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0185-ragot-de-porc-l-irlandaise-patates-douces-et-panais|01|Ragoût de porc à l'irlandaise, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0186-ragot-de-poulet-l-irlandaise-pommes-de-terre-et-carottes|00|Ragoût de poulet à l'irlandaise, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0187-ragot-de-poulet-l-irlandaise-sur-nouilles-aux-oeufs|00|Ragoût de poulet à l'irlandaise sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0188-ragot-de-poulet-l-irlandaise-la-mijoteuse|01|Ragoût de poulet à l'irlandaise à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0189-ragot-de-poulet-l-irlandaise-et-grands-pres|01|Ragoût de poulet à l'irlandaise et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0190-ragot-de-porc-pic-chili-et-haricots-pommes-de-terre-et-carot|01|Ragoût de porc épicé, chili et haricots, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0191-ragot-de-porc-pic-chili-et-haricots-lgumes-racines|01|Ragoût de porc épicé, chili et haricots, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0192-ragot-de-porc-pic-chili-et-haricots-sur-nouilles-aux-oeufs|01|Ragoût de porc épicé, chili et haricots sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0193-ragot-de-porc-pic-chili-et-haricots-la-mijoteuse|01|Ragoût de porc épicé, chili et haricots à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0194-ragot-de-porc-pic-chili-et-haricots-patates-douces-et-panais|00|Ragoût de porc épicé, chili et haricots, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0195-ragot-de-poulet-pic-chili-et-haricots-pommes-de-terre-et-car|00|Ragoût de poulet épicé, chili et haricots, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0196-ragot-de-poulet-pic-chili-et-haricots-sur-nouilles-aux-oeufs|01|Ragoût de poulet épicé, chili et haricots sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0197-ragot-de-poulet-pic-chili-et-haricots-la-mijoteuse|03|Ragoût de poulet épicé, chili et haricots à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0198-ragot-de-poulet-pic-chili-et-haricots-et-grands-pres|02|Ragoût de poulet épicé, chili et haricots et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0199-ragot-de-porc-l-italienne-pommes-de-terre-et-carottes|01|Ragoût de porc à l'italienne, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0200-ragot-de-porc-l-italienne-lgumes-racines|03|Ragoût de porc à l'italienne, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0201-ragot-de-porc-l-italienne-sur-nouilles-aux-oeufs|03|Ragoût de porc à l'italienne sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0202-ragot-de-porc-l-italienne-la-mijoteuse|02|Ragoût de porc à l'italienne à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0203-ragot-de-porc-l-italienne-patates-douces-et-panais|01|Ragoût de porc à l'italienne, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0204-ragot-de-poulet-l-italienne-pommes-de-terre-et-carottes|02|Ragoût de poulet à l'italienne, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0205-ragot-de-poulet-l-italienne-sur-nouilles-aux-oeufs|00|Ragoût de poulet à l'italienne sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0206-ragot-de-poulet-l-italienne-la-mijoteuse|03|Ragoût de poulet à l'italienne à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0207-ragot-de-poulet-l-italienne-et-grands-pres|00|Ragoût de poulet à l'italienne et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0208-ragot-de-porc-la-provenale-pommes-de-terre-et-carottes|00|Ragoût de porc à la provençale, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0209-ragot-de-porc-la-provenale-lgumes-racines|03|Ragoût de porc à la provençale, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0210-ragot-de-porc-la-provenale-sur-nouilles-aux-oeufs|03|Ragoût de porc à la provençale sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0211-ragot-de-porc-la-provenale-la-mijoteuse|03|Ragoût de porc à la provençale à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0212-ragot-de-porc-la-provenale-patates-douces-et-panais|03|Ragoût de porc à la provençale, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0213-ragot-de-poulet-la-provenale-pommes-de-terre-et-carottes|01|Ragoût de poulet à la provençale, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0214-ragot-de-poulet-la-provenale-sur-nouilles-aux-oeufs|03|Ragoût de poulet à la provençale sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0215-ragot-de-poulet-la-provenale-la-mijoteuse|01|Ragoût de poulet à la provençale à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0216-ragot-de-poulet-la-provenale-et-grands-pres|03|Ragoût de poulet à la provençale et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0217-ragot-de-porc-bbq-fum-pommes-de-terre-et-carottes|02|Ragoût de porc BBQ fumé, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0218-ragot-de-porc-bbq-fum-lgumes-racines|00|Ragoût de porc BBQ fumé, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0219-ragot-de-porc-bbq-fum-sur-nouilles-aux-oeufs|00|Ragoût de porc BBQ fumé sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0220-ragot-de-porc-bbq-fum-la-mijoteuse|01|Ragoût de porc BBQ fumé à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0221-ragot-de-porc-bbq-fum-patates-douces-et-panais|03|Ragoût de porc BBQ fumé, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0222-ragot-de-poulet-bbq-fum-pommes-de-terre-et-carottes|00|Ragoût de poulet BBQ fumé, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0223-ragot-de-poulet-bbq-fum-sur-nouilles-aux-oeufs|00|Ragoût de poulet BBQ fumé sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0224-ragot-de-poulet-bbq-fum-la-mijoteuse|02|Ragoût de poulet BBQ fumé à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0225-ragot-de-poulet-bbq-fum-et-grands-pres|01|Ragoût de poulet BBQ fumé et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0226-ragot-de-porc-crmeux-la-moutarde-pommes-de-terre-et-carottes|01|Ragoût de porc crémeux à la moutarde, pommes de terre et carottes|épaule de porc, oignons, ail, farine tout usage
+q0227-ragot-de-porc-crmeux-la-moutarde-lgumes-racines|00|Ragoût de porc crémeux à la moutarde, légumes-racines|épaule de porc, oignons, ail, farine tout usage
+q0228-ragot-de-porc-crmeux-la-moutarde-sur-nouilles-aux-oeufs|00|Ragoût de porc crémeux à la moutarde sur nouilles aux œufs|épaule de porc, oignons, ail, farine tout usage
+q0229-ragot-de-porc-crmeux-la-moutarde-la-mijoteuse|01|Ragoût de porc crémeux à la moutarde à la mijoteuse|épaule de porc, oignons, ail, farine tout usage
+q0230-ragot-de-porc-crmeux-la-moutarde-patates-douces-et-panais|03|Ragoût de porc crémeux à la moutarde, patates douces et panais|épaule de porc, oignons, ail, farine tout usage
+q0231-ragot-de-poulet-crmeux-la-moutarde-pommes-de-terre-et-carott|00|Ragoût de poulet crémeux à la moutarde, pommes de terre et carottes|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0232-ragot-de-poulet-crmeux-la-moutarde-sur-nouilles-aux-oeufs|01|Ragoût de poulet crémeux à la moutarde sur nouilles aux œufs|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0233-ragot-de-poulet-crmeux-la-moutarde-la-mijoteuse|00|Ragoût de poulet crémeux à la moutarde à la mijoteuse|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0234-ragot-de-poulet-crmeux-la-moutarde-et-grands-pres|02|Ragoût de poulet crémeux à la moutarde et grands-pères|hauts de cuisse de poulet désossés, oignons, ail, farine tout usage
+q0235-ragot-de-boulettes-de-porc-la-qubcoise-sur-pure|01|Ragoût de boulettes de porc à la québécoise, sur purée|porc haché, chapelure, œufs, oignons
+q0236-ragot-de-boulettes-de-boeuf-la-qubcoise-pommes-de-terre|00|Ragoût de boulettes de bœuf à la québécoise, pommes de terre|bœuf haché mi-maigre, chapelure, œufs, oignons
+q0237-ragot-de-boulettes-de-boeuf-la-qubcoise-sur-pure|01|Ragoût de boulettes de bœuf à la québécoise, sur purée|bœuf haché mi-maigre, chapelure, œufs, oignons
+q0238-ragot-de-boulettes-de-dinde-la-qubcoise-pommes-de-terre|01|Ragoût de boulettes de dinde à la québécoise, pommes de terre|dinde hachée, chapelure, œufs, oignons
+q0239-ragot-de-boulettes-de-dinde-la-qubcoise-sur-pure|03|Ragoût de boulettes de dinde à la québécoise, sur purée|dinde hachée, chapelure, œufs, oignons
+q0240-pt-chinois-au-boeuf-classique-de-grand-maman|03|Pâté chinois au bœuf classique de grand-maman|bœuf haché mi-maigre, oignons, ail, pommes de terre
+q0241-pt-chinois-au-boeuf-aux-patates-douces|01|Pâté chinois au bœuf aux patates douces|bœuf haché mi-maigre, oignons, ail, patates douces
+q0242-pt-chinois-au-boeuf-la-pure-de-chou-fleur-plus-lger|01|Pâté chinois au bœuf à la purée de chou-fleur (plus léger)|bœuf haché mi-maigre, oignons, ail, chou-fleur
+q0243-pt-chinois-au-boeuf-gratin-au-cheddar|00|Pâté chinois au bœuf gratiné au cheddar|bœuf haché mi-maigre, oignons, ail, pommes de terre
+q0244-pt-chinois-au-boeuf-au-bacon-et-oignons-caramliss|00|Pâté chinois au bœuf et au bacon|bœuf haché mi-maigre, oignons, ail, pommes de terre
+q0245-pt-chinois-au-boeuf-pure-au-fromage-la-crme|00|Pâté chinois au bœuf purée au fromage à la crème|bœuf haché mi-maigre, oignons, ail, pommes de terre
+q0246-pt-chinois-au-porc-aux-patates-douces|03|Pâté chinois au porc aux patates douces|porc haché, oignons, ail, patates douces
+q0247-pt-chinois-au-porc-gratin-au-cheddar|03|Pâté chinois au porc gratiné au cheddar|porc haché, oignons, ail, pommes de terre
+q0248-pt-chinois-au-porc-pure-au-fromage-la-crme|01|Pâté chinois au porc purée au fromage à la crème|porc haché, oignons, ail, pommes de terre
+q0249-pt-chinois-la-dinde-aux-patates-douces|01|Pâté chinois à la dinde aux patates douces|dinde hachée, oignons, ail, patates douces
+q0250-pt-chinois-la-dinde-la-pure-de-chou-fleur-plus-lger|00|Pâté chinois à la dinde à la purée de chou-fleur (plus léger)|dinde hachée, oignons, ail, chou-fleur
+q0251-pt-chinois-la-dinde-gratin-au-cheddar|03|Pâté chinois à la dinde gratiné au cheddar|dinde hachée, oignons, ail, pommes de terre
+q0252-pt-chinois-aux-lentilles-aux-patates-douces|00|Pâté chinois aux lentilles aux patates douces|lentilles en conserve, oignons, ail, patates douces
+q0253-pt-chinois-aux-lentilles-gratin-au-cheddar|03|Pâté chinois aux lentilles gratiné au cheddar|lentilles en conserve, oignons, ail, pommes de terre
+q0254-tourtire-qubcoise-au-porc|03|Tourtière québécoise au porc|porc haché, pommes de terre, oignons, ail
+q0255-tourtire-porc-et-boeuf-aux-pices|00|Tourtière porc et bœuf aux épices|porc haché, bœuf haché mi-maigre, oignons, ail
+q0256-tourtire-du-lac-saint-jean-cipte-en-cubes|03|Tourtière du Lac-Saint-Jean (cipâte en cubes)|cubes de bœuf à ragoût, épaule de porc, hauts de cuisse de poulet désossés, pommes de terre
+q0257-pt-au-poulet-pot-pie-classique|02|Pâté au poulet (pot pie) classique|poitrines de poulet désossées, carottes, céleri, petits pois surgelés
+q0258-pt-au-poulet-et-lgumes-du-jardin|02|Pâté au poulet et légumes du jardin|poitrines de poulet désossées, carottes, oignons, beurre
+q0259-pt-au-poulet-et-jambon|00|Pâté au poulet et jambon|poitrines de poulet désossées, carottes, oignons, beurre
+q0260-pt-au-poulet-bbq-et-mas|00|Pâté au poulet BBQ et maïs|poitrines de poulet désossées, carottes, oignons, beurre
+q0261-pt-au-saumon-de-grand-maman|02|Pâté au saumon de grand-maman|filets de saumon, pommes de terre, oignons, beurre
+q0262-pt-au-thon-et-pommes-de-terre|02|Pâté au thon et pommes de terre|thon en conserve, pommes de terre, oignons, beurre
+q0263-pt-mexicain-au-boeuf-et-haricots|01|Pâté mexicain au bœuf et haricots|bœuf haché mi-maigre, haricots rouges en conserve, salsa, maïs en grains surgelé
+q0264-pt-au-jambon-poireaux-et-fromage|01|Pâté au jambon, poireaux et fromage|jambon cuit, poireaux, beurre, farine tout usage
+q0265-pt-au-boeuf-et-la-bire|02|Pâté au bœuf et à la bière|cubes de bœuf à ragoût, bière rousse ou blonde, oignons, champignons
+q0266-pt-la-dinde-et-canneberges-dinde-et-lgumes|00|Pâté à la dinde et aux légumes|dinde hachée, carottes, céleri, oignons
+q0267-pt-vg-aux-lentilles-et-lgumes|01|Pâté végé aux lentilles et légumes|lentilles en conserve, pommes de terre, carottes, champignons
+q0268-cipaille-au-porc-et-au-poulet|01|Cipaille au porc et au poulet|épaule de porc, hauts de cuisse de poulet désossés, pommes de terre, oignons
+q0269-soupe-aux-pois-l-ancienne-et-jambon|02|Soupe aux pois à l'ancienne et jambon|pois jaunes cassés secs, jambon cuit, oignons, carottes
+q0270-soupe-aux-pois-au-lard-sal|00|Soupe aux pois au lard salé|pois jaunes cassés secs, lard salé, oignons, carottes
+q0271-soupe-aux-pois-et-saucisses-fumes|03|Soupe aux pois et saucisses fumées|pois jaunes cassés secs, saucisses, oignons, carottes
+q0272-soupe-aux-lgumes-et-boeuf-hach-de-tous-les-jours|02|Soupe aux légumes et bœuf haché de tous les jours|bœuf haché mi-maigre, tomates en dés en conserve, bouillon de bœuf, carottes
+q0273-soupe-aux-lgumes-et-boeuf-de-tous-les-jours|02|Soupe aux légumes et bœuf de tous les jours|cubes de bœuf à ragoût, tomates en dés en conserve, bouillon de bœuf, carottes
+q0274-soupe-aux-lgumes-et-poulet-de-tous-les-jours|02|Soupe aux légumes et poulet de tous les jours|poitrines de poulet désossées, tomates en dés en conserve, bouillon de poulet, carottes
+q0275-soupe-aux-lgumes-et-dinde-de-tous-les-jours|02|Soupe aux légumes et dinde de tous les jours|dinde hachée, tomates en dés en conserve, bouillon de poulet, carottes
+q0276-soupe-aux-lgumes-et-lentilles-de-tous-les-jours|01|Soupe aux légumes et lentilles de tous les jours|lentilles en conserve, tomates en dés en conserve, bouillon de poulet, carottes
+q0277-soupe-tomate-et-macaroni-au-boeuf-hach|00|Soupe tomate et macaroni au bœuf haché|bœuf haché mi-maigre, macaronis, tomates en dés en conserve, sauce tomate / passata
+q0278-soupe-poulet-et-riz-de-grand-maman|02|Soupe poulet et riz de grand-maman|hauts de cuisse de poulet désossés, riz blanc à grains longs, bouillon de poulet, carottes
+q0279-soupe-poulet-et-nouilles-alphabet-ptes|00|Soupe poulet et nouilles alphabet (pâtes)|poitrines de poulet désossées, pâtes courtes, bouillon de poulet, carottes
+q0280-soupe-poulet-orge-et-lgumes|01|Soupe poulet, orge et légumes|hauts de cuisse de poulet désossés, orge perlé, bouillon de poulet, carottes
+q0281-soupe-l-oignon-gratine-et-crotons|03|Soupe à l'oignon gratinée et croûtons|oignons, beurre, farine tout usage, bouillon de bœuf
+q0282-crme-de-brocoli-au-cheddar|02|Crème de brocoli au cheddar|brocoli, pommes de terre, oignons, bouillon de poulet
+q0283-crme-de-carottes-au-gingembre-et-lentilles|02|Crème de carottes au gingembre et lentilles|carottes, lentilles en conserve, oignons, bouillon de poulet
+q0284-potage-poireaux-et-pommes-de-terre-au-bacon|01|Potage poireaux et pommes de terre au bacon|poireaux, pommes de terre, oignons, bouillon de poulet
+q0285-crme-de-champignons-au-poulet|01|Crème de champignons au poulet|champignons, pommes de terre, oignons, bouillon de poulet
+q0286-crme-de-chou-fleur-et-jambon|00|Crème de chou-fleur et jambon|chou-fleur, pommes de terre, oignons, bouillon de poulet
+q0287-potage-de-courge-et-pois-chiches-rtis|00|Potage de courge et pois chiches rôtis|courge musquée, carottes, oignons, bouillon de poulet
+q0288-crme-de-tomates-et-riz-au-poulet|00|Crème de tomates et riz au poulet|tomates en dés en conserve, sauce tomate / passata, oignons, bouillon de poulet
+q0289-potage-de-lgumes-du-jardin-et-haricots-blancs|02|Potage de légumes du jardin et haricots blancs|oignons, carottes, courgettes, poireaux
+q0290-crme-de-cleri-et-pommes-de-terre-au-poulet|02|Crème de céleri et pommes de terre au poulet|céleri, pommes de terre, oignons, bouillon de poulet
+q0291-chaudre-de-poisson-et-mas|02|Chaudrée de poisson et maïs|pommes de terre, maïs en grains surgelé, oignons, céleri
+q0292-soupe-repas-aux-boulettes-de-porc-et-lgumes|00|Soupe-repas aux boulettes de porc et légumes|porc haché, chapelure, œufs, parmesan râpé
+q0293-soupe-repas-aux-boulettes-de-boeuf-et-lgumes|00|Soupe-repas aux boulettes de bœuf et légumes|bœuf haché mi-maigre, chapelure, œufs, parmesan râpé
+q0294-soupe-repas-aux-boulettes-de-dinde-et-lgumes|01|Soupe-repas aux boulettes de dinde et légumes|dinde hachée, chapelure, œufs, parmesan râpé
+q0295-soupe-au-chou-et-saucisses|02|Soupe au chou et saucisses|saucisses, chou vert, pommes de terre, carottes
+q0296-soupe-aux-lentilles-et-saucisses|03|Soupe aux lentilles et saucisses|saucisses, lentilles en conserve, tomates en dés en conserve, carottes
+q0297-soupe-aux-haricots-blancs-jambon-et-kale|01|Soupe aux haricots blancs, jambon et kale|jambon cuit, haricots blancs en conserve, chou kale, carottes
+q0298-soupe-boeuf-et-nouilles-l-asiatique-pho-maison|01|Soupe bœuf et nouilles à l'asiatique (pho maison)|bifteck, nouilles de riz, bouillon de bœuf, gingembre frais
+q0299-pain-de-viande-au-boeuf-glaage-ketchup-cassonade|02|Pain de viande au bœuf, glaçage ketchup-cassonade|bœuf haché mi-maigre, chapelure, œufs, lait
+q0300-pain-de-viande-au-boeuf-glac-bbq|02|Pain de viande au bœuf, glacé BBQ|bœuf haché mi-maigre, chapelure, œufs, lait
+q0301-pain-de-viande-au-boeuf-sauce-aux-champignons|01|Pain de viande au bœuf, sauce aux champignons|bœuf haché mi-maigre, chapelure, œufs, lait
+q0302-pain-de-viande-au-boeuf-glac-rable-et-moutarde|01|Pain de viande au bœuf, glacé érable et moutarde|bœuf haché mi-maigre, chapelure, œufs, lait
+q0303-pain-de-viande-au-boeuf-sauce-tomate-aux-herbes|03|Pain de viande au bœuf, sauce tomate aux herbes|bœuf haché mi-maigre, chapelure, œufs, lait
+q0304-pain-de-viande-au-boeuf-farci-au-cheddar|00|Pain de viande au bœuf, farci au cheddar|bœuf haché mi-maigre, chapelure, œufs, lait
+q0305-pain-de-viande-porc-et-boeuf-glaage-ketchup-cassonade|01|Pain de viande porc et bœuf, glaçage ketchup-cassonade|porc haché, bœuf haché mi-maigre, chapelure, œufs
+q0306-pain-de-viande-porc-et-boeuf-glac-bbq|02|Pain de viande porc et bœuf, glacé BBQ|porc haché, bœuf haché mi-maigre, chapelure, œufs
+q0307-pain-de-viande-porc-et-boeuf-glac-rable-et-moutarde|00|Pain de viande porc et bœuf, glacé érable et moutarde|porc haché, bœuf haché mi-maigre, chapelure, œufs
+q0308-pain-de-viande-porc-et-boeuf-sauce-aux-champignons|03|Pain de viande porc et bœuf, sauce aux champignons|porc haché, bœuf haché mi-maigre, chapelure, œufs
+q0309-pain-de-viande-la-dinde-glaage-ketchup-cassonade|02|Pain de viande à la dinde, glaçage ketchup-cassonade|dinde hachée, chapelure, œufs, lait
+q0310-pain-de-viande-la-dinde-glac-bbq|01|Pain de viande à la dinde, glacé BBQ|dinde hachée, chapelure, œufs, lait
+q0311-pain-de-viande-la-dinde-glac-rable-et-moutarde|03|Pain de viande à la dinde, glacé érable et moutarde|dinde hachée, chapelure, œufs, lait
+q0312-pain-de-viande-la-dinde-sauce-aux-champignons|00|Pain de viande à la dinde, sauce aux champignons|dinde hachée, chapelure, œufs, lait
+q0313-boulettes-de-boeuf-sauce-aigre-douce|02|Boulettes de bœuf, sauce aigre-douce|bœuf haché mi-maigre, chapelure, œufs, oignons
+q0314-boulettes-de-boeuf-sauce-bbq|01|Boulettes de bœuf, sauce BBQ|bœuf haché mi-maigre, chapelure, œufs, oignons
+q0315-boulettes-de-boeuf-sauce-brune-aux-oignons|00|Boulettes de bœuf, sauce brune aux oignons|bœuf haché mi-maigre, chapelure, œufs, oignons
+q0316-boulettes-de-boeuf-sauce-tomate-sur-spaghetti|02|Boulettes de bœuf, sauce tomate, sur spaghetti|bœuf haché mi-maigre, chapelure, œufs, oignons
+q0317-boulettes-de-boeuf-sauce-crmeuse-aux-champignons|00|Boulettes de bœuf, sauce crémeuse aux champignons|bœuf haché mi-maigre, chapelure, œufs, oignons
+q0318-boulettes-de-boeuf-glaces-l-rable-et-l-ail|00|Boulettes de bœuf, glacées à l'érable et à l'ail|bœuf haché mi-maigre, chapelure, œufs, oignons
+q0319-boulettes-de-boeuf-au-cari-rouge-et-lait-de-coco|00|Boulettes de bœuf, au cari rouge et lait de coco|bœuf haché mi-maigre, chapelure, œufs, oignons
+q0320-boulettes-de-porc-sauce-aigre-douce|01|Boulettes de porc, sauce aigre-douce|porc haché, chapelure, œufs, oignons
+q0321-boulettes-de-porc-sauce-bbq|03|Boulettes de porc, sauce BBQ|porc haché, chapelure, œufs, oignons
+q0322-boulettes-de-porc-sauce-brune-aux-oignons|01|Boulettes de porc, sauce brune aux oignons|porc haché, chapelure, œufs, oignons
+q0323-boulettes-de-porc-sauce-tomate-sur-spaghetti|01|Boulettes de porc, sauce tomate, sur spaghetti|porc haché, chapelure, œufs, oignons
+q0324-boulettes-de-porc-sauce-crmeuse-aux-champignons|01|Boulettes de porc, sauce crémeuse aux champignons|porc haché, chapelure, œufs, oignons
+q0325-boulettes-de-porc-glaces-l-rable-et-l-ail|03|Boulettes de porc, glacées à l'érable et à l'ail|porc haché, chapelure, œufs, oignons
+q0326-boulettes-de-porc-au-cari-rouge-et-lait-de-coco|03|Boulettes de porc, au cari rouge et lait de coco|porc haché, chapelure, œufs, oignons
+q0327-boulettes-de-dinde-sauce-aigre-douce|03|Boulettes de dinde, sauce aigre-douce|dinde hachée, chapelure, œufs, oignons
+q0328-boulettes-de-dinde-sauce-bbq|01|Boulettes de dinde, sauce BBQ|dinde hachée, chapelure, œufs, oignons
+q0329-boulettes-de-dinde-sauce-brune-aux-oignons|00|Boulettes de dinde, sauce brune aux oignons|dinde hachée, chapelure, œufs, oignons
+q0330-boulettes-de-dinde-sauce-tomate-sur-spaghetti|01|Boulettes de dinde, sauce tomate, sur spaghetti|dinde hachée, chapelure, œufs, oignons
+q0331-boulettes-de-dinde-sauce-crmeuse-aux-champignons|00|Boulettes de dinde, sauce crémeuse aux champignons|dinde hachée, chapelure, œufs, oignons
+q0332-boulettes-de-dinde-glaces-l-rable-et-l-ail|01|Boulettes de dinde, glacées à l'érable et à l'ail|dinde hachée, chapelure, œufs, oignons
+q0333-boulettes-de-dinde-au-cari-rouge-et-lait-de-coco|01|Boulettes de dinde, au cari rouge et lait de coco|dinde hachée, chapelure, œufs, oignons
+q0334-macaroni-au-boeuf-et-sauce-tomate|01|Macaroni au bœuf et sauce tomate|bœuf haché mi-maigre, macaronis, oignons, ail
+q0335-macaroni-au-porc-et-sauce-tomate|02|Macaroni au porc et sauce tomate|porc haché, macaronis, oignons, ail
+q0336-macaroni-au-boeuf-gratin|03|Macaroni au bœuf gratiné|bœuf haché mi-maigre, macaronis, oignons, ail
+q0337-macaroni-au-porc-gratin|00|Macaroni au porc gratiné|porc haché, macaronis, oignons, ail
+q0338-macaroni-chinois-soya-cleri-et-chou|01|Macaroni chinois (soya, céleri et chou)|bœuf haché mi-maigre, macaronis, oignons, ail
+q0340-macaroni-au-boeuf-mas-et-fromage|02|Macaroni au bœuf, maïs et fromage|bœuf haché mi-maigre, macaronis, oignons, ail
+q0341-macaroni-au-porc-mas-et-fromage|01|Macaroni au porc, maïs et fromage|porc haché, macaronis, oignons, ail
+q0342-spaghetti-sauce-la-viande-de-grand-maman-mijote-3-h|02|Spaghetti sauce à la viande de grand-maman (mijotée 3 h)|bœuf haché mi-maigre, spaghettis, oignons, ail
+q0343-spaghetti-sauce-la-viande-la-mijoteuse|00|Spaghetti sauce à la viande à la mijoteuse|bœuf haché mi-maigre, spaghettis, oignons, ail
+q0344-spaghetti-gratin-au-four|02|Spaghetti gratiné au four|bœuf haché mi-maigre, spaghettis, oignons, ail
+q0345-spaghetti-sauce-la-viande-et-saucisses-italiennes|01|Spaghetti sauce à la viande et saucisses italiennes|saucisses, spaghettis, oignons, ail
+q0346-filets-de-porc-glacs-l-rable-et-la-moutarde|01|Filets de porc glacés à l'érable et à la moutarde|filet de porc, sirop d'érable, ail, pommes de terre
+q0347-ctelettes-de-porc-l-rable-et-l-ail|01|Côtelettes de porc à l'érable et à l'ail|côtelettes de porc, sirop d'érable, ail, riz blanc à grains longs
+q0348-jambon-glac-l-rable-et-la-moutarde-patates-jaunes|00|Jambon glacé à l'érable et à la moutarde, patates jaunes|jambon cuit, sirop d'érable, ail, pommes de terre
+q0349-poulet-l-rable-et-et-au-vinaigre|01|Poulet à l'érable et à la moutarde|poitrines de poulet désossées, sirop d'érable, ail, pommes de terre
+q0350-hauts-de-cuisse-de-poulet-rable-et-soya|01|Hauts de cuisse de poulet à l'érable et à la moutarde|hauts de cuisse de poulet désossés, sirop d'érable, ail, pommes de terre
+q0351-saumon-glac-l-rable-et-soya|02|Saumon glacé à l'érable et à la moutarde|filets de saumon, sirop d'érable, ail, riz blanc à grains longs
+q0352-truite-l-rable-et-la-moutarde|02|Truite à l'érable et à la moutarde|filets de truite, sirop d'érable, ail, riz blanc à grains longs
+q0353-saucisses-l-rable-et-pommes|00|Saucisses à l'érable et pommes|saucisses, sirop d'érable, ail, riz blanc à grains longs
+q0354-pilons-de-poulet-rable-bbq|00|Pilons de poulet glacés à l'érable et à la moutarde|pilons de poulet, sirop d'érable, ail, pommes de terre
+q0356-tofu-glac-l-rable-et-ssame|03|Tofu glacé à l'érable et au gingembre|tofu ferme, sirop d'érable, ail, riz blanc à grains longs
+q0357-crevettes-l-rable-et-l-ail|02|Crevettes à l'érable et à l'ail|crevettes crues décortiquées, sirop d'érable, ail, riz blanc à grains longs
+q0358-ctelettes-de-porc-aux-pommes-et-oignons|02|Côtelettes de porc aux pommes et oignons|côtelettes de porc, pommes de terre, brocoli, pommes
+q0359-ctelettes-de-porc-sauce-crmeuse-aux-champignons|03|Côtelettes de porc sauce crémeuse aux champignons|côtelettes de porc, pommes de terre, brocoli, champignons
+q0360-ctelettes-de-porc-sauce-la-moutarde-de-dijon|03|Côtelettes de porc sauce à la moutarde de Dijon|côtelettes de porc, pommes de terre, brocoli, crème 15 % à cuisson
+q0361-ctelettes-de-porc-la-bire-et-aux-oignons|02|Côtelettes de porc à la bière et aux oignons|côtelettes de porc, pommes de terre, brocoli, bière rousse ou blonde
+q0362-ctelettes-de-porc-au-miel-et-l-ail|00|Côtelettes de porc au miel et à l'ail|côtelettes de porc, pommes de terre, brocoli, ail
+q0363-ctelettes-de-porc-panes-au-parmesan|00|Côtelettes de porc panées au parmesan|côtelettes de porc, pommes de terre, brocoli, chapelure
+q0364-ctelettes-de-porc-sauce-bbq-au-four|03|Côtelettes de porc sauce BBQ au four|côtelettes de porc, pommes de terre, brocoli, sauce bbq
+q0365-porc-effiloch-l-rable-et-la-bire|02|Porc effiloché à l'érable et à la bière|épaule de porc, oignons, ail, sirop d'érable
+q0366-porc-effiloch-bbq-classique-sur-pain|00|Porc effiloché BBQ classique, sur pain|épaule de porc, oignons, ail, sauce bbq
+q0367-porc-effiloch-la-mexicaine-tacos|03|Porc effiloché à la mexicaine (tacos)|épaule de porc, oignons, ail, salsa
+q0368-porc-effiloch-aux-pommes-et-au-thym|03|Porc effiloché aux pommes et au thym|épaule de porc, oignons, ail, pommes
+q0369-rti-de-porc-l-ail-et-patates-jaunes|02|Rôti de porc à l'ail et patates jaunes|épaule de porc, ail, pommes de terre, oignons
+q0370-rti-de-boeuf-sauce-au-jus-et-lgumes|00|Rôti de bœuf, sauce au jus et légumes|rôti de bœuf, pommes de terre, carottes, oignons
+q0371-bouilli-de-lgumes-au-jambon|02|Bouilli de légumes au jambon|jambon cuit, pommes de terre, carottes, navet
+q0372-bouilli-de-boeuf-et-lgumes-d-automne|01|Bouilli de bœuf et légumes d'automne|cubes de bœuf à ragoût, pommes de terre, carottes, navet
+q0373-bouilli-au-lard-sal-et-lgumes|02|Bouilli au lard salé et légumes|lard salé, jambon cuit, pommes de terre, carottes
+q0374-fves-au-lard-l-rable|02|Fèves au lard à l'érable|petits haricots blancs secs, lard salé, oignons, sirop d'érable
+q0375-fves-au-lard-la-mlasse|01|Fèves au lard à la mélasse|petits haricots blancs secs, lard salé, oignons
+q0376-fves-au-lard-l-rable-et-la-bire|02|Fèves au lard à l'érable et à la bière|petits haricots blancs secs, lard salé, oignons, sirop d'érable
+q0377-saucisses-pure-et-sauce-aux-oignons|02|Saucisses, purée et sauce aux oignons|saucisses, pommes de terre, lait, beurre
+q0378-cigares-au-chou-au-boeuf-et-riz|00|Cigares au chou au bœuf et riz|bœuf haché mi-maigre, chou vert, riz blanc à grains longs, oignons
+q0379-cigares-au-chou-au-porc-et-riz|01|Cigares au chou au porc et riz|porc haché, chou vert, riz blanc à grains longs, oignons
+q0380-poutine-maison-frites-au-four|00|Poutine maison (frites au four)|pommes de terre, fromage en grains, bouillon de bœuf, bouillon de poulet
+q0381-poutine-italienne|03|Poutine italienne|pommes de terre, fromage en grains, bœuf haché mi-maigre, sauce tomate / passata
+q0382-galvaude-poulet-petits-pois-et-sauce|02|Galvaude (poulet, petits pois et sauce)|pommes de terre, fromage en grains, poitrines de poulet désossées, petits pois surgelés
+q0383-poutine-au-porc-effiloch|01|Poutine au porc effiloché|pommes de terre, fromage en grains, épaule de porc, sauce bbq
+q0384-hot-chicken-sandwich-chaud-au-poulet|03|Hot chicken (sandwich chaud au poulet)|pain tranché de blé entier, poitrines de poulet désossées, petits pois surgelés, bouillon de poulet
+q0385-hot-hamburger-steak-sauce-brune|01|Hot hamburger steak sauce brune|pain tranché de blé entier, bœuf haché mi-maigre, petits pois surgelés, bouillon de bœuf
+q0386-casserole-de-poulet-brocoli-et-riz-gratine|00|Casserole de poulet, brocoli et riz gratinée|poitrines de poulet désossées, riz blanc à grains longs, brocoli, bouillon de poulet
+q0387-casserole-de-nouilles-au-thon-gratine|03|Casserole de nouilles au thon gratinée|thon en conserve, nouilles aux œufs, petits pois surgelés, champignons
+q0388-casserole-de-ptes-au-jambon-et-petits-pois|00|Casserole de pâtes au jambon et petits pois|jambon cuit, pâtes courtes, petits pois surgelés, lait
+q0389-casserole-de-riz-aux-saucisses-et-lgumes|02|Casserole de riz aux saucisses et légumes|saucisses, riz blanc à grains longs, tomates en dés en conserve, poivrons
+q0390-casserole-de-poulet-et-patates-la-crme|03|Casserole de poulet et patates à la crème|hauts de cuisse de poulet désossés, pommes de terre, oignons, champignons
+q0391-casserole-de-boeuf-hach-chou-et-riz|00|Casserole de bœuf haché, chou et riz|bœuf haché mi-maigre, chou vert, riz blanc à grains longs, sauce tomate / passata
+q0392-casserole-djeuner-pour-souper-jambon-oeufs-patates|01|Casserole « déjeuner pour souper » (jambon, œufs, patates)|œufs, jambon cuit, pommes de terre, poivrons
+q0393-poulet-bbq-style-rtisserie-sauce-brune|00|Poulet BBQ style rôtisserie, sauce brune|poulet entier, bouillon de poulet, pommes de terre, chou vert
+q0394-poitrines-de-poulet-farcies-jambon-fromage|03|Poitrines de poulet farcies jambon-fromage|poitrines de poulet désossées, jambon cuit, gruyère ou suisse râpé, chapelure
+q0395-poulet-pan-au-four-et-pure|00|Poulet pané au four et purée|poitrines de poulet désossées, chapelure, œufs, pommes de terre
+q0396-cuisses-de-poulet-la-moutarde-et-au-miel|02|Cuisses de poulet à la moutarde et au miel|hauts de cuisse de poulet désossés, ail, pommes de terre, carottes
+q0397-poulet-crmeux-aux-champignons-et-riz|03|Poulet crémeux aux champignons et riz|poitrines de poulet désossées, champignons, crème 15 % à cuisson, bouillon de poulet
+q0398-steak-hach-sauce-aux-oignons-et-champignons|01|Steak haché sauce aux oignons et champignons|bœuf haché mi-maigre, oignons, champignons, bouillon de bœuf
+q0399-boeuf-brais-la-bire-et-oignons|01|Bœuf braisé à la bière et oignons|rôti de bœuf, bière rousse ou blonde, oignons, pommes de terre
+q0400-jambon-l-ananas-et-patates-sucres|01|Jambon à l'ananas et patates sucrées|jambon cuit, ananas en morceaux, patates douces
+q0401-omelette-au-four-jambon-fromage-et-lgumes|01|Omelette au four jambon, fromage et légumes|œufs, jambon cuit, poivrons, oignons
+q0402-crpes-repas-jambon-fromage-et-brocoli|01|Crêpes-repas jambon, fromage et brocoli|farine tout usage, lait, œufs, beurre
+q0403-saumon-en-crote-de-fines-herbes-riz-et-brocoli|00|Saumon en croûte de fines herbes, riz et brocoli|filets de saumon, chapelure, persil frais, citrons
+q0404-filets-de-poisson-pans-frites-au-four-et-salade-de-chou|01|Filets de poisson panés, frites au four et salade de chou|filets de tilapia, chapelure, œufs, pommes de terre
+q0405-club-sandwich-poulet-bacon-style-resto|03|Club sandwich poulet-bacon (style resto)|poitrines de poulet désossées, bacon, pain tranché de blé entier, laitue romaine
+q0406-gudille-aux-oeufs|03|Guédille aux œufs|œufs, pains à sous-marin, céleri, laitue romaine
+q0407-gudille-aux-crevettes|02|Guédille aux crevettes|crevettes crues décortiquées, pains à sous-marin, céleri, citrons
+q0408-gudille-au-poulet|03|Guédille au poulet|poitrines de poulet désossées, pains à sous-marin, céleri, laitue romaine
+q0409-sous-marin-italien-jambon-salami-jambon-et-provolone|03|Sous-marin à l'italienne (jambon et mozzarella)|jambon cuit, pains à sous-marin, mozzarella râpée, laitue romaine
+q0410-sous-marin-steak-fromage-et-oignons|01|Sous-marin steak, fromage et oignons|bifteck, pains à sous-marin, mozzarella râpée, oignons
+q0411-croque-monsieur-au-jambon-et-gruyre|01|Croque-monsieur au jambon et gruyère|jambon cuit, pain tranché de blé entier, gruyère ou suisse râpé, beurre
+q0412-croque-madame-avec-oeuf|00|Croque-madame (avec œuf)|jambon cuit, pain tranché de blé entier, gruyère ou suisse râpé, œufs
+q0413-sandwich-au-pain-de-viande-et-ketchup|01|Sandwich au pain de viande et ketchup|bœuf haché mi-maigre, chapelure, œufs, pain tranché de blé entier
+q0414-pan-bagnat-au-thon|02|Pan bagnat au thon|thon en conserve, baguettes, œufs, tomates
+q0415-panini-poulet-pesto-et-mozzarella|03|Panini poulet, pesto et mozzarella|poitrines de poulet désossées, pains ciabatta, pesto au basilic, mozzarella râpée
+q0416-panini-jambon-fromage-et-pommes|02|Panini jambon, fromage et pommes|jambon cuit, pains ciabatta, cheddar, pommes
+q0417-panini-vg-aux-lgumes-grills-et-feta|00|Panini végé aux légumes grillés et feta|pains ciabatta, courgettes, poivrons, aubergines
+q0418-burgers-de-boeuf-classiques-frites-au-four|02|Burgers de bœuf classiques, frites au four|bœuf haché mi-maigre, pains à hamburger, chapelure, œufs
+q0419-burgers-de-boeuf-bacon-et-cheddar-frites-au-four|02|Burgers de bœuf bacon et cheddar, frites au four|bœuf haché mi-maigre, pains à hamburger, chapelure, œufs
+q0420-burgers-de-boeuf-bbq-et-oignons-caramliss-frites-au-four|02|Burgers de bœuf BBQ et oignons caramélisés, frites au four|bœuf haché mi-maigre, pains à hamburger, chapelure, œufs
+q0421-burgers-de-dinde-classiques-frites-au-four|02|Burgers de dinde classiques, frites au four|dinde hachée, pains à hamburger, chapelure, œufs
+q0422-burgers-de-dinde-bacon-et-cheddar-frites-au-four|00|Burgers de dinde bacon et cheddar, frites au four|dinde hachée, pains à hamburger, chapelure, œufs
+q0423-burgers-de-dinde-bbq-et-oignons-caramliss-frites-au-four|00|Burgers de dinde BBQ et oignons caramélisés, frites au four|dinde hachée, pains à hamburger, chapelure, œufs
+q0424-burgers-de-porc-bbq-et-oignons-caramliss-frites-au-four|00|Burgers de porc BBQ et oignons caramélisés, frites au four|porc haché, pains à hamburger, chapelure, œufs
+q0425-spaghetti-al-pomodoro-tomates-et-basilic|03|Spaghetti al pomodoro (tomates et basilic)|spaghettis, tomates en dés en conserve, ail
+q0426-spaghetti-al-pomodoro-tomates-et-basilic-au-poulet|02|Spaghetti al pomodoro (tomates et basilic) au poulet|spaghettis, tomates en dés en conserve, ail, poitrines de poulet désossées
+q0427-spaghetti-al-pomodoro-tomates-et-basilic-aux-crevettes|02|Spaghetti al pomodoro (tomates et basilic) aux crevettes|spaghettis, tomates en dés en conserve, ail, crevettes crues décortiquées
+q0428-spaghetti-al-pomodoro-tomates-et-basilic-la-saucisse|03|Spaghetti al pomodoro (tomates et basilic) à la saucisse|spaghettis, tomates en dés en conserve, ail, saucisses
+q0429-spaghetti-alla-puttanesca-au-thon|00|Spaghetti alla puttanesca au thon|spaghettis, tomates en dés en conserve, olives noires tranchées, ail
+q0430-spaghetti-alla-puttanesca-au-poulet|01|Spaghetti alla puttanesca au poulet|spaghettis, tomates en dés en conserve, olives noires tranchées, ail
+q0431-spaghetti-alla-puttanesca-aux-crevettes|03|Spaghetti alla puttanesca aux crevettes|spaghettis, tomates en dés en conserve, olives noires tranchées, ail
+q0432-spaghetti-alla-puttanesca|01|Spaghetti alla puttanesca|spaghettis, tomates en dés en conserve, olives noires tranchées, ail
+q0433-spaghetti-all-amatriciana-bacon-et-tomates|00|Spaghetti all'amatriciana (bacon et tomates)|spaghettis, bacon, tomates en dés en conserve, oignons
+q0434-spaghetti-aglio-e-olio-ail-huile-et-piment-aux-crevettes|02|Spaghetti aglio e olio (ail, huile et piment) aux crevettes|spaghettis, ail, persil frais, parmesan râpé
+q0435-spaghetti-aglio-e-olio-ail-huile-et-piment-au-poulet|00|Spaghetti aglio e olio (ail, huile et piment) au poulet|spaghettis, ail, persil frais, parmesan râpé
+q0436-spaghetti-aglio-e-olio-ail-huile-et-piment|03|Spaghetti aglio e olio (ail, huile et piment)|spaghettis, ail, persil frais, parmesan râpé
+q0437-ptes-primavera-lgumes-printaniers|02|Pâtes primavera (légumes printaniers)|pâtes courtes, brocoli, courgettes, poivrons
+q0438-ptes-primavera-lgumes-printaniers-au-poulet|03|Pâtes primavera (légumes printaniers) au poulet|pâtes courtes, brocoli, courgettes, poivrons
+q0439-ptes-primavera-lgumes-printaniers-aux-crevettes|02|Pâtes primavera (légumes printaniers) aux crevettes|pâtes courtes, brocoli, courgettes, poivrons
+q0440-ptes-aux-champignons-et-la-crme-au-poulet|00|Pâtes aux champignons et à la crème au poulet|pâtes courtes, champignons, crème 15 % à cuisson, ail
+q0441-ptes-aux-champignons-et-la-crme|03|Pâtes aux champignons et à la crème|pâtes courtes, champignons, crème 15 % à cuisson, ail
+q0442-ptes-aux-champignons-et-la-crme-la-saucisse|00|Pâtes aux champignons et à la crème à la saucisse|pâtes courtes, champignons, crème 15 % à cuisson, ail
+q0443-ptes-la-saucisse-et-au-brocoli-la-saucisse|03|Pâtes à la saucisse et au brocoli|pâtes courtes, brocoli, ail, parmesan râpé
+q0444-spaghetti-cacio-e-pepe-parmesan-et-poivre|01|Spaghetti cacio e pepe (parmesan et poivre)|spaghettis, parmesan râpé, beurre
+q0445-spaghetti-al-limone-citron-crme-et-parmesan-aux-crevettes|01|Spaghetti al limone (citron, crème et parmesan) aux crevettes|spaghettis, citrons, crème 15 % à cuisson, parmesan râpé
+q0446-spaghetti-al-limone-citron-crme-et-parmesan-au-saumon|00|Spaghetti al limone (citron, crème et parmesan) au saumon|spaghettis, citrons, crème 15 % à cuisson, parmesan râpé
+q0447-spaghetti-al-limone-citron-crme-et-parmesan-au-poulet|02|Spaghetti al limone (citron, crème et parmesan) au poulet|spaghettis, citrons, crème 15 % à cuisson, parmesan râpé
+q0448-ptes-sauce-rose-pice-au-poulet|02|Pâtes sauce rosée épicée au poulet|pâtes courtes, sauce tomate / passata, crème 15 % à cuisson, oignons
+q0449-ptes-sauce-rose-pice-aux-crevettes|02|Pâtes sauce rosée épicée aux crevettes|pâtes courtes, sauce tomate / passata, crème 15 % à cuisson, oignons
+q0450-ptes-sauce-rose-pice-la-saucisse|02|Pâtes sauce rosée épicée à la saucisse|pâtes courtes, sauce tomate / passata, crème 15 % à cuisson, oignons
+q0451-ptes-sauce-rose-pice|00|Pâtes sauce rosée épicée|pâtes courtes, sauce tomate / passata, crème 15 % à cuisson, oignons
+q0452-ptes-alla-norma-aubergines-et-tomates|03|Pâtes alla Norma (aubergines et tomates)|pâtes courtes, aubergines, tomates en dés en conserve, ail
+q0453-ptes-alla-norma-aubergines-et-tomates-la-saucisse|01|Pâtes alla Norma (aubergines et tomates) à la saucisse|pâtes courtes, aubergines, tomates en dés en conserve, ail
+q0454-ptes-la-genovese-oignons-fondants-et-boeuf-au-boeuf|00|Pâtes à la genovese (oignons fondants et bœuf)|pâtes courtes, oignons, vin blanc, carottes
+q0455-ptes-au-rag-napolitain-boeuf-mijot-au-boeuf|00|Pâtes au ragù napolitain (bœuf mijoté)|pâtes courtes, tomates en dés en conserve, sauce tomate / passata, vin rouge
+q0456-ptes-au-rag-napolitain-boeuf-mijot-au-porc|03|Pâtes au ragù napolitain (viande mijotée) au porc|pâtes courtes, tomates en dés en conserve, sauce tomate / passata, vin rouge
+q0457-ptes-bolognaise-blanche-porc-crme-et-champignons-au-porc|00|Pâtes bolognaise blanche (porc, crème et champignons)|pâtes courtes, champignons, crème 15 % à cuisson, vin blanc
+q0458-ptes-bolognaise-blanche-porc-crme-et-champignons-la-dinde|03|Pâtes bolognaise blanche (crème et champignons) à la dinde|pâtes courtes, champignons, crème 15 % à cuisson, vin blanc
+q0459-risotto-aux-champignons-et-poulet|03|Risotto aux champignons et poulet|riz arborio, bouillon de poulet, oignons, ail
+q0460-risotto-aux-crevettes-et-citron|00|Risotto aux crevettes et citron|riz arborio, bouillon de poulet, oignons, ail
+q0461-risotto-la-saucisse-et-petits-pois|01|Risotto à la saucisse et petits pois|riz arborio, bouillon de poulet, oignons, ail
+q0462-risotto-la-courge-et-au-bacon|03|Risotto à la courge et au bacon|riz arborio, bouillon de poulet, oignons, ail
+q0463-risotto-aux-tomates-basilic-et-poulet|01|Risotto aux tomates, basilic et poulet|riz arborio, bouillon de poulet, oignons, ail
+q0464-risotto-aux-lgumes-verts-vg|02|Risotto aux légumes verts (végé)|riz arborio, bouillon de légumes, oignons, ail
+q0465-risotto-au-jambon-et-petits-pois|01|Risotto au jambon et petits pois|riz arborio, bouillon de poulet, oignons, ail
+q0466-risotto-au-saumon-et-aux-pinards|00|Risotto au saumon et aux épinards|riz arborio, bouillon de poulet, oignons, ail
+q0467-gnocchis-sauce-rose-la-saucisse|03|Gnocchis sauce rosée à la saucisse|gnocchis, ail, saucisses, sauce tomate / passata
+q0468-gnocchis-au-four-tomates-et-mozzarella|00|Gnocchis au four, tomates et mozzarella|gnocchis, ail, sauce tomate / passata, mozzarella râpée
+q0469-gnocchis-au-pesto-crevettes-et-tomates-cerises|02|Gnocchis au pesto, crevettes et tomates cerises|gnocchis, ail, crevettes crues décortiquées, pesto au basilic
+q0470-gnocchis-crmeux-poulet-et-pinards|03|Gnocchis crémeux poulet et épinards|gnocchis, ail, poitrines de poulet désossées, épinards
+q0471-gnocchis-aux-champignons-et-au-thym|00|Gnocchis aux champignons et au thym|gnocchis, ail, champignons, crème 15 % à cuisson
+q0472-lasagne-au-poulet-pinards-et-ricotta|02|Lasagne au poulet, épinards et ricotta|pâtes à lasagne, mozzarella râpée, parmesan râpé, oignons
+q0473-lasagne-aux-lgumes-grills-vg|03|Lasagne aux légumes grillés (végé)|pâtes à lasagne, mozzarella râpée, parmesan râpé, oignons
+q0474-lasagne-blanche-au-jambon-et-champignons|00|Lasagne blanche au jambon et champignons|pâtes à lasagne, mozzarella râpée, parmesan râpé, oignons
+q0475-lasagne-la-saucisse-italienne|03|Lasagne à la saucisse italienne|pâtes à lasagne, mozzarella râpée, parmesan râpé, oignons
+q0476-lasagne-bolognaise-classique-bchamel|03|Lasagne bolognaise classique (béchamel)|pâtes à lasagne, mozzarella râpée, parmesan râpé, oignons
+q0477-penne-al-forno-la-saucisse|03|Penne al forno à la saucisse|pâtes courtes, sauce tomate / passata, tomates en dés en conserve, mozzarella râpée
+q0478-ziti-au-four-boeuf-et-ricotta|00|Ziti au four, bœuf et ricotta|pâtes courtes, sauce tomate / passata, tomates en dés en conserve, mozzarella râpée
+q0479-ptes-au-four-poulet-et-lgumes|01|Pâtes au four, poulet et légumes|pâtes courtes, sauce tomate / passata, tomates en dés en conserve, mozzarella râpée
+q0480-poulet-parmigiana-spaghetti-sauce-tomate|02|Poulet parmigiana, spaghetti sauce tomate|poitrines de poulet désossées, chapelure, parmesan râpé, œufs
+q0481-aubergines-parmigiana-vg|00|Aubergines parmigiana (végé)|aubergines, sauce tomate / passata, mozzarella râpée, parmesan râpé
+q0482-poulet-piccata-au-citron-ptes-au-beurre|01|Poulet piccata au citron, pâtes au beurre|poitrines de poulet désossées, farine tout usage, citrons, bouillon de poulet
+q0483-poulet-aux-champignons-et-vin-blanc-style-marsala|03|Poulet aux champignons et vin blanc (style marsala)|poitrines de poulet désossées, champignons, vin blanc, bouillon de poulet
+q0484-saltimbocca-de-poulet-au-jambon-et-au-thym|01|Saltimbocca de poulet au jambon et au thym|poitrines de poulet désossées, jambon cuit, vin blanc, beurre
+q0485-poulet-toscan-crmeux-pinards-et-tomates|02|Poulet toscan crémeux (épinards et tomates)|poitrines de poulet désossées, épinards, tomates cerises, crème 15 % à cuisson
+q0486-boeuf-brais-faon-osso-buco-polenta-crmeuse|03|Bœuf braisé façon osso buco, polenta crémeuse|cubes de bœuf à ragoût, vin blanc, tomates en dés en conserve, carottes
+q0487-saucisses-italiennes-poivrons-et-oignons|00|Saucisses italiennes, poivrons et oignons|saucisses, poivrons, oignons, tomates en dés en conserve
+q0488-polpette-boulettes-al-sugo-et-pain-crot|01|Polpette (boulettes) al sugo et pain croûté|bœuf haché mi-maigre, porc haché, ricotta, parmesan râpé
+q0489-polenta-crmeuse-et-ragot-de-saucisses|00|Polenta crémeuse et ragoût de saucisses|saucisses, semoule de maïs, lait, tomates en dés en conserve
+q0490-courgettes-farcies-la-saucisse-et-riz|00|Courgettes farcies à la saucisse et riz|courgettes, saucisses, riz blanc à grains longs, sauce tomate / passata
+q0491-frittata-aux-pommes-de-terre-et-oignons|02|Frittata aux pommes de terre et oignons|œufs, pommes de terre, oignons, parmesan râpé
+q0492-frittata-aux-pinards-et-feta|00|Frittata aux épinards et feta|œufs, épinards, feta, oignons
+q0493-frittata-au-jambon-poivrons-et-fromage|02|Frittata au jambon, poivrons et fromage|œufs, jambon cuit, poivrons, mozzarella râpée
+q0494-pasta-e-fagioli-ptes-et-haricots|02|Pasta e fagioli (pâtes et haricots)|haricots blancs en conserve, pâtes courtes, tomates en dés en conserve, bouillon de poulet
+q0495-pasta-e-fagioli-la-saucisse|00|Pasta e fagioli à la saucisse|saucisses, haricots blancs en conserve, pâtes courtes, tomates en dés en conserve
+q0496-soupe-italienne-aux-boulettes-et-ptes-wedding-soup|01|Soupe italienne aux boulettes et pâtes (wedding soup)|bœuf haché mi-maigre, parmesan râpé, chapelure, œufs
+q0497-ribollita-toscane-haricots-chou-et-pain|00|Ribollita toscane (haricots, chou et pain)|haricots blancs en conserve, chou kale, chou vert, tomates en dés en conserve
+q0498-stracciatella-bouillon-aux-oeufs-et-parmesan|00|Stracciatella (bouillon aux œufs et parmesan)|œufs, bouillon de poulet, parmesan râpé, épinards
+q0499-minestrone-d-hiver-aux-haricots-et-pesto|00|Minestrone d'hiver aux haricots et pesto|haricots blancs en conserve, pâtes courtes, tomates en dés en conserve, bouillon de poulet
+q0500-pizza-toute-garnie-saucisse-poivrons-et-champignons|00|Pizza toute garnie (saucisse, poivrons et champignons)|pâte à pizza, sauce tomate / passata, mozzarella râpée, saucisses
+q0501-pizza-hawaenne-jambon-et-ananas|02|Pizza hawaïenne (jambon et ananas)|pâte à pizza, sauce tomate / passata, mozzarella râpée, jambon cuit
+q0502-pizza-margherita-tomates-et-basilic|02|Pizza margherita (tomates et basilic)|pâte à pizza, sauce tomate / passata, mozzarella râpée, tomates
+q0503-pizza-au-poulet-bbq-et-oignons-rouges|00|Pizza au poulet BBQ et oignons rouges|pâte à pizza, sauce tomate / passata, mozzarella râpée, poitrines de poulet désossées
+q0504-pizza-vg-aux-lgumes-grills-et-feta|03|Pizza végé aux légumes grillés et feta|pâte à pizza, sauce tomate / passata, mozzarella râpée, courgettes
+q0505-calzones-jambon-ricotta-et-pinards|00|Calzones jambon, ricotta et épinards|pâte à pizza, sauce tomate / passata, mozzarella râpée, jambon cuit
+q0506-calzones-la-saucisse-et-poivrons|00|Calzones à la saucisse et poivrons|pâte à pizza, sauce tomate / passata, mozzarella râpée, saucisses
+q0507-boeuf-bourguignon|02|Bœuf bourguignon|cubes de bœuf à ragoût, vin rouge, bacon, champignons
+q0508-boeuf-bourguignon-la-mijoteuse|02|Bœuf bourguignon à la mijoteuse|cubes de bœuf à ragoût, vin rouge, bacon, champignons
+q0509-coq-au-vin-cuisses-de-poulet|01|Coq au vin (cuisses de poulet)|hauts de cuisse de poulet désossés, vin rouge, bacon, champignons
+q0510-coq-au-vin-blanc-et-champignons|00|Coq au vin blanc et champignons|pilons de poulet, vin blanc, champignons, oignons
+q0511-blanquette-de-poulet-l-ancienne|00|Blanquette de poulet à l'ancienne|hauts de cuisse de poulet désossés, bouillon de poulet, carottes, champignons
+q0512-blanquette-de-porc-l-ancienne|00|Blanquette de porc à l'ancienne|épaule de porc, bouillon de poulet, carottes, champignons
+q0513-pot-au-feu|03|Pot-au-feu|cubes de bœuf à ragoût, pommes de terre, carottes, navet
+q0514-daube-provenale|02|Daube provençale|cubes de bœuf à ragoût, vin rouge, tomates en dés en conserve, carottes
+q0515-carbonnade-flamande-boeuf-la-bire|01|Carbonnade flamande (bœuf à la bière)|cubes de bœuf à ragoût, bière rousse ou blonde, oignons, pain tranché de blé entier
+q0516-hachis-parmentier-au-boeuf|02|Hachis parmentier au bœuf|bœuf haché mi-maigre, pommes de terre, lait, beurre
+q0517-hachis-parmentier-au-poulet-et-champignons|01|Hachis parmentier au poulet et champignons|hauts de cuisse de poulet désossés, champignons, pommes de terre, lait
+q0518-hachis-parmentier-aux-deux-pures-patates-douces|00|Hachis parmentier aux deux purées (patates douces)|bœuf haché mi-maigre, patates douces, pommes de terre, lait
+q0519-gratin-dauphinois-et-jambon|01|Gratin dauphinois et jambon|jambon cuit, pommes de terre, lait, crème 15 % à cuisson
+q0520-gratin-dauphinois-et-saucisses-rties|01|Gratin dauphinois et saucisses rôties|saucisses, pommes de terre, lait, crème 15 % à cuisson
+q0521-gratin-dauphinois-et-poulet-rti|03|Gratin dauphinois et poulet rôti|hauts de cuisse de poulet désossés, pommes de terre, lait, crème 15 % à cuisson
+q0522-tartiflette-pommes-de-terre-bacon-et-fromage|03|Tartiflette (pommes de terre, bacon et fromage)|bacon, pommes de terre, oignons, vin blanc
+q0523-quiche-lorraine|02|Quiche lorraine|bacon, gruyère ou suisse râpé, pâte à tarte, œufs
+q0524-quiche-au-jambon-et-fromage|00|Quiche au jambon et fromage|jambon cuit, gruyère ou suisse râpé, pâte à tarte, œufs
+q0525-quiche-aux-poireaux|02|Quiche aux poireaux|poireaux, gruyère ou suisse râpé, pâte à tarte, œufs
+q0526-quiche-brocoli-et-cheddar|02|Quiche brocoli et cheddar|brocoli, cheddar, pâte à tarte, œufs
+q0527-quiche-saumon-et-pinards|03|Quiche saumon et épinards|filets de saumon, épinards, pâte à tarte, gruyère ou suisse râpé
+q0528-quiche-aux-champignons-et-thym|00|Quiche aux champignons et thym|champignons, gruyère ou suisse râpé, pâte à tarte, œufs
+q0529-quiche-tomates-feta-et-basilic|01|Quiche tomates, feta et basilic|tomates, feta, pâte à tarte, œufs
+q0530-quiche-au-poulet-et-poivrons|03|Quiche au poulet et poivrons|poitrines de poulet désossées, poivrons, cheddar, pâte à tarte
+q0531-crpes-repas-poulet-et-champignons|00|Crêpes-repas poulet et champignons|poitrines de poulet désossées, champignons, farine tout usage, lait
+q0532-crpes-pinards-et-ricotta-gratines|03|Crêpes épinards et ricotta gratinées|ricotta, épinards, sauce tomate / passata, farine tout usage
+q0533-crpes-au-saumon-et-poireaux|02|Crêpes au saumon et poireaux|filets de saumon, poireaux, farine tout usage, lait
+q0534-ratatouille-et-poulet-grill|00|Ratatouille et poulet grillé|poitrines de poulet désossées, aubergines, courgettes, poivrons
+q0535-ratatouille-et-saucisses|02|Ratatouille et saucisses|saucisses, aubergines, courgettes, poivrons
+q0536-ratatouille-aux-oeufs-pochs-vg|00|Ratatouille aux œufs pochés (végé)|œufs, aubergines, courgettes, poivrons
+q0537-ratatouille-et-pois-chiches-sur-couscous|00|Ratatouille et pois chiches sur couscous|pois chiches en conserve, couscous, aubergines, courgettes
+q0538-poulet-basquaise|02|Poulet basquaise|hauts de cuisse de poulet désossés, poivrons, tomates en dés en conserve, oignons
+q0539-poulet-la-moutarde-l-ancienne|01|Poulet à la moutarde à l'ancienne|hauts de cuisse de poulet désossés, crème 15 % à cuisson, vin blanc, oignons
+q0540-fricasse-de-poulet-la-crme-et-champignons|03|Fricassée de poulet à la crème et champignons|poitrines de poulet désossées, champignons, crème 15 % à cuisson, vin blanc
+q0541-poulet-chasseur|00|Poulet chasseur|hauts de cuisse de poulet désossés, champignons, tomates en dés en conserve, vin blanc
+q0542-poulet-provenal-aux-olives-et-herbes|00|Poulet provençal aux olives et herbes|pilons de poulet, tomates en dés en conserve, olives noires tranchées, ail
+q0543-steak-au-poivre-frites-au-four|01|Steak au poivre, frites au four|bifteck, crème 15 % à cuisson, bouillon de bœuf, beurre
+q0544-bifteck-aux-oignons-fondants-et-pure|03|Bifteck aux oignons fondants et purée|bifteck, oignons, beurre, vin rouge
+q0545-cassoulet-express-saucisses-porc-et-haricots-blancs|03|Cassoulet express (saucisses, porc et haricots blancs)|saucisses, épaule de porc, haricots blancs en conserve, tomates en dés en conserve
+q0546-cassoulet-au-poulet-et-saucisses|03|Cassoulet au poulet et saucisses|hauts de cuisse de poulet désossés, saucisses, haricots blancs en conserve, tomates en dés en conserve
+q0547-saumon-en-papillote-lgumes-et-citron|00|Saumon en papillote, légumes et citron|filets de saumon, courgettes, carottes, poireaux
+q0548-truite-meunire-au-beurre-citronn|00|Truite meunière au beurre citronné|filets de truite, farine tout usage, beurre, citrons
+q0549-poisson-la-provenale-tomates-et-olives|01|Poisson à la provençale (tomates et olives)|filets de tilapia, tomates en dés en conserve, olives noires tranchées, ail
+q0550-filet-de-porc-normand-pommes-et-crme|00|Filet de porc normand (pommes et crème)|filet de porc, pommes, crème 15 % à cuisson, bouillon de poulet
+q0551-filet-de-porc-la-dijonnaise|03|Filet de porc à la dijonnaise|filet de porc, crème 15 % à cuisson, vin blanc, pommes de terre
+q0552-salade-nioise-thon-oeufs-haricots-verts|03|Salade niçoise (thon, œufs, haricots verts)|thon en conserve, œufs, pommes de terre, haricots verts
+q0553-gratin-de-chou-fleur-au-jambon|00|Gratin de chou-fleur au jambon|jambon cuit, chou-fleur, lait, beurre
+q0554-omelette-aux-fines-herbes-et-pommes-de-terre-sautes|02|Omelette aux fines herbes et pommes de terre sautées|œufs, persil frais, oignons verts, beurre
+q0555-navarin-de-porc-aux-lgumes-printaniers|01|Navarin de porc aux légumes printaniers|épaule de porc, carottes, navet, pommes de terre
+q0556-potage-parmentier-et-croque-monsieur|03|Potage Parmentier et croque-monsieur|poireaux, pommes de terre, bouillon de poulet, crème 15 % à cuisson
+q0557-macaroni-au-fromage-maison-classique|03|Macaroni au fromage maison classique|macaronis, cheddar, lait, beurre
+q0558-macaroni-au-fromage-et-bacon-croustillant|00|Macaroni au fromage et bacon croustillant|macaronis, cheddar, lait, beurre
+q0559-macaroni-au-fromage-jambon-et-brocoli|01|Macaroni au fromage, jambon et brocoli|macaronis, cheddar, lait, beurre
+q0560-macaroni-au-fromage-buffalo-au-poulet|01|Macaroni au fromage buffalo au poulet|macaronis, cheddar, lait, beurre
+q0561-macaroni-au-fromage-gratin-au-four|03|Macaroni au fromage gratiné au four|macaronis, cheddar, lait, beurre
+q0562-macaroni-chili-chili-mac|03|Macaroni chili (chili mac)|macaronis, cheddar, lait, beurre
+q0563-sloppy-joes-au-boeuf|01|Sloppy joes au bœuf|bœuf haché mi-maigre, pains à hamburger, oignons, poivrons
+q0564-sloppy-joes-la-dinde|03|Sloppy joes à la dinde|dinde hachée, pains à hamburger, oignons, poivrons
+q0565-sloppy-joes-aux-lentilles|00|Sloppy joes aux lentilles|lentilles en conserve, pains à hamburger, oignons, poivrons
+q0566-chili-texan-au-boeuf-en-cubes|02|Chili texan au bœuf en cubes|cubes de bœuf à ragoût, tomates en dés en conserve, bouillon de bœuf, semoule de maïs
+q0567-chili-la-bire-et-au-boeuf-hach|03|Chili à la bière et au bœuf haché|bœuf haché mi-maigre, bière rousse ou blonde, haricots rouges en conserve, tomates en dés en conserve
+q0568-chili-la-dinde-et-patates-douces|03|Chili à la dinde et patates douces|dinde hachée, patates douces, haricots noirs en conserve, tomates en dés en conserve
+q0569-chili-vg-aux-trois-haricots|01|Chili végé aux trois haricots|haricots noirs en conserve, haricots rouges en conserve, pois chiches en conserve, tomates en dés en conserve
+q0570-chili-de-cincinnati-sur-spaghetti|00|Chili de Cincinnati sur spaghetti|bœuf haché mi-maigre, sauce tomate / passata, spaghettis, cheddar
+q0571-chili-au-poulet-et-mas-doux-pour-les-enfants|00|Chili au poulet et maïs (doux pour les enfants)|poitrines de poulet désossées, maïs en grains surgelé, haricots noirs en conserve, tomates en dés en conserve
+q0572-poivrons-farcis-au-boeuf-et-riz|01|Poivrons farcis au bœuf et riz|bœuf haché mi-maigre, poivrons, riz blanc à grains longs, sauce tomate / passata
+q0573-poivrons-farcis-la-dinde-et-quinoa|00|Poivrons farcis à la dinde et quinoa|dinde hachée, poivrons, quinoa, sauce tomate / passata
+q0574-poivrons-farcis-au-lentilles-et-riz-vg|03|Poivrons farcis au lentilles et riz (végé)|lentilles en conserve, poivrons, riz blanc à grains longs, sauce tomate / passata
+q0575-pot-roast-de-boeuf-rti-brais-et-lgumes|02|Pot roast de bœuf (rôti braisé) et légumes|rôti de bœuf, pommes de terre, carottes, oignons
+q0576-poulet-et-dumplings-chicken-dumplings|00|Poulet et dumplings (chicken & dumplings)|hauts de cuisse de poulet désossés, carottes, céleri, oignons
+q0577-gumbo-au-poulet-et-saucisses|00|Gumbo au poulet et saucisses|hauts de cuisse de poulet désossés, saucisses, farine tout usage, oignons
+q0578-gumbo-aux-crevettes|00|Gumbo aux crevettes|crevettes crues décortiquées, farine tout usage, oignons, poivrons
+q0579-cajun-shrimp-boil-crevettes-mas-patates-saucisses|00|Cajun shrimp boil (crevettes, maïs, patates, saucisses)|crevettes crues décortiquées, saucisses, pommes de terre, maïs en grains surgelé
+q0580-philly-cheesesteak-sous-marins-au-boeuf|00|Philly cheesesteak (sous-marins au bœuf)|bifteck, pains à sous-marin, oignons, poivrons
+q0581-philly-au-poulet|03|Philly au poulet|poitrines de poulet désossées, pains à sous-marin, oignons, poivrons
+q0582-wraps-de-poulet-buffalo-et-ranch|02|Wraps de poulet buffalo et ranch|poitrines de poulet désossées, tortillas de blé, beurre, laitue romaine
+q0583-bols-de-poulet-buffalo-riz-et-lgumes|00|Bols de poulet buffalo, riz et légumes|poitrines de poulet désossées, riz blanc à grains longs, beurre, carottes
+q0584-poulet-croustillant-faon-tenders-frites-au-four|01|Poulet croustillant façon tenders, frites au four|poitrines de poulet désossées, chapelure, farine tout usage, œufs
+q0585-poulet-miel-et-ail-la-pole|03|Poulet miel et ail à la poêle|hauts de cuisse de poulet désossés, ail, riz blanc à grains longs, brocoli
+q0586-poulet-citron-poivre-et-lgumes-rtis|01|Poulet citron-poivre et légumes rôtis|poitrines de poulet désossées, citrons, pommes de terre, brocoli
+q0587-salade-cobb-poulet-bacon-oeufs-avocat|01|Salade Cobb (poulet, bacon, œufs, avocat)|poitrines de poulet désossées, bacon, œufs, avocats
+q0588-salade-sud-ouest-au-poulet-mas-et-haricots-noirs|01|Salade sud-ouest au poulet, maïs et haricots noirs|poitrines de poulet désossées, haricots noirs en conserve, maïs en grains surgelé, tomates
+q0589-casserole-cowboy-boeuf-haricots-patates|02|Casserole cowboy (bœuf, haricots, patates)|bœuf haché mi-maigre, haricots rouges en conserve, sauce bbq, maïs en grains surgelé
+q0590-casserole-tacos-gratine|02|Casserole à tacos gratinée|bœuf haché mi-maigre, salsa, haricots noirs en conserve, tortillas de blé
+q0591-hash-au-boeuf-et-patates-oeufs-au-miroir|02|Hash au bœuf et patates, œufs au miroir|bœuf haché mi-maigre, pommes de terre, oignons, poivrons
+q0592-crpes-amricaines-et-saucisses-djeuner-pour-souper|03|Crêpes américaines et saucisses (déjeuner pour souper)|farine tout usage, lait, œufs, beurre
+q0593-pain-de-mas-et-chili-chili-cornbread-pie|03|Pain de maïs et chili (chili cornbread pie)|bœuf haché mi-maigre, haricots rouges en conserve, tomates en dés en conserve, semoule de maïs
+q0594-pizza-au-poulet-buffalo|03|Pizza au poulet buffalo|pâte à pizza, poitrines de poulet désossées, mozzarella râpée, céleri
+q0595-poulet-hawaen-ananas-et-teriyaki|03|Poulet hawaïen (ananas et teriyaki)|poitrines de poulet désossées, ananas en morceaux, sauce teriyaki, poivrons
+q0596-bols-de-saumon-teriyaki-riz-et-lgumes|03|Bols de saumon teriyaki, riz et légumes|filets de saumon, sauce teriyaki, riz blanc à grains longs, petits pois surgelés
+q0597-bol-mditerranen-au-poulet-quinoa-concombre-feta|03|Bol méditerranéen au poulet (quinoa, concombre, feta)|poitrines de poulet désossées, quinoa, concombres, tomates cerises
+q0598-bol-mditerranen-au-saumon-quinoa-concombre-feta|03|Bol méditerranéen au saumon (quinoa, concombre, feta)|filets de saumon, quinoa, concombres, tomates cerises
+q0599-bol-mditerranen-au-tofu-quinoa-concombre-feta|03|Bol méditerranéen au tofu (quinoa, concombre, feta)|tofu ferme, quinoa, concombres, tomates cerises
+q0600-bol-mditerranen-aux-pois-chiches-quinoa-concombre-feta|01|Bol méditerranéen aux pois chiches (quinoa, concombre, feta)|pois chiches en conserve, quinoa, concombres, tomates cerises
+q0601-bol-mditerranen-aux-crevettes-quinoa-concombre-feta|00|Bol méditerranéen aux crevettes (quinoa, concombre, feta)|crevettes crues décortiquées, quinoa, concombres, tomates cerises
+q0602-bol-mditerranen-aux-oeufs-quinoa-concombre-feta|03|Bol méditerranéen aux œufs (quinoa, concombre, feta)|œufs, quinoa, concombres, tomates cerises
+q0603-bol-asiatique-au-poulet-riz-lgumes-croquants-ssame|01|Bol asiatique au poulet (riz, légumes croquants, sésame)|poitrines de poulet désossées, riz blanc à grains longs, carottes, concombres
+q0604-bol-asiatique-au-saumon-riz-lgumes-croquants-ssame|01|Bol asiatique au saumon (riz, légumes croquants, sésame)|filets de saumon, riz blanc à grains longs, carottes, concombres
+q0605-bol-asiatique-au-tofu-riz-lgumes-croquants-ssame|00|Bol asiatique au tofu (riz, légumes croquants, sésame)|tofu ferme, riz blanc à grains longs, carottes, concombres
+q0606-bol-asiatique-aux-pois-chiches-riz-lgumes-croquants-ssame|03|Bol asiatique aux pois chiches (riz, légumes croquants, sésame)|pois chiches en conserve, riz blanc à grains longs, carottes, concombres
+q0607-bol-asiatique-aux-crevettes-riz-lgumes-croquants-ssame|00|Bol asiatique aux crevettes (riz, légumes croquants, sésame)|crevettes crues décortiquées, riz blanc à grains longs, carottes, concombres
+q0608-bol-asiatique-aux-oeufs-riz-lgumes-croquants-ssame|00|Bol asiatique aux œufs (riz, légumes croquants, sésame)|œufs, riz blanc à grains longs, carottes, concombres
+q0609-bol-mexicain-au-poulet-riz-haricots-mas-salsa|02|Bol mexicain au poulet (riz, haricots, maïs, salsa)|poitrines de poulet désossées, riz blanc à grains longs, haricots noirs en conserve, maïs en grains surgelé
+q0610-bol-mexicain-au-saumon-riz-haricots-mas-salsa|02|Bol mexicain au saumon (riz, haricots, maïs, salsa)|filets de saumon, riz blanc à grains longs, haricots noirs en conserve, maïs en grains surgelé
+q0611-bol-mexicain-au-tofu-riz-haricots-mas-salsa|02|Bol mexicain au tofu (riz, haricots, maïs, salsa)|tofu ferme, riz blanc à grains longs, haricots noirs en conserve, maïs en grains surgelé
+q0612-bol-mexicain-aux-pois-chiches-riz-haricots-mas-salsa|02|Bol mexicain aux pois chiches (riz, haricots, maïs, salsa)|pois chiches en conserve, riz blanc à grains longs, haricots noirs en conserve, maïs en grains surgelé
+q0613-bol-mexicain-aux-crevettes-riz-haricots-mas-salsa|02|Bol mexicain aux crevettes (riz, haricots, maïs, salsa)|crevettes crues décortiquées, riz blanc à grains longs, haricots noirs en conserve, maïs en grains surgelé
+q0614-bol-mexicain-aux-oeufs-riz-haricots-mas-salsa|02|Bol mexicain aux œufs (riz, haricots, maïs, salsa)|œufs, riz blanc à grains longs, haricots noirs en conserve, maïs en grains surgelé
+q0615-bol-nordique-au-poulet-orge-carottes-et-chou|03|Bol nordique au poulet (orge, carottes et chou)|poitrines de poulet désossées, orge perlé, carottes, chou vert
+q0616-bol-nordique-au-saumon-orge-carottes-et-chou|00|Bol nordique au saumon (orge, carottes et chou)|filets de saumon, orge perlé, carottes, chou vert
+q0617-bol-nordique-au-tofu-orge-carottes-et-chou|00|Bol nordique au tofu (orge, carottes et chou)|tofu ferme, orge perlé, carottes, chou vert
+q0618-bol-nordique-aux-pois-chiches-orge-carottes-et-chou|03|Bol nordique aux pois chiches (orge, carottes et chou)|pois chiches en conserve, orge perlé, carottes, chou vert
+q0619-bol-nordique-aux-oeufs-orge-carottes-et-chou|00|Bol nordique aux œufs (orge, carottes et chou)|œufs, orge perlé, carottes, chou vert
+q0620-bol-patates-douces-rties-au-poulet-et-kale|02|Bol patates douces rôties au poulet et kale|poitrines de poulet désossées, patates douces, chou kale, quinoa
+q0621-bol-patates-douces-rties-au-saumon-et-kale|00|Bol patates douces rôties au saumon et kale|filets de saumon, patates douces, chou kale, quinoa
+q0622-bol-patates-douces-rties-au-tofu-et-kale|01|Bol patates douces rôties au tofu et kale|tofu ferme, patates douces, chou kale, quinoa
+q0623-bol-patates-douces-rties-aux-pois-chiches-et-kale|03|Bol patates douces rôties aux pois chiches et kale|pois chiches en conserve, patates douces, chou kale, quinoa
+q0624-bol-patates-douces-rties-aux-crevettes-et-kale|00|Bol patates douces rôties aux crevettes et kale|crevettes crues décortiquées, patates douces, chou kale, quinoa
+q0625-bol-patates-douces-rties-aux-oeufs-et-kale|00|Bol patates douces rôties aux œufs et kale|œufs, patates douces, chou kale, quinoa
+q0626-plaque-sant-poulet-brocoli-et-patates-douces|00|Plaque santé : poulet, brocoli et patates douces|poitrines de poulet désossées, patates douces, brocoli, oignons
+q0627-saut-minute-au-poulet-et-lgumes-15-min|00|Sauté minute au poulet et légumes (15 min)|poitrines de poulet désossées, légumes mélangés surgelés, nouilles lo mein / ramen sans sachet, ail
+q0628-plaque-sant-saumon-brocoli-et-patates-douces|00|Plaque santé : saumon, brocoli et patates douces|filets de saumon, patates douces, brocoli, oignons
+q0629-saut-minute-au-saumon-et-lgumes-15-min|03|Sauté minute au saumon et légumes (15 min)|filets de saumon, légumes mélangés surgelés, nouilles lo mein / ramen sans sachet, ail
+q0630-plaque-sant-tofu-brocoli-et-patates-douces|02|Plaque santé : tofu, brocoli et patates douces|tofu ferme, patates douces, brocoli, oignons
+q0631-saut-minute-au-tofu-et-lgumes-15-min|01|Sauté minute au tofu et légumes (15 min)|tofu ferme, légumes mélangés surgelés, nouilles lo mein / ramen sans sachet, ail
+q0632-plaque-sant-pois-chiches-brocoli-et-patates-douces|00|Plaque santé : pois chiches, brocoli et patates douces|pois chiches en conserve, patates douces, brocoli, oignons
+q0633-saut-minute-aux-pois-chiches-et-lgumes-15-min|02|Sauté minute aux pois chiches et légumes (15 min)|pois chiches en conserve, légumes mélangés surgelés, nouilles lo mein / ramen sans sachet, ail
+q0634-plaque-sant-crevettes-brocoli-et-patates-douces|00|Plaque santé : crevettes, brocoli et patates douces|crevettes crues décortiquées, patates douces, brocoli, oignons
+q0635-saut-minute-aux-crevettes-et-lgumes-15-min|00|Sauté minute aux crevettes et légumes (15 min)|crevettes crues décortiquées, légumes mélangés surgelés, nouilles lo mein / ramen sans sachet, ail
+q0636-tacos-de-poisson-chou-croquant-et-lime|00|Tacos de poisson, chou croquant et lime|filets de tilapia, tortillas de blé, chou vert, limes
+q0637-tacos-vg-aux-lentilles-et-patates-douces|00|Tacos végé aux lentilles et patates douces|lentilles en conserve, patates douces, tortillas de blé, salsa
+q0638-quesadillas-aux-haricots-noirs-et-mas-15-min|03|Quesadillas aux haricots noirs et maïs (15 min)|haricots noirs en conserve, maïs en grains surgelé, tortillas de blé, cheddar
+q0639-omelette-sant-aux-lgumes-et-toasts|02|Omelette santé aux légumes et toasts|œufs, épinards, poivrons, champignons
+q0640-salade-de-lentilles-feta-et-lgumes-croquants|02|Salade de lentilles, feta et légumes croquants|lentilles en conserve, feta, concombres, poivrons
+q0641-salade-de-pois-chiches-la-grecque|02|Salade de pois chiches à la grecque|pois chiches en conserve, concombres, tomates, oignons
+q0642-cari-de-lentilles-et-pinards-dhal|02|Cari de lentilles et épinards (dhal)|lentilles en conserve, lait de coco, tomates en dés en conserve, oignons
+q0643-chili-sin-carne-au-tofu-miett|03|Chili sin carne au tofu émietté|tofu ferme, haricots rouges en conserve, tomates en dés en conserve, maïs en grains surgelé
+q0644-ptes-au-thon-citron-et-brocoli-20-min|03|Pâtes au thon, citron et brocoli (20 min)|thon en conserve, pâtes courtes, brocoli, citrons
+q0645-burgers-vg-aux-haricots-noirs|03|Burgers végé aux haricots noirs|haricots noirs en conserve, chapelure, œufs, oignons
+q0646-soupe-repas-minestrone-express-20-min|01|Soupe-repas minestrone express (20 min)|haricots blancs en conserve, légumes mélangés surgelés, tomates en dés en conserve, bouillon de poulet
+q0647-wraps-de-dinde-hummus-et-crudits|01|Wraps de dinde, hummus et crudités|dinde tranchée, tortillas de blé, pois chiches en conserve, citrons
+q0648-saumon-la-moutarde-et-quinoa-aux-lgumes|00|Saumon à la moutarde et quinoa aux légumes|filets de saumon, quinoa, courgettes, poivrons
+q0649-poulet-grill-salade-de-chou-et-mas-sant|02|Poulet grillé, salade de chou et maïs (santé)|poitrines de poulet désossées, chou vert, carottes, maïs en grains surgelé
+q0650-couscous-aux-lgumes-et-pois-chiches|00|Couscous aux légumes et pois chiches|pois chiches en conserve, couscous, carottes, courgettes
+q0651-saut-de-poulet-au-miel-et-ssame|03|Sauté de poulet au miel et sésame|poitrines de poulet désossées, riz blanc à grains longs, poivrons, carottes
+q0653-saut-de-porc-au-miel-et-ssame|02|Sauté de porc au miel et sésame|filet de porc, riz blanc à grains longs, poivrons, carottes
+q0654-saut-de-crevettes-au-miel-et-ssame|00|Sauté de crevettes au miel et sésame|crevettes crues décortiquées, riz blanc à grains longs, poivrons, carottes
+q0655-saut-de-tofu-au-miel-et-ssame|03|Sauté de tofu au miel et sésame|tofu ferme, riz blanc à grains longs, poivrons, carottes
+q0656-saut-de-poulet-la-corenne-bulgogi|02|Sauté de poulet à la coréenne (bulgogi)|poitrines de poulet désossées, riz blanc à grains longs, poivrons, carottes
+q0657-saut-de-boeuf-la-corenne-bulgogi|00|Sauté de bœuf à la coréenne (bulgogi)|bifteck, riz blanc à grains longs, poivrons, carottes
+q0658-saut-de-porc-la-corenne-bulgogi|00|Sauté de porc à la coréenne (bulgogi)|filet de porc, riz blanc à grains longs, poivrons, carottes
+q0659-saut-de-crevettes-la-corenne-bulgogi|02|Sauté de crevettes à la coréenne (bulgogi)|crevettes crues décortiquées, riz blanc à grains longs, poivrons, carottes
+q0660-saut-de-tofu-la-corenne-bulgogi|01|Sauté de tofu à la coréenne (bulgogi)|tofu ferme, riz blanc à grains longs, poivrons, carottes
+q0661-saut-de-poulet-la-szechuan-piquant|02|Sauté de poulet à la szechuan (piquant)|poitrines de poulet désossées, riz blanc à grains longs, poivrons, carottes
+q0662-saut-de-boeuf-la-szechuan-piquant|00|Sauté de bœuf à la szechuan (piquant)|bifteck, riz blanc à grains longs, poivrons, carottes
+q0663-saut-de-porc-la-szechuan-piquant|03|Sauté de porc à la szechuan (piquant)|filet de porc, riz blanc à grains longs, poivrons, carottes
+q0664-saut-de-crevettes-la-szechuan-piquant|01|Sauté de crevettes à la szechuan (piquant)|crevettes crues décortiquées, riz blanc à grains longs, poivrons, carottes
+q0665-saut-de-tofu-la-szechuan-piquant|00|Sauté de tofu à la szechuan (piquant)|tofu ferme, riz blanc à grains longs, poivrons, carottes
+q0666-saut-de-poulet-sauce-hoisin-et-brocoli|02|Sauté de poulet sauce hoisin et brocoli|poitrines de poulet désossées, nouilles lo mein / ramen sans sachet, poivrons, carottes
+q0667-saut-de-boeuf-sauce-hoisin-et-brocoli|01|Sauté de bœuf sauce hoisin et brocoli|bifteck, nouilles lo mein / ramen sans sachet, poivrons, carottes
+q0668-saut-de-porc-sauce-hoisin-et-brocoli|02|Sauté de porc sauce hoisin et brocoli|filet de porc, nouilles lo mein / ramen sans sachet, poivrons, carottes
+q0669-saut-de-crevettes-sauce-hoisin-et-brocoli|01|Sauté de crevettes sauce hoisin et brocoli|crevettes crues décortiquées, nouilles lo mein / ramen sans sachet, poivrons, carottes
+q0670-saut-de-tofu-sauce-hoisin-et-brocoli|02|Sauté de tofu sauce hoisin et brocoli|tofu ferme, nouilles lo mein / ramen sans sachet, poivrons, carottes
+q0671-saut-de-poulet-citron-et-ail|00|Sauté de poulet citron et ail|poitrines de poulet désossées, riz blanc à grains longs, poivrons, carottes
+q0672-saut-de-boeuf-citron-et-ail|02|Sauté de bœuf citron et ail|bifteck, riz blanc à grains longs, poivrons, carottes
+q0673-saut-de-porc-citron-et-ail|01|Sauté de porc citron et ail|filet de porc, riz blanc à grains longs, poivrons, carottes
+q0674-saut-de-crevettes-citron-et-ail|01|Sauté de crevettes citron et ail|crevettes crues décortiquées, riz blanc à grains longs, poivrons, carottes
+q0675-saut-de-tofu-citron-et-ail|02|Sauté de tofu citron et ail|tofu ferme, riz blanc à grains longs, poivrons, carottes
+q0676-saut-de-poulet-lime-et-coriandre|03|Sauté de poulet lime et coriandre|poitrines de poulet désossées, riz basmati, poivrons, carottes
+q0677-saut-de-boeuf-lime-et-coriandre|02|Sauté de bœuf lime et coriandre|bifteck, riz basmati, poivrons, carottes
+q0678-saut-de-porc-lime-et-coriandre|02|Sauté de porc lime et coriandre|filet de porc, riz basmati, poivrons, carottes
+q0679-saut-de-crevettes-lime-et-coriandre|02|Sauté de crevettes lime et coriandre|crevettes crues décortiquées, riz basmati, poivrons, carottes
+q0680-saut-de-tofu-lime-et-coriandre|01|Sauté de tofu lime et coriandre|tofu ferme, riz basmati, poivrons, carottes
+q0681-saut-de-poulet-au-cari-et-lgumes|00|Sauté de poulet au cari et légumes|poitrines de poulet désossées, riz blanc à grains longs, poivrons, carottes
+q0682-saut-de-boeuf-au-cari-et-lgumes|01|Sauté de bœuf au cari et légumes|bifteck, riz blanc à grains longs, poivrons, carottes
+q0683-saut-de-porc-au-cari-et-lgumes|02|Sauté de porc au cari et légumes|filet de porc, riz blanc à grains longs, poivrons, carottes
+q0684-saut-de-crevettes-au-cari-et-lgumes|01|Sauté de crevettes au cari et légumes|crevettes crues décortiquées, riz blanc à grains longs, poivrons, carottes
+q0685-saut-de-tofu-au-cari-et-lgumes|01|Sauté de tofu au cari et légumes|tofu ferme, riz blanc à grains longs, poivrons, carottes
+q0686-cari-rouge-tha-au-poulet|02|Cari rouge thaï au poulet|hauts de cuisse de poulet désossés, riz blanc à grains longs, oignons, ail
+q0687-cari-rouge-tha-au-boeuf|03|Cari rouge thaï au bœuf|cubes de bœuf à ragoût, riz blanc à grains longs, oignons, ail
+q0688-cari-rouge-tha-au-porc|02|Cari rouge thaï au porc|épaule de porc, riz blanc à grains longs, oignons, ail
+q0689-cari-rouge-tha-aux-pois-chiches|00|Cari rouge thaï aux pois chiches|pois chiches en conserve, riz blanc à grains longs, oignons, ail
+q0690-cari-rouge-tha-aux-crevettes|02|Cari rouge thaï aux crevettes|crevettes crues décortiquées, riz blanc à grains longs, oignons, ail
+q0691-korma-doux-crme-et-yogourt-au-poulet|00|Korma doux (crème et yogourt) au poulet|hauts de cuisse de poulet désossés, riz basmati, oignons, ail
+q0692-korma-doux-crme-et-yogourt-au-boeuf|00|Korma doux (crème et yogourt) au bœuf|cubes de bœuf à ragoût, riz basmati, oignons, ail
+q0693-korma-doux-crme-et-yogourt-au-porc|02|Korma doux (crème et yogourt) au porc|épaule de porc, riz basmati, oignons, ail
+q0694-korma-doux-crme-et-yogourt-aux-pois-chiches|01|Korma doux (crème et yogourt) aux pois chiches|pois chiches en conserve, riz basmati, oignons, ail
+q0695-korma-doux-crme-et-yogourt-aux-crevettes|02|Korma doux (crème et yogourt) aux crevettes|crevettes crues décortiquées, riz basmati, oignons, ail
+q0696-tikka-masala-au-poulet|00|Tikka masala au poulet|hauts de cuisse de poulet désossés, riz basmati, oignons, ail
+q0697-tikka-masala-au-boeuf|02|Tikka masala au bœuf|cubes de bœuf à ragoût, riz basmati, oignons, ail
+q0698-tikka-masala-au-porc|02|Tikka masala au porc|épaule de porc, riz basmati, oignons, ail
+q0699-tikka-masala-aux-pois-chiches|01|Tikka masala aux pois chiches|pois chiches en conserve, riz basmati, oignons, ail
+q0700-tikka-masala-aux-crevettes|01|Tikka masala aux crevettes|crevettes crues décortiquées, riz basmati, oignons, ail
+q0701-cari-jamacain-aux-pommes-de-terre-au-poulet|00|Cari jamaïcain aux pommes de terre au poulet|hauts de cuisse de poulet désossés, riz blanc à grains longs, oignons, ail
+q0702-cari-jamacain-aux-pommes-de-terre-au-boeuf|00|Cari jamaïcain aux pommes de terre au bœuf|cubes de bœuf à ragoût, riz blanc à grains longs, oignons, ail
+q0703-cari-jamacain-aux-pommes-de-terre-au-porc|00|Cari jamaïcain aux pommes de terre au porc|épaule de porc, riz blanc à grains longs, oignons, ail
+q0704-cari-jamacain-aux-pommes-de-terre-aux-pois-chiches|01|Cari jamaïcain aux pommes de terre aux pois chiches|pois chiches en conserve, riz blanc à grains longs, oignons, ail
+q0705-cari-jamacain-aux-pommes-de-terre-aux-crevettes|02|Cari jamaïcain aux pommes de terre aux crevettes|crevettes crues décortiquées, riz blanc à grains longs, oignons, ail
+q0706-cari-japonais-doux-pomme-et-carottes-au-poulet|03|Cari japonais doux (pomme et carottes) au poulet|hauts de cuisse de poulet désossés, riz blanc à grains longs, oignons, ail
+q0707-cari-japonais-doux-pomme-et-carottes-au-boeuf|01|Cari japonais doux (pomme et carottes) au bœuf|cubes de bœuf à ragoût, riz blanc à grains longs, oignons, ail
+q0708-cari-japonais-doux-pomme-et-carottes-au-porc|00|Cari japonais doux (pomme et carottes) au porc|épaule de porc, riz blanc à grains longs, oignons, ail
+q0709-cari-japonais-doux-pomme-et-carottes-aux-pois-chiches|03|Cari japonais doux (pomme et carottes) aux pois chiches|pois chiches en conserve, riz blanc à grains longs, oignons, ail
+q0710-cari-japonais-doux-pomme-et-carottes-aux-crevettes|02|Cari japonais doux (pomme et carottes) aux crevettes|crevettes crues décortiquées, riz blanc à grains longs, oignons, ail
+q0711-cari-pic-faon-vindaloo-au-poulet|00|Cari épicé façon vindaloo au poulet|hauts de cuisse de poulet désossés, riz basmati, oignons, ail
+q0712-cari-pic-faon-vindaloo-au-boeuf|03|Cari épicé façon vindaloo au bœuf|cubes de bœuf à ragoût, riz basmati, oignons, ail
+q0713-cari-pic-faon-vindaloo-au-porc|03|Cari épicé façon vindaloo au porc|épaule de porc, riz basmati, oignons, ail
+q0714-cari-pic-faon-vindaloo-aux-pois-chiches|02|Cari épicé façon vindaloo aux pois chiches|pois chiches en conserve, riz basmati, oignons, ail
+q0715-cari-pic-faon-vindaloo-aux-crevettes|03|Cari épicé façon vindaloo aux crevettes|crevettes crues décortiquées, riz basmati, oignons, ail
+q0716-tacos-al-pastor-porc-et-ananas|02|Tacos al pastor (porc et ananas)|filet de porc, ananas en morceaux, oignons, coriandre fraîche
+q0717-tacos-de-boeuf-effiloch-style-birria|00|Tacos de bœuf effiloché (style birria)|cubes de bœuf à ragoût, tomates en dés en conserve, bouillon de bœuf, oignons
+q0718-tacos-carnitas-porc-effiloch|03|Tacos carnitas (porc effiloché)|épaule de porc, oignons, ail, limes
+q0719-tacos-de-poulet-tinga-tomates-fumes|03|Tacos de poulet tinga (tomates fumées)|poitrines de poulet désossées, tomates en dés en conserve, oignons, tortillas de blé
+q0720-tacos-de-crevettes-l-ail-et-lime|01|Tacos de crevettes à l'ail et lime|crevettes crues décortiquées, ail, limes, chou vert
+q0721-tacos-de-boeuf-hach-l-amricaine|03|Tacos de bœuf haché à l'américaine|bœuf haché mi-maigre, tortillas de blé, cheddar, laitue romaine
+q0722-chimichangas-au-poulet-au-four|01|Chimichangas au poulet (au four)|poitrines de poulet désossées, tortillas de blé, haricots rouges en conserve, salsa
+q0723-chimichangas-au-boeuf-et-riz|03|Chimichangas au bœuf et riz|bœuf haché mi-maigre, riz blanc à grains longs, tortillas de blé, salsa
+q0724-tostadas-aux-haricots-noirs-et-avocat|02|Tostadas aux haricots noirs et avocat|haricots noirs en conserve, tortillas de blé, avocats, tomates
+q0725-salade-taco-au-boeuf|02|Salade-taco au bœuf|bœuf haché mi-maigre, laitue romaine, tomates, cheddar
+q0726-enchiladas-au-poulet-et-sauce-crmeuse|01|Enchiladas au poulet et sauce crémeuse|poitrines de poulet désossées, tortillas de blé, crème sure, bouillon de poulet
+q0727-burritos-djeuner-aux-oeufs-et-saucisses|02|Burritos déjeuner aux œufs et saucisses|œufs, saucisses, pommes de terre, tortillas de blé
+q0728-fricasse-de-boeuf-hach-et-patates-la-qubcoise|01|Fricassée de bœuf haché et patates à la québécoise|bœuf haché mi-maigre, pommes de terre, oignons, bouillon de bœuf
+q0729-fricasse-de-porc-hach-patates-et-carottes|02|Fricassée de porc haché, patates et carottes|porc haché, pommes de terre, carottes, oignons
+q0730-fricasse-de-poulet-et-lgumes|03|Fricassée de poulet et légumes|hauts de cuisse de poulet désossés, pommes de terre, carottes, oignons
+q0731-chiard-hachis-de-boeuf-et-patates-style-saguenay|00|Chiard (hachis de bœuf et patates, style Saguenay)|bœuf haché mi-maigre, pommes de terre, oignons, beurre
+q0732-fricot-au-poulet-acadie|01|Fricot au poulet (Acadie)|hauts de cuisse de poulet désossés, pommes de terre, oignons, farine tout usage
+q0733-gibelotte-de-sorel-poisson-et-lgumes|01|Gibelotte de Sorel (poisson et légumes)|filets de tilapia, pommes de terre, oignons, maïs en grains surgelé
+q0734-galettes-de-saumon-salade-de-chou|02|Galettes de saumon, salade de chou|filets de saumon, pommes de terre, œufs, chapelure
+q0735-galettes-de-thon-et-pommes-de-terre|03|Galettes de thon et pommes de terre|thon en conserve, pommes de terre, œufs, chapelure
+q0736-pot-en-pot-aux-crevettes-et-poisson-les-de-la-madeleine|01|Pot-en-pot aux crevettes et poisson (Îles-de-la-Madeleine)|crevettes crues décortiquées, filets de tilapia, pommes de terre, oignons
+q0737-pizza-ghetti-pizza-et-spaghetti-la-qubcoise|00|Pizza-ghetti (pizza et spaghetti, à la québécoise)|pâte à pizza, mozzarella râpée, jambon cuit, poivrons
+q0738-poulet-du-dimanche-rti-aux-herbes-et-patates|01|Poulet du dimanche rôti aux herbes et patates|poulet entier, pommes de terre, oignons, beurre
+q0739-porc-aux-pommes-la-mijoteuse|02|Porc aux pommes à la mijoteuse|épaule de porc, pommes, oignons, bouillon de poulet
+q0740-poulet-au-beurre-la-mijoteuse|03|Poulet au beurre à la mijoteuse|hauts de cuisse de poulet désossés, sauce tomate / passata, crème 15 % à cuisson, beurre
+q0741-poulet-bbq-effiloch-la-mijoteuse|01|Poulet BBQ effiloché à la mijoteuse|poitrines de poulet désossées, sauce bbq, oignons, pains à hamburger
+q0742-soupe-repas-tha-au-poulet-et-coco|01|Soupe-repas thaï au poulet et coco|poitrines de poulet désossées, lait de coco, bouillon de poulet, gingembre frais
+q0743-soupe-repas-tha-aux-crevettes-et-coco|03|Soupe-repas thaï aux crevettes et coco|crevettes crues décortiquées, lait de coco, bouillon de poulet, gingembre frais
+q0744-ramen-maison-au-porc-et-oeuf|02|Ramen maison au porc et œuf|filet de porc, nouilles lo mein / ramen sans sachet, bouillon de poulet, gingembre frais
+q0745-ramen-maison-au-poulet-et-mas|02|Ramen maison au poulet et maïs|hauts de cuisse de poulet désossés, nouilles lo mein / ramen sans sachet, bouillon de poulet, gingembre frais
+q0746-ramen-vg-au-tofu-et-champignons|02|Ramen végé au tofu et champignons|tofu ferme, nouilles lo mein / ramen sans sachet, bouillon de légumes, gingembre frais
+q0747-saumon-au-four-citron-et-persil|03|Saumon au four, citron et persil|filets de saumon, citrons, persil frais, beurre
+q0748-truite-au-four-citron-et-persil|03|Truite au four, citron et persil|filets de truite, citrons, persil frais, beurre
+q0749-tilapia-au-four-citron-et-persil|02|Tilapia au four, citron et persil|filets de tilapia, citrons, persil frais, beurre
+q0750-saumon-en-crote-de-parmesan|02|Saumon en croûte de parmesan|filets de saumon, parmesan râpé, chapelure, citrons
+q0751-truite-en-crote-de-parmesan|03|Truite en croûte de parmesan|filets de truite, parmesan râpé, chapelure, citrons
+q0752-tilapia-en-crote-de-parmesan|03|Tilapia en croûte de parmesan|filets de tilapia, parmesan râpé, chapelure, citrons
+q0753-saumon-cajun-noirci|03|Saumon cajun noirci|filets de saumon, beurre, riz blanc à grains longs, brocoli
+q0754-truite-cajun-noirci|01|Truite cajun noirci|filets de truite, beurre, riz blanc à grains longs, brocoli
+q0755-tilapia-cajun-noirci|00|Tilapia cajun noirci|filets de tilapia, beurre, riz blanc à grains longs, brocoli
+q0756-saumon-la-grecque-tomates-olives-feta|01|Saumon à la grecque (tomates, olives, feta)|filets de saumon, tomates cerises, olives noires tranchées, feta
+q0757-truite-la-grecque-tomates-olives-feta|03|Truite à la grecque (tomates, olives, feta)|filets de truite, tomates cerises, olives noires tranchées, feta
+q0758-tilapia-la-grecque-tomates-olives-feta|02|Tilapia à la grecque (tomates, olives, feta)|filets de tilapia, tomates cerises, olives noires tranchées, feta
+q0759-saumon-au-cari-et-lait-de-coco|02|Saumon au cari et lait de coco|filets de saumon, lait de coco, gingembre frais, épinards
+q0760-truite-au-cari-et-lait-de-coco|03|Truite au cari et lait de coco|filets de truite, lait de coco, gingembre frais, épinards
+q0761-tilapia-au-cari-et-lait-de-coco|00|Tilapia au cari et lait de coco|filets de tilapia, lait de coco, gingembre frais, épinards
+q0762-saumon-sauce-crmeuse-la-moutarde|01|Saumon sauce crémeuse à la moutarde|filets de saumon, crème 15 % à cuisson, persil frais, pommes de terre
+q0763-truite-sauce-crmeuse-la-moutarde|02|Truite sauce crémeuse à la moutarde|filets de truite, crème 15 % à cuisson, persil frais, pommes de terre
+q0764-tilapia-sauce-crmeuse-la-moutarde|03|Tilapia sauce crémeuse à la moutarde|filets de tilapia, crème 15 % à cuisson, persil frais, pommes de terre
+q0765-saumon-au-pesto-et-tomates-cerises|01|Saumon au pesto et tomates cerises|filets de saumon, pesto au basilic, tomates cerises, pâtes courtes
+q0766-truite-au-pesto-et-tomates-cerises|00|Truite au pesto et tomates cerises|filets de truite, pesto au basilic, tomates cerises, pâtes courtes
+q0767-tilapia-au-pesto-et-tomates-cerises|03|Tilapia au pesto et tomates cerises|filets de tilapia, pesto au basilic, tomates cerises, pâtes courtes
+q0768-saumon-glac-miel-soya-gingembre|00|Saumon glacé miel-soya-gingembre|filets de saumon, gingembre frais, ail, riz blanc à grains longs
+q0769-truite-glac-miel-soya-gingembre|00|Truite glacé miel-soya-gingembre|filets de truite, gingembre frais, ail, riz blanc à grains longs
+q0770-tilapia-glac-miel-soya-gingembre|03|Tilapia glacé miel-soya-gingembre|filets de tilapia, gingembre frais, ail, riz blanc à grains longs
+q0771-spaghetti-al-pomodoro-tomates-et-basilic-au-thon|03|Spaghetti al pomodoro (tomates et basilic) au thon|spaghettis, tomates en dés en conserve, ail, thon en conserve
+q0772-spaghetti-al-pomodoro-tomates-et-basilic-au-boeuf-hach|03|Spaghetti al pomodoro (tomates et basilic) au bœuf haché|spaghettis, tomates en dés en conserve, ail, bœuf haché mi-maigre
+q0773-spaghetti-aglio-e-olio-ail-huile-et-piment-au-saumon|03|Spaghetti aglio e olio (ail, huile et piment) au saumon|spaghettis, ail, persil frais, parmesan râpé
+q0774-spaghetti-aglio-e-olio-ail-huile-et-piment-la-saucisse|03|Spaghetti aglio e olio (ail, huile et piment) à la saucisse|spaghettis, ail, persil frais, parmesan râpé
+q0775-ptes-primavera-lgumes-printaniers-au-saumon|01|Pâtes primavera (légumes printaniers) au saumon|pâtes courtes, brocoli, courgettes, poivrons
+q0776-ptes-primavera-lgumes-printaniers-au-jambon|03|Pâtes primavera (légumes printaniers) au jambon|pâtes courtes, brocoli, courgettes, poivrons
+q0777-ptes-aux-champignons-et-la-crme-au-boeuf|00|Pâtes aux champignons et à la crème au bœuf|pâtes courtes, champignons, crème 15 % à cuisson, ail
+q0778-ptes-aux-champignons-et-la-crme-au-jambon|02|Pâtes aux champignons et à la crème au jambon|pâtes courtes, champignons, crème 15 % à cuisson, ail
+q0779-spaghetti-al-limone-citron-crme-et-parmesan|00|Spaghetti al limone (citron, crème et parmesan)|spaghettis, citrons, crème 15 % à cuisson, parmesan râpé
+q0780-ptes-sauce-rose-pice-au-boeuf-hach|03|Pâtes sauce rosée épicée au bœuf haché|pâtes courtes, sauce tomate / passata, crème 15 % à cuisson, oignons
+q0781-ptes-sauce-rose-pice-au-jambon|02|Pâtes sauce rosée épicée au jambon|pâtes courtes, sauce tomate / passata, crème 15 % à cuisson, oignons
+q0782-spaghetti-alla-puttanesca-au-saumon|01|Spaghetti alla puttanesca au saumon|spaghettis, tomates en dés en conserve, olives noires tranchées, ail
+q0783-ptes-alla-norma-aubergines-et-tomates-au-poulet|01|Pâtes alla Norma (aubergines et tomates) au poulet|pâtes courtes, aubergines, tomates en dés en conserve, ail
+q0784-ptes-bolognaise-blanche-porc-crme-et-champignons-au-poulet|01|Pâtes bolognaise blanche (crème et champignons) au poulet|pâtes courtes, champignons, crème 15 % à cuisson, vin blanc
+q0785-spaghetti-cacio-e-pepe-parmesan-et-poivre-et-bacon|00|Spaghetti cacio e pepe (parmesan et poivre) et bacon|spaghettis, parmesan râpé, beurre, bacon
+q0786-shakshuka-oeufs-pochs-dans-la-sauce-tomate-pice|03|Shakshuka (œufs pochés dans la sauce tomate épicée)|œufs, tomates en dés en conserve, poivrons, oignons
+q0787-shakshuka-verte-aux-pinards-et-feta|01|Shakshuka verte aux épinards et feta|œufs, épinards, poireaux, chou kale
+q0788-strata-au-jambon-et-fromage-pain-dor-sal|03|Strata au jambon et fromage (pain doré salé)|œufs, lait, pain tranché de blé entier, jambon cuit
+q0789-oeufs-brouills-saucisses-et-patates-rissoles|03|Œufs brouillés, saucisses et patates rissolées|œufs, saucisses, pommes de terre, oignons

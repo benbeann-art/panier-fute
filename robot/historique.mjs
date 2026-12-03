@@ -112,7 +112,7 @@ function parseNoovo(text, debut) {
   const items = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (line.length > 320 || !/\d\s*\$/.test(line) || !/chez\s/i.test(line)) continue;
+    if (line.length > 700 || !/\d\s*\$/.test(line) || !/chez\s/i.test(line)) continue;
     let prod = "";
     for (let j = i - 1; j >= Math.max(0, i - 2); j--) if (!/\$/.test(lines[j]) && lines[j].length < 90) { prod = lines[j]; break; }
     let last = null;
@@ -120,13 +120,13 @@ function parseNoovo(text, debut) {
       const stores = [...seg.matchAll(STORE_RE)].map((m) => storeName(m[1])).filter(Boolean);
       if (!stores.length) continue;
       const pour = seg.match(/(\d+)\s*pour\s*(\d+(?:[,.]\d{1,2})?)\s*\$/i);
-      const pm = seg.match(/(?<![\d,.])(\d+(?:[,.]\d{2})?)\s*\$\s*(?:\/\s*(lb|kg|100\s*g)\b|(?:le|la)\s+(lb|kg)\b)?/i);
+      const pm = seg.match(/(?<![\d,.])(\d+(?:[,.]\d{1,2})?)\s*\$\s*(?:\/\s*(lb|kg|100\s*g)\b|(?:le|la)\s+(lb|kg)\b)?/i);
       // no price of its own: the price before only when this part names nothing but stores ("; chez Metro et chez Provigo")
       const onlyStores = !seg.replace(STORE_RE, " ").replace(/\b(et|ou|aussi|seulement|chez)\b/gi, " ").replace(/[\s,.]/g, "");
       let p = pour ? { prix: NUM(pour[2]), unit: "", mult: Number(pour[1]) } : pm ? { prix: NUM(pm[1]), unit: String(pm[2] || pm[3] || "").toLowerCase().replace(/\s/g, "") } : onlyStores ? last : null;
       if (!p) { last = null; continue; }
       last = p;
-      const before = seg.split(/(?<![\d,.])\d+(?:[,.]\d{2})?\s*\$|\d+\s*pour/i)[0].replace(/[,:]\s*$/, "").trim();
+      const before = seg.split(/(?<![\d,.])\d+(?:[,.]\d{1,2})?\s*\$|\d+\s*pour/i)[0].replace(/[,:]\s*$/, "").trim();
       const name = before.length > 3 && !/^(chez|prix|seulement)\b/i.test(before) ? before : prod;
       const ids = IDS.filter((id) => Flipp.matches(id, name));
       if (ids.length !== 1) continue; // unknown or ambiguous product: skipped rather than guessed
@@ -166,15 +166,15 @@ function perUnit(sizing, u, price) {
   const s = String(sizing || "").replace(/ /g, " ");
   let m;
   if (u === "g") {
-    if ((m = s.match(/(\d+[,.]\d+)\s*\$\s*\/\s*100\s*g/i))) return NUM(m[1]) / 100;
-    if ((m = s.match(/(\d+[,.]\d+)\s*\$\s*\/\s*1\s*kg/i))) return NUM(m[1]) / 1000;
-    if ((m = s.match(/(\d+[,.]\d+)\s*\$\s*\/\s*1\s*lb/i))) return NUM(m[1]) / Flipp.LB;
+    if ((m = s.match(/(\d+(?:[,.]\d+)?)\s*\$\s*\/\s*100\s*g/i))) return NUM(m[1]) / 100;
+    if ((m = s.match(/(\d+(?:[,.]\d+)?)\s*\$\s*\/\s*1\s*kg/i))) return NUM(m[1]) / 1000;
+    if ((m = s.match(/(\d+(?:[,.]\d+)?)\s*\$\s*\/\s*1\s*lb/i))) return NUM(m[1]) / Flipp.LB;
   }
   if (u === "ml") {
-    if ((m = s.match(/(\d+[,.]\d+)\s*\$\s*\/\s*100\s*ml/i))) return NUM(m[1]) / 100;
-    if ((m = s.match(/(\d+[,.]\d+)\s*\$\s*\/\s*1\s*l\b/i))) return NUM(m[1]) / 1000;
+    if ((m = s.match(/(\d+(?:[,.]\d+)?)\s*\$\s*\/\s*100\s*ml/i))) return NUM(m[1]) / 100;
+    if ((m = s.match(/(\d+(?:[,.]\d+)?)\s*\$\s*\/\s*1\s*l\b/i))) return NUM(m[1]) / 1000;
   }
-  if (u === "u" && (m = s.match(/(\d+[,.]\d+)\s*\$\s*\/\s*1\s*ch/i))) return NUM(m[1]);
+  if (u === "u" && (m = s.match(/(\d+(?:[,.]\d+)?)\s*\$\s*\/\s*1\s*ch/i))) return NUM(m[1]);
   // sold by the piece ("1 ea", "6 un") with the price of the package
   if (u === "u" && price > 0 && (m = s.match(/^\s*(\d+)\s*(ea|un|unit[ée]s?)\b/i))) return price / Number(m[1]);
   return null;

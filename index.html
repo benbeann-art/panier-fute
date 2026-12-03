@@ -507,10 +507,10 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
         if (!ING[ing]) continue;
         if (!tot[ing]) tot[ing] = { id: ing, q: 0, rec: [] };
         tot[ing].q += q;
-        tot[ing].rec.push(r.n);
+        if (!tot[ing].rec.includes(r.n)) tot[ing].rec.push(r.n);
       }
     }
-    return Object.values(tot).map((t) => ({ ...t, buy: ING[t.id].u === "u" ? Math.ceil(t.q) : t.q }));
+    return Object.values(tot).map((t) => ({ ...t, buy: ING[t.id].u === "u" ? Math.ceil(t.q - 1e-9) : t.q })); // 2.0000001 is 2, not 3
   }
 
   // Usual package size in recipe units (g, ml, units, spoons). 0 = sold by weight (meat, loose vegetables): pay what you take.
@@ -1952,9 +1952,9 @@ const BANS = {
   boeuf: ["Bœuf", ["boeuf_hache", "boeuf_cubes", "boeuf_bifteck", "boeuf_roti", "bouillon_boeuf", "wieners"]],
   poisson: ["Poisson et fruits de mer", ["saumon", "truite", "tilapia", "sole", "crevettes", "thon", "worcestershire", "vinaigrette_cesar"]],
   crevettes: ["Crevettes", ["crevettes"]],
-  lait: ["Produits laitiers (lactose)", ["lait", "creme", "beurre", "mozzarella", "cheddar", "parmesan", "fromage_creme", "creme_sure", "fromage_tranche", "yogourt", "feta", "pesto", "vinaigrette_cesar", "kd", "gruyere", "ricotta", "fromage_grains"]],
+  lait: ["Produits laitiers (lactose)", ["lait", "creme", "beurre", "mozzarella", "cheddar", "parmesan", "fromage_creme", "creme_sure", "fromage_tranche", "yogourt", "feta", "pesto", "vinaigrette_cesar", "kd", "gruyere", "ricotta", "fromage_grains", "croissant"]],
   oeufs: ["Œufs", ["oeufs", "mayo", "nouilles_oeufs", "vinaigrette_cesar", "gnocchi", "croissant"]],
-  gluten: ["Gluten (blé, orge)", ["pates", "spaghetti", "macaroni", "lasagne", "nouilles_oeufs", "nouilles_lomein", "couscous", "orge", "farine", "chapelure", "pain_tranche", "kaiser", "baguette", "tortilla", "pita", "croissant", "ciabatta", "bagel", "pain_sousmarin", "pate_pizza", "sauce_soya", "sauce_teriyaki", "sauce_hoisin", "worcestershire", "kd", "pain_hotdog", "pain_burger", "gnocchi", "pate_tarte", "farine_ble", "biere"]],
+  gluten: ["Gluten (blé, orge)", ["pates", "spaghetti", "macaroni", "lasagne", "nouilles_oeufs", "nouilles_lomein", "couscous", "orge", "farine", "chapelure", "pain_tranche", "kaiser", "baguette", "tortilla", "pita", "croissant", "ciabatta", "bagel", "pain_sousmarin", "pate_pizza", "sauce_soya", "sauce_teriyaki", "sauce_hoisin", "worcestershire", "kd", "pain_hotdog", "pain_burger", "gnocchi", "pate_tarte", "farine_ble", "biere", "saucisses", "wieners"]],
   soya: ["Soya", ["tofu", "sauce_soya", "tamari", "sauce_teriyaki", "sauce_hoisin", "edamame"]],
   noix: ["Arachides et noix", ["pesto"]],
   sesame: ["Sésame", ["huile_sesame", "sauce_hoisin"]],
@@ -3102,7 +3102,7 @@ function fullList() {
     if (by[id]) { by[id].q += amt; by[id].x = true; }
     else { by[id] = { id, q: amt, rec: [], x: true }; list.push(by[id]); }
     if (e.auto) by[id].force = true; // ran out: to buy, even if it is in always-have
-    by[id].buy = ING[id].u === "u" ? Math.ceil(by[id].q) : by[id].q;
+    by[id].buy = ING[id].u === "u" ? Math.ceil(by[id].q - 1e-9) : by[id].q;
   }
   return list;
 }

@@ -1,0 +1,11 @@
+// ===== index.html (suite) =====
+2431:     return { r, miss, pct: main.length ? got / main.length : 0, mainHave: have.has(r.p) };
+2432:   }).map((x) => Object.assign(x, { urgent: x.r.i.filter((l) => soon.has(l[0])).length }))
+2433:     .filter((x) => x.pct >= 0.5 && (x.mainHave || x.urgent)).sort((p, q) => q.urgent - p.urgent || p.miss.length - q.miss.length || q.pct - p.pct).slice(0, 30);
+2434: }
+2435: function invIdCatalog() {
+2436:   return Object.entries(ING).filter(([, g]) => g.r !== "Garde-manger et épices" || true).map(([k, g]) => `${k} = ${g.n}`).join("\n");
+2437: }
+2438: // Receipt: the AI reads store, date, items, quantities and prices -> inventory + real prices in the history
+2439: let invBusyAt = 0;
+2440: async function readReceipt(files) {

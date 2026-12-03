@@ -1,0 +1,140 @@
+// ===== table des ingrédients (id | nom | unité | prix) (suite) =====
+mais | Maïs en grains surgelé | unité g | prix habituel 0.004
+petits_pois | Petits pois surgelés | unité g | prix habituel 0.004
+legumes_mel | Légumes mélangés surgelés | unité g | prix habituel 0.004
+lait | Lait | unité ml | prix habituel 0.0029
+creme | Crème 15 % à cuisson | unité ml | prix habituel 0.008
+beurre | Beurre | unité g | prix habituel 0.0132
+mozzarella | Mozzarella râpée | unité g | prix habituel 0.013
+cheddar | Cheddar | unité g | prix habituel 0.013
+parmesan | Parmesan râpé | unité g | prix habituel 0.03
+fromage_creme | Fromage à la crème | unité g | prix habituel 0.018
+creme_sure | Crème sure | unité g | prix habituel 0.007
+fromage_tranche | Tranches de fromage | unité u | prix habituel 0.25
+yogourt | Yogourt nature | unité g | prix habituel 0.004
+feta | Feta | unité g | prix habituel 0.02
+pain_tranche | Pain tranché de blé entier (tranches) | unité u | prix habituel 0.18
+kaiser | Pains kaiser | unité u | prix habituel 0.6
+baguette | Baguettes | unité u | prix habituel 2.49
+tortilla | Tortillas de blé (grandes) | unité u | prix habituel 0.45
+pita | Pains pitas | unité u | prix habituel 0.5
+croissant | Croissants | unité u | prix habituel 0.8
+ciabatta | Pains ciabatta | unité u | prix habituel 0.9
+bagel | Bagels | unité u | prix habituel 0.6
+pain_sousmarin | Pains à sous-marin | unité u | prix habituel 0.75
+pate_pizza | Pâte à pizza | unité g | prix habituel 0.006
+riz | Riz blanc à grains longs | unité g | prix habituel 0.0035
+riz_basmati | Riz basmati | unité g | prix habituel 0.0044
+pates | Pâtes courtes (penne, rotini) | unité g | prix habituel 0.0033
+spaghetti | Spaghettis | unité g | prix habituel 0.0033
+macaroni | Macaronis | unité g | prix habituel 0.0033
+lasagne | Pâtes à lasagne | unité g | prix habituel 0.0045
+nouilles_oeufs | Nouilles aux œufs | unité g | prix habituel 0.006
+nouilles_riz | Nouilles de riz | unité g | prix habituel 0.008
+nouilles_lomein | Nouilles lo mein / ramen sans sachet | unité g | prix habituel 0.007
+couscous | Couscous | unité g | prix habituel 0.006
+quinoa | Quinoa | unité g | prix habituel 0.011
+orge | Orge perlé | unité g | prix habituel 0.004
+tomates_des | Tomates en dés en conserve (796 ml) | unité u | prix habituel 1.99
+sauce_tomate | Sauce tomate / passata | unité ml | prix habituel 0.003
+pate_tomate | Pâte de tomate (156 ml) | unité u | prix habituel 1.29
+bouillon_poulet | Bouillon de poulet | unité ml | prix habituel 0.0028
+bouillon_legumes | Bouillon de légumes | unité ml | prix habituel 0.0028
+bouillon_boeuf | Bouillon de bœuf | unité ml | prix habituel 0.0028
+lait_coco | Lait de coco (400 ml) | unité u | prix habituel 1.99
+chapelure | Chapelure | unité g | prix habituel 0.006
+farine | Farine tout usage | unité g | prix habituel 0.002
+salsa | Salsa | unité ml | prix habituel 0.008
+pesto | Pesto au basilic | unité ml | prix habituel 0.026
+sauce_bbq | Sauce BBQ | unité ml | prix habituel 0.008
+sauce_teriyaki | Sauce teriyaki | unité ml | prix habituel 0.012
+sauce_hoisin | Sauce hoisin | unité ml | prix habituel 0.012
+vinaigrette_cesar | Vinaigrette César | unité ml | prix habituel 0.012
+ananas | Ananas en morceaux (conserve 398 ml) | unité u | prix habituel 1.79
+olives | Olives noires tranchées | unité g | prix habituel 0.012
+mais_conserve | Maïs en crème (conserve) | unité u | prix habituel 1.49
+sel | Sel | unité ct | prix habituel 0.01
+poivre | Poivre | unité ct | prix habituel 0.05
+huile | Huile végétale | unité cs | prix habituel 0.08
+huile_olive | Huile d'olive | unité cs | prix habituel 0.2
+sauce_soya | Sauce soya | unité cs | prix habituel 0.08
+vinaigre | Vinaigre | unité cs | prix habituel 0.03
+moutarde | Moutarde de Dijon | unité cs | prix habituel 0.1
+mayo | Mayonnaise | unité cs | prix habituel 0.1
+ketchup | Ketchup | unité cs | prix habituel 0.06
+miel | Miel | unité cs | prix habituel 0.15
+cassonade | Cassonade | unité cs | prix habituel 0.05
+sucre | Sucre | unité cs | prix habituel 0.03
+fecule | Fécule de maïs | unité cs | prix habituel 0.05
+sriracha | Sauce sriracha | unité cs | prix habituel 0.1
+worcestershire | Sauce Worcestershire | unité cs | prix habituel 0.1
+huile_sesame | Huile de sésame | unité cs | prix habituel 0.2
+paprika | Paprika | unité ct | prix habituel 0.1
+cumin | Cumin moulu | unité ct | prix habituel 0.1
+chili_poudre | Assaisonnement au chili | unité ct | prix habituel 0.1
+cari | Cari en poudre | unité ct | prix habituel 0.12
+garam | Garam masala | unité ct | prix habituel 0.15
+origan | Origan séché | unité ct | prix habituel 0.1
+thym | Thym séché | unité ct | prix habituel 0.1
+basilic | Basilic séché | unité ct | prix habituel 0.1
+herbes_it | Fines herbes italiennes | unité ct | prix habituel 0.1
+gingembre_moulu | Gingembre moulu | unité ct | prix habituel 0.12
+piment | Flocons de piment | unité ct | prix habituel 0.1
+ail_poudre | Ail en poudre | unité ct | prix habituel 0.08
+oignon_poudre | Oignon en poudre | unité ct | prix habituel 0.08
+laurier | Feuilles de laurier | unité u | prix habituel 0.1
+cannelle | Cannelle | unité ct | prix habituel 0.08
+curcuma | Curcuma | unité ct | prix habituel 0.1
+vin_rouge | Vin rouge (pour cuisiner) | unité ml | prix habituel 0.016
+vin_blanc | Vin blanc (pour cuisiner) | unité ml | prix habituel 0.014
+biere | Bière rousse ou blonde | unité ml | prix habituel 0.007
+panais | Panais | unité g | prix habituel 0.0066
+pate_tarte | Pâte à tarte (abaisse) | unité u | prix habituel 1.75
+sirop_erable | Sirop d'érable | unité ml | prix habituel 0.028
+pois_jaunes | Pois jaunes cassés secs | unité g | prix habituel 0.0044
+feves_seches | Petits haricots blancs secs | unité g | prix habituel 0.0045
+lard_sale | Lard salé | unité g | prix habituel 0.011
+melasse | Mélasse | unité cs | prix habituel 0.12
+fromage_grains | Fromage en grains | unité g | prix habituel 0.022
+aubergine | Aubergines | unité g | prix habituel 0.00442
+pomme | Pommes | unité u | prix habituel 0.75
+ricotta | Ricotta | unité g | prix habituel 0.012
+gnocchi | Gnocchis | unité g | prix habituel 0.007
+riz_arborio | Riz arborio (risotto) | unité g | prix habituel 0.008
+herbes_prov | Herbes de Provence | unité ct | prix habituel 0.12
+romarin | Romarin séché | unité ct | prix habituel 0.1
+sarriette | Sarriette séchée | unité ct | prix habituel 0.1
+muscade | Muscade moulue | unité ct | prix habituel 0.12
+girofle | Clou de girofle moulu | unité ct | prix habituel 0.12
+gruyere | Gruyère ou suisse râpé | unité g | prix habituel 0.028
+semoule_mais | Semoule de maïs | unité g | prix habituel 0.005
+pain_burger | Pains à hamburger | unité u | prix habituel 0.5
+courge | Courge musquée (butternut) | unité g | prix habituel 0.003
+haricots_blancs | Haricots blancs en conserve (540 ml) | unité u | prix habituel 1.79
+haricots_verts | Haricots verts | unité g | prix habituel 0.0066
+poudre_pate | Poudre à pâte | unité ct | prix habituel 0.05
+kale | Chou kale | unité g | prix habituel 0.012
+banane | Bananes | unité g | prix habituel 0.0017
+poire | Poires | unité u | prix habituel 0.85
+clementine | Clémentines | unité u | prix habituel 0.3
+orange | Oranges | unité u | prix habituel 0.8
+raisins | Raisins frais | unité g | prix habituel 0.0066
+bleuets | Bleuets | unité g | prix habituel 0.013
+fraises | Fraises | unité g | prix habituel 0.009
+avoine | Flocons d'avoine | unité g | prix habituel 0.004
+dattes | Dattes dénoyautées | unité g | prix habituel 0.012
+raisins_secs | Raisins secs | unité g | prix habituel 0.009
+graines_tournesol | Graines de tournesol décortiquées non salées | unité g | prix habituel 0.012
+graines_citrouille | Graines de citrouille décortiquées non salées | unité g | prix habituel 0.022
+mais_eclater | Maïs à éclater (grains) | unité g | prix habituel 0.005
+beurre_tournesol | Beurre de graines de tournesol | unité g | prix habituel 0.016
+edamame | Edamames écossés surgelés | unité g | prix habituel 0.009
+vanille | Extrait de vanille pure | unité ct | prix habituel 0.25
+bicarbonate | Bicarbonate de soude | unité ct | prix habituel 0.03
+graines_lin | Graines de lin moulues | unité g | prix habituel 0.01
+farine_ble | Farine de blé entier | unité g | prix habituel 0.003
+citrouille_puree | Purée de citrouille en conserve (796 ml) | unité u | prix habituel 3.49
+graines_citrouille_fraiches | Graines de citrouille fraîches (de ta citrouille) (avec l'écale) | unité g | prix habituel 0
+tamari | Sauce tamari sans gluten | unité cs | prix habituel 0.27
+pates_sg | Pâtes sans gluten (riz ou maïs) | unité g | prix habituel 0.0103
+tortilla_mais | Tortillas de maïs | unité u | prix habituel 0.17

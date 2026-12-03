@@ -1,0 +1,152 @@
+// ===== index.html =====
+435:   function planWeek(recIds, recById, mealsOf) {
+436:     mealsOf = mealsOf || (() => ({ d: 3, m: 1 }));
+437:     const slots = new Array(14).fill(null);
+438:     const info = [];
+439:     const queue = recIds.filter((id) => recById[id]);
+440:     for (let idx = 0; idx < 14; idx++) {
+441:       if (slots[idx] || !queue.length) continue;
+442:       const id = queue.shift();
+443:       const { d, m } = mealsOf(id);
+444:       const total = d * m, day = idx >> 1, placed = [];
+445:       let prevType = (idx & 1) ^ 1, daysUsed = 0;
+446:       for (let dd = day; dd < 7 && daysUsed < d && placed.length < total; dd++) {
+447:         const free = [dd * 2, dd * 2 + 1].filter((x) => !slots[x] && (dd > day || x >= idx));
+448:         if (!free.length) continue;
+449:         let take;
+450:         if (dd === day) take = m >= 2 ? free : [idx];
+451:         else if (m >= 2) take = free;
+452:         else { const pref = dd * 2 + (1 - prevType); take = [free.includes(pref) ? pref : free[0]]; }
+453:         take = take.slice(0, total - placed.length);
+454:         for (const x of take) { slots[x] = id; placed.push(x); }
+455:         prevType = take[take.length - 1] & 1; daysUsed++;
+456:       }
+457:       if (placed.length < total) { // end of week: also use the other meal of days already used
+458:         for (const p of placed.slice()) { const o = p ^ 1; if (placed.length < total && !slots[o]) { slots[o] = id; placed.push(o); } }
+459:       }
+460:       placed.sort((a, b) => a - b);
+461:       const first = placed[0];
+462:       const cook = first & 1 ? { day: first >> 1, when: "soir" } : { day: (first >> 1) - 1, when: "veille" };
+463:       info.push({ id, slots: placed, extra: total - placed.length, cook });
+464:     }
+465:     return { slots, info, empty: slots.filter((s) => !s).length, unused: queue };
+466:   }
+467: 
+468:   // Scale a recipe (written for 12 portions). Spices, salt and bay leaves grow slower than the rest
+469:   // (big batches need proportionally less seasoning); taste and adjust at the end.
+470:   const SPICE = (ing) => ing.r === "Garde-manger et épices" && (ing.u === "ct" || ing.n.startsWith("Feuilles de laurier"));
+471:   function portions(c) { return c.pers * c.jours * c.rpj; }
+472:   function scaleRecipe(r, ING, c, ajust) {
+473:     const f = portions(c) / 12;
+474:     return r.i.filter(([id]) => ING[id]).map(([id, q]) => {
+475:       const ing = ING[id];
+476:       if (ajust && ajust[id] != null) return [id, ajust[id], true];
+477:       let v = SPICE(ing) ? q * Math.pow(f, f >= 1 ? 0.8 : 0.9) : q * f;
+478:       if (ing.u === "cs" && v < 0.9) v = Math.max(1 / 3, Math.round(v * 3) / 3); // under a tablespoon: whole teaspoons
+479:       else if (ing.u === "ct" || ing.u === "cs") v = Math.max(0.25, Math.round(v * 4) / 4);
+480:       else if (ing.u === "u" && ing.r !== "Garde-manger et épices") v = Math.max(0.5, Math.round(v * 2) / 2);
+481:       return [id, v, false];
+482:     });
+483:   }
+484:   // Pick recipes automatically: best savings first, with variety (different main protein, max 2 per category)
+485:   function autoPick(current, ranked, recById, n) {
+486:     const out = current.filter((id) => recById[id]);
+487:     const prots = new Set(out.map((id) => recById[id].p));
+488:     const kinds = new Set(out.map((id) => recById[id].k));
+489:     const cats = {};
+490:     out.forEach((id) => (cats[recById[id].c] = (cats[recById[id].c] || 0) + 1));
+491:     for (const { r } of ranked) {
+492:       if (out.length >= n) break;
+493:       if (out.includes(r.id) || prots.has(r.p) || kinds.has(r.k) || (cats[r.c] || 0) >= 2) continue;
+494:       out.push(r.id); prots.add(r.p); kinds.add(r.k); cats[r.c] = (cats[r.c] || 0) + 1;
+495:     }
+496:     return out;
+497:   }
+498: 
+499:   // Combined grocery list for the chosen recipes
+// ===== index.html =====
+1948: let rankCache = null;
+1949: // ---------- allergies and forbidden foods (hidden everywhere) ----------
+1950: const BANS = {
+1951:   porc: ["Porc", ["porc_filet", "porc_epaule", "porc_cotelettes", "cotes_levees", "porc_hache", "saucisses", "jambon", "bacon", "c_hotdogs", "lard_sale", "wieners"]],
+1952:   boeuf: ["Bœuf", ["boeuf_hache", "boeuf_cubes", "boeuf_bifteck", "boeuf_roti", "bouillon_boeuf", "wieners"]],
+1953:   poisson: ["Poisson et fruits de mer", ["saumon", "truite", "tilapia", "sole", "crevettes", "thon", "worcestershire", "vinaigrette_cesar"]],
+1954:   crevettes: ["Crevettes", ["crevettes"]],
+1955:   lait: ["Produits laitiers (lactose)", ["lait", "creme", "beurre", "mozzarella", "cheddar", "parmesan", "fromage_creme", "creme_sure", "fromage_tranche", "yogourt", "feta", "pesto", "vinaigrette_cesar", "kd", "gruyere", "ricotta", "fromage_grains"]],
+1956:   oeufs: ["Œufs", ["oeufs", "mayo", "nouilles_oeufs", "vinaigrette_cesar", "gnocchi", "croissant"]],
+1957:   gluten: ["Gluten (blé, orge)", ["pates", "spaghetti", "macaroni", "lasagne", "nouilles_oeufs", "nouilles_lomein", "couscous", "orge", "farine", "chapelure", "pain_tranche", "kaiser", "baguette", "tortilla", "pita", "croissant", "ciabatta", "bagel", "pain_sousmarin", "pate_pizza", "sauce_soya", "sauce_teriyaki", "sauce_hoisin", "worcestershire", "kd", "pain_hotdog", "pain_burger", "gnocchi", "pate_tarte", "farine_ble", "biere"]],
+1958:   soya: ["Soya", ["tofu", "sauce_soya", "tamari", "sauce_teriyaki", "sauce_hoisin", "edamame"]],
+1959:   noix: ["Arachides et noix", ["pesto"]],
+1960:   sesame: ["Sésame", ["huile_sesame", "sauce_hoisin"]],
+1961:   piquant: ["Épicé / piquant", ["piment", "sriracha", "chili_poudre"]],
+1962: };
+1963: const banIds = () => new Set((S.reg.ban || []).flatMap((b) => (BANS[b] ? BANS[b][1] : [])));
+1964: const isBanned = (r, ids = banIds()) => !!ids.size && r.i.some((l) => ids.has(l[0]));
+1965: const banNote = () => "Vérifie toujours les étiquettes : l'app se base sur les ingrédients de ses recettes." + ((S.reg.ban || []).includes("gluten") ? " Sans gluten : prends des flocons d'avoine certifiés sans gluten, et vérifie les bouillons, la sauce tamari et les épices mélangées." : "");
+1966: const banText = () => (S.reg.ban || []).map((b) => BANS[b] && BANS[b][0]).filter(Boolean).join(", ");
+1967: 
+1968: function ranked() {
+1969:   const key = JSON.stringify([allSpecials().length, S.reg.stores, SPEC && SPEC.debut, S.extra.length, REC.length, S.aime, S.cfg, S.reg.pers, S.reg.jours, S.reg.rpj, S.reg.ban, S.pantry, S.inv]);
+1970:   if (rankCache && rankCache.key === key) return rankCache.v;
+1971:   const ix = idx();
+1972:   const liked = REC.filter((r) => S.aime[r.id] === 1);
+1973:   const likeK = new Set(liked.map((r) => r.k)), likeP = new Set(liked.map((r) => r.p));
+1974:   const bans = banIds();
+1975:   const v = REC.filter((r) => !isBanned(r, bans)).map((r) => {
+1976:     const c = cfgOf(r.id);
+1977:     const s = L.scoreRecipe(r, ING, ix, L.portions(c) / 12);
+1978:     const bonus = S.aime[r.id] === 1 ? 15 : S.aime[r.id] === -1 ? -1000 : (likeK.has(r.k) && r.k !== "ia" ? 3 : 0) + (likeP.has(r.p) ? 3 : 0) + (r.ia ? 3 : 0);
+1979:     return { r, s, rank: s.save + bonus };
+1980:   }).sort((a, b) => b.rank - a.rank);
+1981:   rankCache = { key, v, ix, byId: new Map(v.map((x) => [x.r.id, x])) };
+1982:   return v;
+1983: }
+1984: const scoreOf = (id) => { ranked(); const x = rankCache.byId.get(id); return (x && x.s) || { save: 0, hits: [] }; };
+1985: const dayName = (d) => L.DAYS[(((d + S.reg.debut) % 7) + 7) % 7];
+1986: const isCol = (id) => (BYID[id] ? !!BYID[id].col : String(id).startsWith("c-") || String(id).startsWith("csg-"));
+1987: const colCfg = () => ({ pers: S.colCfg.pers || S.reg.pers, jours: S.colCfg.jours || 5, rpj: S.colCfg.rpj || 1 });
+1988: const cfgOf = (id) => BYID[id] && BYID[id].lot ? { pers: 12, jours: 1, rpj: 1 } : isCol(id) ? colCfg() : Object.assign({ pers: S.reg.pers, jours: S.reg.jours, rpj: S.reg.rpj }, S.cfg[id] || {});
+1989: const mealsOf = (id) => { const c = cfgOf(id); return { d: c.jours, m: c.rpj }; };
+1990: const ajKey = (id) => { const c = cfgOf(id); return [id, c.pers, c.jours, c.rpj].join("|"); };
+1991: const ajustOf = (id) => (S.ajust[ajKey(id)] || {}).q;
+1992: const cfgTxt = (c) => `${c.pers} pers. · ${c.jours} jour${c.jours > 1 ? "s" : ""} · ${c.rpj} repas/jour`;
+1993: 
+1994: // AI recipes (from the weekly task or made on demand) join the recipe bank
+1995: const CATS = ["Sautés et riz", "Pâtes", "Soupes et chilis", "Caris et mijotés", "Au four", "Mexicain", "Salades-repas", "Sandwichs", "Poisson", "Œufs"];
+1996: function cleanIA(x) {
+1997:   if (!x || typeof x.n !== "string" || !Array.isArray(x.i) || !Array.isArray(x.s)) return null;
+1998:   const i = x.i.filter((l) => Array.isArray(l) && ING[l[0]] && Number(l[1]) > 0).map((l) => [l[0], Number(l[1])]);
+1999:   if (i.length < 3 || x.s.length < 2) return null;
+2000:   // grams written as spoons by mistake (4 g of flour for 12 portions): a tablespoon is about 8 g
+// ===== index.html =====
+2903: function autoMenu(opts) {
+2904:   opts = opts || {};
+2905:   let menu = S.menu.slice();
+2906:   let pool = ranked().filter((x) => S.aime[x.r.id] !== -1 && (!opts.mince || isMince(x.r)));
+2907:   if (opts.mince && myNumbers()) pool = pool.map((x) => Object.assign({}, x, { rank: x.rank + fitScore(x.r) * 1.5 })).sort((a, b) => b.rank - a.rank); // best for me first
+2908:   const budget = Number(S.reg.budget) || 0;
+2909:   if (budget > 0) { // stay under budget: recipes that fit their share of the budget, best value first
+2910:     const per = budget / 5;
+2911:     const withCost = pool.map((x) => Object.assign({}, x, { cost: recipeCost(x.r) }));
+2912:     const fit = withCost.filter((x) => x.cost <= per * 1.15);
+2913:     pool = (fit.length >= 8 ? fit : withCost.sort((p, q) => p.cost - q.cost).slice(0, 40)).sort((p, q) => q.rank - p.rank + (p.cost - q.cost) / 10);
+2914:   }
+2915:   for (let n = Math.max(menu.length + 1, 5); n <= 8; n++) {
+2916:     menu = L.autoPick(menu, pool, BYID, n);
+2917:     if (!L.planWeek(menu, BYID, mealsOf).empty) break;
+2918:   }
+2919:   setMenu(menu);
+2920:   toast(opts.mince ? "Menu Minceur fait avec les meilleurs spéciaux" : "Menu fait avec les meilleurs spéciaux");
+2921: }
+// ===== index.html =====
+2420:   const h = new Set([...invIds(), ...(S.pantry || [])]);
+2421:   if (S.spicesHome !== false) for (const [id, g] of Object.entries(ING)) if (g.r === "Garde-manger et épices") h.add(id);
+2422:   return h;
+2423: }
+2424: // recipes I can make with what I have: most of the ingredients at home first
+2425: function stockRecipes() {
+2426:   const have = haveSet(), bans = banIds(), soon = new Set(expiring(3).map((x) => x.id).filter(Boolean));
+2427:   return REC.filter((r) => !isBanned(r, bans) && S.aime[r.id] !== -1).map((r) => {
+2428:     const miss = r.i.filter((l) => ING[l[0]] && !have.has(l[0])).map((l) => l[0]);
+2429:     const main = r.i.filter((l) => ING[l[0]] && ING[l[0]].r !== "Garde-manger et épices");
+2430:     const got = main.filter((l) => have.has(l[0])).length;

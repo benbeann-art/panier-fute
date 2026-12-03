@@ -1,0 +1,112 @@
+// ===== index.html =====
+3337: const NUT = { poulet_poitrine: [1.2, .225], poulet_cuisse: [1.21, .2], poulet_pilon: [1.2, .13], poulet_entier: [1.5, .17], boeuf_hache: [2.5, .17], boeuf_cubes: [1.6, .21],
+3338:   boeuf_bifteck: [1.7, .22], boeuf_roti: [1.6, .22], porc_filet: [1.2, .21], porc_epaule: [2.4, .17], porc_cotelettes: [1.6, .18], cotes_levees: [1.9, .11], porc_hache: [2.6, .17],
+3339:   saucisses: [3, .13], dinde_hachee: [1.5, .19], jambon: [1.2, .18], bacon: [3, .12], dinde_tranchee: [1, .18], saumon: [2, .2], truite: [1.4, .2], tilapia: [.96, .2], sole: [.86, .18], crevettes: [.85, .2],
+3340:   thon: [140, 30], oeufs: [72, 6.3], pois_chiches: [500, 27], lentilles: [400, 30], haricots_noirs: [400, 26], haricots_rouges: [400, 26], tofu: [640, 68], oignon: [60, 1.6], ail: [4, .2],
+3341:   carotte: [.41, .009], celeri: [.16, .007], patate: [.77, .02], patate_douce: [.86, .016], poivron: [30, 1], brocoli: [100, 8], chou_fleur: [150, 12], courgette: [.165, .012],
+3342:   champignons: [.22, .031], epinards: [.23, .029], laitue: [100, 7], tomate: [.18, .009], tomate_cerise: [.18, .009], concombre: [45, 2], poireau: [55, 1.3], chou: [.25, .013],
+3343:   citron: [17, .6], lime: [20, .5], coriandre: [10, 1], persil: [10, 1], oignon_vert: [30, 2], gingembre: [.8, .018], avocat: [240, 3], feves_germees: [.3, .03],
+3344:   pois_mange_tout: [.42, .028], navet: [.28, .009], mais: [.86, .033], petits_pois: [.81, .054], legumes_mel: [.65, .03], lait: [.5, .034], creme: [1.6, .03], beurre: [7.2, .009],
+3345:   mozzarella: [2.8, .22], cheddar: [4, .25], parmesan: [4.3, .38], fromage_creme: [3.4, .06], creme_sure: [2, .024], fromage_tranche: [60, 3.5], yogourt: [.6, .035], feta: [2.6, .14],
+3346:   pain_tranche: [70, 3.5], kaiser: [170, 6], baguette: [700, 24], tortilla: [200, 5], pita: [165, 5.5], croissant: [230, 5], ciabatta: [200, 7], bagel: [270, 10], pain_sousmarin: [250, 9],
+3347:   pate_pizza: [2.6, .08], riz: [3.6, .07], riz_basmati: [3.5, .08], pates: [3.6, .13], spaghetti: [3.6, .13], macaroni: [3.6, .13], lasagne: [3.6, .13], nouilles_oeufs: [3.8, .14],
+3348:   nouilles_riz: [3.6, .06], nouilles_lomein: [3.7, .12], couscous: [3.6, .13], quinoa: [3.7, .14], orge: [3.5, .1], tomates_des: [160, 8], sauce_tomate: [.3, .012], pate_tomate: [130, 7],
+3349:   bouillon_poulet: [.05, .006], bouillon_legumes: [.05, .002], bouillon_boeuf: [.05, .006], lait_coco: [760, 8], chapelure: [4, .13], farine: [3.6, .1], salsa: [.3, .01], pesto: [4.5, .05], sauce_bbq: [1.7, 0],
+3350:   sauce_teriyaki: [1, .06], sauce_hoisin: [2.2, .03], vinaigrette_cesar: [4.5, .02], ananas: [240, 2], olives: [1.15, .008], mais_conserve: [230, 5], huile: [120, 0], huile_olive: [120, 0],
+3351:   sauce_soya: [9, 1.3], tamari: [11, 1.9], pates_sg: [3.6, .07], tortilla_mais: [55, 1.4], miel: [64, 0], cassonade: [50, 0], sucre: [48, 0], mayo: [94, .1], ketchup: [17, .2], fecule: [30, 0], moutarde: [10, .6], sriracha: [15, 0], worcestershire: [13, 0], huile_sesame: [120, 0],
+3352:   pomme: [95, .5], poire: [100, .6], clementine: [35, .6], orange: [62, 1.2], banane: [.89, .011], raisins: [.69, .007], bleuets: [.57, .007], fraises: [.32, .007], avoine: [3.8, .13],
+3353:   dattes: [2.8, .025], raisins_secs: [3, .03], graines_tournesol: [5.8, .21], graines_citrouille: [5.6, .3], citrouille_puree: [270, 8], graines_citrouille_fraiches: [4.5, .19], mais_eclater: [3.9, .12], beurre_tournesol: [6.2, .2], edamame: [1.2, .11],
+3354:   vanille: [12, 0], graines_lin: [5.3, .18], farine_ble: [3.4, .13], sirop_erable: [2.6, 0], cannelle: [6, 0],
+3355:   // raw weights; added so every ingredient counts (calories, protein per unit)
+3356:   vinaigre: [3, 0], vin_rouge: [.85, 0], vin_blanc: [.82, 0], biere: [.43, .005], panais: [.75, .012], pate_tarte: [900, 10], pois_jaunes: [3.4, .24], feves_seches: [3.4, .22],
+3357:   lard_sale: [7.5, .03], melasse: [58, 0], fromage_grains: [3.6, .24], aubergine: [.255, .01], ricotta: [1.5, .11], gnocchi: [1.5, .035], riz_arborio: [3.55, .07], gruyere: [4.1, .29],
+3358:   semoule_mais: [3.7, .08], pain_burger: [150, 5], pain_hotdog: [120, 4], wieners: [3.0, .11], kd: [740, 26], courge: [.45, .01], haricots_blancs: [420, 28], haricots_verts: [.31, .018], kale: [.49, .043], poivre: [6, .2], paprika: [6, .3],
+3359:   cumin: [8, .4], chili_poudre: [8, .3], cari: [6, .3], garam: [6, .3], origan: [3, .1], thym: [3, .1], basilic: [2, .1], herbes_it: [3, .1], gingembre_moulu: [6, .2], piment: [6, .2],
+3360:   ail_poudre: [10, .5], oignon_poudre: [8, .3], curcuma: [8, .2], herbes_prov: [3, .1], romarin: [3, .1], sarriette: [3, .1], muscade: [12, .1], girofle: [7, .1], poudre_pate: [2, 0] };
+3361: function nutrition(r) {
+3362:   let kcal = 0, prot = 0;
+3363:   for (const [id, q] of r.i) { const n = NUT[id]; if (n) { kcal += n[0] * q; prot += n[1] * q; } }
+3364:   const n = r.lotN || 12; return { kcal: kcal / n, prot: prot / n }; // recipes are written for 12 portions (a batch recipe says how many)
+3365: }
+// ===== index.html =====
+3655: const UNIT_G = {"thon":170,"tortilla_mais":26,"oeufs":50,"citrouille_puree":800,"pois_chiches":540,"lentilles":540,"haricots_noirs":540,"haricots_rouges":540,"tofu":454,"oignon":150,"ail":5,"poivron":160,"brocoli":300,"chou_fleur":600,"courgette":200,"laitue":500,"tomate":120,"concombre":300,"poireau":250,"citron":60,"lime":45,"coriandre":40,"persil":40,"oignon_vert":100,"avocat":150,"fromage_tranche":20,"pain_tranche":35,"kaiser":60,"baguette":270,"tortilla":60,"pita":60,"croissant":55,"ciabatta":90,"bagel":100,"pain_sousmarin":80,"tomates_des":796,"pate_tomate":156,"lait_coco":400,"ananas":398,"mais_conserve":398,"sel":6,"poivre":2,"pate_tarte":250,"aubergine":450,"pomme":180,"pain_burger":60,"pain_hotdog":45,"kd":200,"haricots_blancs":540,"poire":180,"clementine":75,"orange":130}; // grams in one unit (for the size of a portion)
+3656: const KC_DRY = new Set(["riz", "riz_basmati", "pates", "spaghetti", "macaroni", "lasagne", "nouilles_oeufs", "nouilles_riz", "nouilles_lomein", "pates_sg", "couscous", "quinoa", "orge", "pois_jaunes", "feves_seches", "riz_arborio", "avoine", "kd"]);
+3657: const kcalCache = new Map();
+3658: function kcalOf(r) { // {k: kcal per portion, w: grams per portion (cooked), ok: every ingredient known}
+3659:   if (kcalCache.has(r.id)) return kcalCache.get(r.id);
+3660:   let k = 0, w = 0, ok = true;
+3661:   for (const [id, q] of r.i || []) {
+3662:     const n = NUT[id], g = ING[id];
+3663:     if (!g) continue;
+3664:     if (!n) { if (!["sel", "laurier", "bicarbonate"].includes(id)) ok = false; continue; }
+3665:     k += n[0] * q;
+3666:     let gr = g.u === "g" || g.u === "ml" ? q : g.u === "u" ? q * (UNIT_G[id] || 0) : q * (g.u === "cs" ? 15 : 5);
+3667:     if (KC_DRY.has(id)) gr *= 2.5; // dry pasta, rice, grains: weight once cooked
+3668:     if (/^bouillon/.test(id)) gr *= 0.6; // part of the broth boils off
+3669:     w += gr;
+3670:   }
+3671:   const nP = r.lotN || 12, x = { k: Math.round(k / nP), w: Math.round(w / nP / 10) * 10, ok };
+3672:   kcalCache.set(r.id, x); return x;
+3673: }
+// ===== table des ingrédients (id | nom | unité | prix) =====
+poulet_poitrine | Poitrines de poulet désossées | unité g | prix habituel 0.0154
+poulet_cuisse | Hauts de cuisse de poulet désossés | unité g | prix habituel 0.0132
+poulet_pilon | Pilons de poulet | unité g | prix habituel 0.0066
+poulet_entier | Poulet entier | unité g | prix habituel 0.0077
+boeuf_hache | Bœuf haché mi-maigre | unité g | prix habituel 0.0132
+boeuf_cubes | Cubes de bœuf à ragoût | unité g | prix habituel 0.0198
+boeuf_bifteck | Bifteck (surlonge ou français) | unité g | prix habituel 0.022
+boeuf_roti | Rôti de bœuf (rôti de roi) | unité g | prix habituel 0.0176
+porc_filet | Filet de porc | unité g | prix habituel 0.011
+porc_epaule | Épaule de porc | unité g | prix habituel 0.0066
+porc_cotelettes | Côtelettes de porc | unité g | prix habituel 0.0099
+cotes_levees | Côtes levées de porc | unité g | prix habituel 0.011
+porc_hache | Porc haché | unité g | prix habituel 0.0099
+saucisses | Saucisses | unité g | prix habituel 0.015
+wieners | Saucisses à hot-dog (wieners) | unité g | prix habituel 0.011
+kd | Kraft Dinner, macaroni au fromage en boîte (200 g) | unité u | prix habituel 1.79
+pain_hotdog | Pains à hot-dog | unité u | prix habituel 0.33
+dinde_hachee | Dinde hachée | unité g | prix habituel 0.0154
+jambon | Jambon cuit | unité g | prix habituel 0.015
+bacon | Bacon | unité g | prix habituel 0.021
+dinde_tranchee | Dinde tranchée (charcuterie) | unité g | prix habituel 0.025
+saumon | Filets de saumon | unité g | prix habituel 0.026
+truite | Filets de truite | unité g | prix habituel 0.024
+tilapia | Filets de tilapia | unité g | prix habituel 0.0176
+sole | Filets de sole | unité g | prix habituel 0.026
+crevettes | Crevettes crues décortiquées (surgelées) | unité g | prix habituel 0.022
+thon | Thon en conserve (170 g) | unité u | prix habituel 2.29
+oeufs | Œufs | unité u | prix habituel 0.4
+pois_chiches | Pois chiches en conserve (540 ml) | unité u | prix habituel 1.79
+lentilles | Lentilles en conserve (540 ml) | unité u | prix habituel 1.79
+haricots_noirs | Haricots noirs en conserve (540 ml) | unité u | prix habituel 1.79
+haricots_rouges | Haricots rouges en conserve (540 ml) | unité u | prix habituel 1.79
+tofu | Tofu ferme (454 g) | unité u | prix habituel 3.49
+oignon | Oignons | unité u | prix habituel 0.55
+ail | Ail (gousses) | unité u | prix habituel 0.12
+carotte | Carottes | unité g | prix habituel 0.0022
+celeri | Céleri | unité g | prix habituel 0.004
+patate | Pommes de terre | unité g | prix habituel 0.0017
+patate_douce | Patates douces | unité g | prix habituel 0.0044
+poivron | Poivrons | unité u | prix habituel 1.6
+brocoli | Brocoli (couronnes) | unité u | prix habituel 2.49
+chou_fleur | Chou-fleur | unité u | prix habituel 3.99
+courgette | Courgettes | unité g | prix habituel 0.00625
+champignons | Champignons | unité g | prix habituel 0.0088
+epinards | Épinards (bébés) | unité g | prix habituel 0.031
+laitue | Laitue romaine | unité u | prix habituel 2.99
+tomate | Tomates | unité g | prix habituel 0.0075
+tomate_cerise | Tomates cerises | unité g | prix habituel 0.0146
+concombre | Concombres | unité u | prix habituel 1.49
+poireau | Poireaux | unité u | prix habituel 1.49
+chou | Chou vert | unité g | prix habituel 0.002
+citron | Citrons | unité u | prix habituel 0.89
+lime | Limes | unité u | prix habituel 0.69
+coriandre | Coriandre fraîche (botte) | unité u | prix habituel 1.49
+persil | Persil frais (botte) | unité u | prix habituel 1.49
+oignon_vert | Oignons verts (botte) | unité u | prix habituel 1.29
+gingembre | Gingembre frais | unité g | prix habituel 0.009
+avocat | Avocats | unité u | prix habituel 1.79
+feves_germees | Fèves germées | unité g | prix habituel 0.006
+pois_mange_tout | Pois mange-tout | unité g | prix habituel 0.013
+navet | Navet | unité g | prix habituel 0.003

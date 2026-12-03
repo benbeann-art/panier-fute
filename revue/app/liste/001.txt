@@ -1,0 +1,165 @@
+// ===== index.html =====
+471:   function portions(c) { return c.pers * c.jours * c.rpj; }
+472:   function scaleRecipe(r, ING, c, ajust) {
+473:     const f = portions(c) / 12;
+474:     return r.i.filter(([id]) => ING[id]).map(([id, q]) => {
+475:       const ing = ING[id];
+476:       if (ajust && ajust[id] != null) return [id, ajust[id], true];
+477:       let v = SPICE(ing) ? q * Math.pow(f, f >= 1 ? 0.8 : 0.9) : q * f;
+478:       if (ing.u === "cs" && v < 0.9) v = Math.max(1 / 3, Math.round(v * 3) / 3); // under a tablespoon: whole teaspoons
+479:       else if (ing.u === "ct" || ing.u === "cs") v = Math.max(0.25, Math.round(v * 4) / 4);
+480:       else if (ing.u === "u" && ing.r !== "Garde-manger et épices") v = Math.max(0.5, Math.round(v * 2) / 2);
+481:       return [id, v, false];
+482:     });
+483:   }
+484:   // Pick recipes automatically: best savings first, with variety (different main protein, max 2 per category)
+485:   function autoPick(current, ranked, recById, n) {
+486:     const out = current.filter((id) => recById[id]);
+487:     const prots = new Set(out.map((id) => recById[id].p));
+488:     const kinds = new Set(out.map((id) => recById[id].k));
+489:     const cats = {};
+490:     out.forEach((id) => (cats[recById[id].c] = (cats[recById[id].c] || 0) + 1));
+491:     for (const { r } of ranked) {
+492:       if (out.length >= n) break;
+493:       if (out.includes(r.id) || prots.has(r.p) || kinds.has(r.k) || (cats[r.c] || 0) >= 2) continue;
+494:       out.push(r.id); prots.add(r.p); kinds.add(r.k); cats[r.c] = (cats[r.c] || 0) + 1;
+495:     }
+496:     return out;
+497:   }
+498: 
+499:   // Combined grocery list for the chosen recipes
+500:   function buildList(recIds, recById, ING, cfgOf, ajustOf) {
+501:     const tot = {};
+502:     for (const id of recIds) {
+503:       const r = recById[id];
+504:       if (!r) continue;
+505:       const lines = cfgOf ? scaleRecipe(r, ING, cfgOf(id), ajustOf && ajustOf(id)) : r.i;
+506:       for (const [ing, q] of lines) {
+507:         if (!ING[ing]) continue;
+508:         if (!tot[ing]) tot[ing] = { id: ing, q: 0, rec: [] };
+509:         tot[ing].q += q;
+510:         tot[ing].rec.push(r.n);
+511:       }
+512:     }
+513:     return Object.values(tot).map((t) => ({ ...t, buy: ING[t.id].u === "u" ? Math.ceil(t.q) : t.q }));
+514:   }
+515: 
+516:   // Usual package size in recipe units (g, ml, units, spoons). 0 = sold by weight (meat, loose vegetables): pay what you take.
+517:   // At the store you pay the whole package: 200 ml needed in a 500 ml jar costs the 500 ml jar.
+518:   const PACK = {
+519:     jambon: 175, bacon: 375, dinde_tranchee: 175, boeuf_hache: 454, porc_hache: 454, dinde_hachee: 450, saucisses: 375, crevettes: 340,
+520:     oeufs: 12, ail: 10, carotte: 907, celeri: 600, patate: 2268, champignons: 227, epinards: 142, tomate_cerise: 340, feves_germees: 227, pois_mange_tout: 227,
+521:     mais: 750, petits_pois: 750, legumes_mel: 750, edamame: 500, kale: 312, bleuets: 310, fraises: 454,
+522:     lait: 2000, creme: 473, beurre: 454, mozzarella: 320, cheddar: 400, parmesan: 250, fromage_creme: 250, creme_sure: 500, fromage_tranche: 24, yogourt: 750,
+523:     feta: 200, ricotta: 475, gruyere: 320, fromage_grains: 300,
+524:     pain_tranche: 20, kaiser: 6, tortilla: 10, pita: 6, croissant: 6, ciabatta: 4, bagel: 6, pain_sousmarin: 6, pain_burger: 8, pate_pizza: 500,
+525:     riz: 2000, riz_basmati: 2000, pates: 900, spaghetti: 900, macaroni: 900, lasagne: 500, nouilles_oeufs: 350, nouilles_riz: 454, nouilles_lomein: 454, pates_sg: 340, tortilla_mais: 30, tamari: 20,
+526:     couscous: 500, quinoa: 900, orge: 900, chapelure: 425, farine: 2500, farine_ble: 2500, olives: 200, gnocchi: 500, riz_arborio: 1000, semoule_mais: 1000,
+527:     avoine: 1000, dattes: 400, raisins_secs: 500, graines_tournesol: 300, graines_citrouille: 300, mais_eclater: 1000, beurre_tournesol: 500, graines_lin: 400,
+528:     pois_jaunes: 900, feves_seches: 900,
+529:     sauce_tomate: 680, bouillon_poulet: 900, bouillon_legumes: 900, bouillon_boeuf: 900, salsa: 650, pesto: 270, sauce_bbq: 455, sauce_teriyaki: 350, sauce_hoisin: 400,
+530:     vinaigrette_cesar: 475, vin_rouge: 750, vin_blanc: 750, biere: 473, sirop_erable: 540,
+531:     huile: 67, huile_olive: 34, sauce_soya: 40, vinaigre: 67, moutarde: 17, mayo: 59, ketchup: 67, miel: 23, cassonade: 80, sucre: 160, fecule: 56,
+532:     sriracha: 32, worcestershire: 19, huile_sesame: 14, melasse: 33,
+533:     sel: 166, poivre: 40, vanille: 9, bicarbonate: 100, poudre_pate: 50, laurier: 50,
+534:   };
+535:   const BY_WEIGHT = /^(poulet_|boeuf_(cubes|bifteck|roti)|porc_(filet|epaule|cotelettes)|cotes_levees|lard_sale|saumon|truite|tilapia|patate_douce|chou$|gingembre|navet|panais|courge|haricots_verts|banane|raisins$)/;
+536:   function packOf(id, ING) {
+537:     if (PACK[id] != null) return PACK[id];
+538:     const g = ING[id]; if (!g || BY_WEIGHT.test(id)) return 0;
+539:     if (g.u === "ct") return 20; // spice jar
+540:     if (g.u === "u") return 1;
+541:     return 0;
+542:   }
+543:   // packages to buy and their cost; perUnit = price of one recipe unit
+544:   function packCost(id, qty, perUnit, ING, pack) {
+545:     pack = pack != null ? pack : packOf(id, ING);
+546:     if (!(qty > 0)) return { cost: 0, packs: 0, size: pack };
+547:     if (!pack) return { cost: perUnit * qty, packs: 0, size: 0 };
+548:     const packs = Math.max(1, Math.ceil(qty / pack - 0.03));
+549:     return { cost: perUnit * pack * packs, packs, size: pack };
+550:   }
+551:   // a flyer special: its own format when it is a package (not a price per lb / kg)
+552:   function specPack(sp, ING) {
+553:     if (!sp || !(sp.pu > 0)) return null;
+554:     if ((sp.unite === "lb" || sp.unite === "kg") && !(sp.qte > 1)) return 0;
+555:     const size = sp.prix / sp.pu;
+556:     return size > 0 ? size : null;
+557:   }
+558: 
+559:   // Choose which store(s) to visit. Another stop must save at least `penalty` $ or we stay in fewer stores.
+560:   function chooseStores(list, ING, idx, stores, home, penalty, maxStores) {
+561:     const buyAt = (it, s) => {
+562:       const sp = (idx[it.id] || []).find((x) => x.mag === s);
+563:       const reg = packCost(it.id, it.buy, regAt(it.id, s, ING), ING);
+564:       if (sp) { const sz = specPack(sp, ING), c = packCost(it.id, it.buy, sp.pu, ING, sz == null ? undefined : sz); if (c.cost < reg.cost) return Object.assign(c, { sp }); }
+565:       return Object.assign(reg, { sp: null });
+566:     };
+567:     const price = (it, s) => buyAt(it, s).cost;
+568:     const cand = stores.slice();
+569:     const subsets = [];
+570:     const rec = (start, cur) => {
+571:       if (cur.length) subsets.push(cur.slice());
+572:       if (cur.length >= maxStores) return;
+573:       for (let i = start; i < cand.length; i++) { cur.push(cand[i]); rec(i + 1, cur); cur.pop(); }
+574:     };
+575:     rec(0, []);
+576:     let best = null;
+577:     for (const S of subsets) {
+578:       let cost = 0;
+579:       for (const it of list) cost += Math.min(...S.map((s) => price(it, s)));
+580:       const score = cost + penalty * (S.length - 1) - (S.includes(home) ? 0.01 : 0);
+581:       if (!best || score < best.score - 1e-9) best = { S, cost, score };
+582:     }
+583:     if (!best) return { stores: [home], assign: {}, cost: 0, regular: 0 };
+584:     // Assign each item to its cheapest chosen store; ties go to the store with the most specials, then home
+585:     const nSpec = (s) => list.filter((it) => (idx[it.id] || []).some((x) => x.mag === s)).length;
+586:     const order = best.S.slice().sort((a, b) => (b === home) - (a === home) || nSpec(b) - nSpec(a));
+587:     const mainStore = best.S.length === 1 ? best.S[0] : order.slice().sort((a, b) => nSpec(b) - nSpec(a))[0];
+588:     const assign = {};
+589:     let regular = 0;
+590:     for (const it of list) {
+591:       regular += packCost(it.id, it.buy, Math.min(...stores.map((s) => regAt(it.id, s, ING))), ING).cost;
+592:       let bs = mainStore, bb = buyAt(it, mainStore);
+593:       for (const s of order) { const b2 = buyAt(it, s); if (b2.cost < bb.cost - 0.005) { bs = s; bb = b2; } }
+594:       const sp = (idx[it.id] || []).find((x) => x.mag === bs) || null;
+595:       assign[it.id] = { mag: bs, cost: bb.cost, sp, packs: bb.packs, size: bb.size };
+596:     }
+597:     const used = order.filter((s) => Object.values(assign).some((a) => a.mag === s));
+598:     return { stores: used.length ? used : [mainStore], assign, cost: best.cost, regular };
+599:   }
+600: 
+601:   const FR = (n, d = 2) => n.toLocaleString("fr-CA", { minimumFractionDigits: d, maximumFractionDigits: d });
+602:   const FRAC = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
+603:   function fmtSpoon(q) {
+604:     const w = Math.floor(q), f = Math.round((q - w) * 4) / 4;
+605:     if (f === 1) return String(w + 1);
+606:     return (w ? String(w) : "") + (FRAC[f] || (w ? "" : "¼"));
+607:   }
+608:   function fmtQty(ing, q, exact) {
+609:     if (ing.u === "g") {
+610:       if (q >= 995) { // 999 g rounds to 1000 g: say 1 kg
+611:         const kg = FR(q / 1000, 1) + " kg";
+612:         return ing.r.startsWith("Viandes") || ing.r.startsWith("Poissons") ? kg + " (≈ " + FR(q / LB, 1) + " lb)" : kg;
+613:       }
+614:       return (q < 10 ? Math.max(1, Math.round(q)) : q < 1000 ? Math.round(q / 5) * 5 : Math.round(q / 10) * 10) + " g";
+615:     }
+616:     if (ing.u === "ml") return q >= 995 ? FR(q / 1000, 1) + " L" : (q < 10 ? Math.max(1, Math.round(q)) : q < 1000 ? Math.round(q / 5) * 5 : Math.round(q / 10) * 10) + " ml";
+617:     if (ing.u === "u" && ing.n.startsWith("Ail")) {
+618:       // a head has about 10 cloves: only talk about heads when it is close to one or more
+619:       const n = Math.max(1, Math.ceil(q - 0.05)), h = Math.round(n / 10);
+620:       return n + (n > 1 ? " gousses" : " gousse") + (n >= 8 ? " (≈ " + Math.max(1, h) + " tête" + (h > 1 ? "s" : "") + ")" : "");
+621:     }
+622:     if (ing.u === "u") return exact ? String(Math.round(q * 100) / 100).replace(".", ",") : String(Math.max(1, Math.ceil(q - 0.05)));
+623:     if (ing.u === "cs") return q < 0.9 ? fmtSpoon(q * 3) + " c. à thé" : fmtSpoon(q) + " c. à soupe"; // ⅓ tablespoon is 1 teaspoon
+624:     if (ing.u === "ct") return fmtSpoon(q) + " c. à thé";
+625:     return String(q);
+626:   }
+627:   function fmtSpecial(sp) {
+628:     // a 5 lb bag at 1,44 $ is "1,44 $ / 5 lb", not "1,44 $/lb"
+629:     if (sp.pack) return FR(sp.prix) + " $ / " + (/sac/i.test(sp.txt || "") ? "sac de " : "") + sp.pack; // a 5 lb bag of onions: "1,44 $ / sac de 5 lb", not "15 pour 1,44 $"
+630:     const q = Number(sp.qte) || 1;
+631:     if ((sp.unite === "lb" || sp.unite === "kg" || sp.unite === "L") && Math.abs(q - 1) > 1e-9) return FR(sp.prix) + " $ / " + FR(q, q % 1 ? 1 : 0).replace(/,0$/, "") + " " + sp.unite;
+632:     const u = { lb: "/lb", kg: "/kg", g: "", ml: "", L: "/L", u: "" }[sp.unite] || "";
+633:     const pre = q > 1 && (sp.unite === "u") ? q + " pour " : "";
+634:     return pre + FR(sp.prix) + " $" + u;

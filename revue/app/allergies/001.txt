@@ -1,0 +1,153 @@
+// ===== index.html =====
+1950: const BANS = {
+1951:   porc: ["Porc", ["porc_filet", "porc_epaule", "porc_cotelettes", "cotes_levees", "porc_hache", "saucisses", "jambon", "bacon", "c_hotdogs", "lard_sale", "wieners"]],
+1952:   boeuf: ["Bœuf", ["boeuf_hache", "boeuf_cubes", "boeuf_bifteck", "boeuf_roti", "bouillon_boeuf", "wieners"]],
+1953:   poisson: ["Poisson et fruits de mer", ["saumon", "truite", "tilapia", "sole", "crevettes", "thon", "worcestershire", "vinaigrette_cesar"]],
+1954:   crevettes: ["Crevettes", ["crevettes"]],
+1955:   lait: ["Produits laitiers (lactose)", ["lait", "creme", "beurre", "mozzarella", "cheddar", "parmesan", "fromage_creme", "creme_sure", "fromage_tranche", "yogourt", "feta", "pesto", "vinaigrette_cesar", "kd", "gruyere", "ricotta", "fromage_grains"]],
+1956:   oeufs: ["Œufs", ["oeufs", "mayo", "nouilles_oeufs", "vinaigrette_cesar", "gnocchi", "croissant"]],
+1957:   gluten: ["Gluten (blé, orge)", ["pates", "spaghetti", "macaroni", "lasagne", "nouilles_oeufs", "nouilles_lomein", "couscous", "orge", "farine", "chapelure", "pain_tranche", "kaiser", "baguette", "tortilla", "pita", "croissant", "ciabatta", "bagel", "pain_sousmarin", "pate_pizza", "sauce_soya", "sauce_teriyaki", "sauce_hoisin", "worcestershire", "kd", "pain_hotdog", "pain_burger", "gnocchi", "pate_tarte", "farine_ble", "biere"]],
+1958:   soya: ["Soya", ["tofu", "sauce_soya", "tamari", "sauce_teriyaki", "sauce_hoisin", "edamame"]],
+1959:   noix: ["Arachides et noix", ["pesto"]],
+1960:   sesame: ["Sésame", ["huile_sesame", "sauce_hoisin"]],
+1961:   piquant: ["Épicé / piquant", ["piment", "sriracha", "chili_poudre"]],
+1962: };
+1963: const banIds = () => new Set((S.reg.ban || []).flatMap((b) => (BANS[b] ? BANS[b][1] : [])));
+1964: const isBanned = (r, ids = banIds()) => !!ids.size && r.i.some((l) => ids.has(l[0]));
+1965: const banNote = () => "Vérifie toujours les étiquettes : l'app se base sur les ingrédients de ses recettes." + ((S.reg.ban || []).includes("gluten") ? " Sans gluten : prends des flocons d'avoine certifiés sans gluten, et vérifie les bouillons, la sauce tamari et les épices mélangées." : "");
+1966: const banText = () => (S.reg.ban || []).map((b) => BANS[b] && BANS[b][0]).filter(Boolean).join(", ");
+// ===== index.html =====
+5345: // One-time cleanup (v3.13.40): wrong products had been read on the sites (plant-based butter, mixed ground meat, prepared foods)
+5346: // One-time fix (v3.13.46): the two receipts of 2026-11-22 had been counted too low. Real amounts: Super C 167,20 $ and IGA 98,74 $.
+5347: // a recipe that contains something now excluded (lists completed over time) leaves the menu and the snacks
+5348: function banClean() {
+5349:   const ids = banIds(); if (!ids.size) return;
+5350:   const ok = (id) => !BYID[id] || !isBanned(BYID[id], ids);
+5351:   const m = S.menu.filter(ok), c = (S.col || []).filter(ok);
+5352:   if (m.length !== S.menu.length || c.length !== (S.col || []).length) { S.menu = m; S.col = c; rankCache = null; save(); render(S.view); }
+5353: }
+5354: function dropFix1126() {
+5355:   // past weeks are over: their dropped flyers are removed at start-up (not only when a new flyer is dropped)
+5356:   let gone = false;
+5357:   for (const wk of Object.keys(S.drop || {})) if (wk < weekKey()) { delete S.drop[wk]; gone = true; }
+5358:   for (const [fid, v] of Object.entries(S.dropDone || {})) if (!v || !v.wk || v.wk < weekKey()) { delete S.dropDone[fid]; gone = true; }
+5359:   if (gone) save(false);
+5360:   if (S.dropFixV === 3) return;
+// ===== table des ingrédients (id | nom | unité | prix) =====
+poulet_poitrine | Poitrines de poulet désossées | unité g | prix habituel 0.0154
+poulet_cuisse | Hauts de cuisse de poulet désossés | unité g | prix habituel 0.0132
+poulet_pilon | Pilons de poulet | unité g | prix habituel 0.0066
+poulet_entier | Poulet entier | unité g | prix habituel 0.0077
+boeuf_hache | Bœuf haché mi-maigre | unité g | prix habituel 0.0132
+boeuf_cubes | Cubes de bœuf à ragoût | unité g | prix habituel 0.0198
+boeuf_bifteck | Bifteck (surlonge ou français) | unité g | prix habituel 0.022
+boeuf_roti | Rôti de bœuf (rôti de roi) | unité g | prix habituel 0.0176
+porc_filet | Filet de porc | unité g | prix habituel 0.011
+porc_epaule | Épaule de porc | unité g | prix habituel 0.0066
+porc_cotelettes | Côtelettes de porc | unité g | prix habituel 0.0099
+cotes_levees | Côtes levées de porc | unité g | prix habituel 0.011
+porc_hache | Porc haché | unité g | prix habituel 0.0099
+saucisses | Saucisses | unité g | prix habituel 0.015
+wieners | Saucisses à hot-dog (wieners) | unité g | prix habituel 0.011
+kd | Kraft Dinner, macaroni au fromage en boîte (200 g) | unité u | prix habituel 1.79
+pain_hotdog | Pains à hot-dog | unité u | prix habituel 0.33
+dinde_hachee | Dinde hachée | unité g | prix habituel 0.0154
+jambon | Jambon cuit | unité g | prix habituel 0.015
+bacon | Bacon | unité g | prix habituel 0.021
+dinde_tranchee | Dinde tranchée (charcuterie) | unité g | prix habituel 0.025
+saumon | Filets de saumon | unité g | prix habituel 0.026
+truite | Filets de truite | unité g | prix habituel 0.024
+tilapia | Filets de tilapia | unité g | prix habituel 0.0176
+sole | Filets de sole | unité g | prix habituel 0.026
+crevettes | Crevettes crues décortiquées (surgelées) | unité g | prix habituel 0.022
+thon | Thon en conserve (170 g) | unité u | prix habituel 2.29
+oeufs | Œufs | unité u | prix habituel 0.4
+pois_chiches | Pois chiches en conserve (540 ml) | unité u | prix habituel 1.79
+lentilles | Lentilles en conserve (540 ml) | unité u | prix habituel 1.79
+haricots_noirs | Haricots noirs en conserve (540 ml) | unité u | prix habituel 1.79
+haricots_rouges | Haricots rouges en conserve (540 ml) | unité u | prix habituel 1.79
+tofu | Tofu ferme (454 g) | unité u | prix habituel 3.49
+oignon | Oignons | unité u | prix habituel 0.55
+ail | Ail (gousses) | unité u | prix habituel 0.12
+carotte | Carottes | unité g | prix habituel 0.0022
+celeri | Céleri | unité g | prix habituel 0.004
+patate | Pommes de terre | unité g | prix habituel 0.0017
+patate_douce | Patates douces | unité g | prix habituel 0.0044
+poivron | Poivrons | unité u | prix habituel 1.6
+brocoli | Brocoli (couronnes) | unité u | prix habituel 2.49
+chou_fleur | Chou-fleur | unité u | prix habituel 3.99
+courgette | Courgettes | unité g | prix habituel 0.00625
+champignons | Champignons | unité g | prix habituel 0.0088
+epinards | Épinards (bébés) | unité g | prix habituel 0.031
+laitue | Laitue romaine | unité u | prix habituel 2.99
+tomate | Tomates | unité g | prix habituel 0.0075
+tomate_cerise | Tomates cerises | unité g | prix habituel 0.0146
+concombre | Concombres | unité u | prix habituel 1.49
+poireau | Poireaux | unité u | prix habituel 1.49
+chou | Chou vert | unité g | prix habituel 0.002
+citron | Citrons | unité u | prix habituel 0.89
+lime | Limes | unité u | prix habituel 0.69
+coriandre | Coriandre fraîche (botte) | unité u | prix habituel 1.49
+persil | Persil frais (botte) | unité u | prix habituel 1.49
+oignon_vert | Oignons verts (botte) | unité u | prix habituel 1.29
+gingembre | Gingembre frais | unité g | prix habituel 0.009
+avocat | Avocats | unité u | prix habituel 1.79
+feves_germees | Fèves germées | unité g | prix habituel 0.006
+pois_mange_tout | Pois mange-tout | unité g | prix habituel 0.013
+navet | Navet | unité g | prix habituel 0.003
+mais | Maïs en grains surgelé | unité g | prix habituel 0.004
+petits_pois | Petits pois surgelés | unité g | prix habituel 0.004
+legumes_mel | Légumes mélangés surgelés | unité g | prix habituel 0.004
+lait | Lait | unité ml | prix habituel 0.0029
+creme | Crème 15 % à cuisson | unité ml | prix habituel 0.008
+beurre | Beurre | unité g | prix habituel 0.0132
+mozzarella | Mozzarella râpée | unité g | prix habituel 0.013
+cheddar | Cheddar | unité g | prix habituel 0.013
+parmesan | Parmesan râpé | unité g | prix habituel 0.03
+fromage_creme | Fromage à la crème | unité g | prix habituel 0.018
+creme_sure | Crème sure | unité g | prix habituel 0.007
+fromage_tranche | Tranches de fromage | unité u | prix habituel 0.25
+yogourt | Yogourt nature | unité g | prix habituel 0.004
+feta | Feta | unité g | prix habituel 0.02
+pain_tranche | Pain tranché de blé entier (tranches) | unité u | prix habituel 0.18
+kaiser | Pains kaiser | unité u | prix habituel 0.6
+baguette | Baguettes | unité u | prix habituel 2.49
+tortilla | Tortillas de blé (grandes) | unité u | prix habituel 0.45
+pita | Pains pitas | unité u | prix habituel 0.5
+croissant | Croissants | unité u | prix habituel 0.8
+ciabatta | Pains ciabatta | unité u | prix habituel 0.9
+bagel | Bagels | unité u | prix habituel 0.6
+pain_sousmarin | Pains à sous-marin | unité u | prix habituel 0.75
+pate_pizza | Pâte à pizza | unité g | prix habituel 0.006
+riz | Riz blanc à grains longs | unité g | prix habituel 0.0035
+riz_basmati | Riz basmati | unité g | prix habituel 0.0044
+pates | Pâtes courtes (penne, rotini) | unité g | prix habituel 0.0033
+spaghetti | Spaghettis | unité g | prix habituel 0.0033
+macaroni | Macaronis | unité g | prix habituel 0.0033
+lasagne | Pâtes à lasagne | unité g | prix habituel 0.0045
+nouilles_oeufs | Nouilles aux œufs | unité g | prix habituel 0.006
+nouilles_riz | Nouilles de riz | unité g | prix habituel 0.008
+nouilles_lomein | Nouilles lo mein / ramen sans sachet | unité g | prix habituel 0.007
+couscous | Couscous | unité g | prix habituel 0.006
+quinoa | Quinoa | unité g | prix habituel 0.011
+orge | Orge perlé | unité g | prix habituel 0.004
+tomates_des | Tomates en dés en conserve (796 ml) | unité u | prix habituel 1.99
+sauce_tomate | Sauce tomate / passata | unité ml | prix habituel 0.003
+pate_tomate | Pâte de tomate (156 ml) | unité u | prix habituel 1.29
+bouillon_poulet | Bouillon de poulet | unité ml | prix habituel 0.0028
+bouillon_legumes | Bouillon de légumes | unité ml | prix habituel 0.0028
+bouillon_boeuf | Bouillon de bœuf | unité ml | prix habituel 0.0028
+lait_coco | Lait de coco (400 ml) | unité u | prix habituel 1.99
+chapelure | Chapelure | unité g | prix habituel 0.006
+farine | Farine tout usage | unité g | prix habituel 0.002
+salsa | Salsa | unité ml | prix habituel 0.008
+pesto | Pesto au basilic | unité ml | prix habituel 0.026
+sauce_bbq | Sauce BBQ | unité ml | prix habituel 0.008
+sauce_teriyaki | Sauce teriyaki | unité ml | prix habituel 0.012
+sauce_hoisin | Sauce hoisin | unité ml | prix habituel 0.012
+vinaigrette_cesar | Vinaigrette César | unité ml | prix habituel 0.012
+ananas | Ananas en morceaux (conserve 398 ml) | unité u | prix habituel 1.79
+olives | Olives noires tranchées | unité g | prix habituel 0.012
+mais_conserve | Maïs en crème (conserve) | unité u | prix habituel 1.49
+sel | Sel | unité ct | prix habituel 0.01
+poivre | Poivre | unité ct | prix habituel 0.05

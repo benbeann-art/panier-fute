@@ -1,0 +1,52 @@
+// ===== index.html (suite) =====
+635:   }
+636: 
+// ===== index.html =====
+3095: function fullList() {
+3096:   const list = L.buildList(weekMenu().filter((id) => !isCooked(id)).concat(S.col.filter((id) => BYID[id] && !isCooked(id))), BYID, ING, cfgOf, ajustOf), by = Object.fromEntries(list.map((it) => [it.id, it]));
+3097:   for (const e of S.extras) {
+3098:     ensureCustom(e);
+3099:     const c = CAT[e.k], linked = c && c.link && ING[c.link];
+3100:     const id = linked ? c.link : e.k, amt = linked ? c.amt * e.q : e.q;
+3101:     if (!ING[id]) continue;
+3102:     if (by[id]) { by[id].q += amt; by[id].x = true; }
+3103:     else { by[id] = { id, q: amt, rec: [], x: true }; list.push(by[id]); }
+3104:     if (e.auto) by[id].force = true; // ran out: to buy, even if it is in always-have
+3105:     by[id].buy = ING[id].u === "u" ? Math.ceil(by[id].q) : by[id].q;
+3106:   }
+3107:   return list;
+3108: }
+// ===== index.html =====
+2918:   }
+2919:   setMenu(menu);
+2920:   toast(opts.mince ? "Menu Minceur fait avec les meilleurs spéciaux" : "Menu fait avec les meilleurs spéciaux");
+2921: }
+2922: function setMenu(m) {
+2923:   const old = new Set(S.menu); S.cuit = S.cuit || {};
+2924:   for (const id of Object.keys(S.cuit)) if (!m.includes(id) || !old.has(id)) delete S.cuit[id]; // added again = to cook again
+2925:   S.menu = m;
+2926:   for (const id of m) if (!S.mes.includes(id)) S.mes.unshift(id);
+2927:   save();
+2928: }
+2929: 
+2930: // ---------- GROCERY LIST ----------
+2931: const invIds = () => new Set(["frigo", "congel", "garde"].flatMap((z) => ((S.inv || {})[z] || []).map((x) => x.id).filter(Boolean)));
+2932: const inPantry = (id) => (S.pantry || []).includes(id) || !!(ING[id] && ING[id].free); // "free": comes from something already bought (the seeds of the pumpkin)
+2933: // what my inventory says I have for this ingredient (zone + quantity), or null
+2934: function invHas(id) {
+2935:   let found = null, total = 0, known = true;
+// ===== index.html =====
+522:     lait: 2000, creme: 473, beurre: 454, mozzarella: 320, cheddar: 400, parmesan: 250, fromage_creme: 250, creme_sure: 500, fromage_tranche: 24, yogourt: 750,
+523:     feta: 200, ricotta: 475, gruyere: 320, fromage_grains: 300,
+524:     pain_tranche: 20, kaiser: 6, tortilla: 10, pita: 6, croissant: 6, ciabatta: 4, bagel: 6, pain_sousmarin: 6, pain_burger: 8, pate_pizza: 500,
+525:     riz: 2000, riz_basmati: 2000, pates: 900, spaghetti: 900, macaroni: 900, lasagne: 500, nouilles_oeufs: 350, nouilles_riz: 454, nouilles_lomein: 454, pates_sg: 340, tortilla_mais: 30, tamari: 20,
+526:     couscous: 500, quinoa: 900, orge: 900, chapelure: 425, farine: 2500, farine_ble: 2500, olives: 200, gnocchi: 500, riz_arborio: 1000, semoule_mais: 1000,
+527:     avoine: 1000, dattes: 400, raisins_secs: 500, graines_tournesol: 300, graines_citrouille: 300, mais_eclater: 1000, beurre_tournesol: 500, graines_lin: 400,
+528:     pois_jaunes: 900, feves_seches: 900,
+529:     sauce_tomate: 680, bouillon_poulet: 900, bouillon_legumes: 900, bouillon_boeuf: 900, salsa: 650, pesto: 270, sauce_bbq: 455, sauce_teriyaki: 350, sauce_hoisin: 400,
+530:     vinaigrette_cesar: 475, vin_rouge: 750, vin_blanc: 750, biere: 473, sirop_erable: 540,
+531:     huile: 67, huile_olive: 34, sauce_soya: 40, vinaigre: 67, moutarde: 17, mayo: 59, ketchup: 67, miel: 23, cassonade: 80, sucre: 160, fecule: 56,
+532:     sriracha: 32, worcestershire: 19, huile_sesame: 14, melasse: 33,
+533:     sel: 166, poivre: 40, vanille: 9, bicarbonate: 100, poudre_pate: 50, laurier: 50,
+534:   };
+535:   const BY_WEIGHT = /^(poulet_|boeuf_(cubes|bifteck|roti)|porc_(filet|epaule|cotelettes)|cotes_levees|lard_sale|saumon|truite|tilapia|patate_douce|chou$|gingembre|navet|panais|courge|haricots_verts|banane|raisins$)/;

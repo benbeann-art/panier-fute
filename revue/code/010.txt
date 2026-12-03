@@ -1,0 +1,128 @@
+// ===== index.html (Logic : prix unitaire et notes) (lignes à partir de 300) =====
+300:   const DAYS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+301:   const LB = 453.6;
+302: 
+303:   // Price of one recipe-unit of an ingredient from a flyer special; null if units don't match
+304:   // a price per unit 6x the usual or under 1/10 is a size read wrong (a case of 24 beers read as one can): no note
+305:   const absurd = (pu, ing) => ing && ing.p > 0 && (pu / ing.p > 6 || pu / ing.p < 0.1);
+306:   function unitPrice(sp, ing) {
+307:     if (!ing || !(sp.prix > 0)) return null;
+308:     const q = sp.qte > 0 ? sp.qte : 1;
+309:     if (ing.u === "g") {
+310:       if (sp.unite === "lb") return sp.prix / (LB * q);
+311:       if (sp.unite === "kg") return sp.prix / (1000 * q);
+312:       if (sp.unite === "g") return sp.prix / q;
+313:       return null;
+314:     }
+315:     if (ing.u === "ml") {
+316:       if (sp.unite === "L") return sp.prix / (1000 * q);
+317:       if (sp.unite === "ml") return sp.prix / q;
+318:       return null;
+319:     }
+320:     if (ing.u === "u" && sp.unite === "u") return sp.prix / q;
+321:     if (ing.u === "cs" || ing.u === "ct") { // oil, sauces, spices: price of one spoon
+322:       const ml = sp.unite === "L" ? 1000 * q : sp.unite === "ml" || sp.unite === "g" ? q : sp.unite === "kg" ? 1000 * q : null;
+323:       return ml ? sp.prix / (ml / (ing.u === "cs" ? 15 : 5)) : null;
+324:     }
+325:     return null;
+326:   }
+327: 
+328:   // Deal score 1-10 from the stores' own flyers only
+329:   // Price history: {ingId: [[weekStart, store, unitPrice], ...]} over the last year, all stores
+330:   let HIST = {};
+331:   const MIN_OBS = 4;
+332:   function setHistory(h) { HIST = h || {}; }
+333:   let HSTORES = null; // only the stores I shop at (set by setWeek)
+334:   function histInfo(id, pu) {
+335:     const obs = (HIST[id] || []).filter((e) => e[2] > 0 && (!HSTORES || HSTORES.includes(e[1])));
+336:     if (obs.length < MIN_OBS) return null;
+337:     const prices = obs.map((e) => e[2]).sort((a, b) => a - b);
+338:     const min = obs.reduce((m, e) => (e[2] < m[2] ? e : m), obs[0]);
+339:     const lower = prices.filter((p) => p < pu - 1e-9).length;
+340:     return { n: obs.length, weeks: new Set(obs.map((e) => e[0])).size, min, med: prices[Math.floor(prices.length / 2)], share: lower / prices.length, lowest: pu <= min[2] + 1e-9 };
+341:   }
+342:   // Deal score 1-10. With a year of history: compared with the lowest price seen this year in my stores (10 = lowest of the year).
+343:   // Without enough history: compared with the estimated regular price.
+344:   // Regular prices per store (set by the app) and the lowest regular price among the user's stores
+345:   let REGS = null, LOWREG = null;
+346:   function setRegs(perStore, lowest) { REGS = perStore; LOWREG = lowest; }
+347:   const regAt = (id, s, ING) => (REGS && REGS(id, s)) || ING[id].p;
+348:   // This week's scores per ingredient, adjusted so a lower price never gets a lower score than a higher one,
+349:   // (set by setWeek)
+350:   let WEEKC = null, WMIN = null;
+351:   const wkey = (sp) => [sp.ing, sp.mag, sp.prix, sp.qte || 1, sp.unite || "", sp.txt || "", sp.perso || ""].join("|");
+352:   function setWeek(items, ING, stores) {
+353:     WEEKC = new Map(); WMIN = {}; HSTORES = stores && stores.length ? stores.slice() : null;
+354:     const by = {};
+355:     for (const sp of items || []) {
+356:       const ing = sp && ING[sp.ing];
+357:       if (!ing || (stores && stores.length && !sp.perso && !stores.includes(sp.mag))) continue;
+358:       const pu = unitPrice(sp, ing), b = baseCote(sp, ing);
+359:       if (pu == null || sp.guess || absurd(pu, ing)) continue;
+360:       (by[sp.ing] = by[sp.ing] || []).push({ k: wkey(sp), pu, b });
+361:     }
+362:     for (const id in by) {
+363:       const l = by[id].sort((a, c) => a.pu - c.pu || c.b - a.b);
+364:       let run = 10;
+365:       WMIN[id] = l[0].pu;
+366:       for (const x of l) { if (x.b == null) continue; run = Math.min(run, x.b); WEEKC.set(x.k, run); } // a lower price never gets a lower score
+367:     }
+368:   }
+369:   // Week score 1-10: compared with the cheapest flyer price of this ingredient this week in my checked stores.
+370:   // 10 = the cheapest this week; each 5 % more costs 1 point.
+371:   function weekCote(sp, ing) {
+372:     const pu = unitPrice(sp, ing);
+373:     if (pu == null || sp.guess || absurd(pu, ing)) return null; // size not written (or read wrong) in the flyer: no note rather than a guess
+374:     const min = WMIN && WMIN[sp.ing] != null ? WMIN[sp.ing] : pu;
+375:     if (!(min > 0) || pu <= min * 1.005) return 10;
+376:     return Math.max(1, Math.min(9, 10 - Math.round((pu / min - 1) / 0.05)));
+377:   }
+378:   function cote(sp, ing) {
+379:     const b = baseCote(sp, ing);
+380:     if (b == null || !WEEKC) return b;
+381:     const w = WEEKC.get(wkey(sp));
+382:     return w == null ? b : w;
+383:   }
+384:   function baseCote(sp, ing) {
+385:     const pu = unitPrice(sp, ing);
+386:     if (pu == null || sp.guess || absurd(pu, ing)) return null; // size not written (or read wrong) in the flyer: no note rather than a guess
+387:     const realRef = LOWREG && LOWREG(sp.ing), ref = realRef || ing.p;
+388:     // snacks, coffee, nuts, drinks (k_): no estimated price, only real prices seen this year
+389:     if (ing.k) {
+390:       // at least 3 different weeks of real prices in my stores before saying "lowest of the year"
+391:       const weeks = new Set((HIST[sp.ing] || []).filter((e) => e[2] > 0 && (!HSTORES || HSTORES.includes(e[1]))).map((e) => e[0]));
+392:       const h0 = weeks.size >= 3 ? histInfo(sp.ing, pu) : null;
+393:       return h0 ? (h0.lowest ? 10 : Math.max(1, Math.min(9, 10 - Math.round((pu / h0.min[2] - 1) / 0.05)))) : null;
+394:     }
+395:     if (realRef && pu > ref * 1.1) return 0; // clearly dearer (10 %+) than the real normal price
+396:     if (realRef && pu >= ref * 0.98) return 1; // about the normal price: not a real special
+397:     const h = histInfo(sp.ing, pu);
+398:     // year: 10 = the lowest price seen this year in my stores; each 5 % above it costs 1 point
+399:     if (h) return h.lowest ? 10 : Math.max(1, Math.min(9, 10 - Math.round((pu / h.min[2] - 1) / 0.05)));
+400:     const pct = 1 - pu / ref;
+401:     return Math.max(1, Math.min(10, Math.round((pct * 100) / 6)));
+402:   }
+403: 
+404:   // Specials indexed per ingredient, only for stores the user shops at
+405:   function indexSpecials(items, ING, stores) {
+406:     const by = {};
+407:     for (const sp of items) {
+408:       if (!sp.ing || !ING[sp.ing] || (stores && !stores.includes(sp.mag))) continue;
+409:       const pu = unitPrice(sp, ING[sp.ing]);
+410:       if (pu == null || (pu >= ING[sp.ing].p && !histInfo(sp.ing, pu))) continue; // not a real saving
+411:       (by[sp.ing] = by[sp.ing] || []).push({ ...sp, pu, cote: cote(sp, ING[sp.ing]) });
+412:     }
+413:     for (const k in by) by[k].sort((a, b) => a.pu - b.pu);
+414:     return by;
+415:   }
+416: 
+417:   // How much a recipe saves thanks to this week's specials
+418:   function scoreRecipe(r, ING, idx, f = 1) {
+419:     let save = 0, best = 0;
+420:     const hits = [];
+421:     for (const [id, q] of r.i) {
+422:       const s = idx[id];
+423:       if (!s) continue;
+424:       const ing = ING[id];
+425:       const amt = ing.u === "u" ? Math.ceil(q * f) : q * f;
+426:       save += Math.max(0, ing.p - s[0].pu) * amt;

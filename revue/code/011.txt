@@ -1,0 +1,32 @@
+// ===== index.html (historique des prix) (lignes à partir de 4575) =====
+4575: function suspectLow(id, pu) {
+4576:   const g = ING[id];
+4577:   if (!g || g.u !== "g" || !/^(Viandes|Poissons)/.test(g.r || "")) return false;
+4578:   if (pu === undefined) return true;
+4579:   const ref = Math.max(Number(g.p0) || 0, Number(g.p) || 0);
+4580:   return ref > 0 && pu > 0 && pu < ref * 0.45;
+4581: }
+4582: // The week comes from the stores' own flyers (Flipp, saved by the robot or read live), not from an AI web search
+4583: const officialSpec = (spec) => !!(spec && /Flipp/.test(spec.source || ""));
+4584: // ---------- price history (last 12 months, all stores) ----------
+4585: const addDays = (d, n) => { const x = new Date(d + "T12:00"); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+4586: function recordWeek(spec) {
+4587:   if (!spec || !spec.debut || !Array.isArray(spec.items)) return 0;
+4588:   S.hist = S.hist || {}; let n = 0;
+4589:   for (const sp of spec.items) {
+4590:     const ing = ING[sp.ing]; if (!ing || sp.guess) continue; // guessed size: not a real price
+4591:     const pu = L.unitPrice(sp, ing); if (!(pu > 0) || suspectLow(sp.ing, pu) || pu / ing.p > 6 || pu / ing.p < 0.1) continue; // size read wrong: not a real price
+4592:     const list = (S.hist[sp.ing] = S.hist[sp.ing] || []);
+4593:     if (list.some((e) => e[0] === spec.debut && e[1] === sp.mag)) continue;
+4594:     list.push([spec.debut, sp.mag, Math.round(pu * 1e6) / 1e6]); n++;
+4595:   }
+4596:   const cut = addDays(today(), -400);
+4597:   for (const k in S.hist) { S.hist[k] = S.hist[k].filter((e) => e[0] >= cut); if (!S.hist[k].length) delete S.hist[k]; }
+4598:   if (!S.histWeeks.includes(spec.debut)) S.histWeeks.push(spec.debut);
+4599:   S.histWeeks = S.histWeeks.filter((w) => w >= cut).sort();
+4600:   L.setHistory(S.hist); rankCache = null;
+4601:   return n;
+4602: }
+4603: const histCount = () => Object.values(S.hist || {}).reduce((a, l) => a + l.length, 0);
+4604: function perUnitTxt(ing, pu) {
+4605:   if (ing.u === "g") return ing.r.startsWith("Viandes") || ing.r.startsWith("Poissons") ? L.FR(pu * 453.6) + " $/lb" : L.FR(pu * 1000) + " $/kg";

@@ -1,0 +1,104 @@
+// ===== robot/historique.mjs (suite) =====
+159:     if (o.title && o.pricing && typeof o.pricing === "object" && !seen.has(o.articleNumber)) { seen.add(o.articleNumber); out.push(o); }
+160:     for (const v of Object.values(o)) walk(v);
+161:   })(JSON.parse(m[1]));
+162:   return out;
+163: }
+164: // "550 g, 2,73 $/100g" or "8,58 $/1kg 3,89 $/1lb" or "2 l, 0,31 $/100ml" or "1 ea, 14,00 $/1ch" -> price per g / ml / unit
+165: function perUnit(sizing, u, price) {
+166:   const s = String(sizing || "").replace(/ /g, " ");
+167:   let m;
+168:   if (u === "g") {
+169:     if ((m = s.match(/(\d+[,.]\d+)\s*\$\s*\/\s*100\s*g/i))) return NUM(m[1]) / 100;
+170:     if ((m = s.match(/(\d+[,.]\d+)\s*\$\s*\/\s*1\s*kg/i))) return NUM(m[1]) / 1000;
+171:     if ((m = s.match(/(\d+[,.]\d+)\s*\$\s*\/\s*1\s*lb/i))) return NUM(m[1]) / Flipp.LB;
+172:   }
+173:   if (u === "ml") {
+174:     if ((m = s.match(/(\d+[,.]\d+)\s*\$\s*\/\s*100\s*ml/i))) return NUM(m[1]) / 100;
+175:     if ((m = s.match(/(\d+[,.]\d+)\s*\$\s*\/\s*1\s*l\b/i))) return NUM(m[1]) / 1000;
+176:   }
+177:   if (u === "u" && (m = s.match(/(\d+[,.]\d+)\s*\$\s*\/\s*1\s*ch/i))) return NUM(m[1]);
+178:   // sold by the piece ("1 ea", "6 un") with the price of the package
+179:   if (u === "u" && price > 0 && (m = s.match(/^\s*(\d+)\s*(ea|un|unit[ée]s?)\b/i))) return price / Number(m[1]);
+180:   return null;
+181: }
+182: // the size of the package ("550 g", "1.575 kg", "2 l") for the sale price
+183: function packOf(sizing) {
+184:   const m = String(sizing || "").match(/^\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/i);
+185:   if (!m) return null;
+186:   const u = m[2].toLowerCase();
+187:   return { qte: NUM(m[1]), unite: u === "l" ? "L" : u };
+188: }
+189: async function sites(debut) {
+190:   const reg = { date: iso(new Date()), stores: {} }, specials = [];
+191:   for (const [store, base] of Object.entries(SITES)) {
+192:     reg.stores[store] = {};
+193:     let fails = 0;
+194:     for (const id of IDS) {
+195:       const ing = ING[id];
+196:       if (!["g", "ml", "u"].includes(ing.u)) continue;
+197:       try {
+198:         const r = await fetch(base + encodeURIComponent(Flipp.TERMS[id][0]), { headers: { "user-agent": UA, "accept-language": "fr-CA,fr;q=0.9" } });
+199:         if (!r.ok) { if (++fails >= 8) { console.log(`${store}: stopped (HTTP ${r.status})`); break; } continue; }
+200:         // the product must be this ingredient and only this one (no "bœuf et porc hachés" for ground beef), and no plant-based substitute
+201:         const tiles = tilesOf(await r.text()).filter((t) => !t.isSponsored && Flipp.matches(id, t.title) && !IDS.some((o) => o !== id && !GENERIC.has(o) && Flipp.matches(o, t.title))
+202:           && (!SUBST.test(Flipp.norm(t.title)) || SUBST.test(Flipp.norm(Flipp.TERMS[id][0]))));
+203:         const regs = [];
+204:         // club / bulk packs only when nothing else is sold
+205:         const normal = tiles.filter((t) => !/\bclub\b|\bvrac\b|\bcaisse\b/.test(Flipp.norm(t.title)));
+206:         for (const t of normal.length ? normal : tiles) {
+207:           const pu = perUnit(t.packageSizing, ing.u, NUM(t.pricing.price)); if (!(pu > 0)) continue;
+208:           const price = NUM(t.pricing.price), was = t.pricing.wasPrice ? NUM(String(t.pricing.wasPrice).replace(/[^\d,.]/g, "")) : 0;
+209:           const regPu = was > price ? (pu * was) / price : pu;
+210:           if (regPu >= ing.p * 0.2 && regPu <= ing.p * 4) regs.push({ pu: regPu, n: t.title });
+211:           if (was > price && t.deal) { // on special this week, at this store's own website
+212:             const weighted = /PRICED_BY_WEIGHT/.test((t.pricingUnits || {}).type || "");
+213:             let sp = null;
+214:             if (weighted && ing.u === "g") { const lb = String(t.packageSizing).match(/(\d+[,.]\d+)\s*\$\s*\/\s*1\s*lb/i); if (lb) sp = { prix: NUM(lb[1]), qte: 1, unite: "lb" }; }
+215:             else { const pk = packOf(t.packageSizing); if (pk) sp = { prix: price, ...pk }; }
+216:             if (sp) { const x = { ing: id, mag: store, ...sp, txt: `${t.brand ? t.brand + " " : ""}${t.title}`.slice(0, 90), src: base.split("/fr/")[0] + (t.link || "") }; if (believable(x)) specials.push(x); }
+217:           }
+218:         }
+219:         // everyday price = the product at the first quarter of the prices (not the odd cheapest one, not the fancy ones)
+220:         regs.sort((a, b) => a.pu - b.pu);
+221:         if (regs.length) { const k = regs[Math.floor((regs.length - 1) / 4)]; reg.stores[store][id] = { pu: Math.round(k.pu * 1e6) / 1e6, n: regs.length, txt: k.n.slice(0, 80) }; }
+222:         fails = 0;
+223:       } catch (e) { if (++fails >= 8) { console.log(`${store}: stopped (${e.message})`); break; } }
+224:       await sleep(1200);
+225:     }
+226:     console.log(`${store}: ${Object.keys(reg.stores[store]).length} everyday prices`);
+227:   }
+228:   if (Object.values(reg.stores).some((s) => Object.keys(s).length > 20)) write("data/reg/latest.json", JSON.stringify(reg));
+229:   return specials;
+230: }
+231: 
+232: // ---------- write the history weeks (2026 only) ----------
+233: const weeks = {};
+234: if (PARTS.includes("noovo")) {
+235:   const list = args.includes("--offline") ? JSON.parse(read("data/noovo/index.json") || "[]") : await noovoFetchMissing();
+236:   for (const w of list) {
+237:     if (w < YEAR_START || w > YEAR_END) continue;
+238:     const t = read(`data/noovo/${w}.txt`); if (!t) continue;
+239:     const items = parseNoovo(t, w);
+240:     (weeks[w] = weeks[w] || []).push(...items);
+241:     console.log(`noovo ${w}: ${items.length} prices`);
+242:   }
+243: }
+244: if (PARTS.includes("sites")) {
+245:   const w = weekKey();
+246:   const sp = await sites(w);
+247:   if (w >= YEAR_START && w <= YEAR_END) (weeks[w] = weeks[w] || []).push(...sp);
+248:   console.log(`sites: ${sp.length} specials this week`);
+249: }
+250: const idx = new Set(JSON.parse(read("data/hist/index.json") || "[]"));
+251: for (const [w, items] of Object.entries(weeks)) {
+252:   const old = JSON.parse(read(`data/hist/${w}.json`) || "null");
+253:   const keep = (old && old.items || []).filter((x) => !items.some((y) => y.src === x.src)); // the same source read again replaces itself
+254:   const all = keep.concat(items);
+255:   if (!all.length) continue;
+256:   write(`data/hist/${w}.json`, JSON.stringify({ debut: w, fin: addDays(w, 6), made: new Date().toISOString(), items: all }));
+257:   idx.add(w);
+258: }
+259: write("data/hist/index.json", JSON.stringify([...idx].filter((w) => w >= YEAR_START && w <= YEAR_END).sort()));
+260: console.log(`history weeks: ${idx.size}`);
+261: 

@@ -1,0 +1,119 @@
+// ===== flipp.js (suite) =====
+199:     raisins: ["raisins", ["raisin"], ["sec", "secs", "sultana", "jus", "gelee", "pain", "biscuit", "muffin", "cereale", "yogourt", "vinaigre", "huile", "confiture", "boisson", "chocolat", "bagel", "son", "tomate", "panettone", "confit", "gateau", "brioche", "corinthe"]],
+200:     bleuets: ["bleuets", ["bleuet"], ["muffin", "yogourt", "jus", "confiture", "gaufre", "barre", "pain", "cereale", "seche", "sauce", "tarte", "boisson", "the", "gelee", "pancake", "crepe"]],
+201:     fraises: ["fraises", ["fraise"], ["confiture", "yogourt", "jus", "gelee", "boisson", "barre", "saveur", "sirop", "tarte", "bonbon", "the", "lait", "creme glacee", "gateau", "smoothie", "rhubarbe et", "melange", "mangue"]],
+202:     avoine: ["flocons d'avoine", ["avoine|gruau"], ["barre", "biscuit", "cereale", "boisson", "lait", "sachet", "instantane", "saveur", "muffin", "pain", "son d", "granola", "galette", "bouchee"]],
+203:     dattes: ["dattes", ["datte"], ["carre", "barre", "biscuit", "pain", "muffin", "sirop"]],
+204:     raisins_secs: ["raisins secs", ["raisin", "sec|secs|sultana"], ["pain", "biscuit", "cereale", "bagel", "muffin", "son", "chocolat", "yogourt", "enrobe"]],
+205:     graines_tournesol: ["graines de tournesol", ["tournesol", "graine"], ["huile", "beurre", "pain", "craquelin", "barre", "oiseau", "semence", "margarine", "tartinade", "saveur", "pacane"]],
+206:     graines_citrouille: ["graines de citrouille", ["citrouille|courge", "graine"], ["pain", "huile", "barre", "craquelin", "semence", "oiseau"]],
+207:     citrouille_puree: ["purée de citrouille", ["citrouille|pumpkin", "puree|pure|conserve|796|398"], ["graine", "epice", "latte", "cafe", "pain", "muffin", "tarte", "biscuit", "gateau", "bougie", "decor", "garniture", "soupe", "potage", "ravioli", "beurre", "bebe", "chien", "chat"]],
+208:     mais_eclater: ["maïs à éclater", ["mais", "eclater|souffle"], ["micro", "beurre", "caramel", "prepare", "saveur", "kettle", "chocolat", "fromage", "sucre", "chips"]],
+209:     beurre_tournesol: ["beurre de tournesol", ["tournesol", "beurre|tartinade"], ["huile", "margarine", "biscuit", "barre"]],
+210:     edamame: ["edamames", ["edamame|feve de soya|feves de soya"], ["sec", "chips", "croustil", "pate", "nouille", "sauce", "boisson", "lait", "salade"]],
+211:     farine_ble: ["farine de blé entier", ["farine", "ble entier|entier"], ["pain", "craquelin", "tortilla", "pita", "pates", "biscuit", "muffin", "melange", "spaghetti"]],
+212:     graines_lin: ["graines de lin", ["lin", "graine|moulu"], ["huile", "pain", "craquelin", "cereale", "barre", "bagel"]],
+213:     sel: ["sel de table", ["=sel"], ["sans sel", "poivre", "ail", "celeri", "assaison", "croustil", "chips", "vinaigre", "noix", "arachide", "beurre", "bain", "epsom", "deglacage", "fondant", "adoucisseur", "chlorure", "piscine", "eau", "caramel", "chocolat", "biscuit", "craquelin", "bretzel", "pretzel", "pistache", "amande", "edamame", "morue", "sachets", "faible", "reduit", "graines", "tournesol", "cajou", "rose de l himalaya|himalaya", "fleur de sel", "fumee", "epices", "sel de mer et", "beurre", "pop", "mais"]],
+214:   };
+215:   const norm = (s) => String(s || "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+216:   function has(nm, toks, w) {
+217:     if (w.startsWith("=")) return toks.includes(w.slice(1));
+218:     if (w.includes(" ")) return (" " + nm + " ").includes(" " + w + " ") || (" " + nm + " ").includes(" " + w);
+219:     return toks.some((t) => t.startsWith(w));
+220:   }
+221:   function matches(id, name) {
+222:     const t = T[id]; if (!t) return false;
+223:     const all = norm(name), at = all.split(" ");
+224:     if (!t[1].every((alts) => alts.split("|").some((w) => has(all, at, w)))) return false;
+225:     if (t[2].some((w) => has(all, at, w))) return false;
+226:     return true;
+227:   }
+228:   // a product the filters reject for this ingredient (only the "not this" words: AI-read names are often short)
+229:   function excluded(id, name) { const t = T[id]; if (!t || !name) return false; const all = norm(name), at = all.split(" "); return t[2].some((w) => has(all, at, w)); }
+230:   const storeOf = (m) => { m = norm(m); return ALIAS[m] || STORES.find((s) => norm(s) === m) || null; };
+231:   const day = (s) => String(s || "").slice(0, 10);
+232: 
+233:   async function search(q, postal, fetchFn) {
+234:     const url = `${API}?locale=fr-ca&postal_code=${encodeURIComponent(postal)}&q=${encodeURIComponent(q)}`;
+235:     const r = await (fetchFn || fetch)(url, { headers: { accept: "application/json" } });
+236:     if (!r.ok) throw new Error("Flipp " + r.status);
+237:     const j = await r.json();
+238:     return Array.isArray(j.items) ? j.items : [];
+239:   }
+240:   // Raw flyer items for the week starting `debut` (Thursday), only our 7 stores and only items we know
+241:   async function collect(postal, debut, opts) {
+242:     opts = opts || {};
+243:     const ids = opts.ids || Object.keys(T);
+244:     const friday = new Date(new Date(debut + "T12:00:00Z").getTime() + 864e5).toISOString().slice(0, 10);
+245:     const seen = new Set(), out = [];
+246:     let n = 0, fail = 0;
+247:     for (const id of ids) {
+248:       n++;
+249:       if (opts.progress) opts.progress(n, ids.length);
+250:       let items = [];
+251:       try { items = await search(T[id][0], postal, opts.fetch); } catch (e) { if (++fail > 8) throw e; continue; }
+252:       for (const it of items) {
+253:         const mag = storeOf(it.merchant_name);
+254:         if (!mag || !(Number(it.current_price) > 0)) continue;
+255:         if (!(day(it.valid_from) <= friday && day(it.valid_to) >= friday)) continue;
+256:         if (!matches(id, it.name)) continue;
+257:         const key = id + "|" + (it.flyer_item_id || it.id);
+258:         if (seen.has(key)) continue;
+259:         seen.add(key);
+260:         out.push({ ing: id, mag, fid: it.flyer_item_id || it.id, name: String(it.name || "").slice(0, 140), pre: it.pre_price_text || "", prix: Number(it.current_price),
+261:           post: it.post_price_text || "", orig: Number(it.original_price) || 0, story: String(it.sale_story || "").slice(0, 60),
+262:           img: it.clean_image_url || "", du: day(it.valid_from), au: day(it.valid_to) });
+263:       }
+264:       // searches at a human pace: a random wait between pause and pauseMax
+265:       if (opts.pause) await new Promise((res) => setTimeout(res, opts.pause + Math.random() * Math.max(0, (opts.pauseMax || opts.pause) - opts.pause)));
+266:     }
+267:     if (opts.details !== false) await addDetails(out, Object.assign({}, opts, { pause: opts.detailPause }));
+268:     return out;
+269:   }
+270: 
+271:   // Fruits and vegetables: the search result often hides "the pound, when you buy a 4 lb bag: 3,96 $ the bag".
+272:   // That text is in the item's own page: read it for these items and fix the price and size.
+273:   const PRODUCE = new Set(["ail", "pomme", "poire", "orange", "clementine", "citron", "lime", "banane", "raisins", "bleuets", "fraises", "concombre", "poivron", "tomate", "tomate_cerise",
+274:     "carotte", "patate", "patate_douce", "oignon", "celeri", "brocoli", "chou_fleur", "chou", "courgette", "champignons", "avocat", "laitue", "poireau", "navet", "ananas", "courge", "aubergine", "pois_mange_tout"]);
+275:   const DETAIL = new Map();
+276:   async function detailOf(id, fetchFn) {
+277:     if (DETAIL.has(id)) return DETAIL.get(id);
+278:     const f = fetchFn || fetch;
+279:     let d = "";
+280:     for (let k = 0; k < 2 && !d; k++) {
+281:       try {
+282:         const r = await f("https://backflipp.wishabi.com/flipp/items/" + id, { headers: { accept: "application/json" } });
+283:         if (r.ok) { const j = await r.json(); const it = j.item || j; d = String(it.description || "") + " " + String(it.post_price_text || ""); }
+284:       } catch (e) {}
+285:     }
+286:     DETAIL.set(id, d);
+287:     return d;
+288:   }
+289:   const addSize = (x, t) => { const h = x.name.split(" | ")[0]; if (h === h.toUpperCase()) t = t.toUpperCase(); x.name = /\s\|\s/.test(x.name) ? x.name.replace(/\s\|\s/, " " + t + " | ") : x.name + " " + t; };
+290:   function applyDetail(x, desc) {
+291:     // "20-30 un./lb" on shrimp is their size (how many per pound), not a price per pound
+292:     const d = String(desc || "").toLowerCase().replace(/\s+/g, " ").replace(/\b\d+\s*[-–\/à]\s*\d+\s*(?:un\.?|unités?|ct|count)?\s*\/\s*(?:lb|kg)\b/g, " ").replace(/\b(?:un\.?|unités?|ct|count)\s*\/\s*(?:lb|kg)\b/g, " ");
+293:     if (!d.trim()) return x;
+294:     // "5/25 $ ou 6,99 unitaire": the price for one, kept to show it
+295:     const one = /^\s*\d+\s*\//.test(x.pre || "") && d.match(/\bou\s*(\d+[.,]\d{2})\s*\$?\s*(?:unitaire|ch\b|chacun|chacune|l'unité|l’unité)/);
+296:     if (one) x.alt = NUM(one[1]);
+297:     // "7,49 $ … 16,51/kg": the other number is the same price per kg, so 7,49 is per lb (and the other way around)
+298:     const eqKg = x.prix > 0 && d.match(/(\d+[.,]\d{2})\s*\$?\s*(?:\/|le|par)\s*kg\b/);
+299:     if (eqKg && Math.abs(NUM(eqKg[1]) / x.prix - 2.2046) < 0.08) { x.post = "/lb"; return x; }
+300:     const eqLb = x.prix > 0 && d.match(/(\d+[.,]\d{2})\s*\$?\s*(?:\/|la|le|par)\s*(?:lb|livre)\b/);
+301:     if (eqLb && Math.abs(x.prix / NUM(eqLb[1]) - 2.2046) < 0.08) { x.post = "/kg"; return x; }
+302:     if (/^\s*ch/i.test(x.post || "") && /(?<![\d,.\/$])\d+(?:[.,]\d+)?\s*(kg|lb)\b(?!\s*\/)/.test(d)) x.post = ""; // "ch." on a 3 lb bag
+303:     const bag = d.match(/(\d+[.,]\d{2})\s*\$\s*(?:le|la|par)\s*(sac|filet|caisse|boite|boîte|paquet|emballage|contenant|barquette)\s*(?:de\s*)?(\d+(?:[.,]\d+)?)\s*(lb|kg|g)\b/);
+304:     if (bag) { x.prix = NUM(bag[1]); addSize(x, `${bag[2]} de ${bag[3]} ${bag[4]}`); x.post = ""; return x; }
+305:     if (/^\s*ch/i.test(x.post || "") && !/\b(ch|chacun|chacune|l'unité|unité)\b/.test(d) && (/(sac|filet)/.test(d))) x.post = ""; // "ch." printed on a bag
+306:     const size = d.match(/(sac|filet|caisse|boite|boîte|paquet|emballage|contenant|barquette)\s*(?:de\s*)?(\d+(?:[.,]\d+)?)\s*(lb|kg|g)\b/);
+307:     const perLb = /la livre|le lb|la lb|\/\s*lb|par livre/.test(d);
+308:     const perKg = /\/\s*kg|le kg|par kg/.test(d);
+309:     if (perLb && size && /l'achat|achat d/.test(d)) {
+310:       // per-pound price, sold only in a bag: the bag price is what you pay
+311:       const lb = size[3] === "kg" ? NUM(size[2]) * 2.2046 : size[3] === "g" ? NUM(size[2]) / 453.6 : NUM(size[2]);
+312:       x.prix = Math.round(x.prix * lb * 100) / 100; addSize(x, `${size[1]} de ${size[2]} ${size[3]}`); x.post = ""; return x;
+313:     }
+314:     if (perLb && (!x.post || /^\s*ch/i.test(x.post))) { x.post = "/lb"; return x; }
+315:     if (perKg && !x.post) { x.post = "/kg"; return x; }
+316:     if (size && !/\d\s*(lb|kg|g)\b/.test(x.name.toLowerCase())) { addSize(x, `${size[1]} de ${size[2]} ${size[3]}`); return x; }

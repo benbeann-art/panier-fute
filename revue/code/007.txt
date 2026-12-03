@@ -1,0 +1,158 @@
+// ===== robot/circulaires.mjs (lignes à partir de 1) =====
+1: // Panier futé - weekly robot (runs on GitHub Actions, free).
+2: // 1) Reads this week's flyers (Flipp) for every Quebec region in flipp.js and saves them in <out>/data/flyers/<region>/<thursday>.json
+3: // 2) Reads the flyers of the stores people added by link (shared list) and saves their text in <out>/data/custom/<id>/<thursday>.txt
+4: // 3) With --backfill N: saves the weekly Noovo Moi flyer article of the past N weeks in <out>/data/noovo/<thursday>.txt
+5: // The files go to the "data" branch, rebuilt each week (only the last weeks are kept, so the repository stays small).
+6: // No AI key needed here: the app turns these files into specials (and uses its own AI only without web search).
+7: import fs from "node:fs";
+8: import path from "node:path";
+9: import { createRequire } from "node:module";
+10: 
+11: const require = createRequire(import.meta.url);
+12: const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+13: const Flipp = require(path.join(ROOT, "flipp.js"));
+14: const args = process.argv.slice(2);
+15: const arg = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=").slice(1).join("=") : d; };
+16: const OUT = path.resolve(arg("out", ROOT));
+17: const backfill = Number(arg("backfill", 0));
+18: const force = args.includes("--force");
+19: const KEEP_WEEKS = 10;
+20: const OWNER = process.env.GITHUB_REPOSITORY || "benbeann-art/panier-fute";
+21: 
+22: const iso = (d) => d.toISOString().slice(0, 10);
+23: const addDays = (s, n) => iso(new Date(new Date(s + "T12:00:00Z").getTime() + n * 864e5));
+24: function weekKey(d = new Date()) { // Thursday of the flyer week (Thursday -> Wednesday), Montreal time
+25:   const local = new Date(d.toLocaleString("en-US", { timeZone: "America/Toronto" }));
+26:   const back = (local.getDay() + 3) % 7; // Thu=0, Fri=1, ... Wed=6
+27:   local.setDate(local.getDate() - back);
+28:   return `${local.getFullYear()}-${String(local.getMonth() + 1).padStart(2, "0")}-${String(local.getDate()).padStart(2, "0")}`;
+29: }
+30: const write = (rel, data) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); };
+31: const read = (rel) => { try { return fs.readFileSync(path.join(OUT, rel), "utf8"); } catch { return null; } };
+32: const prune = (dir, ext) => { // keep only the last weeks
+33:   const idx = JSON.parse(read(`${dir}index.json`) || "[]").sort();
+34:   const cut = addDays(weekKey(), -7 * KEEP_WEEKS);
+35:   for (const w of idx.filter((w) => w < cut)) { try { fs.unlinkSync(path.join(OUT, `${dir}${w}${ext}`)); } catch {} }
+36:   write(`${dir}index.json`, JSON.stringify(idx.filter((w) => w >= cut)));
+37: };
+38: 
+39: // ---------- 1) Flipp flyers, every region ----------
+40: async function flyers(reg) {
+41:   const dir = `data/flyers/${reg.id}/`;
+42:   const debut = weekKey(), file = `${dir}${debut}.json`;
+43:   const old = read(file);
+44:   if (old && !force && JSON.parse(old).raw.length >= 80) { console.log(`${reg.name}: already done`); return; }
+45:   // searches like a person: one at a time, 4 to 10 s apart; then the item pages are downloaded quickly
+46:   const raw = await Flipp.collect(reg.postal, debut, { pause: 4000, pauseMax: 10000, maxDetails: 400 });
+47:   console.log(`${reg.name}: ${raw.length} flyer items for the week of ${debut}`);
+48:   if (raw.length < 20) return;
+49:   // snacks, coffee, drinks without a size in their name: the item's own page has it (compared per 100 g / per litre)
+50:   try { await Flipp.addDetails(raw.filter((r) => String(r.ing).startsWith("k_")), { maxDetails: 200 }); } catch (e) {}
+51:   write(file, JSON.stringify({ debut, fin: addDays(debut, 6), made: new Date().toISOString(), region: reg.name, raw }));
+52:   const idx = JSON.parse(read(`${dir}index.json`) || "[]").filter((w) => w !== debut).concat(debut).sort();
+53:   write(`${dir}index.json`, JSON.stringify(idx));
+54:   prune(dir, ".json");
+55: }
+56: 
+57: // ---------- 2) stores added by link (PDF or web page) ----------
+58: let pdfParse = null;
+59: try { pdfParse = require("pdf-parse/lib/pdf-parse.js"); } catch (e) { console.log("pdf-parse not installed: PDF text skipped"); }
+60: const htmlText = (html) => html.replace(/<(script|style|noscript|svg|nav|footer|header)[\s\S]*?<\/\1>/gi, " ").replace(/<\/(p|h\d|li|div|tr|td)>/gi, "\n").replace(/<br\s*\/?>/gi, "\n")
+61:   .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#(\d+);/g, (m, n) => String.fromCharCode(n)).replace(/&[a-z]+;/g, " ").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
+62: async function textOfUrl(url) {
+63:   const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (PanierFute robot)" } });
+64:   if (!r.ok) throw new Error("HTTP " + r.status);
+65:   const type = r.headers.get("content-type") || "";
+66:   if (/pdf/i.test(type) || /\.pdf(\?|$)/i.test(url)) {
+67:     if (!pdfParse) return "";
+68:     const buf = Buffer.from(await r.arrayBuffer());
+69:     return (await pdfParse(buf)).text || "";
+70:   }
+71:   const html = await r.text();
+72:   const pdfs = [...new Set((html.match(/(?:https?:)?\/\/[^"'\s>]+\.pdf(?:\?[^"'\s>]*)?/gi) || []).map((u) => (u.startsWith("//") ? "https:" + u : u).replace(/&amp;/g, "&")))].slice(0, 10);
+73:   if (pdfs.length) { let t = ""; for (const u of pdfs) { try { t += "\n\n" + (await textOfUrl(u)); } catch (e) {} } if (t.trim().length > 300) return t; }
+74:   return htmlText(html);
+75: }
+76: async function customStores() {
+77:   let list = [];
+78:   try {
+79:     const user = OWNER.split("/")[0];
+80:     const gists = await (await fetch(`https://api.github.com/users/${user}/gists?per_page=100`, { headers: { accept: "application/vnd.github+json" } })).json();
+81:     const found = (gists || []).find((x) => x.files && x.files["panierfute-epiceries.json"]);
+82:     if (!found) { console.log("no shared store list yet"); return; }
+83:     const g = await (await fetch(`https://api.github.com/gists/${found.id}`, { headers: { accept: "application/vnd.github+json" } })).json();
+84:     const f = Object.values(g.files || {})[0];
+85:     list = JSON.parse((f && f.content) || "[]");
+86:   } catch (e) { console.log("no shared store list"); return; }
+87:   const debut = weekKey();
+88:   for (const st of list.filter((x) => x && x.id && /^https?:\/\//.test(x.url || "")).slice(0, 60)) {
+89:     const dir = `data/custom/${st.id.replace(/[^a-z0-9-]/gi, "")}/`;
+90:     try {
+91:       const t = (await textOfUrl(st.url)).slice(0, 60000);
+92:       if (t.length < 300 || !/\d[,.]\d\d|\$/.test(t)) { console.log(`${st.name}: no readable text (the app will read it itself)`); continue; }
+93:       write(`${dir}${debut}.txt`, `MAGASIN: ${st.name}\nSOURCE: ${st.url}\nSEMAINE: ${debut}\n\n${t}`);
+94:       const idx = JSON.parse(read(`${dir}index.json`) || "[]").filter((w) => w !== debut).concat(debut).sort();
+95:       write(`${dir}index.json`, JSON.stringify(idx));
+96:       prune(dir, ".txt");
+97:       console.log(`${st.name}: ${t.length} characters`);
+98:     } catch (e) { console.log(`${st.name}: ${e.message}`); }
+99:   }
+100: }
+101: 
+102: // ---------- 3) past year: Noovo Moi weekly article ----------
+103: const MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"];
+104: function slugs(debut) {
+105:   const a = new Date(debut + "T12:00:00Z"), b = new Date(a.getTime() + 6 * 864e5);
+106:   const da = a.getUTCDate(), db = b.getUTCDate(), ma = MOIS[a.getUTCMonth()], mb = MOIS[b.getUTCMonth()], ya = a.getUTCFullYear(), yb = b.getUTCFullYear();
+107:   const d1 = da === 1 ? ["1er", "1"] : [String(da)], d2 = db === 1 ? ["1er", "1"] : [String(db)];
+108:   const out = [];
+109:   for (const x of d1) for (const y of d2) {
+110:     if (ma === mb) out.push(`circulaires-epicerie-${x}-au-${y}-${mb}-${yb}`);
+111:     else if (ya === yb) out.push(`circulaires-epicerie-${x}-${ma}-au-${y}-${mb}-${yb}`);
+112:     else out.push(`circulaires-epicerie-${x}-${ma}-${ya}-au-${y}-${mb}-${yb}`, `circulaires-epicerie-${x}-${ma}-au-${y}-${mb}-${yb}`);
+113:   }
+114:   return out;
+115: }
+116: async function noovo(n) {
+117:   const now = weekKey(), done = JSON.parse(read("data/noovo/index.json") || "[]");
+118:   for (let k = 1; k <= n; k++) {
+119:     const debut = addDays(now, -7 * k);
+120:     if (done.includes(debut)) continue;
+121:     let ok = false;
+122:     for (const s of slugs(debut)) {
+123:       for (const host of ["https://www.noovomoi.ca", "https://noovomoi.ca"]) {
+124:         try {
+125:           const url = `${host}/cuisiner/trucs-inspirations/article/${s}/`;
+126:           const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (PanierFute robot)" } });
+127:           if (!r.ok) continue;
+128:           const html = await r.text(), t = htmlText((html.match(/<article[\s\S]*?<\/article>/i) || [html])[0]);
+129:           if (t.length < 800 || !/\$/.test(t)) continue;
+130:           write(`data/noovo/${debut}.txt`, `SOURCE: ${url}\nSEMAINE: ${debut} au ${addDays(debut, 6)}\n\n` + t.slice(0, 40000));
+131:           done.push(debut); ok = true; console.log(`noovo ${debut} ok`);
+132:           break;
+133:         } catch (e) { /* next address */ }
+134:       }
+135:       if (ok) break;
+136:       await new Promise((res) => setTimeout(res, 400));
+137:     }
+138:   }
+139:   write("data/noovo/index.json", JSON.stringify([...new Set(done)].sort()));
+140: }
+141: 
+142: const only = arg("regions", "mtl"); // personal use: only my region (Montreal), read at a human pace
+143: // Montreal first (the app's own region), then the others; stop starting new regions after 4 h 30 so the job saves what it read
+144: const START = Date.now(), BUDGET = 270 * 60e3;
+145: const todo = Flipp.REGIONS.filter((r) => !only || only.split(",").includes(r.id)).sort((a, b) => (b.id === "mtl") - (a.id === "mtl"));
+146: for (const reg of todo) {
+147:   if (Date.now() - START > BUDGET) { console.log(`time budget reached: ${reg.name} and the next ones wait for the next try`); break; }
+148:   try { await flyers(reg); } catch (e) { console.log(`${reg.name}: ${e.message}`); }
+149: }
+150: await customStores();
+151: if (backfill) await noovo(backfill);
+152: // complete = every region has this week's flyers: the next tries of the week do nothing (no second visit to the sites)
+153: const ok = (r) => { try { return JSON.parse(read(`data/flyers/${r.id}/${weekKey()}.json`)).raw.length >= 20; } catch { return false; } };
+154: const complete = todo.every(ok);
+155: write("data/regions.json", JSON.stringify({ made: new Date().toISOString(), week: weekKey(), complete, mtl: ok({ id: "mtl" }), owner: OWNER, regions: todo.map((r) => r.id) }));
+156: console.log(`week ${weekKey()}: ${todo.filter(ok).length}/${todo.length} regions${complete ? " (complete)" : ""}`);
+157: 

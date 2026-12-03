@@ -1,0 +1,52 @@
+// ===== flipp.js (suite) =====
+427:       if (s && fix && s === fix && ing.u === "g" && perLbNotKg(r.prix, s, ing)) s = { qte: 1, unite: "lb" }; // "2,49 $" read as per kg but it is per lb
+428:       let guessed = !!(s && fix && s === fix && fix.guess) || !!(s && s.g);
+429:       if (s && fix && s === fix && fix.one) { const pm = String(r.pre || "").match(/^\s*(\d+)\s*(?:\/|pour\b)/i); if (pm && Number(pm[1]) > 1) s = { qte: fix.qte * Number(pm[1]), unite: fix.unite }; } // the size of one package, for "5/25 $"
+430:       if (!s && opts.guess && ing.u === "u" && PACK[r.ing] && !sizeOf(r, "g")) { s = { qte: PACK[r.ing], unite: "u" }; guessed = true; }
+431:       if (!s) { unknown.push(r); continue; }
+432:       // deli counter: "3,99 $/100 g, rég. 19,91 $/lb" sent by Flipp as "/lb". A regular price 4,4+ times the sale price is per lb vs per 100 g.
+433:       if (!ff && s.unite === "lb" && r.orig > 0 && r.orig / r.prix >= 4.4 && r.orig / r.prix <= 12) { s = { qte: 100 * (s.qte || 1), unite: "g" }; r = Object.assign({}, r, { orig: Math.round((r.orig / 4.536) * 100) / 100 }); }
+434:       if (s.unite === "g" && s.qte === 100 && /^(boeuf_roti|boeuf_bifteck|boeuf_cubes|porc_epaule|porc_filet|porc_cotelettes|poulet_entier|poulet_poitrine|poulet_cuisse|cotes_levees)$/.test(r.ing)) continue; // a raw cut sold "per 100 g" is the deli (sliced, cooked)
+435:       // mini cucumbers counted one by one: about 3 make one cucumber
+436:       if (!ff && r.ing === "concombre" && s.unite === "u" && /\bmini/i.test(r.name) && !/\d\s*(g|kg|lb)\b/i.test(r.name)) s = { ...s, qte: Math.max(1, Math.round((s.qte / 3) * 100) / 100) };
+437:       const shown = ing.u === "u" && ["lb", "kg", "g", "ml", "L"].includes(s.unite) ? String(Math.round(s.qte * 100) / 100).replace(".", ",") + " " + s.unite : ""; // "5 lb" bag, shown as such
+438:       if (ing.u === "u" && (s.unite === "lb" || s.unite === "kg") && EACH_LB[r.ing]) { const n = s.qte * (s.unite === "kg" ? 2.2046 : 1) * EACH_LB[r.ing]; s = { qte: n >= 1.5 ? Math.round(n) : Math.max(0.25, Math.round(n * 4) / 4), unite: "u" }; } // a small bag of florets is part of a head
+439:       // sold by the unit of a known size ("Tofu ferme (454 g)", "Thon (170 g)"): a 1,25 kg pack = 2.75 units
+440:       const per = ing.u === "u" && String(ing.n || "").match(/\((\d+(?:[.,]\d+)?)\s*(g|ml)\)/i);
+441:       if (per && ["g", "kg", "lb", "ml", "L"].includes(s.unite)) {
+442:         const amt = s.unite === "kg" ? s.qte * 1000 : s.unite === "lb" ? s.qte * 453.6 : s.unite === "L" ? s.qte * 1000 : s.qte;
+443:         const u1 = Number(per[1].replace(",", "."));
+444:         if (u1 > 0 && amt / u1 >= 0.5 && amt / u1 <= 24) s = { qte: Math.round((amt / u1) * 100) / 100, unite: "u" };
+445:       }
+446:       if (ing.u === "u" && s.unite !== "u") { unknown.push(r); continue; }
+447:       if (ing.u === "u" && MAXEACH[r.ing] && r.prix / s.qte > MAXEACH[r.ing]) { unknown.push(r); continue; } // "3,99 $ ch." for one onion: it is a bag
+448:       if (ing.u === "g" && !["lb", "kg", "g"].includes(s.unite)) { unknown.push(r); continue; }
+449:       if (ing.u === "ml" && !["L", "ml"].includes(s.unite)) { unknown.push(r); continue; }
+450:       if (["cs", "ct"].includes(ing.u)) { unknown.push(r); continue; }
+451:       items.push({ ing: r.ing, mag: r.mag, prix: r.prix, qte: s.qte, unite: s.unite, txt: (pretty(r.name).slice(0, 90) + (/membre/i.test(r.pre || "") ? " (prix membre)" : "") + (r.alt > 0 ? ` (ou ${String(r.alt.toFixed(2)).replace(".", ",")} $ l'unité)` : "")).trim(), img: r.img || "", reg: r.orig > r.prix ? r.orig : 0, story: r.story || "", pack: shown && s.unite === "u" ? shown : "", k, ...(ff ? { fix: ff.by || "moi" } : guessed ? { guess: true } : {}) });
+452:     }
+453:     return { items, unknown };
+454:   }
+455:   // "FILET DE SAUMON | FRESH SALMON" -> "Filet de saumon"
+456:   function pretty(name) {
+457:     let s = String(name || "").split(" | ")[0].trim();
+458:     if (s === s.toUpperCase()) s = s.toLowerCase();
+459:     return s.charAt(0).toUpperCase() + s.slice(1);
+460:   }
+461:   // Keep the best price per ingredient and store (the app's flyer view stays readable)
+462:   function bestPerStore(items, unitPrice, ING) {
+463:     const best = {};
+464:     for (const x of items) {
+465:       const pu = unitPrice(x, ING[x.ing]); if (!(pu > 0)) continue;
+466:       const k = x.ing + "|" + x.mag;
+467:       if (!best[k] || pu < best[k].pu) best[k] = { pu, x };
+468:     }
+469:     return Object.values(best).map((b) => b.x);
+470:   }
+471: 
+472:   const api = { STORES, REGIONS, distKm, nearestRegion, TERMS: T, norm, matches, search, collect, sizeOf, toItems, pretty, bestPerStore, LB, applyDetail, excluded, addDetails, PACK };
+473:   if (typeof module === "object" && module.exports) module.exports = api;
+474:   api.perLbNotKg = perLbNotKg;
+475:   root.Flipp = api;
+476: })(typeof globalThis !== "undefined" ? globalThis : this);
+477: 

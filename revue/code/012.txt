@@ -1,0 +1,52 @@
+// ===== index.html (lecture de la semaine) (lignes à partir de 4650) =====
+4650: async function rawToSpec(raw, debut, fin, source, useAI) {
+4651:   raw = raw.filter((r) => Flipp.matches(r.ing, r.name)); // today's filters, even on older robot files
+4652:   // item pages (bag sizes, "per lb") were read by the robot when it downloaded the week: the app does not go back to Flipp
+4653:   const sizes = SIZES, fixes = S.spFix || {};
+4654:   if (debut === weekKey()) RAWLAST = raw; // (older weeks are read too, for the price history)
+4655:   let { unknown } = Flipp.toItems(raw, ING, { sizes, fixes });
+4656:   if (useAI && unknown.length && aiOn()) {
+4657:     for (let i = 0; i < unknown.length && i < 320; i += 60) {
+4658:       const part = unknown.slice(i, i + 60);
+4659:       const lines = part.map((r, k) => `${k}|${ING[r.ing].n} [${UNIT_TXT[ING[r.ing].u]}]|${r.mag}|${r.name}|${r.pre} ${r.prix} $ ${r.post}`.replace(/\s+/g, " ")).join("\n");
+4660:       const prompt = `Articles de circulaires d'épicerie du Québec (n°|ingrédient visé [unité]|magasin|nom dans la circulaire|prix).
+4661: Pour chacun, dis ce que le prix achète : "qte" et "unite" (lb, kg, g, ml, L ou u).
+4662: - ingrédient en [unités] : "u" = le nombre d'unités de cet ingrédient (ex. 12 œufs, 6 bagels, 20 tranches de pain, 1 brocoli) ;
+4663: - ingrédient en [grammes] : un poids (g, kg ou lb) ; en [millilitres] : un volume (ml ou L).
+4664: - Ingrédient en [unités] vendu en sac, en paquet ou au poids : convertis en nombre d'unités (ex. sac de 3 lb d'oignons ≈ 10 ; sac de 2 lb de citrons ≈ 8 ; « 5 un. » = 5 ; « 2/5 $ » = 2). Un prix au lb pour un légume à l'unité : donne "qte":1,"unite":"lb" seulement si l'ingrédient est en [grammes], sinon convertis (1 lb d'oignons ≈ 3 oignons).
+4665: - Si le format n'est pas écrit, donne le format le plus courant de ce produit au Québec (ex. lait sans format = 2 L, beurre = 454 g, poivrons en sac = 3) et ajoute "devine":true.
+4666: - « 5/ 25 $ » ou « 2/ 5 $ » = plusieurs articles pour ce prix : donne le format d'UN SEUL article et ajoute "un":true (l'app multiplie).
+4667: - « 20-30 un./lb » sur des crevettes = leur grosseur, pas un prix à la livre.
+4668: - Si l'article n'est pas vraiment l'ingrédient visé (autre produit, plat cuisiné, saveur…), mets "qte": null.
+4669: ${lines}
+4670: Réponds UNIQUEMENT par un tableau JSON : [{"n":0,"qte":2,"unite":"L"},{"n":1,"qte":454,"unite":"g","devine":true}]`;
+4671:       try {
+4672:         const arr = AI.extractJSON(await askAI(prompt, { maxTokens: 6000, quiet: true }), "array") || [];
+4673:         for (const x of arr) {
+4674:           const r = x && part[x.n]; if (!r) continue;
+4675:           if (Number(x.qte) > 0 && ["lb", "kg", "g", "ml", "L", "u"].includes(x.unite)) sizes[r.ing + "|" + r.name] = { qte: Number(x.qte), unite: x.unite, ...(x.devine ? { guess: true } : {}), ...(x.un ? { one: 1 } : {}) };
+4676:           else if (x.qte === null) sizes[r.ing + "|" + r.name] = { skip: true };
+4677:         }
+4678:       } catch (e) { break; }
+4679:     }
+4680:     saveSizes();
+4681:   }
+4682:   const items = Flipp.bestPerStore(Flipp.toItems(raw, ING, { sizes, fixes, guess: true }).items, L.unitPrice, ING);
+4683:   return { debut, fin, source, items };
+4684: }
+4685: // One week of flyers: robot file (downloaded once, Thursday noon / 20 h) -> Noovo Moi text (past weeks)
+4686: // Where this week's download stands, for the message on the specials page
+4687: function flyerState() {
+4688:   if (SPEC && SPEC.debut === weekKey()) return { ok: true, txt: "" };
+4689:   const dm = dropMags();
+4690:   if (dm.length) {
+4691:     const miss = S.reg.stores.filter((st) => st !== "Costco" && L.STORES.includes(st) && !dm.includes(st));
+4692:     const n = new Date(), h = n.getHours() + n.getMinutes() / 60;
+4693:     if (miss.length && n.getDay() === 4 && h < 21) return { ok: false, lvl: "info", txt: `Circulaires déposées à la main : ${dm.join(", ")}. Les autres arrivent avec le téléchargement de jeudi ${h < 12.5 ? "midi" : "20 h"}` };
+4694:     return miss.length ? { ok: false, lvl: "info", drop: 1, txt: `Circulaires déposées à la main : ${dm.join(", ")}. Pas encore déposées : ${miss.join(", ")}` } : { ok: true, txt: "" };
+4695:   }
+4696:   const n = new Date(), d = n.getDay(), h = n.getHours() + n.getMinutes() / 60;
+4697:   if (d === 4 && h < 12.5) return { ok: false, lvl: "info", txt: "Les nouvelles circulaires sont téléchargées une seule fois, jeudi midi" };
+4698:   if (d === 4 && h < 21) return { ok: false, lvl: "info", txt: "Le téléchargement de midi n'a pas marché ou n'est pas fini : nouvel essai à 20 h" };
+4699:   return { ok: false, lvl: "err", txt: "Les circulaires de cette semaine n'ont PAS pu être téléchargées (essais de jeudi midi et de 20 h)" };
+4700: }

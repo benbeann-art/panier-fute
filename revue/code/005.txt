@@ -1,0 +1,111 @@
+// ===== flipp.js (suite) =====
+317:     // a plain weight in the description ("Produits du Québec 907 g", "1,36 kg"): the size of the package (not "4,39/kg", a price)
+318:     const mx = !x.post && !size && d.match(/(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/);
+319:     const w = !x.post && !size && d.match(/(?<![\d,.\/$x×])(\d+(?:[.,]\d+)?)\s*(kg|g|lb|ml|l)\b(?!\s*\/)/);
+320:     if (mx && !/\d\s*(lb|kg|g|ml|l)\b/.test(x.name.toLowerCase())) addSize(x, `${mx[1]} x ${mx[2]} ${mx[3]}`);
+321:     else if (w && !/\d\s*(lb|kg|g|ml|l)\b/.test(x.name.toLowerCase())) addSize(x, `${w[1]} ${w[2]}`);
+322:     return x;
+323:   }
+324:   async function addDetails(out, opts) {
+325:     // no size in the name: the item's own page usually has it ("200-235 g"); taxes / "each" after the price do not count
+326:     const noSizeTxt = (p) => !p || /^\s*(ch\.?|chacun\w*|l.un\.?|\+?\s*tx|taxable|\+?\s*tax\w*|\s)*\s*$/i.test(p);
+327:     const todo = out.filter((x) => !x.det && (noSizeTxt(x.post) || String(x.ing || "").startsWith("k_")) && !/\d\s*(lb|kg|g|ml|l|un\.?)\b/i.test(x.name) && x.fid).slice(0, opts.maxDetails || 320);
+328:     let i = 0;
+329:     const worker = async () => { while (i < todo.length) { const x = todo[i++]; const d = await detailOf(x.fid, opts.fetch); if (d.trim()) { applyDetail(x, d); x.det = 1; } } };
+330:     if (opts.pause) { // slow and polite: one page at a time (a page already read is not asked again)
+331:       for (const x of todo) { const seen = DETAIL.has(x.fid), d = await detailOf(x.fid, opts.fetch); if (d.trim()) { applyDetail(x, d); x.det = 1; } if (!seen) await new Promise((res) => setTimeout(res, opts.pause)); }
+332:       return;
+333:     }
+334:     await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+335:   }
+336: 
+337:   // Price -> what it buys, without AI. Returns {qte, unite} or null when the size is unknown.
+338:   // usual count in one package, for "unit" ingredients sold in packs (used only when the AI can't tell)
+339:   const PACK = { clementine: 12, poire: 6, orange: 8, oeufs: 12, pain_tranche: 20, kaiser: 6, bagel: 6, tortilla: 10, pita: 6, croissant: 6, ciabatta: 4, pain_sousmarin: 6, pain_hotdog: 8, pain_burger: 8, fromage_tranche: 16, ail: 10, tortilla_mais: 30 };
+340:   const NUM = (s) => Number(String(s).replace(",", "."));
+341:   // about how many per pound, for fruits and vegetables counted by the unit
+342:   // the most one fruit or vegetable costs, even on special
+343:   const MAXEACH = { oignon: 1.5, orange: 2, pomme: 2, poire: 2, clementine: 1, citron: 1.5, lime: 1, tomate: 2.5, concombre: 3.5, poivron: 3.5, avocat: 3.5, courgette: 3, poireau: 3, laitue: 5, brocoli: 5, chou_fleur: 6 };
+344:   const EACH_LB = { ail: 90, orange: 2, pomme: 3, poire: 2.5, clementine: 6, citron: 4, lime: 7, concombre: 1.5, poivron: 2.5, oignon: 3, tomate: 3, avocat: 2.5, courgette: 2, aubergine: 1, brocoli: 1.5, chou_fleur: 0.5, laitue: 1, poireau: 2.5 };
+345:   function sizeOf(r, ingU) {
+346:     const post = norm(r.post), nm = norm(r.name);
+347:     const pm = String(r.pre || "").match(/^\s*(\d+)\s*(?:\/|pour\b)/i);
+348:     const mult = pm ? Number(pm[1]) : 1;
+349:     let m = String(r.post).toLowerCase().match(/^\s*(?:\/|le|la|par)?\s*100\s*g/);
+350:     if (m) return { qte: 100, unite: "g" }; // "/100g prix membre 14,47/kg": the price is for 100 g
+351:     const pst = String(r.post).trim().toLowerCase();
+352:     if (/^\/?\s*lb\b/.test(pst) || (/(^| )lb( |$)/.test(post) && !/\/\s*kg/.test(pst))) return { qte: 1 * mult, unite: "lb" };
+353:     if (/^\/?\s*kg\b/.test(pst) || /(^| )kg( |$)/.test(post) && !/\d\s*\/\s*kg/.test(pst)) return { qte: 1 * mult, unite: "kg" };
+354:     // "170-280 g", "200/475 g", "915 - 930 g": several sizes at the same price, count the smallest (never a better deal than real)
+355:     const raw = String(r.name).toLowerCase().replace(/œ/g, "oe").replace(/(\d+(?:[.,]\d+)?)\s*(-|–|\/)\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|lb)\b/g, (m0, x, sep, y, u) => (sep === "/" && NUM(x) < 10 ? m0 : String(Math.min(NUM(x), NUM(y))).replace(".", ",") + " " + u)).replace(/\b([1-3])\s*\/\s*([2-4])\s*(kg|lb)\b/g, (m0, x, y, u) => (Number(x) < Number(y) ? String(Math.round((x / y) * 100) / 100).replace(".", ",") + " " + u : m0)); // "1/2 lb" is half a pound
+356:     // several products in one name ("carottes 5 lb, betteraves 5 lb et panais 1 lb"): the size written right after our product
+357:     const key = T[r.ing] && T[r.ing][1].map((x) => String(x).split("|")[0].replace(/^=/, "")).sort((x, y) => y.length - x.length)[0];
+358:     const own = key && raw.match(new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-zàâçéèêëîïôûù]*\\s+(\\d+(?:[.,]\\d+)?)\\s*(kg|g|ml|l|lb)\\b"));
+359:     const many = (raw.match(/\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|lb)\b/g) || []).length > 1;
+360:     m = raw.match(/(\d+)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|lb)\b/);
+361:     let q = null;
+362:     const firstSize = raw.search(/\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|lb)\b/);
+363:     const keyAt = key ? raw.search(new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))) : -1;
+364:     if (!own && firstSize >= 0 && keyAt > firstSize && / ou |, /.test(raw.slice(firstSize, keyAt))) return null; // "saucisson 375 g ou cheddar": 375 g is not the cheddar
+365:     // "pâte de tomates (156 ml) ou sauce tomate (213 ml)": the first size written after our product
+366:     let afterQ = null;
+367:     if (many && T[r.ing]) {
+368:       const flat = raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+369:       const at = Math.min(...T[r.ing][1][0].split("|").map((w) => flat.indexOf(w.replace(/^=/, ""))).filter((i) => i >= 0));
+370:       const after = at > 0 && isFinite(at) ? raw.slice(at).match(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|lb)\b/) : null;
+371:       if (after) afterQ = { qte: NUM(after[1]), unite: after[2] };
+372:     }
+373:     if (own && many) q = { qte: NUM(own[1]), unite: own[2] };
+374:     else if (afterQ) q = afterQ;
+375:     else if (m) q = { qte: Number(m[1]) * NUM(m[2]), unite: m[3] };
+376:     else if ((m = raw.match(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|lb)\b/))) q = { qte: NUM(m[1]), unite: m[2] };
+377:     const xMul = /\d+\s*[x×]\s*\d/.test(raw);
+378:     if (q && !xMul) { const pk = raw.match(/(?:paquet|paq\.?|caisse|emballage|boite|bo[iî]te)\s*de\s*(\d+)(?!\s*(?:g|kg|ml|l|lb)\b)/); if (pk && Number(pk[1]) > 1 && Number(pk[1]) <= 48 && /^(ml|l)$/.test(q.unite) && q.qte <= 750) q.qte *= Number(pk[1]); } // "355 ml paquet de 24"
+379:     // a case of beer with only the can size written ("Bière ... 355 ml" at 36,74 $): about 24 cans (a guess: no price note)
+380:     if (q && !xMul && /^(k_biere|biere)$/.test(r.ing) && q.qte <= 500 && q.unite === "ml" && r.prix / mult >= 12 && !/(paquet|paq|caisse|emballage|boite)\s*de/.test(raw)) { q.qte *= r.prix / mult >= 25 ? 24 : 12; q.g = 1; }
+381:     if (q) { if (q.unite === "l") q.unite = "L"; q.qte *= mult; }
+382:     if (!q && ingU === "ml" && r.ing === "lait" && !/(^| )(ml|l|litre)( |$)/.test(nm)) return { qte: 2000 * mult, unite: "ml" }; // milk without a size: the usual 2 L
+383:     if (ingU === "u") {
+384:       if (q && EACH_LB[r.ing] && ["lb", "kg", "g"].includes(q.unite)) return q.unite === "g" ? { qte: q.qte / 453.6, unite: "lb" } : q; // bag sold by weight
+385:       if (/douzaine/.test(nm)) return { qte: 12 * mult, unite: "u" };
+386:       m = raw.match(/\b(\d+)\s*\/\s*(\d+(?:[.,]\d+)?)\s*\$/); // "Citrons 5/2$" = 5 for the price
+387:       if (m && Math.abs(NUM(m[2]) - Number(r.prix)) < 0.02) return { qte: Number(m[1]), unite: "u" };
+388:       m = raw.match(/(?:paq(?:uet)?\.?\s*de|pqt\s*de|sac\s*de|boite\s*de|caisse\s*de|emballage\s*de)\s*(\d+)(?!\s*(?:g|kg|ml|l|lb)\b)/) || raw.match(/\b(\d+)\s*(?:un\b|unités?\b|unites?\b|pains\b|bagels\b|tortillas\b|croissants\b|pitas\b|oeufs\b|œufs\b)/);
+389:       if (m) return { qte: Number(m[1]) * mult, unite: "u" };
+390:       m = String(r.post).toLowerCase().match(/ou\s*(\d+[.,]\d{2})\s*\$\s*(?:l'|l’)?unit/); // "4,99 $ ou 0,50 $ l'unité": the bag holds about 10
+391:       if (m && NUM(m[1]) > 0 && r.prix > NUM(m[1])) return { qte: Math.round(r.prix / NUM(m[1])), unite: "u" };
+392:       if (/(^| )(ch|chacun|chacune|unite|l unite|un)( |$)/.test(post)) return PACK[r.ing] && /(^| )(unite|l unite)( |$)/.test(post) ? { qte: mult * PACK[r.ing], unite: "u", g: 1 } : { qte: 1 * mult, unite: "u" }; // "Pains kaiser 2/10 $ ... l'unité": 2 bags, not 2 rolls
+393:       return null; // count not written (bag, pack, by weight): the AI reads it
+394: 
+395:     }
+396:     return q;
+397:   }
+398:   // A size read by the AI that makes the price unbelievably low ("Pilons de poulet 2,49 $" read as 1 kg): it is per pound.
+399:   // Compared with the usual price (the base one and the regional one, whichever is higher)
+400:   const refP = (ing) => Math.max(Number(ing.p0) || 0, Number(ing.p) || 0);
+401:   const GR = { kg: 1000, lb: 453.6, g: 1 };
+402:   function perLbNotKg(prix, s, ing) {
+403:     const ref = refP(ing), g = (Number(s.qte) || 0) * (GR[s.unite] || 0);
+404:     if (!(ref > 0) || !(prix > 0) || g < 900 || g > 1100) return false;
+405:     const k = prix / g / ref, lb = prix / 453.6 / ref;
+406:     return k < 0.5 && lb >= 0.5 && lb <= 1.5;
+407:   }
+408:   // Raw flyer items -> app specials {ing, mag, prix, qte, unite, txt}; the ones with an unknown size are returned apart
+409:   function toItems(raw, ING, opts) {
+410:     opts = opts || {};
+411:     const items = [], unknown = [];
+412:     for (let r of raw) {
+413:       const ing = ING[r.ing]; if (!ing) continue;
+414:       // corrections for this exact flyer item (by me, or by the AI that looked at its picture): size and unit, and the price if it is still the same
+415:       const ff = opts.fixes && opts.fixes[r.mag + "|" + r.ing + "|" + r.name];
+416:       if (ff && ff.skip) continue;
+417:       const k = r.mag + "|" + r.ing + "|" + r.name;
+418:       if (ff && ff.prix > 0 && Number(r.prix) === ff.p0) r = Object.assign({}, r, { prix: ff.prix });
+419:       // "5/25 $" is 5 packages for 25 $: a "/lb" with it comes from the description ("20-30 un./lb"), not from the price
+420:       if (/^\s*[2-9]\s*\//.test(r.pre || "") && /^\s*\/?\s*lb\b/i.test(r.post || "") && !(ff && ff.qte > 0)) r = Object.assign({}, r, { post: "" });
+421:       // "169" with no decimals for 400 g of pasta: the flyer gave cents (1,69 $)
+422:       if (Number.isInteger(Number(r.prix)) && r.prix >= 100 && r.mag !== "Costco") r = Object.assign({}, r, { prix: r.prix / 100 });
+423:       const fix = opts.sizes && opts.sizes[r.ing + "|" + r.name];
+424:       if (fix && fix.skip) continue;
+425:       const perU = ing.u === "u" && String(ing.n || "").match(/\((\d+(?:[.,]\d+)?)\s*(g|ml)\)/i);
+426:       let s = (ff && ff.qte > 0 ? { qte: ff.qte, unite: ff.unite } : null) || sizeOf(r, ing.u) || (perU ? sizeOf(r, perU[2].toLowerCase() === "ml" ? "ml" : "g") : null) || (fix && fix.qte ? fix : null);

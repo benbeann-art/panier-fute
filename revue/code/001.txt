@@ -1,0 +1,79 @@
+// ===== flipp.js (lignes à partir de 1) =====
+1: // Panier futé - real flyer specials from Flipp (the same data the Flipp app shows).
+2: // Works in the browser (CORS is open) and in Node 18+ (the GitHub robot). No key needed.
+3: (function (root) {
+4:   "use strict";
+5:   const API = "https://backflipp.wishabi.com/flipp/items/search";
+6:   const STORES = ["Maxi", "Super C", "IGA", "Metro", "Provigo", "Walmart", "Adonis", "Marché Tradition", "Tigre Géant", "Costco"];
+7:   // Quebec regions whose flyers the GitHub robot keeps every week (the app picks the nearest one)
+8:   const REGIONS = [
+9:     ["mtl", "Montréal", "H2X1Y4", 45.55, -73.65], ["laval", "Laval", "H7N1A1", 45.57, -73.75], ["longueuil", "Longueuil / Rive-Sud", "J4K1A1", 45.53, -73.47],
+10:     ["terrebonne", "Terrebonne", "J6W1A1", 45.70, -73.65], ["repentigny", "Repentigny", "J6A1A1", 45.75, -73.47], ["st-jerome", "Saint-Jérôme", "J7Z1A1", 45.78, -74.00],
+11:     ["blainville", "Blainville / Sainte-Thérèse", "J7E1A1", 45.64, -73.84], ["mirabel", "Mirabel", "J7J1A1", 45.68, -74.08], ["vaudreuil", "Vaudreuil", "J7V1A1", 45.40, -74.03],
+12:     ["chateauguay", "Châteauguay", "J6J1A1", 45.36, -73.75], ["st-jean", "Saint-Jean-sur-Richelieu", "J3B1A1", 45.31, -73.26], ["granby", "Granby", "J2G1A1", 45.40, -72.73],
+13:     ["st-hyacinthe", "Saint-Hyacinthe", "J2S1A1", 45.63, -72.96], ["drummondville", "Drummondville", "J2B1A1", 45.88, -72.48], ["st-liboire", "Saint-Liboire", "J0H1R0", 45.65, -72.76],
+14:     ["sorel", "Sorel-Tracy", "J3P1A1", 46.04, -73.11], ["joliette", "Joliette", "J6E1A1", 46.02, -73.44], ["salaberry", "Salaberry-de-Valleyfield", "J6T1A1", 45.25, -74.13],
+15:     ["sherbrooke", "Sherbrooke", "J1H1A1", 45.40, -71.89], ["magog", "Magog", "J1X1A1", 45.27, -72.15], ["cowansville", "Cowansville", "J2K1A1", 45.20, -72.75],
+16:     ["victoriaville", "Victoriaville", "G6P1A1", 46.05, -71.96], ["trois-rivieres", "Trois-Rivières", "G9A1A1", 46.35, -72.55], ["shawinigan", "Shawinigan", "G9N1A1", 46.57, -72.75],
+17:     ["quebec", "Québec", "G1R1A1", 46.81, -71.21], ["levis", "Lévis", "G6V1A1", 46.74, -71.25], ["st-georges", "Saint-Georges", "G5Y1A1", 46.12, -70.67],
+18:     ["thetford", "Thetford Mines", "G6G1A1", 46.09, -71.30], ["montmagny", "Montmagny", "G5V1A1", 46.98, -70.55], ["riviere-du-loup", "Rivière-du-Loup", "G5R1A1", 47.83, -69.53],
+19:     ["rimouski", "Rimouski", "G5L1A1", 48.45, -68.52], ["matane", "Matane", "G4W1A1", 48.85, -67.53], ["gaspe", "Gaspé", "G4X1A1", 48.83, -64.48],
+20:     ["saguenay", "Saguenay", "G7H1A1", 48.43, -71.07], ["alma", "Alma", "G8B1A1", 48.55, -71.65], ["baie-comeau", "Baie-Comeau", "G4Z1A1", 49.22, -68.15],
+21:     ["sept-iles", "Sept-Îles", "G4R1A1", 50.21, -66.38], ["gatineau", "Gatineau", "J8Y1A1", 45.48, -75.70], ["rouyn", "Rouyn-Noranda", "J9X1A1", 48.24, -79.02],
+22:     ["val-dor", "Val-d'Or", "J9P1A1", 48.10, -77.78], ["ste-adele", "Sainte-Adèle / Laurentides", "J8B1A1", 45.95, -74.13], ["mont-laurier", "Mont-Laurier", "J9L1A1", 46.55, -75.50],
+23:     ["lachute", "Lachute", "J8H1A1", 45.65, -74.33],
+24:   ].map(([id, name, postal, lat, lon]) => ({ id, name, postal, lat, lon }));
+25:   const distKm = (a, b) => { const R = 6371, t = Math.PI / 180, dLa = (b.lat - a.lat) * t, dLo = (b.lon - a.lon) * t; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+26:   const nearestRegion = (p, maxKm) => { let best = null, d = 1e9; for (const r of REGIONS) { const x = distKm(p, r); if (x < d) { d = x; best = r; } } return best && d <= (maxKm || 35) ? best : null; };
+27:   const ALIAS = { "les marches tradition": "Marché Tradition", "marches tradition": "Marché Tradition", "marche tradition": "Marché Tradition", "tigre geant": "Tigre Géant", "giant tiger": "Tigre Géant", "costco wholesale": "Costco", "costco": "Costco" };
+28:   const LB = 453.592;
+29: 
+30:   // ingredient id -> [Flipp search, words needed, words refused]
+31:   // A word list is "a|b" (any of them). One word = start of a word in the name ("poitrine" finds "poitrines");
+32:   // "=word" = exact word; text with a space = that exact phrase.
+33:   const T = {
+34:     poulet_poitrine: ["poitrines de poulet", ["poitrine", "poulet"], ["pane", "nugget", "croquette", "burger", "dinde", "cuit", "tranch", "fume", "bouillon", "soupe", "farci", "fondue", "tournedos", "assaison", "marine", "chimichurri", "bbq", "avec dos", "avec os", "non desoss", "dos attache", "garni", "pret a cuire", "c est pret"]],
+35:     poulet_cuisse: ["hauts de cuisse de poulet", ["cuisse", "poulet", "desoss|sans os|boneless"], ["pane", "cuit", "dinde", "bouillon", "garni", "pret a cuire", "c est pret", "marine"]],
+36:     poulet_pilon: ["pilons de poulet", ["pilon"], ["pane", "cuit", "dinde"]],
+37:     poulet_entier: ["poulet entier", ["poulet", "entier"], ["cuit", "roti", "bbq", "barbecue", "chien", "chat", "nourriture", "assaison", "portugais"]],
+38:     boeuf_hache: ["boeuf haché", ["boeuf", "hache"], ["burger", "galette", "boulette", "sauce", "lasagne", "simili"]],
+39:     boeuf_cubes: ["cubes de boeuf à ragoût", ["boeuf", "ragout|cube|braiser"], ["soupe", "sauce", "conserve", "cordon"]],
+40:     boeuf_bifteck: ["bifteck", ["bifteck|steak|surlonge|faux filet|contre filet|entrecote|t bone|ribeye"], ["hache", "burger", "sauce", "epice", "assaison", "porc", "saumon", "thon", "chou", "jambon", "=ham", "garni", "pret a cuire", "c est pret", "marine"]],
+41:     boeuf_roti: ["rôti de boeuf", ["roti", "boeuf"], ["tranch", "charcut", "sous vide", "cuit", "bouillon", "base", "saveur"]],
+42:     porc_filet: ["filet de porc", ["filet", "porc"], ["bacon", "tranch", "fume", "garni", "pret a cuire", "c est pret", "marine"]],
+43:     porc_epaule: ["épaule de porc", ["epaule", "porc"], ["fume", "effiloche", "cuit", "agneau", "veau", "carnitas", "pulled", "braise", "garni", "pret a cuire", "c est pret", "marine"]],
+44:     porc_cotelettes: ["côtelettes de porc", ["cotelette", "porc"], ["fume", "cuit", "garni", "pret a cuire", "c est pret", "marine"]],
+45:     cotes_levees: ["côtes levées", ["cotes levees|cote levee|cotes levee"], ["sauce", "cuit", "poulet", "boeuf", "mais", "facon"]],
+46:     porc_hache: ["porc haché", ["porc", "hache"], ["burger", "galette", "boulette"]],
+47:     saucisses: ["saucisses", ["saucisse"], ["hot dog", "wiener", "cocktail", "pain", "seche", "pepperoni", "hors", "vegetal", "vegan"]],
+48:     dinde_hachee: ["dinde hachée", ["dinde", "hache"], ["burger", "galette"]],
+49:     jambon: ["jambon", ["jambon"], ["pizza", "sandwich", "pois", "soupe", "croquette", "prosciutto", "salami", "flocon"]],
+50:     bacon: ["bacon", ["bacon"], ["bits", "miettes", "morceaux", "croustil", "burger", "saveur", "dinde", "poulet", "tortellini", "genre"]],
+51:     dinde_tranchee: ["dinde tranchée", ["dinde", "tranch|charcut|fume|roti de dinde|poitrine de dinde"], ["hache", "entiere", "burger", "galette", "sans peau"]],
+52:     saumon: ["filet de saumon", ["saumon"], ["fume", "farci", "tournedos", "conserve", "boite", "roulade", "burger", "galette", "sushi", "pate", "mousse", "croquette", "nourriture", "truite", "garni", "pret a cuire", "c est pret"]],
+53:     truite: ["truite", ["truite"], ["fume", "fumoir", "farci", "conserve"]],
+54:     tilapia: ["tilapia", ["tilapia"], ["pane", "farci"]],
+55:     sole: ["filets de sole", ["=sole"], ["pane", "farci", "fume", "frit"]],
+56:     riz_arborio: ["riz arborio", ["arborio|risotto"], ["pret", "plat", "sachet", "champignon", "fromage", "repas", "bol"]],
+57:     lard_sale: ["lard salé", ["=lard", "=sale"], ["feve", "beans", "haricot", "fume"]],
+58:     pois_jaunes: ["pois jaunes cassés", ["pois", "jaune"], ["soupe", "conserve", "habitant", "potage"]],
+59:     semoule_mais: ["semoule de maïs", ["semoule|polenta", "mais|polenta"], ["pret", "tube", "cuite", "maseca", "masa", "harina", "tortilla"]],
+60:     crevettes: ["crevettes", ["crevette"], ["anneau", "cocktail", "pane", "pates", "surimi", "batonnet", "poisson", "goberge", "salade", "bouchee", "moghrabieh", "tempura", "sauce", "croustil", "chips", "dumpling", "rouleau", "won", "bol", "popcorn", "couronne", "coco", "papillon", "brochette", "petoncle", "=ail", "fines herbes", "marine", "assaison", "cuite", "cuites", "nordique", "cold water"]],
+61:     thon: ["thon en conserve", ["thon"], ["steak", "frais", "sushi", "longe", "tataki", "salade", "chat", "nourriture"]],
+62:     oeufs: ["oeufs", ["oeuf"], ["chocolat", "paques", "nouille", "pate", "blanc d oeufs|blancs d oeufs", "liquide", "cuit", "kinder", "sandwich", "muffin"]],
+63:     pois_chiches: ["pois chiches", ["pois chiche"], ["trempette", "hummus", "houmous", "croustil", "farine", "pate"]],
+64:     lentilles: ["lentilles", ["lentille"], ["soupe", "pate", "croustil", "chips"]],
+65:     haricots_noirs: ["haricots noirs", ["haricot", "noir"], ["sauce", "soupe", "croustil"]],
+66:     haricots_rouges: ["haricots rouges", ["haricot", "rouge"], ["sauce", "soupe"]],
+67:     tofu: ["tofu", ["tofu"], ["dessert", "boisson", "pouding"]],
+68:     oignon: ["oignons", ["oignon"], ["brochette", "kafta", "merguez", "vert", "rondelle", "frit", "soupe", "poudre", "croustil", "trempette", "sauce", "rouge et", "marine", "perle"]],
+69:     ail: ["ail", ["=ail"], ["poudre", "pain", "beurre", "sauce", "sel", "noir", "trempette", "croutons", "moulu", "aioli", "pate", "hache", "derlea", "puree", "confit", "a l ail", "crevette", "galette", "quartier", "pomme de terre", "fines herbes", "romarin"]],
+70:     carotte: ["carottes", ["carotte"], ["gateau", "muffin", "jus", "nourriture", "carrot cake", "surgel", "congel"]],
+71:     celeri: ["céleri", ["celeri"], ["sel", "rave", "graine", "soupe"]],
+72:     patate: ["pommes de terre", ["pommes de terre|pomme de terre|patate"], ["douce", "frite", "rondelle", "quartier", "croustil", "chips", "pile", "salade", "pilee", "surgel", "congel", "galette", "pate", "gnocchi", "sachet", "pures"]],
+73:     patate_douce: ["patates douces", ["patate|pomme de terre", "douce"], ["frite", "croustil", "chips", "surgel", "congel", "nourriture"]],
+74:     poivron: ["poivrons", ["poivron"], ["grille", "farci", "pot", "rotis", "marine", "conserve", "sauce", "trempette"]],
+75:     brocoli: ["brocoli", ["brocoli"], ["surgel", "congel", "salade", "chou fleur", "soupe", "melange"]],
+76:     chou_fleur: ["chou-fleur", ["chou fleur|choux fleurs"], ["surgel", "congel", "riz", "pizza", "croute", "brocoli et", "gratin"]],
+77:     courgette: ["courgettes", ["courgette|zucchini"], ["spirale", "surgel", "pates", "muffin", "pain"]],
+78:     champignons: ["champignons", ["champignon"], ["soupe", "sauce", "conserve", "marine", "farci", "pizza", "creme", "seche", "fromage", "gouda", "vtech", "construction", "jouet", "maison champignon", "ens"]],

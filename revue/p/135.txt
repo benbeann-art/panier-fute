@@ -1,9 +1,3 @@
-### sg188-quinoa-frit-aux-legumes-au-poulet | Quinoa frit aux légumes au poulet | Sautés et riz | t35
-Poitrines de poulet désossées 1800g; Quinoa 700g; Œufs 6u; Carottes 300g; Petits pois surgelés 400g; Poivrons 2u; Oignons verts 2u; Ail 3u; Sauce tamari sans gluten 6cs; Huile végétale 4cs; Huile de sésame 1cs
-1. Rincer le quinoa (700 g, 4 tasses) et le cuire à couvert dans 2 fois son volume d'eau salée, environ 15 min à feu doux. L'étaler sur une plaque pour qu'il refroidisse.
-2. Couper les poitrines de poulet désossées (1,8 kg, ≈ 4,0 lb) en cubes de 2 cm et les dorer à feu moyen-vif dans l'huile (4 c. à soupe), 6 à 8 min, jusqu'à cuisson complète (165 °F à cœur). Réserver.
-3. Battre les œufs (6) et les brouiller 2 min. Réserver. Sauter la carotte (300 g) et le poivron (2) en dés et les petits pois (400 g, 2 ¾ tasses) 4 min, puis l'ail (3 gousses) 1 min.
-4. Ajouter le quinoa et le faire griller 5 min à feu vif. Ajouter la sauce tamari (6 c. à soupe), le poulet, les œufs, l'huile de sésame (1 c. à soupe) et l'oignon vert (2).
 ### sg189-quinoa-frit-aux-legumes-aux-crevettes | Quinoa frit aux légumes aux crevettes | Sautés et riz | t35
 Crevettes crues décortiquées 1800g; Quinoa 700g; Œufs 6u; Carottes 300g; Petits pois surgelés 400g; Poivrons 2u; Oignons verts 2u; Ail 3u; Sauce tamari sans gluten 6cs; Huile végétale 4cs; Huile de sésame 1cs
 1. Rincer le quinoa (700 g, 4 tasses) et le cuire à couvert dans 2 fois son volume d'eau salée, environ 15 min à feu doux. L'étaler sur une plaque pour qu'il refroidisse.
@@ -21,13 +15,13 @@ Tofu ferme 3u; Quinoa 700g; Œufs 6u; Carottes 300g; Petits pois surgelés 400g;
 1. Rincer le quinoa (700 g, 4 tasses) et le cuire à couvert dans 2 fois son volume d'eau salée, environ 15 min à feu doux. L'étaler sur une plaque pour qu'il refroidisse.
 2. Battre les œufs (12) et les brouiller 2 à 3 min dans l'huile (4 c. à soupe). Réserver.
 3. Sauter la carotte (300 g) et le poivron (2) en dés et les petits pois (400 g, 2 ¾ tasses) 4 min, puis l'ail (3 gousses) 1 min.
-4. Ajouter le quinoa et le faire griller 5 min à feu vif. Ajouter la sauce tamari (6 c. à soupe), les œufs, les œufs, l'huile de sésame (1 c. à soupe) et l'oignon vert (2).
+4. Ajouter le quinoa et le faire griller 5 min à feu vif. Ajouter la sauce tamari (6 c. à soupe), les œufs, l'huile de sésame (1 c. à soupe) et l'oignon vert (2).
 ### sg192-gratin-de-chou-fleur-au-jambon-sauce-au-cheddar-sans-farine | Gratin de chou-fleur au jambon, sauce au cheddar (sans farine) | Au four | t50
 Jambon cuit 800g; Chou-fleur 3u; Lait 1000ml; Fécule de maïs 4cs; Cheddar 300g; Moutarde de Dijon 1cs; Muscade moulue 0.25ct; Sel 2ct; Beurre 20g; Riz blanc à grains longs 600g
 1. Préchauffer le four à 375 °F. Grille au milieu du four. Beurrer (20 g, 1 ½ c. à soupe) un plat de 9 x 13 po.
 2. Cuire le chou-fleur (3) en bouquets 6 à 8 min dans l'eau bouillante salée. Bien égoutter.
 3. Couper le jambon (800 g) en dés.
-4. Délayer la fécule de maïs (4 c. à soupe) dans le lait (1,0 L) froid et chauffer en brassant jusqu'à ébullition, 1 min. Hors du feu, ajouter les 2 tiers du cheddar (300 g, 2 ¾ tasses), la moutarde (1 c. à soupe), la muscade (¼ c. à thé) et le sel (2 c. à thé).
+4. Délayer la fécule de maïs (4 c. à soupe) dans le lait (1,0 L) froid et chauffer en brassant jusqu'à ébullition, 1 min. Hors du feu, ajouter les 2 tiers du cheddar (200 g, 1 ¾ tasse), la moutarde (1 c. à soupe), la muscade (¼ c. à thé) et le sel (2 c. à thé).
 5. Mettre le chou-fleur et la viande dans le plat, napper de sauce, parsemer du reste du cheddar et cuire au four 20 à 25 min, jusqu'à ce que ce soit doré.
 6. Cuire le riz (600 g, 3 ¼ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Laisser reposer 5 min.
 ### sg193-gratin-de-chou-fleur-au-poulet-sauce-au-cheddar-sans-farine | Gratin de chou-fleur au poulet, sauce au cheddar (sans farine) | Au four | t50
@@ -35,7 +29,7 @@ Poitrines de poulet désossées 1500g; Chou-fleur 3u; Lait 1000ml; Fécule de ma
 1. Préchauffer le four à 375 °F. Grille au milieu du four. Beurrer (20 g, 1 ½ c. à soupe) un plat de 9 x 13 po.
 2. Cuire le chou-fleur (3) en bouquets 6 à 8 min dans l'eau bouillante salée. Bien égoutter.
 3. Couper le poulet (1,5 kg, ≈ 3,3 lb) en cubes et le cuire à la poêle 6 à 8 min, jusqu'à 165 °F.
-4. Délayer la fécule de maïs (4 c. à soupe) dans le lait (1,0 L) froid et chauffer en brassant jusqu'à ébullition, 1 min. Hors du feu, ajouter les 2 tiers du cheddar (300 g, 2 ¾ tasses), la moutarde (1 c. à soupe), la muscade (¼ c. à thé) et le sel (2 c. à thé).
+4. Délayer la fécule de maïs (4 c. à soupe) dans le lait (1,0 L) froid et chauffer en brassant jusqu'à ébullition, 1 min. Hors du feu, ajouter les 2 tiers du cheddar (200 g, 1 ¾ tasse), la moutarde (1 c. à soupe), la muscade (¼ c. à thé) et le sel (2 c. à thé).
 5. Mettre le chou-fleur et la viande dans le plat, napper de sauce, parsemer du reste du cheddar et cuire au four 20 à 25 min, jusqu'à ce que ce soit doré.
 6. Cuire le riz (600 g, 3 ¼ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Laisser reposer 5 min.
 ### sg194-pommes-de-terre-au-four-garnies-au-bacon-et-cheddar | Pommes de terre au four garnies au bacon et cheddar | Au four | t75
@@ -68,6 +62,13 @@ Poitrines de poulet désossées 1200g; Salsa 430ml; Pommes de terre 3000g; Chedd
 Bœuf haché mi-maigre 1800g; Riz blanc à grains longs 300g; Œufs 2u; Oignons 1u; Ketchup 8cs; Cassonade 2cs; Moutarde de Dijon 1cs; Sel 3ct; Poivre 1ct; Pommes de terre 2000g; Beurre 80g; Lait 250ml; Carottes 800g
 1. Préchauffer le four à 350 °F. Grille dans le tiers du bas du four : le plat est haut.
 2. Cuire le riz (300 g, 1 ⅔ tasse) 18 min à couvert dans 2 fois son volume d'eau et le laisser tiédir : il remplace la chapelure.
-3. Mélanger le bœuf haché (1,8 kg, ≈ 4,0 lb) avec le riz, les œufs (2), l'oignon (1) râpé, la moitié du ketchup (8 c. à soupe), la moitié du sel (3 c. à thé) et le poivre (1 c. à thé). Presser dans 2 moules à pain.
+3. Mélanger le bœuf haché (1,8 kg, ≈ 4,0 lb) avec le riz, les œufs (2), l'oignon (1) râpé, la moitié du ketchup (4 c. à soupe), la moitié du sel (1½ c. à thé) et le poivre (½ c. à thé). Presser dans 2 moules à pain.
 4. Napper du reste du ketchup mélangé à la cassonade (2 c. à soupe) et à la moutarde (1 c. à soupe). Cuire au four 1 h à 1 h 10, jusqu'à 160 °F à cœur.
+5. Purée : cuire les pommes de terre (2,0 kg) 15 à 20 min dans l'eau bouillante salée et les piler avec le beurre (80 g, ⅓ tasse), le lait (250 ml) et le reste du sel. Cuire les carottes (800 g) en rondelles 10 à 12 min dans l'eau bouillante salée.
+### sg200-pain-de-viande-a-la-dinde-lie-au-riz-puree-et-carottes | Pain de viande à la dinde lié au riz, purée et carottes | Au four | t90
+Dinde hachée 2000g; Riz blanc à grains longs 300g; Œufs 2u; Oignons 1u; Ketchup 8cs; Cassonade 2cs; Moutarde de Dijon 1cs; Sel 3ct; Poivre 1ct; Pommes de terre 2000g; Beurre 80g; Lait 250ml; Carottes 800g
+1. Préchauffer le four à 350 °F. Grille dans le tiers du bas du four : le plat est haut.
+2. Cuire le riz (300 g, 1 ⅔ tasse) 18 min à couvert dans 2 fois son volume d'eau et le laisser tiédir : il remplace la chapelure.
+3. Mélanger la dinde hachée (2,0 kg, ≈ 4,4 lb) avec le riz, les œufs (2), l'oignon (1) râpé, la moitié du ketchup (4 c. à soupe), la moitié du sel (1½ c. à thé) et le poivre (½ c. à thé). Presser dans 2 moules à pain.
+4. Napper du reste du ketchup mélangé à la cassonade (2 c. à soupe) et à la moutarde (1 c. à soupe). Cuire au four 1 h à 1 h 10, jusqu'à 165 °F à cœur.
 5. Purée : cuire les pommes de terre (2,0 kg) 15 à 20 min dans l'eau bouillante salée et les piler avec le beurre (80 g, ⅓ tasse), le lait (250 ml) et le reste du sel. Cuire les carottes (800 g) en rondelles 10 à 12 min dans l'eau bouillante salée.

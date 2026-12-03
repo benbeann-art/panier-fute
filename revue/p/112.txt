@@ -1,17 +1,3 @@
-### m022-soupe-thai-minceur-au-poulet | Soupe thaï minceur au poulet | Soupes et chilis | t35
-Poitrines de poulet désossées 1500g; Bouillon de poulet 4000ml; Champignons 600g; Chou vert 800g; Pois mange-tout 500g; Carottes 400g; Poivrons 3u; Nouilles de riz 250g; Gingembre frais 60g; Ail 5u; Limes 4u; Sauce soya 5cs; Sauce sriracha 2cs; Coriandre fraîche 2u; Oignons verts 2u
-1. Porter le bouillon (4,0 L) à ébullition avec le gingembre (60 g) en tranches et l'ail (5 gousses) écrasé ; mijoter 10 min.
-2. Ajouter le poulet (1,5 kg, ≈ 3,3 lb) en fines tranches et cuire 8 min (165 °F).
-3. Ajouter les champignons (600 g) tranchés, le chou (800 g) émincé, les carottes (400 g) en julienne, les poivrons (3) et les pois mange-tout (500 g) ; cuire 5 min.
-4. Ajouter les nouilles de riz (250 g) cassées et cuire 4 min.
-5. Assaisonner avec la sauce soya (5 c. à soupe), la sriracha (2 c. à soupe) et le jus de lime (4). Servir avec la coriandre (2) et les oignons verts (2).
-### m023-soupe-thai-minceur-au-tofu | Soupe thaï minceur au tofu | Soupes et chilis | t35
-Tofu ferme 3u; Bouillon de légumes 4000ml; Champignons 600g; Chou vert 800g; Pois mange-tout 500g; Carottes 400g; Poivrons 3u; Nouilles de riz 250g; Gingembre frais 60g; Ail 5u; Limes 4u; Sauce soya 5cs; Sauce sriracha 2cs; Coriandre fraîche 2u; Oignons verts 2u
-1. Porter le bouillon (4,0 L) à ébullition avec le gingembre (60 g) en tranches et l'ail (5 gousses) écrasé ; mijoter 10 min.
-2. Ajouter le tofu (3 boîtes) en cubes.
-3. Ajouter les champignons (600 g) tranchés, le chou (800 g) émincé, les carottes (400 g) en julienne, les poivrons (3) et les pois mange-tout (500 g) ; cuire 5 min.
-4. Ajouter les nouilles de riz (250 g) cassées et cuire 4 min.
-5. Assaisonner avec la sauce soya (5 c. à soupe), la sriracha (2 c. à soupe) et le jus de lime (4). Servir avec la coriandre (2) et les oignons verts (2).
 ### m024-cari-minceur-de-poulet-chou-fleur-et-epinards | Cari minceur de poulet, chou-fleur et épinards | Caris et mijotés | t45
 Poitrines de poulet désossées 1500g; Chou-fleur 2u; Épinards 600g; Tomates en dés en conserve 3u; Oignons 3u; Ail 6u; Gingembre frais 40g; Cari en poudre 4ct; Garam masala 2ct; Curcuma 1ct; Bouillon de poulet 1000ml; Yogourt nature 750g; Fécule de maïs 1cs; Sel 1ct; Coriandre fraîche 1u
 1. Couper les poitrines de poulet (1,5 kg, ≈ 3,3 lb) en cubes et les dorer sans gras ajouté dans une poêle antiadhésive bien chaude, en 2 ou 3 fois, pendant environ 6 à 8 min, jusqu'à cuisson complète (165 °F à cœur).
@@ -24,7 +10,7 @@ Haricots blancs en conserve 4u; Chou-fleur 2u; Épinards 600g; Tomates en dés e
 1. Rincer et égoutter les haricots blancs (4 boîtes).
 2. Dans une grande casserole antiadhésive, faire suer l'oignon (3) haché 5 min avec un peu de bouillon, ajouter l'ail (6 gousses), le gingembre (40 g) et les épices (cari en poudre (4 c. à thé), garam masala (2 c. à thé), curcuma (1 c. à thé)) 1 min.
 3. Ajouter les tomates (3 boîtes), le bouillon (1,0 L) et le chou-fleur (2) en petits bouquets ; mijoter 15 min.
-4. Remettre le haricots blancs, ajouter les épinards (600 g) et mijoter 5 min.
+4. Remettre les haricots blancs, ajouter les épinards (600 g) et mijoter 5 min.
 5. Hors du feu, incorporer le yogourt (750 g, 3 tasses) mélangé à la fécule (1 c. à soupe) (il ne tranchera pas). Saler (1 c. à thé), garnir de coriandre (1).
 ### m026-cari-minceur-de-crevettes-chou-fleur-et-epinards | Cari minceur de crevettes, chou-fleur et épinards | Caris et mijotés | t45
 Crevettes crues décortiquées 1800g; Chou-fleur 2u; Épinards 600g; Tomates en dés en conserve 3u; Oignons 3u; Ail 6u; Gingembre frais 40g; Cari en poudre 4ct; Garam masala 2ct; Curcuma 1ct; Bouillon de poulet 1000ml; Yogourt nature 750g; Fécule de maïs 1cs; Sel 1ct; Coriandre fraîche 1u
@@ -68,3 +54,17 @@ Crevettes crues décortiquées 1800g; Laitue romaine 4u; Chou vert 800g; Concomb
 3. Couper la laitue (4), émincer le chou (800 g), couper les concombres (4), les tomates cerises (900 g), les poivrons (4) et râper les carottes (600 g).
 4. Vinaigrette légère : yogourt (500 g, 2 tasses), moutarde (3 c. à soupe), jus de citron (3), ail (2 gousses) râpé, fines herbes (1 c. à thé), sel (1 c. à thé) et poivre (1 c. à thé).
 5. Monter de gros bols : légumes, protéine et œufs ; garder la vinaigrette à part pour le lunch.
+### m032-frittata-geante-minceur-aux-legumes-et-salade | Frittata géante minceur aux légumes et salade | Œufs | t45
+Œufs 24u; Lait 250ml; Épinards 500g; Champignons 600g; Poivrons 4u; Courgettes 3u; Oignons 2u; Tomates cerises 600g; Feta 150g; Fines herbes italiennes 2ct; Sel 1ct; Poivre 1ct; Laitue romaine 3u; Concombres 3u; Citrons 2u
+1. Préchauffer le four à 375 °F. Grille au milieu du four. Sauter l'oignon (2), les champignons (600 g), les poivrons (4) et les courgettes (3) en dés 8 min dans une poêle antiadhésive sans gras ; ajouter les épinards (500 g) jusqu'à ce qu'ils tombent.
+2. Battre les œufs (24) avec le lait (250 ml), les fines herbes (2 c. à thé), le sel (1 c. à thé) et le poivre (1 c. à thé).
+3. Répartir les légumes dans 2 grands plats tapissés de papier parchemin, ajouter les tomates cerises (600 g) et la feta (150 g, 1 tasse), verser les œufs.
+4. Cuire 30 à 35 min, jusqu'à ce que le centre soit pris (160 °F).
+5. Servir avec une grosse salade : laitue (3) et concombres (3) au jus de citron (2).
+### m033-pain-de-viande-minceur-a-la-dinde-puree-de-chou-fleur-et-har | Pain de viande minceur à la dinde, purée de chou-fleur et haricots verts | Au four | t75
+Dinde hachée 1400g; Œufs 2u; Flocons d'avoine 60g; Oignons 2u; Carottes 300g; Courgettes 2u; Ail 4u; Ketchup 4cs; Moutarde de Dijon 2cs; Sauce Worcestershire 2cs; Chou-fleur 4u; Lait 250ml; Haricots verts 1500g; Sel 1ct; Poivre 1ct
+1. Préchauffer le four à 375 °F. Grille dans le tiers du bas du four : le plat est haut. Mélanger la dinde (1,4 kg, ≈ 3,1 lb), les œufs (2), l'avoine (60 g, ⅔ tasse), l'oignon (2), la carotte (300 g) et les courgettes (2) râpées, l'ail (4 gousses), la sauce Worcestershire (2 c. à soupe), le sel (1 c. à thé) et le poivre (1 c. à thé).
+2. Former 2 pains dans des moules, napper du ketchup (4 c. à soupe) mélangé à la moutarde (2 c. à soupe) et cuire 60 min (165 °F à cœur).
+3. Pendant ce temps, cuire les choux-fleurs (4) en bouquets 15 min à l'eau salée, égoutter et réduire en purée avec le lait (250 ml) chaud.
+4. Cuire les haricots verts (1,5 kg) 6 min à la vapeur.
+5. Servir une tranche de pain de viande avec une grosse portion de purée et de haricots.

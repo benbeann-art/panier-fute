@@ -1,15 +1,7 @@
-### q0661-saut-de-poulet-la-szechuan-piquant | Sauté de poulet à la szechuan (piquant) | Sautés et riz | t30
-Poitrines de poulet désossées 2000g; Riz blanc à grains longs 900g; Poivrons 2u; Carottes 300g; Oignons 1u; Huile végétale 4cs; Sauce soya 6cs; Vinaigre 2cs; Flocons de piment 1ct; Sucre 2cs; Ail 4u; Gingembre frais 20g; Fécule de maïs 2cs; Sel 3ct; Poivre 1ct
-1. Cuire le riz blanc à grains longs (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux.
-2. Chauffer la moitié de l'huile (4 c. à soupe) dans une grande poêle à feu vif. Couper le poulet (2,0 kg, ≈ 4,4 lb) en lanières et le sauter à feu vif en 2 fois, 5 à 6 min (165 °F). Réserver.
-3. Couper le poivron (2), la carotte (300 g) et l'oignon (1) en lanières. Dans la même poêle, chauffer le reste de l'huile et les sauter 4 à 5 min (ils doivent rester croquants).
-4. Sauce : mélanger la sauce soya (6 c. à soupe), le vinaigre (2 c. à soupe), les flocons de piment (1 c. à thé), le sucre (2 c. à soupe), l'ail (4 gousses) haché, le gingembre (20 g) râpé et la fécule (2 c. à soupe) délayée dans 125 ml d'eau.
-5. Verser la sauce dans la poêle et amener à ébullition en brassant, jusqu'à ce qu'elle épaississe. Remettre le poulet, mélanger 1 min, saler (3 c. à thé) et poivrer (1 c. à thé).
-6. Servir sur le riz.
 ### q0662-saut-de-boeuf-la-szechuan-piquant | Sauté de bœuf à la szechuan (piquant) | Sautés et riz | t30
 Bifteck 1800g; Riz blanc à grains longs 900g; Poivrons 2u; Carottes 300g; Oignons 1u; Huile végétale 4cs; Sauce soya 6cs; Vinaigre 2cs; Flocons de piment 1ct; Sucre 2cs; Ail 4u; Gingembre frais 20g; Fécule de maïs 2cs; Sel 3ct; Poivre 1ct
 1. Cuire le riz blanc à grains longs (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux.
-2. Chauffer la moitié de l'huile (4 c. à soupe) dans une grande poêle à feu vif. Couper le bœuf (1,8 kg, ≈ 4,0 lb) en fines lanières et le sauter à feu très vif, 1 à 2 min par fournée (145 °F). Réserver.
+2. Chauffer la moitié de l'huile (2 c. à soupe) dans une grande poêle à feu vif. Couper le bœuf (1,8 kg, ≈ 4,0 lb) en fines lanières et le sauter à feu très vif, 1 à 2 min par fournée (145 °F). Réserver.
 3. Couper le poivron (2), la carotte (300 g) et l'oignon (1) en lanières. Dans la même poêle, chauffer le reste de l'huile et les sauter 4 à 5 min (ils doivent rester croquants).
 4. Sauce : mélanger la sauce soya (6 c. à soupe), le vinaigre (2 c. à soupe), les flocons de piment (1 c. à thé), le sucre (2 c. à soupe), l'ail (4 gousses) haché, le gingembre (20 g) râpé et la fécule (2 c. à soupe) délayée dans 125 ml d'eau.
 5. Verser la sauce dans la poêle et amener à ébullition en brassant, jusqu'à ce qu'elle épaississe. Remettre le bifteck, mélanger 1 min, saler (3 c. à thé) et poivrer (1 c. à thé).
@@ -17,7 +9,7 @@ Bifteck 1800g; Riz blanc à grains longs 900g; Poivrons 2u; Carottes 300g; Oigno
 ### q0663-saut-de-porc-la-szechuan-piquant | Sauté de porc à la szechuan (piquant) | Sautés et riz | t30
 Filet de porc 2000g; Riz blanc à grains longs 900g; Poivrons 2u; Carottes 300g; Oignons 1u; Huile végétale 4cs; Sauce soya 6cs; Vinaigre 2cs; Flocons de piment 1ct; Sucre 2cs; Ail 4u; Gingembre frais 20g; Fécule de maïs 2cs; Sel 3ct; Poivre 1ct
 1. Cuire le riz blanc à grains longs (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux.
-2. Chauffer la moitié de l'huile (4 c. à soupe) dans une grande poêle à feu vif. Couper le porc (2,0 kg, ≈ 4,4 lb) en lanières et le sauter en 2 fois, 4 à 5 min (160 °F). Réserver.
+2. Chauffer la moitié de l'huile (2 c. à soupe) dans une grande poêle à feu vif. Couper le porc (2,0 kg, ≈ 4,4 lb) en lanières et le sauter en 2 fois, 4 à 5 min (160 °F). Réserver.
 3. Couper le poivron (2), la carotte (300 g) et l'oignon (1) en lanières. Dans la même poêle, chauffer le reste de l'huile et les sauter 4 à 5 min (ils doivent rester croquants).
 4. Sauce : mélanger la sauce soya (6 c. à soupe), le vinaigre (2 c. à soupe), les flocons de piment (1 c. à thé), le sucre (2 c. à soupe), l'ail (4 gousses) haché, le gingembre (20 g) râpé et la fécule (2 c. à soupe) délayée dans 125 ml d'eau.
 5. Verser la sauce dans la poêle et amener à ébullition en brassant, jusqu'à ce qu'elle épaississe. Remettre le filet de porc, mélanger 1 min, saler (3 c. à thé) et poivrer (1 c. à thé).
@@ -25,7 +17,7 @@ Filet de porc 2000g; Riz blanc à grains longs 900g; Poivrons 2u; Carottes 300g;
 ### q0664-saut-de-crevettes-la-szechuan-piquant | Sauté de crevettes à la szechuan (piquant) | Sautés et riz | t30
 Crevettes crues décortiquées 1800g; Riz blanc à grains longs 900g; Poivrons 2u; Carottes 300g; Oignons 1u; Huile végétale 4cs; Sauce soya 6cs; Vinaigre 2cs; Flocons de piment 1ct; Sucre 2cs; Ail 4u; Gingembre frais 20g; Fécule de maïs 2cs; Sel 3ct; Poivre 1ct
 1. Cuire le riz blanc à grains longs (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux.
-2. Chauffer la moitié de l'huile (4 c. à soupe) dans une grande poêle à feu vif. Sauter les crevettes (1,8 kg, ≈ 4,0 lb) 2 à 3 min, jusqu'à ce qu'elles soient roses. Réserver.
+2. Chauffer la moitié de l'huile (2 c. à soupe) dans une grande poêle à feu vif. Sauter les crevettes (1,8 kg, ≈ 4,0 lb) 2 à 3 min, jusqu'à ce qu'elles soient roses. Réserver.
 3. Couper le poivron (2), la carotte (300 g) et l'oignon (1) en lanières. Dans la même poêle, chauffer le reste de l'huile et les sauter 4 à 5 min (ils doivent rester croquants).
 4. Sauce : mélanger la sauce soya (6 c. à soupe), le vinaigre (2 c. à soupe), les flocons de piment (1 c. à thé), le sucre (2 c. à soupe), l'ail (4 gousses) haché, le gingembre (20 g) râpé et la fécule (2 c. à soupe) délayée dans 125 ml d'eau.
 5. Verser la sauce dans la poêle et amener à ébullition en brassant, jusqu'à ce qu'elle épaississe. Remettre les crevettes, mélanger 1 min, saler (3 c. à thé) et poivrer (1 c. à thé).
@@ -33,7 +25,7 @@ Crevettes crues décortiquées 1800g; Riz blanc à grains longs 900g; Poivrons 2
 ### q0665-saut-de-tofu-la-szechuan-piquant | Sauté de tofu à la szechuan (piquant) | Sautés et riz | t30
 Tofu ferme 3u; Riz blanc à grains longs 900g; Poivrons 2u; Carottes 300g; Oignons 1u; Huile végétale 4cs; Sauce soya 6cs; Vinaigre 2cs; Flocons de piment 1ct; Sucre 2cs; Ail 4u; Gingembre frais 20g; Fécule de maïs 2cs; Sel 3ct; Poivre 1ct
 1. Cuire le riz blanc à grains longs (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux.
-2. Chauffer la moitié de l'huile (4 c. à soupe) dans une grande poêle à feu vif. Couper le tofu (3 boîtes) en cubes, bien l'éponger et le dorer 8 min. Réserver.
+2. Chauffer la moitié de l'huile (2 c. à soupe) dans une grande poêle à feu vif. Couper le tofu (3 boîtes) en cubes, bien l'éponger et le dorer 8 min. Réserver.
 3. Couper le poivron (2), la carotte (300 g) et l'oignon (1) en lanières. Dans la même poêle, chauffer le reste de l'huile et les sauter 4 à 5 min (ils doivent rester croquants).
 4. Sauce : mélanger la sauce soya (6 c. à soupe), le vinaigre (2 c. à soupe), les flocons de piment (1 c. à thé), le sucre (2 c. à soupe), l'ail (4 gousses) haché, le gingembre (20 g) râpé et la fécule (2 c. à soupe) délayée dans 125 ml d'eau.
 5. Verser la sauce dans la poêle et amener à ébullition en brassant, jusqu'à ce qu'elle épaississe. Remettre le tofu ferme, mélanger 1 min, saler (3 c. à thé) et poivrer (1 c. à thé).
@@ -41,28 +33,35 @@ Tofu ferme 3u; Riz blanc à grains longs 900g; Poivrons 2u; Carottes 300g; Oigno
 ### q0666-saut-de-poulet-sauce-hoisin-et-brocoli | Sauté de poulet sauce hoisin et brocoli | Sautés et riz | t30
 Poitrines de poulet désossées 2000g; Nouilles lo mein / ramen sans sachet 800g; Poivrons 2u; Carottes 300g; Oignons 1u; Huile végétale 4cs; Sauce hoisin 250ml; Sauce soya 2cs; Ail 4u; Brocoli 3u; Sel 3ct; Poivre 1ct
 1. Cuire les nouilles (800 g) 3 à 4 min dans l'eau bouillante, égoutter.
-2. Chauffer la moitié de l'huile (4 c. à soupe) dans une grande poêle à feu vif. Couper le poulet (2,0 kg, ≈ 4,4 lb) en lanières et le sauter à feu vif en 2 fois, 5 à 6 min (165 °F). Réserver.
+2. Chauffer la moitié de l'huile (2 c. à soupe) dans une grande poêle à feu vif. Couper le poulet (2,0 kg, ≈ 4,4 lb) en lanières et le sauter à feu vif en 2 fois, 5 à 6 min (165 °F). Réserver.
 3. Couper le poivron (2), la carotte (300 g) et l'oignon (1) en lanières, et le brocoli (3) en petits bouquets. Dans la même poêle, chauffer le reste de l'huile et les sauter 6 à 8 min (ils doivent rester croquants).
 4. Sauce : mélanger la sauce hoisin (250 ml), la sauce soya (2 c. à soupe), l'ail (4 gousses) haché et 125 ml d'eau.
 5. Verser la sauce dans la poêle et amener à ébullition en brassant, jusqu'à ce qu'elle épaississe. Remettre le poulet, mélanger 1 min, saler (3 c. à thé) et poivrer (1 c. à thé).
 ### q0667-saut-de-boeuf-sauce-hoisin-et-brocoli | Sauté de bœuf sauce hoisin et brocoli | Sautés et riz | t30
 Bifteck 1800g; Nouilles lo mein / ramen sans sachet 800g; Poivrons 2u; Carottes 300g; Oignons 1u; Huile végétale 4cs; Sauce hoisin 250ml; Sauce soya 2cs; Ail 4u; Brocoli 3u; Sel 3ct; Poivre 1ct
 1. Cuire les nouilles (800 g) 3 à 4 min dans l'eau bouillante, égoutter.
-2. Chauffer la moitié de l'huile (4 c. à soupe) dans une grande poêle à feu vif. Couper le bœuf (1,8 kg, ≈ 4,0 lb) en fines lanières et le sauter à feu très vif, 1 à 2 min par fournée (145 °F). Réserver.
+2. Chauffer la moitié de l'huile (2 c. à soupe) dans une grande poêle à feu vif. Couper le bœuf (1,8 kg, ≈ 4,0 lb) en fines lanières et le sauter à feu très vif, 1 à 2 min par fournée (145 °F). Réserver.
 3. Couper le poivron (2), la carotte (300 g) et l'oignon (1) en lanières, et le brocoli (3) en petits bouquets. Dans la même poêle, chauffer le reste de l'huile et les sauter 6 à 8 min (ils doivent rester croquants).
 4. Sauce : mélanger la sauce hoisin (250 ml), la sauce soya (2 c. à soupe), l'ail (4 gousses) haché et 125 ml d'eau.
 5. Verser la sauce dans la poêle et amener à ébullition en brassant, jusqu'à ce qu'elle épaississe. Remettre le bifteck, mélanger 1 min, saler (3 c. à thé) et poivrer (1 c. à thé).
 ### q0668-saut-de-porc-sauce-hoisin-et-brocoli | Sauté de porc sauce hoisin et brocoli | Sautés et riz | t30
 Filet de porc 2000g; Nouilles lo mein / ramen sans sachet 800g; Poivrons 2u; Carottes 300g; Oignons 1u; Huile végétale 4cs; Sauce hoisin 250ml; Sauce soya 2cs; Ail 4u; Brocoli 3u; Sel 3ct; Poivre 1ct
 1. Cuire les nouilles (800 g) 3 à 4 min dans l'eau bouillante, égoutter.
-2. Chauffer la moitié de l'huile (4 c. à soupe) dans une grande poêle à feu vif. Couper le porc (2,0 kg, ≈ 4,4 lb) en lanières et le sauter en 2 fois, 4 à 5 min (160 °F). Réserver.
+2. Chauffer la moitié de l'huile (2 c. à soupe) dans une grande poêle à feu vif. Couper le porc (2,0 kg, ≈ 4,4 lb) en lanières et le sauter en 2 fois, 4 à 5 min (160 °F). Réserver.
 3. Couper le poivron (2), la carotte (300 g) et l'oignon (1) en lanières, et le brocoli (3) en petits bouquets. Dans la même poêle, chauffer le reste de l'huile et les sauter 6 à 8 min (ils doivent rester croquants).
 4. Sauce : mélanger la sauce hoisin (250 ml), la sauce soya (2 c. à soupe), l'ail (4 gousses) haché et 125 ml d'eau.
 5. Verser la sauce dans la poêle et amener à ébullition en brassant, jusqu'à ce qu'elle épaississe. Remettre le filet de porc, mélanger 1 min, saler (3 c. à thé) et poivrer (1 c. à thé).
 ### q0669-saut-de-crevettes-sauce-hoisin-et-brocoli | Sauté de crevettes sauce hoisin et brocoli | Sautés et riz | t30
 Crevettes crues décortiquées 1800g; Nouilles lo mein / ramen sans sachet 800g; Poivrons 2u; Carottes 300g; Oignons 1u; Huile végétale 4cs; Sauce hoisin 250ml; Sauce soya 2cs; Ail 4u; Brocoli 3u; Sel 3ct; Poivre 1ct
 1. Cuire les nouilles (800 g) 3 à 4 min dans l'eau bouillante, égoutter.
-2. Chauffer la moitié de l'huile (4 c. à soupe) dans une grande poêle à feu vif. Sauter les crevettes (1,8 kg, ≈ 4,0 lb) 2 à 3 min, jusqu'à ce qu'elles soient roses. Réserver.
+2. Chauffer la moitié de l'huile (2 c. à soupe) dans une grande poêle à feu vif. Sauter les crevettes (1,8 kg, ≈ 4,0 lb) 2 à 3 min, jusqu'à ce qu'elles soient roses. Réserver.
 3. Couper le poivron (2), la carotte (300 g) et l'oignon (1) en lanières, et le brocoli (3) en petits bouquets. Dans la même poêle, chauffer le reste de l'huile et les sauter 6 à 8 min (ils doivent rester croquants).
 4. Sauce : mélanger la sauce hoisin (250 ml), la sauce soya (2 c. à soupe), l'ail (4 gousses) haché et 125 ml d'eau.
 5. Verser la sauce dans la poêle et amener à ébullition en brassant, jusqu'à ce qu'elle épaississe. Remettre les crevettes, mélanger 1 min, saler (3 c. à thé) et poivrer (1 c. à thé).
+### q0670-saut-de-tofu-sauce-hoisin-et-brocoli | Sauté de tofu sauce hoisin et brocoli | Sautés et riz | t30
+Tofu ferme 3u; Nouilles lo mein / ramen sans sachet 800g; Poivrons 2u; Carottes 300g; Oignons 1u; Huile végétale 4cs; Sauce hoisin 250ml; Sauce soya 2cs; Ail 4u; Brocoli 3u; Sel 3ct; Poivre 1ct
+1. Cuire les nouilles (800 g) 3 à 4 min dans l'eau bouillante, égoutter.
+2. Chauffer la moitié de l'huile (2 c. à soupe) dans une grande poêle à feu vif. Couper le tofu (3 boîtes) en cubes, bien l'éponger et le dorer 8 min. Réserver.
+3. Couper le poivron (2), la carotte (300 g) et l'oignon (1) en lanières, et le brocoli (3) en petits bouquets. Dans la même poêle, chauffer le reste de l'huile et les sauter 6 à 8 min (ils doivent rester croquants).
+4. Sauce : mélanger la sauce hoisin (250 ml), la sauce soya (2 c. à soupe), l'ail (4 gousses) haché et 125 ml d'eau.
+5. Verser la sauce dans la poêle et amener à ébullition en brassant, jusqu'à ce qu'elle épaississe. Remettre le tofu ferme, mélanger 1 min, saler (3 c. à thé) et poivrer (1 c. à thé).

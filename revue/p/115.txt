@@ -1,17 +1,3 @@
-### m051-boeuf-et-brocoli-minceur-sur-riz-de-chou-fleur | Bœuf et brocoli minceur sur riz de chou-fleur | Sautés et riz | t35
-Bifteck 1400g; Brocoli 6u; Champignons 500g; Oignons 2u; Chou-fleur 3u; Ail 6u; Gingembre frais 40g; Sauce soya 6cs; Sauce hoisin 60ml; Fécule de maïs 3cs; Bouillon de bœuf 700ml; Oignons verts 2u; Flocons de piment 0.5ct
-1. Râper les choux-fleurs (3) en grains de riz et les cuire 6 à 8 min dans une poêle sans gras avec un peu d'eau.
-2. Couper le bifteck (1,4 kg, ≈ 3,1 lb) en fines lanières, enlever le gras visible et le saisir à feu vif dans une poêle antiadhésive, en 3 fois pendant environ 3 à 4 min (145 °F). Réserver.
-3. Sauter le brocoli (6) en bouquets, les champignons (500 g) et l'oignon (2) 5 min avec un peu de bouillon.
-4. Sauce : bouillon de bœuf (700 ml), sauce soya (6 c. à soupe), sauce hoisin (60 ml), ail (6 gousses) et gingembre (40 g) râpés, piment (½ c. à thé) et fécule (3 c. à soupe). Verser et amener à ébullition jusqu'à ce que ça épaississe.
-5. Remettre le bœuf, garnir d'oignons verts (2) et servir sur le riz de chou-fleur.
-### m052-soupe-repas-minceur-au-boeuf-et-aux-legumes | Soupe-repas minceur au bœuf et aux légumes | Soupes et chilis | t60
-Bifteck 1400g; Bouillon de bœuf 3500ml; Tomates en dés en conserve 2u; Chou vert 1000g; Carottes 600g; Céleri 400g; Navet 500g; Haricots verts 600g; Oignons 2u; Ail 4u; Thym séché 1ct; Feuilles de laurier 2u; Persil frais 1u; Sel 1ct; Poivre 1ct
-1. Couper le bifteck (1,4 kg, ≈ 3,1 lb) en petits cubes, enlever le gras visible et le saisir dans une grande marmite antiadhésive, en 2 fois pendant environ 3 à 4 min.
-2. Ajouter l'oignon (2), l'ail (4 gousses), le céleri (400 g) et les carottes (600 g) en dés ; cuire 5 min.
-3. Ajouter le bouillon (3,5 L), les tomates (2 boîtes), le navet (500 g) en dés, le thym (1 c. à thé) et le laurier (2). Mijoter 35 min.
-4. Ajouter le chou (1,0 kg) émincé et les haricots verts (600 g) en tronçons ; mijoter 10 min.
-5. Saler (1 c. à thé), poivrer (1 c. à thé) et finir avec le persil (1).
 ### m053-shakshuka-minceur-oeufs-poches-dans-la-sauce-tomate-et-poivr | Shakshuka minceur (œufs pochés dans la sauce tomate et poivrons) | Œufs | t40
 Œufs 24u; Tomates en dés en conserve 4u; Poivrons 8u; Oignons 3u; Ail 6u; Courgettes 3u; Épinards 400g; Cumin moulu 2ct; Paprika 3ct; Flocons de piment 0.5ct; Feta 120g; Coriandre fraîche 1u; Persil frais 1u; Sel 1ct; Poivre 1ct
 1. Dans 2 grandes poêles antiadhésives, cuire les oignons (3) et les poivrons (8) en lanières 10 min avec un peu d'eau.
@@ -59,12 +45,26 @@ Filets de saumon 1200g; Yogourt nature 800g; Garam masala 3ct; Paprika 3ct; Cumi
 1. Enlever la peau du saumon (1,2 kg, ≈ 2,6 lb) et le couper en cubes. Mariner 30 min dans 300 ml du yogourt (320 g, 1 ⅓ tasse) avec les épices (garam masala (3 c. à thé), paprika (3 c. à thé), cumin moulu (2 c. à thé), curcuma (1 c. à thé)), l'ail (6 gousses) et le gingembre (40 g) râpés, le jus de 2 citrons et le sel (1 c. à thé) : les épices changent complètement le goût du saumon.
 2. Préchauffer le four à 450 °F. Grille au milieu du four. Rôtir le chou-fleur (3) en bouquets, les poivrons (4) et les oignons (3) en morceaux 15 min.
 3. Ajouter le saumon égoutté sur les plaques et cuire 15 min, jusqu'à ce qu'il soit bien cuit, ferme et grillé sur les bords.
-4. Raïta : le reste du yogourt avec le concombre (2) râpé et pressé, le jus du dernier citron (3) et la coriandre (2).
+4. Raïta : le reste du yogourt avec le concombre râpé et pressé, le jus du dernier citron (3) et la coriandre (2).
 5. Servir le saumon et les légumes avec la raïta.
 ### m060-crevettes-a-l-ail-et-citron-minceur-sur-spaghetti-de-courget | Crevettes à l'ail et citron minceur sur spaghetti de courgettes | Pâtes | t30
 Crevettes crues décortiquées 1800g; Courgettes 14u; Tomates cerises 900g; Ail 10u; Citrons 4u; Persil frais 2u; Flocons de piment 0.5ct; Huile d'olive 2cs; Bouillon de poulet 300ml; Parmesan râpé 80g; Sel 1ct; Poivre 1ct
 1. Couper les courgettes (14) en spirales ou en longues lanières.
-2. Dans une grande poêle antiadhésive, chauffer l'huile d'olive (2 c. à soupe) ; cuire l'ail (10 gousses, ≈ 1 tête) haché et le piment (½ c. à thé) 30 secondes pendant environ 8 à 10 min.
+2. Dans une grande poêle antiadhésive, chauffer l'huile d'olive (2 c. à soupe) ; cuire l'ail (10 gousses, ≈ 1 tête) haché et le piment (½ c. à thé) 30 secondes.
 3. Ajouter les crevettes (1,8 kg, ≈ 4,0 lb) et cuire 2 à 3 min, juste jusqu'à ce qu'elles soient roses. Ajouter les tomates cerises (900 g) coupées en deux, le bouillon (300 ml), le zeste et le jus des citrons (4). Saler (1 c. à thé) et poivrer (1 c. à thé).
 4. Sauter les courgettes 2 à 3 min, par portions, dans une autre poêle chaude sans gras.
 5. Servir les crevettes et leur sauce sur les courgettes, avec le persil (2) et un peu de parmesan (80 g, ¾ tasse).
+### m061-tacos-de-crevettes-minceur-en-feuilles-de-laitue-salade-de-c | Tacos de crevettes minceur en feuilles de laitue, salade de chou à la lime | Mexicain | t30
+Crevettes crues décortiquées 1800g; Assaisonnement au chili 3ct; Cumin moulu 2ct; Paprika 2ct; Ail en poudre 1ct; Chou vert 1500g; Carottes 400g; Limes 5u; Yogourt nature 500g; Coriandre fraîche 2u; Laitue romaine 4u; Tomates 6u; Avocats 2u; Salsa 500ml; Sel 1ct
+1. Salade de chou : émincer finement le chou (1,5 kg), râper les carottes (400 g) ; mélanger avec le jus de 3 limes, la moitié du yogourt (250 g, 1 tasse), la coriandre (2) hachée et le sel (1 c. à thé).
+2. Mélanger les crevettes (1,8 kg, ≈ 4,0 lb) avec les épices (assaisonnement au chili (3 c. à thé), cumin moulu (2 c. à thé), paprika (2 c. à thé), ail en poudre (1 c. à thé)).
+3. Les saisir 2 à 3 min dans une poêle antiadhésive très chaude, juste jusqu'à ce qu'elles soient roses.
+4. Couper les tomates (6) et l'avocat (2) en dés ; séparer les grandes feuilles de laitue (4).
+5. Garnir les feuilles de salade de chou, de crevettes, de tomates et d'avocat ; ajouter la salsa (500 ml), le reste du yogourt et des quartiers de lime (5).
+### m062-brochettes-de-crevettes-teriyaki-minceur-et-legumes-grilles | Brochettes de crevettes teriyaki minceur et légumes grillés | Sautés et riz | t35
+Crevettes crues décortiquées 1800g; Sauce teriyaki 250ml; Ail 4u; Gingembre frais 30g; Poivrons 6u; Courgettes 4u; Oignons 3u; Ananas en morceaux 1u; Chou-fleur 3u; Oignons verts 2u; Huile de sésame 1cs; Limes 2u
+1. Préchauffer le four à 450 °F. Grille au milieu du four. Mélanger la sauce teriyaki (250 ml), l'ail (4 gousses) et le gingembre (30 g) râpés ; y mettre les crevettes (1,8 kg, ≈ 4,0 lb) 15 min.
+2. Enfiler sur des brochettes en alternant avec les poivrons (6), les courgettes (4), les oignons (3) et l'ananas (1 boîte) égoutté.
+3. Cuire au four à 450 °F (ou sur le barbecue) 8 à 10 min en tournant une fois, jusqu'à ce que les crevettes soient roses.
+4. Râper les choux-fleurs (3) en grains de riz et les cuire 6 à 8 min dans une poêle sans gras avec un peu d'eau ; ajouter l'huile de sésame (1 c. à soupe).
+5. Servir les brochettes sur le riz de chou-fleur avec les oignons verts (2) et la lime (2).

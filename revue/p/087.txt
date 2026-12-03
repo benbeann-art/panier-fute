@@ -1,9 +1,3 @@
-### q0546-cassoulet-au-poulet-et-saucisses | Cassoulet au poulet et saucisses | Au four | t50
-Hauts de cuisse de poulet désossés 1500g; Saucisses 1000g; Haricots blancs en conserve 5u; Tomates en dés en conserve 2u; Oignons 2u; Ail 4u; Thym séché 2ct; Chapelure 100g; Huile végétale 2cs; Sel 3ct; Poivre 1ct
-1. Couper le poulet (1,5 kg, ≈ 3,3 lb) en morceaux. Dans une grande cocotte, dorer le poulet et les saucisses (1,0 kg, ≈ 2,2 lb) avec un filet d'huile (2 c. à soupe) pendant environ 6 à 8 min. Couper les saucisses en morceaux.
-2. Ajouter l'oignon (2) et l'ail (4 gousses) hachés 5 min, puis les tomates en dés (2 boîtes) et le thym (2 c. à thé). Rincer et égoutter les haricots blancs (5 boîtes) et les ajouter. Saler (3 c. à thé), poivrer (1 c. à thé) et ajouter 250 ml d'eau.
-3. Couvrir et mijoter 45 min (165 °F).
-4. Préchauffer le four à 400 °F. Grille dans le tiers du bas du four : le plat est haut. Couvrir de chapelure (100 g, 1 tasse) et gratiner 20 min.
 ### q0547-saumon-en-papillote-lgumes-et-citron | Saumon en papillote, légumes et citron | Poisson | t50
 Filets de saumon 2000g; Courgettes 3u; Carottes 300g; Poireaux 2u; Citrons 2u; Herbes de Provence 2ct; Huile d'olive 3cs; Riz blanc à grains longs 900g; Sel 3ct; Poivre 1ct
 1. Cuire le riz blanc à grains longs (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux.
@@ -15,7 +9,7 @@ Filets de saumon 2000g; Courgettes 3u; Carottes 300g; Poireaux 2u; Citrons 2u; H
 Filets de truite 2000g; Farine tout usage 60g; Beurre 100g; Citrons 2u; Persil frais 1u; Pommes de terre 2000g; Haricots verts 600g; Sel 3ct; Poivre 1ct
 1. Peler les pommes de terre (2,0 kg), les couper en morceaux et les cuire 20 min dans l'eau salée bouillante. Cuire les haricots verts (600 g) à la vapeur 5 à 7 min.
 2. Saler (3 c. à thé) et poivrer (1 c. à thé) la truite (2,0 kg, ≈ 4,4 lb) et l'enrober de farine (60 g, ½ tasse).
-3. Dans une grande poêle, faire fondre la moitié du beurre (100 g, ½ tasse) et cuire la truite 3 min de chaque côté (158 °F). Réserver.
+3. Dans une grande poêle, faire fondre la moitié du beurre (50 g, 3 ½ c. à soupe) et cuire la truite 3 min de chaque côté (158 °F). Réserver.
 4. Faire fondre le reste du beurre jusqu'à ce qu'il soit brun noisette (2 à 3 min), ajouter le jus des citrons (2) et le persil (1) haché. Napper la truite.
 5. Servir avec les pommes de terre et les haricots verts.
 ### q0549-poisson-la-provenale-tomates-et-olives | Poisson à la provençale (tomates et olives) | Poisson | t50
@@ -54,7 +48,7 @@ Jambon cuit 1000g; Chou-fleur 3u; Lait 1000ml; Beurre 60g; Farine tout usage 60g
 4. Servir avec le pain (12) grillé.
 ### q0554-omelette-aux-fines-herbes-et-pommes-de-terre-sautes | Omelette aux fines herbes et pommes de terre sautées | Œufs | t50
 Œufs 24u; Persil frais 1u; Oignons verts 1u; Beurre 60g; Pommes de terre 2000g; Laitue romaine 2u; Sel 3ct; Poivre 1ct
-1. Peler les pommes de terre (2,0 kg) et les couper en dés. Les sauter 15 à 20 min dans une grande poêle avec la moitié du beurre (60 g, ¼ tasse), jusqu'à ce qu'elles soient dorées. Saler (3 c. à thé).
+1. Peler les pommes de terre (2,0 kg) et les couper en dés. Les sauter 15 à 20 min dans une grande poêle avec la moitié du beurre (30 g, 2 c. à soupe), jusqu'à ce qu'elles soient dorées. Saler (3 c. à thé).
 2. Battre les œufs (24) avec le sel et le poivre (1 c. à thé). Hacher le persil (1) et l'oignon vert (1).
 3. Dans une petite poêle, faire fondre un peu du reste du beurre et cuire les omelettes 3 œufs à la fois (environ 3 min chacune), en ajoutant les herbes à la fin. Bien cuire les œufs pour le lunch.
 4. Servir avec les pommes de terre et la laitue (2).
@@ -80,3 +74,9 @@ Macaronis 1350g; Cheddar 700g; Lait 1250ml; Beurre 80g; Farine tout usage 80g; M
 2. Sauce : dans une grande casserole, faire fondre le beurre (80 g, ⅓ tasse), ajouter la farine (80 g, ⅔ tasse) et cuire 1 min, puis verser le lait (1,3 L) en fouettant jusqu'à ce que ce soit épais.
 3. Hors du feu, ajouter la moutarde (1 c. à soupe), le paprika (1 c. à thé) et le cheddar (700 g, 6 ⅓ tasses) râpé. Saler (3 c. à thé), poivrer (1 c. à thé) et mélanger avec le macaroni.
 4. Couper le bacon en lardons (380 g) et le cuire 8 min jusqu'à ce qu'il soit croustillant. Égoutter et en garnir le macaroni.
+### q0559-macaroni-au-fromage-jambon-et-brocoli | Macaroni au fromage, jambon et brocoli | Pâtes | t35
+Macaronis 1350g; Cheddar 700g; Lait 1250ml; Beurre 80g; Farine tout usage 80g; Moutarde de Dijon 1cs; Paprika 1ct; Jambon cuit 600g; Brocoli 2u; Sel 3ct; Poivre 1ct
+1. Cuire le macaroni (1,4 kg, 12 ¾ tasses) al dente (environ 7 à 8 min) dans l'eau bouillante salée, avec le brocoli (2) les 3 dernières minutes. Égoutter.
+2. Sauce : dans une grande casserole, faire fondre le beurre (80 g, ⅓ tasse), ajouter la farine (80 g, ⅔ tasse) et cuire 1 min, puis verser le lait (1,3 L) en fouettant jusqu'à ce que ce soit épais.
+3. Hors du feu, ajouter la moutarde (1 c. à soupe), le paprika (1 c. à thé) et le cheddar (700 g, 6 ⅓ tasses) râpé. Saler (3 c. à thé), poivrer (1 c. à thé) et mélanger avec le macaroni.
+4. Ajouter le jambon (600 g) en dés et le brocoli en petits bouquets cuit 3 min avec le macaroni.

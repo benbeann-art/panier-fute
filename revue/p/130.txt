@@ -1,15 +1,3 @@
-### sg131-cotelettes-de-porc-aux-pommes-et-a-l-oignon-puree | Côtelettes de porc aux pommes et à l'oignon, purée | Caris et mijotés | t45
-Côtelettes de porc 2400g; Pommes 4u; Oignons 2u; Bouillon de poulet 500ml; Moutarde de Dijon 2cs; Fécule de maïs 2cs; Huile végétale 3cs; Thym séché 1ct; Pommes de terre 2000g; Beurre 80g; Lait 250ml; Sel 3ct
-1. Purée : cuire les pommes de terre (2,0 kg) pelées en cubes 15 à 20 min dans l'eau bouillante salée, égoutter et piler avec le beurre (80 g, ⅓ tasse), le lait (250 ml) chaud et la moitié du sel (3 c. à thé).
-2. Saler les côtelettes (2,4 kg, ≈ 5,3 lb) avec le reste du sel et les dorer dans l'huile (3 c. à soupe) 3 à 4 min de chaque côté. Réserver.
-3. Dans la même poêle, faire revenir l'oignon (2) et les pommes (4) en quartiers 5 min. Ajouter le bouillon (500 ml), la moutarde (2 c. à soupe) et le thym (1 c. à thé).
-4. Remettre les côtelettes, couvrir et mijoter 8 à 10 min, jusqu'à 160 °F à cœur. Épaissir la sauce avec la fécule (2 c. à soupe) délayée dans un peu d'eau froide, 1 min.
-### sg132-porc-aigre-doux-a-l-ananas-sauce-tamari-riz | Porc aigre-doux à l'ananas, sauce tamari, riz | Sautés et riz | t40
-Filet de porc 2000g; Ananas en morceaux 2u; Poivrons 3u; Oignons 2u; Ketchup 6cs; Vinaigre 4cs; Cassonade 4cs; Sauce tamari sans gluten 4cs; Fécule de maïs 4cs; Huile végétale 4cs; Riz blanc à grains longs 900g
-1. Cuire le riz (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Laisser reposer 5 min.
-2. Couper le porc (2,0 kg, ≈ 4,4 lb) en cubes, l'enrober de la moitié de la fécule de maïs (4 c. à soupe) et le dorer dans l'huile (4 c. à soupe) en 3 fois, 5 à 7 min, jusqu'à 160 °F. Réserver.
-3. Sauter le poivron (3) et l'oignon (2) en morceaux 4 min et l'ananas (2 boîtes) égoutté 2 min.
-4. Mélanger le ketchup (6 c. à soupe), le vinaigre (4 c. à soupe), la cassonade (4 c. à soupe), la sauce tamari (4 c. à soupe), le reste de la fécule et 250 ml de jus d'ananas ou d'eau. Verser dans la poêle, amener à ébullition 1 min et remettre le porc.
 ### sg133-roti-de-porc-aux-pommes-et-au-romarin-legumes-rotis | Rôti de porc aux pommes et au romarin, légumes rôtis | Au four | t150
 Épaule de porc 2200g; Pommes 4u; Oignons 2u; Carottes 600g; Pommes de terre 1500g; Romarin séché 2ct; Ail 6u; Bouillon de poulet 500ml; Huile végétale 3cs; Sel 3ct; Poivre 1ct
 1. Préchauffer le four à 325 °F. Grille dans le tiers du bas du four : le plat est haut.
@@ -21,7 +9,7 @@ Bœuf haché mi-maigre 1800g; Poivrons 12u; Riz blanc à grains longs 500g; Oign
 1. Préchauffer le four à 375 °F. Grille au milieu du four.
 2. Cuire le riz (500 g, 2 ⅔ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Laisser reposer 5 min.
 3. Dorer le bœuf haché (1,8 kg, ≈ 4,0 lb) à feu moyen-vif dans l'huile (2 c. à soupe), 8 à 10 min en l'émiettant, jusqu'à ce qu'il ne soit plus rosé (160 °F). Ajouter l'oignon (1) et l'ail (3 gousses) hachés à la fin, 3 min.
-4. Mélanger avec le riz, la moitié de la sauce tomate (1,0 L), le cumin (1 c. à thé), le paprika (2 c. à thé) et le sel (2 c. à thé).
+4. Mélanger avec le riz, la moitié de la sauce tomate (500 ml), le cumin (1 c. à thé), le paprika (2 c. à thé) et le sel (2 c. à thé).
 5. Couper le haut des poivrons (12) et les vider. Les farcir, les mettre debout dans un plat avec le reste de la sauce et couvrir de papier d'aluminium. Cuire au four 35 min.
 6. Découvrir, parsemer de mozzarella (300 g, 2 ¾ tasses) et cuire encore 10 à 15 min, jusqu'à ce que les poivrons soient tendres.
 ### sg135-poivrons-farcis-au-riz-a-la-dinde-hachee | Poivrons farcis au riz à la dinde hachée | Au four | t60
@@ -29,7 +17,7 @@ Dinde hachée 2000g; Poivrons 12u; Riz blanc à grains longs 500g; Oignons 1u; A
 1. Préchauffer le four à 375 °F. Grille au milieu du four.
 2. Cuire le riz (500 g, 2 ⅔ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Laisser reposer 5 min.
 3. Dorer la dinde hachée (2,0 kg, ≈ 4,4 lb) à feu moyen-vif dans l'huile (2 c. à soupe), 8 à 10 min en l'émiettant, jusqu'à cuisson complète (165 °F). Ajouter l'oignon (1) et l'ail (3 gousses) hachés à la fin, 3 min.
-4. Mélanger avec le riz, la moitié de la sauce tomate (1,0 L), le cumin (1 c. à thé), le paprika (2 c. à thé) et le sel (2 c. à thé).
+4. Mélanger avec le riz, la moitié de la sauce tomate (500 ml), le cumin (1 c. à thé), le paprika (2 c. à thé) et le sel (2 c. à thé).
 5. Couper le haut des poivrons (12) et les vider. Les farcir, les mettre debout dans un plat avec le reste de la sauce et couvrir de papier d'aluminium. Cuire au four 35 min.
 6. Découvrir, parsemer de mozzarella (300 g, 2 ¾ tasses) et cuire encore 10 à 15 min, jusqu'à ce que les poivrons soient tendres.
 ### sg136-poivrons-farcis-au-riz-au-porc-hache | Poivrons farcis au riz au porc haché | Au four | t60
@@ -37,7 +25,7 @@ Porc haché 2000g; Poivrons 12u; Riz blanc à grains longs 500g; Oignons 1u; Ail
 1. Préchauffer le four à 375 °F. Grille au milieu du four.
 2. Cuire le riz (500 g, 2 ⅔ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Laisser reposer 5 min.
 3. Dorer le porc haché (2,0 kg, ≈ 4,4 lb) à feu moyen-vif dans l'huile (2 c. à soupe), 8 à 10 min en l'émiettant, jusqu'à ce qu'il ne soit plus rosé (160 °F). Ajouter l'oignon (1) et l'ail (3 gousses) hachés à la fin, 3 min.
-4. Mélanger avec le riz, la moitié de la sauce tomate (1,0 L), le cumin (1 c. à thé), le paprika (2 c. à thé) et le sel (2 c. à thé).
+4. Mélanger avec le riz, la moitié de la sauce tomate (500 ml), le cumin (1 c. à thé), le paprika (2 c. à thé) et le sel (2 c. à thé).
 5. Couper le haut des poivrons (12) et les vider. Les farcir, les mettre debout dans un plat avec le reste de la sauce et couvrir de papier d'aluminium. Cuire au four 35 min.
 6. Découvrir, parsemer de mozzarella (300 g, 2 ¾ tasses) et cuire encore 10 à 15 min, jusqu'à ce que les poivrons soient tendres.
 ### sg137-poivrons-farcis-au-riz-et-aux-lentilles | Poivrons farcis au riz et aux lentilles | Au four | t60
@@ -45,7 +33,7 @@ Lentilles en conserve 3u; Poivrons 12u; Riz blanc à grains longs 500g; Oignons 
 1. Préchauffer le four à 375 °F. Grille au milieu du four.
 2. Cuire le riz (500 g, 2 ⅔ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Laisser reposer 5 min.
 3. Faire revenir l'oignon (1) et l'ail (3 gousses) dans l'huile (2 c. à soupe) 5 min et ajouter les lentilles rincées et égouttées (3 boîtes).
-4. Mélanger avec le riz, la moitié de la sauce tomate (1,0 L), le cumin (1 c. à thé), le paprika (2 c. à thé) et le sel (2 c. à thé).
+4. Mélanger avec le riz, la moitié de la sauce tomate (500 ml), le cumin (1 c. à thé), le paprika (2 c. à thé) et le sel (2 c. à thé).
 5. Couper le haut des poivrons (12) et les vider. Les farcir, les mettre debout dans un plat avec le reste de la sauce et couvrir de papier d'aluminium. Cuire au four 35 min.
 6. Découvrir, parsemer de mozzarella (300 g, 2 ¾ tasses) et cuire encore 10 à 15 min, jusqu'à ce que les poivrons soient tendres.
 ### sg138-poivrons-farcis-au-riz-et-aux-haricots-noirs | Poivrons farcis au riz et aux haricots noirs | Au four | t60
@@ -53,7 +41,7 @@ Haricots noirs en conserve 3u; Poivrons 12u; Riz blanc à grains longs 500g; Oig
 1. Préchauffer le four à 375 °F. Grille au milieu du four.
 2. Cuire le riz (500 g, 2 ⅔ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Laisser reposer 5 min.
 3. Faire revenir l'oignon (1) et l'ail (3 gousses) dans l'huile (2 c. à soupe) 5 min et ajouter les haricots noirs rincés et égouttés (3 boîtes).
-4. Mélanger avec le riz, la moitié de la sauce tomate (1,0 L), le cumin (1 c. à thé), le paprika (2 c. à thé) et le sel (2 c. à thé).
+4. Mélanger avec le riz, la moitié de la sauce tomate (500 ml), le cumin (1 c. à thé), le paprika (2 c. à thé) et le sel (2 c. à thé).
 5. Couper le haut des poivrons (12) et les vider. Les farcir, les mettre debout dans un plat avec le reste de la sauce et couvrir de papier d'aluminium. Cuire au four 35 min.
 6. Découvrir, parsemer de mozzarella (300 g, 2 ¾ tasses) et cuire encore 10 à 15 min, jusqu'à ce que les poivrons soient tendres.
 ### sg139-chou-farci-paresseux-en-casserole-au-b-uf-hache-sans-gluten | Chou farci paresseux en casserole au bœuf haché (sans gluten) | Au four | t75
@@ -68,3 +56,16 @@ Porc haché 2000g; Chou vert 1200g; Riz blanc à grains longs 400g; Oignons 2u; 
 2. Dorer le porc haché (2,0 kg, ≈ 4,4 lb) à feu moyen-vif dans l'huile (2 c. à soupe), 8 à 10 min en l'émiettant, jusqu'à ce qu'il ne soit plus rosé (160 °F). Ajouter l'oignon (2) et l'ail (3 gousses) hachés, 3 min.
 3. Ajouter le riz (400 g, 2 ¼ tasses) cru, le paprika (2 c. à thé), le sel (3 c. à thé), la sauce tomate (1,4 L), la cassonade (2 c. à soupe), le vinaigre (2 c. à soupe) et 500 ml d'eau.
 4. Dans un grand plat de 9 x 13 po, alterner le chou (1,2 kg) émincé et la viande en sauce. Couvrir de papier d'aluminium et cuire au four 50 à 60 min, jusqu'à ce que le riz et le chou soient tendres.
+### sg141-chou-farci-paresseux-en-casserole-a-la-dinde-hachee-sans-glu | Chou farci paresseux en casserole à la dinde hachée (sans gluten) | Au four | t75
+Dinde hachée 2000g; Chou vert 1200g; Riz blanc à grains longs 400g; Oignons 2u; Ail 3u; Sauce tomate / passata 1400ml; Cassonade 2cs; Vinaigre 2cs; Paprika 2ct; Sel 3ct; Huile végétale 2cs
+1. Préchauffer le four à 350 °F. Grille au milieu du four.
+2. Dorer la dinde hachée (2,0 kg, ≈ 4,4 lb) à feu moyen-vif dans l'huile (2 c. à soupe), 8 à 10 min en l'émiettant, jusqu'à cuisson complète (165 °F). Ajouter l'oignon (2) et l'ail (3 gousses) hachés, 3 min.
+3. Ajouter le riz (400 g, 2 ¼ tasses) cru, le paprika (2 c. à thé), le sel (3 c. à thé), la sauce tomate (1,4 L), la cassonade (2 c. à soupe), le vinaigre (2 c. à soupe) et 500 ml d'eau.
+4. Dans un grand plat de 9 x 13 po, alterner le chou (1,2 kg) émincé et la viande en sauce. Couvrir de papier d'aluminium et cuire au four 50 à 60 min, jusqu'à ce que le riz et le chou soient tendres.
+### sg142-lasagne-de-courgettes-au-b-uf-hache-sans-pates | Lasagne de courgettes au bœuf haché (sans pâtes) | Au four | t80
+Bœuf haché mi-maigre 1800g; Courgettes 6u; Sauce tomate / passata 1400ml; Ricotta 500g; Œufs 1u; Mozzarella râpée 400g; Parmesan râpé 100g; Ail 3u; Fines herbes italiennes 3ct; Sel 3ct; Huile végétale 2cs
+1. Préchauffer le four à 375 °F. Grille au milieu du four.
+2. Trancher les courgettes (6) sur la longueur en lanières de 5 mm, les saler avec la moitié du sel (1½ c. à thé) et les laisser dégorger 20 min sur un linge, puis bien les éponger : sinon la lasagne est pleine d'eau.
+3. Dorer le bœuf haché (1,8 kg, ≈ 4,0 lb) à feu moyen-vif dans l'huile (2 c. à soupe), 8 à 10 min en l'émiettant, jusqu'à ce qu'il ne soit plus rosé (160 °F). Ajouter l'ail (3 gousses), la sauce tomate (1,4 L), les herbes (3 c. à thé) et le reste du sel, et mijoter 10 min.
+4. Mélanger la ricotta (500 g, 2 tasses), l'œuf (1) et le parmesan (100 g, 1 tasse). Dans un plat de 9 x 13 po, alterner sauce, courgettes et ricotta, 3 étages, et finir par la sauce et la mozzarella (400 g, 3 ⅔ tasses).
+5. Cuire au four 40 à 45 min, jusqu'à ce que ce soit doré et bouillonnant. Laisser reposer 15 min avant de couper.

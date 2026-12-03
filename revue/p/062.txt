@@ -1,8 +1,16 @@
+### q0261-pt-au-saumon-de-grand-maman | Pâté au saumon de grand-maman | Au four | t90
+Filets de saumon 1200g; Pommes de terre 1500g; Oignons 2u; Beurre 60g; Lait 200ml; Persil frais 1u; Œufs 1u; Sel 3ct; Poivre 1ct; Pâte à tarte 4u
+1. Préchauffer le four à 400 °F. Grille dans le tiers du bas du four : la croûte cuit mieux.
+2. Cuire les pommes de terre (1,5 kg) pelées 20 min dans l'eau salée bouillante et les piler avec le beurre (60 g, ¼ tasse) et le lait (200 ml).
+3. Cuire le saumon (1,2 kg, ≈ 2,6 lb) au four 15 min à 400 °F, l'émietter (158 °F). Saler (3 c. à thé) et poivrer (1 c. à thé).
+4. Mélanger purée, saumon, oignon (2) cuit et persil (1).
+5. Abaisser la pâte : foncer 2 assiettes à tarte de 23 cm. Remplir de garniture refroidie, couvrir de la 2e abaisse (4), sceller, faire des incisions. Badigeonner d'œuf (1) battu.
+6. Cuire 40 min à 400 °F.
 ### q0262-pt-au-thon-et-pommes-de-terre | Pâté au thon et pommes de terre | Au four | t90
 Thon en conserve 6u; Pommes de terre 1500g; Oignons 2u; Beurre 60g; Lait 200ml; Persil frais 1u; Œufs 1u; Petits pois surgelés 300g; Sel 3ct; Poivre 1ct; Pâte à tarte 4u
 1. Préchauffer le four à 400 °F. Grille dans le tiers du bas du four : la croûte cuit mieux.
 2. Cuire les pommes de terre (1,5 kg) pelées 20 min dans l'eau salée bouillante et les piler avec le beurre (60 g, ¼ tasse) et le lait (200 ml).
-3. Mélanger la purée, le thon (6 boîtes) égoutté, l'oignon (2) cuit, les petits pois (300 g, 2 tasses) et le persil (1).
+3. Mélanger la purée, le thon (6 boîtes) égoutté, l'oignon (2) haché et cuit 5 min dans un peu de beurre, les petits pois (300 g, 2 tasses) et le persil (1).
 4. Abaisser la pâte : foncer 2 assiettes à tarte de 23 cm. Remplir de garniture refroidie, couvrir de la 2e abaisse (4), sceller, faire des incisions. Badigeonner d'œuf (1) battu.
 5. Cuire 40 min à 400 °F. Saler (3 c. à thé) et poivrer (1 c. à thé).
 ### q0263-pt-mexicain-au-boeuf-et-haricots | Pâté mexicain au bœuf et haricots | Au four | t90
@@ -59,18 +67,12 @@ Pois jaunes cassés secs 800g; Saucisses 800g; Oignons 2u; Carottes 300g; Céler
 ### q0272-soupe-aux-lgumes-et-boeuf-hach-de-tous-les-jours | Soupe aux légumes et bœuf haché de tous les jours | Soupes et chilis | t70
 Bœuf haché mi-maigre 1200g; Tomates en dés en conserve 2u; Bouillon de bœuf 3000ml; Carottes 400g; Céleri 300g; Chou vert 400g; Pommes de terre 600g; Oignons 2u; Ail 3u; Thym séché 1ct; Feuilles de laurier 2u; Huile végétale 2cs; Sel 3ct; Poivre 1ct
 1. Dans une grande casserole, chauffer l'huile (2 c. à soupe) et dorer le bœuf haché (1,2 kg, ≈ 2,6 lb) 8 à 10 min en l'émiettant (160 °F).
-2. Ajouter l'oignon (2), l'ail (3 gousses), les pommes de terre (600 g) et les légumes (carottes (400 g), céleri (300 g), chou vert (400 g)) en dés, cuire 5 min. Ajouter les tomates (2 boîtes), le bouillon (3,0 L) et les herbes (thym séché (1 c. à thé)).
-3. Mijoter 40 min. Retirer le laurier (2). Saler (3 c. à thé) et poivrer (1 c. à thé).
+2. Ajouter l'oignon (2), l'ail (3 gousses), les pommes de terre (600 g) et les légumes (carottes (400 g), céleri (300 g), chou vert (400 g)) en dés, cuire 5 min. Ajouter les tomates (2 boîtes), le bouillon (3,0 L) et les herbes (thym séché (1 c. à thé)) et le laurier (2).
+3. Mijoter 40 min. Retirer le laurier. Saler (3 c. à thé) et poivrer (1 c. à thé).
 4. Remplir le thermos d'eau bouillante 5 min avant d'y verser la soupe très chaude.
 ### q0273-soupe-aux-lgumes-et-boeuf-de-tous-les-jours | Soupe aux légumes et bœuf de tous les jours | Soupes et chilis | t100
 Cubes de bœuf à ragoût 1200g; Tomates en dés en conserve 2u; Bouillon de bœuf 3000ml; Carottes 400g; Céleri 300g; Chou vert 400g; Pommes de terre 600g; Oignons 2u; Ail 3u; Thym séché 1ct; Feuilles de laurier 2u; Huile végétale 2cs; Sel 3ct; Poivre 1ct
 1. Dans une grande casserole, chauffer l'huile (2 c. à soupe) et dorer le bœuf (1,2 kg, ≈ 2,6 lb) en petits cubes 10 min.
-2. Ajouter l'oignon (2), l'ail (3 gousses), les pommes de terre (600 g) et les légumes (carottes (400 g), céleri (300 g), chou vert (400 g)) en dés, cuire 5 min. Ajouter les tomates (2 boîtes), le bouillon (3,0 L) et les herbes (thym séché (1 c. à thé)).
-3. Mijoter 1 h 15. Retirer le laurier (2). Saler (3 c. à thé) et poivrer (1 c. à thé).
-4. Remplir le thermos d'eau bouillante 5 min avant d'y verser la soupe très chaude.
-### q0274-soupe-aux-lgumes-et-poulet-de-tous-les-jours | Soupe aux légumes et poulet de tous les jours | Soupes et chilis | t70
-Poitrines de poulet désossées 1200g; Tomates en dés en conserve 2u; Bouillon de poulet 3000ml; Carottes 400g; Céleri 300g; Chou vert 400g; Pommes de terre 600g; Oignons 2u; Ail 3u; Thym séché 1ct; Feuilles de laurier 2u; Huile végétale 2cs; Sel 3ct; Poivre 1ct
-1. Dans une grande casserole, chauffer l'huile (2 c. à soupe) et dorer le poulet (1,2 kg, ≈ 2,6 lb) en petits cubes 6 min.
-2. Ajouter l'oignon (2), l'ail (3 gousses), les pommes de terre (600 g) et les légumes (carottes (400 g), céleri (300 g), chou vert (400 g)) en dés, cuire 5 min. Ajouter les tomates (2 boîtes), le bouillon (3,0 L) et les herbes (thym séché (1 c. à thé)).
-3. Mijoter 40 min (poulet 165 °F). Retirer le laurier (2). Saler (3 c. à thé) et poivrer (1 c. à thé).
+2. Ajouter l'oignon (2), l'ail (3 gousses), les pommes de terre (600 g) et les légumes (carottes (400 g), céleri (300 g), chou vert (400 g)) en dés, cuire 5 min. Ajouter les tomates (2 boîtes), le bouillon (3,0 L) et les herbes (thym séché (1 c. à thé)) et le laurier (2).
+3. Mijoter 1 h 15. Retirer le laurier. Saler (3 c. à thé) et poivrer (1 c. à thé).
 4. Remplir le thermos d'eau bouillante 5 min avant d'y verser la soupe très chaude.

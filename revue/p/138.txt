@@ -8,7 +8,7 @@ Purée de citrouille en conserve 0.5u; Farine de blé entier 250g; Œufs 2u; Hui
 ### c-gateau-citrouille | Gâteau à la citrouille, glaçage au fromage à la crème | Collations | t75
 Purée de citrouille en conserve 0.5u; Farine tout usage 250g; Cassonade 12cs; Œufs 3u; Huile végétale 8cs; Poudre à pâte 2ct; Bicarbonate de soude 1ct; Cannelle 2ct; Gingembre moulu 1ct; Muscade moulue 0.5ct; Clou de girofle moulu 0.5ct; Extrait de vanille pure 2ct; Fromage à la crème 250g; Sirop d'érable 60ml
 1. Préchauffer le four à 350 °F. Grille dans le tiers du bas du four : la croûte cuit mieux. Huiler un moule de 9 x 13 po.
-2. Dans un grand bol, fouetter la purée de citrouille (1 boîte, ou 3 ¼ tasses de purée de vraie citrouille, soit ≈ 1,5 kg de citrouille entière), la cassonade (20 c. à soupe), les œufs (5), l'huile (13¼ c. à soupe) et la moitié de la vanille (3 c. à thé).
+2. Dans un grand bol, fouetter la purée de citrouille (1 boîte, ou 3 ¼ tasses de purée de vraie citrouille, soit ≈ 1,5 kg de citrouille entière), la cassonade (20 c. à soupe), les œufs (5), l'huile (13¼ c. à soupe) et la moitié de la vanille (1½ c. à thé).
 3. Dans un autre bol, mélanger la farine (420 g, 3 ¼ tasses), la poudre à pâte (3 c. à thé), le bicarbonate de soude (1½ c. à thé) et les épices à citrouille : cannelle (3 c. à thé), gingembre moulu (1½ c. à thé), muscade (¾ c. à thé) et clou de girofle (¾ c. à thé). Verser dans le premier bol et mélanger juste assez. Ou, à la place de ces épices séparées : des épices pour tarte à la citrouille toutes prêtes (6 c. à thé), comme celles de Club House.
 4. Verser dans le moule et cuire 30 à 35 min, jusqu'à ce qu'un cure-dent ressorte propre. Laisser refroidir complètement (1 h).
 5. Glaçage : battre le fromage à la crème ramolli (420 g) avec le sirop d'érable (100 ml) et le reste de la vanille jusqu'à ce que ce soit lisse. Étendre sur le gâteau froid et couper en 12 carrés.
@@ -20,8 +20,8 @@ Pâte à tarte 1u; Purée de citrouille en conserve 0.5u; Cassonade 10cs; Œufs 
 4. Cuire 15 min à 425 °F, puis baisser le four à 350 °F et cuire encore 40 à 45 min, jusqu'à ce que le centre soit presque pris (il tremble un peu).
 5. Laisser refroidir 2 h sur une grille, puis mettre au frigo. Couper en 12 petites pointes.
 ### c-graines-citrouille-roties | Graines de citrouille rôties (huile et sel) | Collations | t50
-Graines de ta citrouille 64g; Huile végétale 0.34cs; Sel 0.25ct
-1. Pour des graines plus croustillantes et salées jusqu'au centre (facultatif, à faire en premier) : mettre les graines de la citrouille (60 g, 1 tasse) dans une casserole d'eau bouillante salée (2 c. à soupe de sel par litre) et faire bouillir 10 min : la filasse se détache toute seule. Égoutter.
+Graines de citrouille fraîches 64g; Huile végétale 0.34cs; Sel 0.25ct
+1. Pour des graines plus croustillantes et salées jusqu'au centre (facultatif, à faire en premier) : mettre les graines de la citrouille (65 g, 1 tasse) dans une casserole d'eau bouillante salée (2 c. à soupe de sel par litre) et faire bouillir 10 min : la filasse se détache toute seule. Égoutter.
 2. Mettre les graines dans un grand bol d'eau froide et les frotter entre les mains : les graines remontent, la filasse reste au fond. Les égoutter, puis bien les éponger avec un linge propre : plus elles sont sèches, plus elles seront croustillantes.
 3. Préchauffer le four à 325 °F. Grille au milieu du four. Tapisser une plaque de papier parchemin.
 4. Mélanger les graines avec l'huile (1 c. à thé) et le sel (¼ c. à thé) (moins de sel si elles ont bouilli dans l'eau salée). Pour changer, ajouter aussi ½ c. à thé de paprika fumé, ou d'ail en poudre, ou de cannelle avec 1 c. à thé de sucre. Les étaler en une seule couche sur la plaque, sans qu'elles se touchent trop.
@@ -54,7 +54,7 @@ Yogourt nature 1500g; Bleuets 400g; Fraises 400g; Cannelle 1ct
 ### c-legumes-et-trempette-tzatziki | Légumes et trempette tzatziki | Collations | t15
 Yogourt nature 750g; Concombres 4u; Ail 2u; Citrons 1u; Carottes 500g; Poivrons 3u; Céleri 300g; Sel 0.25ct
 1. Tzatziki : râper 1 concombre, le presser pour enlever l'eau ; mélanger avec le yogourt (750 g, 3 tasses), l'ail (2 gousses) râpé, le jus de citron (1) et le sel (¼ c. à thé).
-2. Couper le reste des concombres (4), les carottes (500 g), les poivrons (3) et le céleri (300 g) en bâtonnets.
+2. Couper le reste des concombres, les carottes (500 g), les poivrons (3) et le céleri (300 g) en bâtonnets.
 3. Répartir la trempette dans 12 petits pots et les légumes dans 12 sacs. Garder au froid.
 ### c-roules-de-dinde-et-concombre | Roulés de dinde et concombre | Collations | t15
 Dinde tranchée 400g; Fromage à la crème 120g; Concombres 3u; Laitue romaine 1u; Moutarde de Dijon 1cs
@@ -67,7 +67,7 @@ Bananes 450g; Flocons d'avoine 300g; Œufs 2u; Yogourt nature 175g; Sirop d'éra
 2. Au mélangeur, réduire les flocons d'avoine (500 g, 5 ½ tasses) en farine fine, 30 secondes.
 3. Ajouter les bananes (750 g), les œufs (4), le yogourt (290 g, 1 ¼ tasse), le sirop d'érable (100 ml), la poudre à pâte (3 c. à thé), la cannelle (1½ c. à thé) et le sel (½ c. à thé), et mélanger jusqu'à ce que ce soit lisse.
 4. Remplir les moules et cuire 18 à 20 min, jusqu'à ce qu'un cure-dent ressorte propre.
-### csg-biscuits-banane-avoine-et-raisins-secs-3-ingredients | Biscuits banane, avoine et raisins secs (3 ingrédients) | Collations | t25
+### csg-biscuits-banane-avoine-et-raisins-secs-3-ingredients | Biscuits banane, avoine et raisins secs | Collations | t25
 Bananes 450g; Flocons d'avoine 200g; Raisins secs 100g; Cannelle 0.5ct
 1. Préchauffer le four à 350 °F. Grille au milieu du four. Tapisser une plaque de papier parchemin. Pour une allergie au gluten, prends des flocons d'avoine certifiés sans gluten (c'est écrit sur le sac).
 2. Écraser les bananes (750 g) à la fourchette, puis ajouter les flocons d'avoine (330 g, 3 ⅔ tasses), les raisins secs (170 g, 1 tasse) et la cannelle (¾ c. à thé).

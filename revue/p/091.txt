@@ -1,17 +1,7 @@
-### q0594-pizza-au-poulet-buffalo | Pizza au poulet buffalo | Au four | t45
-Pâte à pizza 2000g; Poitrines de poulet désossées 900g; Sauce sriracha 3cs; Mozzarella râpée 700g; Céleri 150g; Sel 3ct; Poivre 1ct
-1. Préchauffer le four à 450 °F. Grille dans le tiers du bas du four : la croûte cuit mieux. Couper le poulet (900 g) en petits cubes, le cuire 8 min à la poêle (165 °F) et le mélanger avec la sauce sriracha (3 c. à soupe). Saler (3 c. à thé) et poivrer (1 c. à thé).
-2. Abaisser la pâte à pizza (2,0 kg) sur des plaques huilées. Garnir de poulet, de céleri (150 g) émincé et de mozzarella râpée (700 g, 6 ⅓ tasses).
-3. Cuire 18 min, jusqu'à ce que la croûte soit dorée.
-### q0595-poulet-hawaen-ananas-et-teriyaki | Poulet hawaïen (ananas et teriyaki) | Sautés et riz | t30
-Poitrines de poulet désossées 2000g; Ananas en morceaux 2u; Sauce teriyaki 250ml; Poivrons 2u; Riz blanc à grains longs 900g; Huile végétale 2cs; Sel 3ct; Poivre 1ct
-1. Cuire le riz blanc à grains longs (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux.
-2. Couper le poulet (2,0 kg, ≈ 4,4 lb) en cubes. Dans une grande poêle avec un filet d'huile (2 c. à soupe), le sauter 6 à 8 min (165 °F).
-3. Ajouter les poivrons (2) en lanières 3 min, puis l'ananas (2 boîtes) égoutté et la sauce teriyaki (250 ml). Cuire 2 min. Servir sur le riz. Saler (3 c. à thé) et poivrer (1 c. à thé).
 ### q0596-bols-de-saumon-teriyaki-riz-et-lgumes | Bols de saumon teriyaki, riz et légumes | Poisson | t30
 Filets de saumon 2000g; Sauce teriyaki 250ml; Riz blanc à grains longs 900g; Petits pois surgelés 500g; Carottes 300g; Concombres 2u; Sel 3ct; Poivre 1ct
 1. Cuire le riz blanc à grains longs (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux.
-2. Préchauffer le four à 400 °F. Grille au milieu du four. Déposer le saumon (2,0 kg, ≈ 4,4 lb) sur une plaque, le badigeonner de la moitié de la sauce teriyaki (250 ml) et cuire 15 min (158 °F). Saler (3 c. à thé) et poivrer (1 c. à thé).
+2. Préchauffer le four à 400 °F. Grille au milieu du four. Déposer le saumon (2,0 kg, ≈ 4,4 lb) sur une plaque, le badigeonner de la moitié de la sauce teriyaki (130 ml) et cuire 15 min (158 °F). Saler (3 c. à thé) et poivrer (1 c. à thé).
 3. Cuire les petits pois (500 g, 3 ½ tasses) 3 min. Râper la carotte (300 g), trancher le concombre (2).
 4. Monter les bols : riz, saumon, légumes et le reste de la sauce teriyaki.
 ### q0597-bol-mditerranen-au-poulet-quinoa-concombre-feta | Bol méditerranéen au poulet (quinoa, concombre, feta) | Salades-repas | t30
@@ -82,3 +72,11 @@ Tofu ferme 3u; Riz blanc à grains longs 800g; Carottes 400g; Concombres 2u; Cho
 3. Couper la carotte (400 g) et le concombre (2) en fins bâtonnets, émincer finement le chou (400 g) et l'oignon vert (1).
 4. Sauce : mélanger la sauce soya (4 c. à soupe), l'huile de sésame (2 c. à soupe), le gingembre (20 g) râpé et le jus des limes (2).
 5. Monter les bols : riz, légumes et le tofu ferme. La sauce à part pour le lunch.
+### q0606-bol-asiatique-aux-pois-chiches-riz-lgumes-croquants-ssame | Bol asiatique aux pois chiches (riz, légumes croquants, sésame) | Salades-repas | t30
+Pois chiches en conserve 4u; Riz blanc à grains longs 800g; Carottes 400g; Concombres 2u; Chou vert 400g; Oignons verts 1u; Sauce soya 4cs; Huile de sésame 2cs; Gingembre frais 20g; Limes 2u; Sel 3ct; Poivre 1ct
+1. Préchauffer le four à 425 °F. Grille au milieu du four.
+2. Rincer et égoutter les pois chiches (4 boîtes), bien les sécher, les étaler sur une plaque et les rôtir 20 min à 425 °F.
+3. Cuire le riz blanc à grains longs (800 g, 4 ⅓ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Saler (3 c. à thé) et poivrer (1 c. à thé).
+4. Couper la carotte (400 g) et le concombre (2) en fins bâtonnets, émincer finement le chou (400 g) et l'oignon vert (1).
+5. Sauce : mélanger la sauce soya (4 c. à soupe), l'huile de sésame (2 c. à soupe), le gingembre (20 g) râpé et le jus des limes (2).
+6. Monter les bols : riz, légumes et les pois chiches. La sauce à part pour le lunch.

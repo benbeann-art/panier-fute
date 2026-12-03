@@ -1,11 +1,3 @@
-### q0606-bol-asiatique-aux-pois-chiches-riz-lgumes-croquants-ssame | Bol asiatique aux pois chiches (riz, légumes croquants, sésame) | Salades-repas | t30
-Pois chiches en conserve 4u; Riz blanc à grains longs 800g; Carottes 400g; Concombres 2u; Chou vert 400g; Oignons verts 1u; Sauce soya 4cs; Huile de sésame 2cs; Gingembre frais 20g; Limes 2u; Sel 3ct; Poivre 1ct
-1. Préchauffer le four à 425 °F. Grille au milieu du four.
-2. Rincer et égoutter les pois chiches (4 boîtes), bien les sécher, les étaler sur une plaque et les rôtir 20 min à 425 °F.
-3. Cuire le riz blanc à grains longs (800 g, 4 ⅓ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Saler (3 c. à thé) et poivrer (1 c. à thé).
-4. Couper la carotte (400 g) et le concombre (2) en fins bâtonnets, émincer finement le chou (400 g) et l'oignon vert (1).
-5. Sauce : mélanger la sauce soya (4 c. à soupe), l'huile de sésame (2 c. à soupe), le gingembre (20 g) râpé et le jus des limes (2).
-6. Monter les bols : riz, légumes et les pois chiches. La sauce à part pour le lunch.
 ### q0607-bol-asiatique-aux-crevettes-riz-lgumes-croquants-ssame | Bol asiatique aux crevettes (riz, légumes croquants, sésame) | Salades-repas | t30
 Crevettes crues décortiquées 1500g; Riz blanc à grains longs 800g; Carottes 400g; Concombres 2u; Chou vert 400g; Oignons verts 1u; Sauce soya 4cs; Huile de sésame 2cs; Gingembre frais 20g; Limes 2u; Sel 3ct; Poivre 1ct
 1. Sauter les crevettes (1,5 kg, ≈ 3,3 lb) à la poêle 2 à 3 min, jusqu'à ce qu'elles soient roses.
@@ -83,3 +75,12 @@ Filets de saumon 1800g; Orge perlé 500g; Carottes 500g; Chou vert 500g; Pommes 
 5. Émincer finement le chou (500 g), couper les pommes (3) en fines tranches et les mélanger.
 6. Sauce : mélanger le yogourt (300 g, 1 ¼ tasse), la moutarde (2 c. à soupe), le persil (1) haché, le sel (3 c. à thé) et le poivre (1 c. à thé).
 7. Monter les bols : orge, carottes, salade de chou et pommes, et les filets de saumon. La sauce à part.
+### q0617-bol-nordique-au-tofu-orge-carottes-et-chou | Bol nordique au tofu (orge, carottes et chou) | Salades-repas | t45
+Tofu ferme 3u; Orge perlé 500g; Carottes 500g; Chou vert 500g; Pommes 3u; Yogourt nature 300g; Moutarde de Dijon 2cs; Persil frais 1u; Sel 3ct; Poivre 1ct
+1. Préchauffer le four à 425 °F. Grille au milieu du four.
+2. Couper le tofu (3 boîtes) en cubes, bien l'éponger et le dorer 8 min à la poêle à feu moyen-vif.
+3. Rincer l'orge (500 g, 2 ½ tasses) et la cuire 35 min dans 3 fois son volume d'eau salée. Égoutter.
+4. Couper les carottes (500 g) en bâtonnets et les rôtir 25 min sur une plaque à 425 °F.
+5. Émincer finement le chou (500 g), couper les pommes (3) en fines tranches et les mélanger.
+6. Sauce : mélanger le yogourt (300 g, 1 ¼ tasse), la moutarde (2 c. à soupe), le persil (1) haché, le sel (3 c. à thé) et le poivre (1 c. à thé).
+7. Monter les bols : orge, carottes, salade de chou et pommes, et le tofu ferme. La sauce à part.

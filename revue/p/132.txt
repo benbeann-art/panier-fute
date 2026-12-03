@@ -1,14 +1,3 @@
-### sg152-poulet-effiloche-a-la-salsa-mijoteuse-riz-et-mais | Poulet effiloché à la salsa (mijoteuse), riz et maïs | Mexicain | t260
-Poitrines de poulet désossées 2000g; Salsa 860ml; Cumin moulu 2ct; Assaisonnement au chili 3ct; Haricots noirs en conserve 2u; Maïs en grains surgelé 500g; Riz blanc à grains longs 900g; Limes 2u; Crème sure 250g
-1. Mettre les poitrines de poulet (2,0 kg, ≈ 4,4 lb) dans la mijoteuse avec la salsa (860 ml), le cumin (2 c. à thé) et la poudre chili (3 c. à thé). Cuire à basse température 6 h ou à haute 3 h 30 à 4 h, jusqu'à 165 °F à cœur.
-2. Effilocher le poulet avec 2 fourchettes dans la mijoteuse. Ajouter les haricots (2 boîtes) rincés et le maïs (500 g, 3 tasses), et cuire encore 20 min.
-3. Cuire le riz (900 g, 4 ¾ tasses) : le rincer, puis le cuire à couvert dans 2 fois son volume d'eau salée, environ 18 min à feu doux. Laisser reposer 5 min.
-4. Servir sur le riz avec le jus des limes (2) et la crème sure (250 g, 1 tasse).
-### sg153-chili-blanc-au-poulet-mijoteuse | Chili blanc au poulet (mijoteuse) | Soupes et chilis | t270
-Hauts de cuisse de poulet désossés 2000g; Haricots blancs en conserve 4u; Maïs en grains surgelé 500g; Oignons 2u; Ail 4u; Poivrons 2u; Bouillon de poulet 1000ml; Cumin moulu 3ct; Origan séché 1ct; Fromage à la crème 250g; Limes 2u; Sel 2ct
-1. Mettre dans la mijoteuse les hauts de cuisse (2,0 kg, ≈ 4,4 lb), les haricots (4 boîtes) rincés, l'oignon (2) et le poivron (2) hachés, l'ail (4 gousses), le bouillon (1,0 L), le cumin (3 c. à thé), l'origan (1 c. à thé) et le sel (2 c. à thé).
-2. Cuire à basse température 6 h ou à haute 4 h, jusqu'à ce que le poulet se défasse (165 °F à cœur).
-3. Effilocher le poulet dans la mijoteuse. Ajouter le maïs (500 g, 3 tasses) et le fromage à la crème (250 g) en cubes, et brasser jusqu'à ce qu'il fonde, 15 min. Finir avec le jus des limes (2).
 ### sg154-b-uf-a-la-mexicaine-effiloche-mijoteuse-bols-de-riz | Bœuf à la mexicaine effiloché (mijoteuse), bols de riz | Mexicain | t500
 Cubes de bœuf à ragoût 2000g; Salsa 860ml; Oignons 2u; Ail 4u; Cumin moulu 2ct; Assaisonnement au chili 4ct; Origan séché 1ct; Sel 2ct; Riz blanc à grains longs 900g; Avocats 3u; Limes 2u; Laitue romaine 1u
 1. Mettre dans la mijoteuse le bœuf (2,0 kg, ≈ 4,4 lb), la salsa (860 ml), l'oignon (2) haché, l'ail (4 gousses), le cumin (2 c. à thé), la poudre chili (4 c. à thé), l'origan (1 c. à thé) et le sel (2 c. à thé).
@@ -73,3 +62,9 @@ Filets de saumon 1350g; Pommes de terre 1000g; Maïs en grains surgelé 500g; Oi
 2. Ajouter les pommes de terre (1,0 kg) en dés, le bouillon (1,5 L), le thym (1 c. à thé) et le sel (2 c. à thé). Mijoter 15 min.
 3. Délayer la fécule de maïs (4 c. à soupe) dans le lait (1,0 L), verser avec le maïs (500 g, 3 tasses) et amener juste à ébullition en brassant : la chaudrée épaissit.
 4. Ajouter les filets de saumon (1,4 kg, ≈ 3,0 lb) en morceaux et cuire 4 à 5 min à feu doux, jusqu'à ce que le poisson se défasse (158 °F). Garnir de persil (1).
+### sg165-chaudree-aux-crevettes-pommes-de-terre-et-mais-sans-farine | Chaudrée aux crevettes, pommes de terre et maïs (sans farine) | Soupes et chilis | t45
+Crevettes crues décortiquées 1350g; Pommes de terre 1000g; Maïs en grains surgelé 500g; Oignons 2u; Céleri 200g; Bacon 250g; Bouillon de poulet 1500ml; Lait 1000ml; Fécule de maïs 4cs; Thym séché 1ct; Sel 2ct; Persil frais 1u
+1. Dans une grande casserole, cuire le bacon (250 g) en morceaux 5 min. Ajouter l'oignon (2) et le céleri (200 g) hachés, 5 min.
+2. Ajouter les pommes de terre (1,0 kg) en dés, le bouillon (1,5 L), le thym (1 c. à thé) et le sel (2 c. à thé). Mijoter 15 min.
+3. Délayer la fécule de maïs (4 c. à soupe) dans le lait (1,0 L), verser avec le maïs (500 g, 3 tasses) et amener juste à ébullition en brassant : la chaudrée épaissit.
+4. Ajouter les crevettes décongelées et épongées (1,4 kg, ≈ 3,0 lb) en morceaux et cuire 4 à 5 min à feu doux, jusqu'à ce qu'elles soient roses. Garnir de persil (1).

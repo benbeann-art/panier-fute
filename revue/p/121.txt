@@ -1,9 +1,3 @@
-### sg036-pates-sans-gluten-rosees-au-poulet | Pâtes sans gluten rosées au poulet | Pâtes | t35
-Poitrines de poulet désossées 1800g; Pâtes sans gluten 1200g; Huile végétale 2cs; Oignons 1u; Ail 4u; Sauce tomate / passata 1000ml; Crème 15 % à cuisson 500ml; Épinards 284g; Parmesan râpé 120g; Basilic séché 2ct; Sel 2ct
-1. Cuire les pâtes sans gluten (1,2 kg, 13 ⅓ tasses) dans beaucoup d'eau salée selon le paquet (souvent 8 à 10 min), en brassant souvent. Égoutter.
-2. Couper les poitrines de poulet désossées (1,8 kg, ≈ 4,0 lb) en cubes de 2 cm et les dorer à feu moyen-vif dans l'huile (2 c. à soupe), 6 à 8 min, jusqu'à cuisson complète (165 °F à cœur). Réserver.
-3. Dans la même poêle, faire revenir l'oignon (1) et l'ail (4 gousses) hachés 3 min. Ajouter la sauce tomate (1,0 L), la crème (500 ml), le basilic (2 c. à thé) et le sel (2 c. à thé), et mijoter 5 min.
-4. Ajouter les épinards (280 g), le poulet et les pâtes, et mélanger 2 min. Servir avec le parmesan (120 g, 1 ¼ tasse).
 ### sg037-pates-sans-gluten-rosees-aux-crevettes | Pâtes sans gluten rosées aux crevettes | Pâtes | t35
 Crevettes crues décortiquées 1800g; Pâtes sans gluten 1200g; Huile végétale 2cs; Oignons 1u; Ail 4u; Sauce tomate / passata 1000ml; Crème 15 % à cuisson 500ml; Épinards 284g; Parmesan râpé 120g; Basilic séché 2ct; Sel 2ct
 1. Cuire les pâtes sans gluten (1,2 kg, 13 ⅓ tasses) dans beaucoup d'eau salée selon le paquet (souvent 8 à 10 min), en brassant souvent. Égoutter.
@@ -46,7 +40,7 @@ Bœuf haché mi-maigre 1800g; Tortillas de maïs 36u; Huile végétale 2cs; Cumi
 4. Garnir avec le bœuf, le chou, l'avocat (3) en tranches, la salsa (430 ml), la crème sure (250 g, 1 tasse) et la coriandre (1). Servir avec le reste des limes en quartiers.
 ### sg044-tacos-de-mais-aux-hauts-de-cuisse-de-poulet-sans-gluten | Tacos de maïs aux hauts de cuisse de poulet (sans gluten) | Mexicain | t30
 Hauts de cuisse de poulet désossés 2000g; Tortillas de maïs 36u; Huile végétale 2cs; Cumin moulu 2ct; Assaisonnement au chili 3ct; Sel 2ct; Chou vert 400g; Limes 3u; Avocats 3u; Salsa 430ml; Crème sure 250g; Coriandre fraîche 1u
-1. Couper les hauts de cuisse de poulet désossés (2,0 kg, ≈ 4,4 lb) en cubes de 2 cm et les dorer à feu moyen-vif dans l'huile (2 c. à soupe), 8 à 10 min, jusqu'à cuisson complète (165 °F à cœur). Réserver. Ajouter le cumin (2 c. à thé), la poudre chili (3 c. à thé), le sel (2 c. à thé) et 125 ml d'eau, et cuire 3 min.
+1. Couper les hauts de cuisse de poulet désossés (2,0 kg, ≈ 4,4 lb) en cubes de 2 cm et les dorer à feu moyen-vif dans l'huile (2 c. à soupe), 8 à 10 min, jusqu'à cuisson complète (165 °F à cœur). Ajouter le cumin (2 c. à thé), la poudre chili (3 c. à thé), le sel (2 c. à thé) et 125 ml d'eau, et cuire 3 min.
 2. Émincer finement le chou (400 g) et le mélanger avec le jus d'une lime (3) et une pincée de sel.
 3. Réchauffer les tortillas de maïs (36) 20 à 30 secondes par côté dans une poêle sèche : elles deviennent souples.
 4. Garnir avec le poulet, le chou, l'avocat (3) en tranches, la salsa (430 ml), la crème sure (250 g, 1 tasse) et la coriandre (1). Servir avec le reste des limes en quartiers.
@@ -69,3 +63,9 @@ Haricots noirs en conserve 4u; Tortillas de maïs 36u; Cumin moulu 2ct; Assaison
 2. Émincer finement le chou (400 g) et le mélanger avec le jus d'une lime (3) et une pincée de sel.
 3. Réchauffer les tortillas de maïs (36) 20 à 30 secondes par côté dans une poêle sèche : elles deviennent souples.
 4. Garnir avec les haricots, le chou, l'avocat (3) en tranches, la salsa (430 ml), la crème sure (250 g, 1 tasse) et la coriandre (1). Servir avec le reste des limes en quartiers.
+### sg048-tacos-de-mais-a-la-dinde-hachee-sans-gluten | Tacos de maïs à la dinde hachée (sans gluten) | Mexicain | t30
+Dinde hachée 2000g; Tortillas de maïs 36u; Huile végétale 2cs; Cumin moulu 2ct; Assaisonnement au chili 3ct; Sel 2ct; Chou vert 400g; Limes 3u; Avocats 3u; Salsa 430ml; Crème sure 250g; Coriandre fraîche 1u
+1. Dorer la dinde hachée (2,0 kg, ≈ 4,4 lb) à feu moyen-vif dans l'huile (2 c. à soupe), 8 à 10 min en l'émiettant, jusqu'à cuisson complète (165 °F). Ajouter le cumin (2 c. à thé), la poudre chili (3 c. à thé), le sel (2 c. à thé) et 125 ml d'eau, et cuire 3 min.
+2. Émincer finement le chou (400 g) et le mélanger avec le jus d'une lime (3) et une pincée de sel.
+3. Réchauffer les tortillas de maïs (36) 20 à 30 secondes par côté dans une poêle sèche : elles deviennent souples.
+4. Garnir avec la dinde, le chou, l'avocat (3) en tranches, la salsa (430 ml), la crème sure (250 g, 1 tasse) et la coriandre (1). Servir avec le reste des limes en quartiers.

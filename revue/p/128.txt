@@ -1,20 +1,3 @@
-### sg108-salade-tacos-aux-haricots-noirs-sans-gluten | Salade tacos aux haricots noirs (sans gluten) | Salades-repas | t25
-Haricots noirs en conserve 4u; Laitue romaine 3u; Tomates 4u; Maïs en grains surgelé 500g; Cheddar 250g; Avocats 3u; Salsa 430ml; Crème sure 250g; Cumin moulu 2ct; Assaisonnement au chili 3ct; Sel 2ct; Limes 2u
-1. Ajouter les haricots noirs rincés et égouttés (4 boîtes) et réchauffer 5 min. Ajouter le cumin (2 c. à thé), la poudre chili (3 c. à thé) et le sel (2 c. à thé), et cuire 2 min. Laisser tiédir.
-2. Émincer la laitue (3), couper les tomates (4) et l'avocat (3) en dés (arroser l'avocat du jus des limes (2)).
-3. Monter la salade : laitue, haricots, maïs (500 g, 3 tasses), tomates, avocat et cheddar (250 g, 2 ¼ tasses) râpé. Mélanger la salsa (430 ml) et la crème sure (250 g, 1 tasse) pour la vinaigrette, à part pour le lunch.
-### sg109-salade-repas-de-lentilles-feta-poivrons-et-concombre | Salade-repas de lentilles, feta, poivrons et concombre | Salades-repas | t20
-Lentilles en conserve 4u; Feta 250g; Poivrons 2u; Concombres 2u; Tomates cerises 682g; Oignons 1u; Persil frais 1u; Huile d'olive 5cs; Vinaigre 3cs; Moutarde de Dijon 1cs; Origan séché 1ct; Sel 2ct
-1. Rincer et égoutter les lentilles (4 boîtes).
-2. Couper le poivron (2) et le concombre (2) en dés, les tomates cerises (680 g) en deux et l'oignon (1) très finement.
-3. Vinaigrette : fouetter l'huile d'olive (5 c. à soupe), le vinaigre (3 c. à soupe), la moutarde (1 c. à soupe), l'origan (1 c. à thé) et le sel (2 c. à thé).
-4. Mélanger tout avec le persil (1) haché et la feta (250 g, 1 ⅔ tasse) émiettée. Meilleure après 1 h au frigo ; se garde 4 jours.
-### sg110-salade-de-patates-douces-roties-pois-chiches-et-epinards | Salade de patates douces rôties, pois chiches et épinards | Salades-repas | t45
-Pois chiches en conserve 3u; Patates douces 1500g; Épinards 284g; Feta 200g; Oignons 1u; Huile d'olive 6cs; Cumin moulu 2ct; Paprika 2ct; Citrons 2u; Miel 2cs; Sel 2ct
-1. Préchauffer le four à 425 °F. Grille au milieu du four.
-2. Mélanger les patates douces (1,5 kg) en cubes et les pois chiches (3 boîtes) rincés et bien épongés avec la moitié de l'huile d'olive (6 c. à soupe), le cumin (2 c. à thé), le paprika (2 c. à thé) et le sel (2 c. à thé). Rôtir au four 25 à 30 min, en brassant à mi-cuisson.
-3. Vinaigrette : fouetter le reste de l'huile, le jus des citrons (2) et le miel (2 c. à soupe).
-4. Mélanger les épinards (280 g), l'oignon (1) émincé, les patates et pois chiches tièdes, la feta (200 g, 1 ⅓ tasse) et la vinaigrette.
 ### sg111-frittata-aux-pommes-de-terre-jambon-sans-gluten | Frittata aux pommes de terre, jambon (sans gluten) | Œufs | t45
 Œufs 18u; Jambon cuit 600g; Pommes de terre 1000g; Oignons 1u; Lait 250ml; Cheddar 200g; Huile végétale 3cs; Sel 2ct; Poivre 1ct
 1. Préchauffer le four à 375 °F. Grille au milieu du four. Huiler un grand plat de 9 x 13 po.
@@ -77,3 +60,17 @@ Tofu ferme 3u; Riz blanc à grains longs 900g; Concombres 2u; Carottes 300g; Avo
 3. Cuire les edamames (500 g, 3 ⅓ tasses) 4 min dans l'eau bouillante. Couper le concombre (2) en dés, râper la carotte (300 g) et trancher l'avocat (3).
 4. Sauce : fouetter la sauce tamari (5 c. à soupe), le miel (2 c. à soupe), le vinaigre (2 c. à soupe) et l'huile de sésame (2 c. à soupe).
 5. Monter les bols : riz, tofu, légumes, edamames, oignon vert (1) émincé et la sauce à part pour le lunch.
+### sg120-burgers-de-b-uf-sans-pain-frites-de-patates-douces-au-four | Burgers de bœuf sans pain, frites de patates douces au four | Au four | t45
+Bœuf haché mi-maigre 1800g; Oignons 1u; Œufs 2u; Moutarde de Dijon 2cs; Sel 2ct; Poivre 1ct; Patates douces 1800g; Huile végétale 4cs; Paprika 2ct; Laitue romaine 2u; Tomates 3u; Tranches de fromage 12u; Ketchup 6cs
+1. Préchauffer le four à 425 °F. Une grille dans le tiers du haut et une dans le tiers du bas ; inverser les plaques à mi-cuisson.
+2. Couper les patates douces (1,8 kg) en frites, les mélanger avec l'huile (4 c. à soupe), le paprika (2 c. à thé) et la moitié du sel (1 c. à thé), et les étaler sur 2 plaques. Cuire au four 25 à 30 min en les retournant à mi-cuisson.
+3. Mélanger le bœuf haché (1,8 kg, ≈ 4,0 lb) avec l'oignon (1) râpé, les œufs (2), la moutarde (2 c. à soupe), le reste du sel et le poivre. Former 12 galettes.
+4. Cuire les galettes à la poêle ou au BBQ 5 à 6 min de chaque côté, jusqu'à 160 °F à cœur. Ajouter le fromage (12) à la fin.
+5. Servir dans des feuilles de laitue (2) avec la tomate (3) et le ketchup (6 c. à soupe) (vérifie l'étiquette), et les frites.
+### sg121-burgers-de-dinde-sans-pain-frites-de-patates-douces-au-four | Burgers de dinde sans pain, frites de patates douces au four | Au four | t45
+Dinde hachée 2000g; Oignons 1u; Œufs 2u; Moutarde de Dijon 2cs; Sel 2ct; Poivre 1ct; Patates douces 1800g; Huile végétale 4cs; Paprika 2ct; Laitue romaine 2u; Tomates 3u; Tranches de fromage 12u; Ketchup 6cs
+1. Préchauffer le four à 425 °F. Une grille dans le tiers du haut et une dans le tiers du bas ; inverser les plaques à mi-cuisson.
+2. Couper les patates douces (1,8 kg) en frites, les mélanger avec l'huile (4 c. à soupe), le paprika (2 c. à thé) et la moitié du sel (1 c. à thé), et les étaler sur 2 plaques. Cuire au four 25 à 30 min en les retournant à mi-cuisson.
+3. Mélanger la dinde hachée (2,0 kg, ≈ 4,4 lb) avec l'oignon (1) râpé, les œufs (2), la moutarde (2 c. à soupe), le reste du sel et le poivre. Former 12 galettes.
+4. Cuire les galettes à la poêle ou au BBQ 5 à 6 min de chaque côté, jusqu'à 165 °F à cœur. Ajouter le fromage (12) à la fin.
+5. Servir dans des feuilles de laitue (2) avec la tomate (3) et le ketchup (6 c. à soupe) (vérifie l'étiquette), et les frites.

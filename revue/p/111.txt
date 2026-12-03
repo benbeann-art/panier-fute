@@ -1,16 +1,3 @@
-### m012-chili-minceur-de-haricots-blancs-aux-legumes | Chili minceur de haricots blancs aux légumes | Soupes et chilis | t50
-Haricots blancs en conserve 4u; Haricots noirs en conserve 2u; Courgettes 4u; Poivrons 4u; Champignons 500g; Oignons 3u; Ail 5u; Tomates en dés en conserve 3u; Bouillon de légumes 1000ml; Assaisonnement au chili 4ct; Cumin moulu 2ct; Paprika 2ct; Origan séché 1ct; Sel 1ct; Coriandre fraîche 1u; Yogourt nature 500g
-1. Rincer et égoutter les haricots blancs (4 boîtes).
-2. Ajouter l'oignon (3), l'ail (5 gousses), les poivrons (4), les courgettes (4) et les champignons (500 g) en dés ; cuire 8 min.
-3. Ajouter les épices (assaisonnement au chili (4 c. à thé), cumin moulu (2 c. à thé), paprika (2 c. à thé), origan séché (1 c. à thé)) 1 min, puis les tomates (3 boîtes), les haricots noirs (2 boîtes) rincés et le bouillon (1,0 L).
-4. Mijoter 30 min à découvert. Saler (1 c. à thé).
-5. Servir avec le yogourt nature (500 g, 2 tasses) (au lieu de la crème sure) et la coriandre (1).
-### m013-plaque-minceur-de-poulet-et-legumes-mediterraneens | Plaque minceur de poulet et légumes méditerranéens | Au four | t45
-Poitrines de poulet désossées 1500g; Courgettes 6u; Poivrons 6u; Oignons 3u; Tomates cerises 900g; Champignons 500g; Haricots verts 900g; Huile d'olive 3cs; Citrons 2u; Ail 6u; Origan séché 2ct; Fines herbes italiennes 2ct; Sel 1ct; Poivre 1ct; Feta 150g
-1. Préchauffer le four à 425 °F. Une grille dans le tiers du haut et une dans le tiers du bas ; inverser les plaques à mi-cuisson. Couper les courgettes (6), les poivrons (6), les oignons (3) et les champignons (500 g) en gros morceaux ; parer les haricots verts (900 g).
-2. Mélanger les légumes avec l'huile d'olive (3 c. à soupe), l'ail (6 gousses) haché, l'origan (2 c. à thé), les fines herbes (2 c. à thé), le sel (1 c. à thé) et le poivre (1 c. à thé). Étaler sur 3 plaques tapissées de papier parchemin et rôtir 15 min.
-3. Ajouter le poulet en morceaux (1,5 kg, ≈ 3,3 lb) et les tomates cerises (900 g) sur les plaques ; cuire encore 15 à 20 min, jusqu'à cuisson complète (165 °F).
-4. Arroser du jus des citrons (2) et parsemer de feta (150 g, 1 tasse) émiettée.
 ### m014-plaque-minceur-de-tilapia-et-legumes-mediterraneens | Plaque minceur de tilapia et légumes méditerranéens | Au four | t45
 Filets de tilapia 1800g; Courgettes 6u; Poivrons 6u; Oignons 3u; Tomates cerises 900g; Champignons 500g; Haricots verts 900g; Huile d'olive 3cs; Citrons 2u; Ail 6u; Origan séché 2ct; Fines herbes italiennes 2ct; Sel 1ct; Poivre 1ct; Feta 150g
 1. Préchauffer le four à 425 °F. Une grille dans le tiers du haut et une dans le tiers du bas ; inverser les plaques à mi-cuisson. Couper les courgettes (6), les poivrons (6), les oignons (3) et les champignons (500 g) en gros morceaux ; parer les haricots verts (900 g).
@@ -64,4 +51,18 @@ Crevettes crues décortiquées 1800g; Bouillon de poulet 4000ml; Champignons 600
 2. Garder les crevettes (1,8 kg, ≈ 4,0 lb) au frais : elles cuiront à la fin.
 3. Ajouter les champignons (600 g) tranchés, le chou (800 g) émincé, les carottes (400 g) en julienne, les poivrons (3) et les pois mange-tout (500 g) ; cuire 5 min.
 4. Ajouter les crevettes et cuire 3 min. Ajouter les nouilles de riz (250 g) cassées et cuire 4 min.
+5. Assaisonner avec la sauce soya (5 c. à soupe), la sriracha (2 c. à soupe) et le jus de lime (4). Servir avec la coriandre (2) et les oignons verts (2).
+### m022-soupe-thai-minceur-au-poulet | Soupe thaï minceur au poulet | Soupes et chilis | t35
+Poitrines de poulet désossées 1500g; Bouillon de poulet 4000ml; Champignons 600g; Chou vert 800g; Pois mange-tout 500g; Carottes 400g; Poivrons 3u; Nouilles de riz 250g; Gingembre frais 60g; Ail 5u; Limes 4u; Sauce soya 5cs; Sauce sriracha 2cs; Coriandre fraîche 2u; Oignons verts 2u
+1. Porter le bouillon (4,0 L) à ébullition avec le gingembre (60 g) en tranches et l'ail (5 gousses) écrasé ; mijoter 10 min.
+2. Ajouter le poulet (1,5 kg, ≈ 3,3 lb) en fines tranches et cuire 8 min (165 °F).
+3. Ajouter les champignons (600 g) tranchés, le chou (800 g) émincé, les carottes (400 g) en julienne, les poivrons (3) et les pois mange-tout (500 g) ; cuire 5 min.
+4. Ajouter les nouilles de riz (250 g) cassées et cuire 4 min.
+5. Assaisonner avec la sauce soya (5 c. à soupe), la sriracha (2 c. à soupe) et le jus de lime (4). Servir avec la coriandre (2) et les oignons verts (2).
+### m023-soupe-thai-minceur-au-tofu | Soupe thaï minceur au tofu | Soupes et chilis | t35
+Tofu ferme 3u; Bouillon de légumes 4000ml; Champignons 600g; Chou vert 800g; Pois mange-tout 500g; Carottes 400g; Poivrons 3u; Nouilles de riz 250g; Gingembre frais 60g; Ail 5u; Limes 4u; Sauce soya 5cs; Sauce sriracha 2cs; Coriandre fraîche 2u; Oignons verts 2u
+1. Porter le bouillon (4,0 L) à ébullition avec le gingembre (60 g) en tranches et l'ail (5 gousses) écrasé ; mijoter 10 min.
+2. Ajouter le tofu (3 boîtes) en cubes.
+3. Ajouter les champignons (600 g) tranchés, le chou (800 g) émincé, les carottes (400 g) en julienne, les poivrons (3) et les pois mange-tout (500 g) ; cuire 5 min.
+4. Ajouter les nouilles de riz (250 g) cassées et cuire 4 min.
 5. Assaisonner avec la sauce soya (5 c. à soupe), la sriracha (2 c. à soupe) et le jus de lime (4). Servir avec la coriandre (2) et les oignons verts (2).

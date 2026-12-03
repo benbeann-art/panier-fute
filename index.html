@@ -6083,13 +6083,39 @@ document.addEventListener("change", (e) => {
   else return;
   save();
 });
+// Results that follow the search box while I type: the page is drawn again, but the box I am typing in is kept as is.
+// Drawing a new box in the middle of a word made the phone keyboard write the word twice ("PoulPoulet").
+function keepTyping(hostId, draw) {
+  const host = document.getElementById(hostId), live = document.activeElement;
+  if (!host || !live || !host.contains(live) || !/^(INPUT|TEXTAREA)$/.test(live.tagName)) return draw();
+  const tmp = document.createElement("div"); tmp.hidden = true;
+  host.id = hostId + "-live"; tmp.id = hostId; host.after(tmp);
+  try { draw(); } finally { tmp.remove(); host.id = hostId; }
+  const morph = (a, b) => { // a: on screen, b: just drawn
+    if (a === live) return;
+    if (a.nodeName !== b.nodeName || a.nodeType !== 1) { a.replaceWith(b); return; }
+    for (const at of [...a.attributes]) if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+    for (const at of [...b.attributes]) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+    kids(a, b);
+  };
+  const kids = (a, b) => {
+    const ac = [...a.childNodes], bc = [...b.childNodes];
+    for (let i = 0; i < Math.max(ac.length, bc.length); i++) {
+      if (i >= ac.length) a.appendChild(bc[i]);
+      else if (i >= bc.length) ac[i].remove();
+      else if (ac[i].contains(live)) morph(ac[i], bc[i]);
+      else ac[i].replaceWith(bc[i]);
+    }
+  };
+  kids(host, tmp);
+}
 let qTimer;
 document.addEventListener("input", (e) => {
   if (e.target.id === "addTxt") return renderSugg();
-  if (e.target.id === "colQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.colQ = e.target.value; save(false); const pos = e.target.selectionStart; rCol(); const el = $("#colQ"); el.focus(); el.setSelectionRange(pos, pos); }, 250); return; }
+  if (e.target.id === "colQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.colQ = e.target.value; save(false); keepTyping("v-collations", rCol); }, 250); return; }
   if (e.target.id !== "q") return;
   clearTimeout(qTimer);
-  qTimer = setTimeout(() => { S.q = e.target.value; recLimit = 40; save(); const pos = e.target.selectionStart; rRec(); const el = $("#q"); el.focus(); el.setSelectionRange(pos, pos); }, 250);
+  qTimer = setTimeout(() => { S.q = e.target.value; recLimit = 40; save(); keepTyping("v-recettes", rRec); }, 250);
 });
 document.addEventListener("submit", (e) => {
   if (e.target.id === "spFixForm") { e.preventDefault();

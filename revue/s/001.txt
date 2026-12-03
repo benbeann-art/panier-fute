@@ -1,38 +1,43 @@
-S001 | IGA | ingrédient : Ail (gousses) | circulaire : AIL FRAIS 150 G « Prix Membre Scène+ 3.99 » (prix régulier affiché 5.99) | lu par l'app : 3.99 $ pour 30 u | prix par unité : 0.13 $/unité | prix habituel : 0.20 $/unité
-S002 | Adonis | ingrédient : Aubergines | circulaire : aubergines « 1.99 /lb 4,39$ kg » | lu par l'app : 1.99 $ pour 1 lb | prix par unité : 4.39 $/kg | prix habituel : 4.42 $/kg
-S003 | Maxi | ingrédient : Aubergines | circulaire : AUBERGINE OU COURGETTE VERTE | EGGPLANT OR GREEN ZUCCHINI « 2.88 /lb » | lu par l'app : 2.88 $ pour 1 lb | prix par unité : 6.35 $/kg | prix habituel : 4.42 $/kg
-S004 | Super C | ingrédient : Aubergines | circulaire : aubergines | eggplants « 2.49 /lb » | lu par l'app : 2.49 $ pour 1 lb | prix par unité : 5.49 $/kg | prix habituel : 4.42 $/kg
-S005 | Adonis | ingrédient : Avocats | circulaire : avocats 6 un. « 3.99 ch. » | lu par l'app : 3.99 $ pour 6 u | prix par unité : 0.67 $/unité | prix habituel : 1.59 $/unité
-S006 | IGA | ingrédient : Avocats | circulaire : AVOCAT HASS « 2/ 3 ou 1.5 ch. » | lu par l'app : 3 $ pour 2 u | prix par unité : 1.50 $/unité | prix habituel : 1.59 $/unité
-S007 | Maxi | ingrédient : Avocats | circulaire : PITAHAYA OU AVOCATS DÉLICES DU MARCHÉ, 5 UN. | DRAGON FRUIT OR AVOCADOS « 3.88 » | lu par l'app : 3.88 $ pour 5 u | prix par unité : 0.78 $/unité | prix habituel : 1.59 $/unité
-S008 | Metro | ingrédient : Avocats | circulaire : AVOCATS CAISSE DE 2 KG | AVOCADOS « 9.99 » (prix régulier affiché 10.99) | lu par l'app : 9.99 $ pour 11 u | prix par unité : 0.91 $/unité | prix habituel : 1.59 $/unité
-S009 | Provigo | ingrédient : Avocats | circulaire : AVOCAT | AVOCADO « 1 ch. » | lu par l'app : 1 $ pour 1 u | prix par unité : 1.00 $/unité | prix habituel : 1.59 $/unité
-S010 | Adonis | ingrédient : Bacon | circulaire : bacon fumé naturellement Mère Michel 375 g | Mère Michel naturally smoked bacon « 6.99 » (prix régulier affiché 8.99) | lu par l'app : 6.99 $ pour 375 g | prix par unité : 18.64 $/kg | prix habituel : 13.90 $/kg
-S011 | IGA | ingrédient : Bacon | circulaire : BACON TRANCHÉ MÈRE MICHEL 375 G « 3.88 » (prix régulier affiché 7.99) | lu par l'app : 3.88 $ pour 375 g | prix par unité : 10.35 $/kg | prix habituel : 13.90 $/kg
-S012 | Marché Tradition | ingrédient : Bacon | circulaire : BACON OLYMEL 375 G « Prix Membre Scène+ 4.99 » | lu par l'app : 4.99 $ pour 375 g | prix par unité : 13.31 $/kg | prix habituel : 13.90 $/kg
-S013 | Maxi | ingrédient : Bacon | circulaire : BACON PC | BACON, 375 G « 7 » | lu par l'app : 7 $ pour 375 g | prix par unité : 18.67 $/kg | prix habituel : 13.90 $/kg
-S014 | Metro | ingrédient : Bacon | circulaire : BACON MAPLE LEAF 375 G | MAPLE LEAF BACON « Annoncée à 6.99 » (prix régulier affiché 8.99) | lu par l'app : 6.99 $ pour 375 g | prix par unité : 18.64 $/kg | prix habituel : 13.90 $/kg
-S015 | Provigo | ingrédient : Bacon | circulaire : BACON PC®, 375 G | PC® BACON « 2/ 12 moins de 2 6,50$ ch. » | lu par l'app : 12 $ pour 750 g | prix par unité : 16.00 $/kg | prix habituel : 13.90 $/kg
-S016 | Super C | ingrédient : Bacon | circulaire : bacon tranché Lafleur 500 g | Lafleur sliced bacon « 4.99 » (prix régulier affiché 10.99) | lu par l'app : 4.99 $ pour 500 g | prix par unité : 9.98 $/kg | prix habituel : 13.90 $/kg
-S017 | Walmart | ingrédient : Bacon | circulaire : Rôtí de longe de porc enrobé de bacon Marcangelo 600 g « 11.97 » | lu par l'app : 11.97 $ pour 600 g | prix par unité : 19.95 $/kg | prix habituel : 13.90 $/kg
-S018 | Adonis | ingrédient : Bagels | circulaire : bagels au sésame St-Viateur | St-Viateur sesame bagels « 4.99 » (prix régulier affiché 6.49) | lu par l'app : 4.99 $ pour 6 u (format deviné) | prix par unité : 0.83 $/unité | prix habituel : 1.00 $/unité
-S019 | IGA | ingrédient : Bagels | circulaire : BAGELS OU BAGELWICH CHEF FRANKIE « Prix Membre Scène+ 4.49 » (prix régulier affiché 5.99) | lu par l'app : 4.49 $ pour 6 u (format deviné) | prix par unité : 0.75 $/unité | prix habituel : 1.00 $/unité
-S020 | Marché Tradition | ingrédient : Bagels | circulaire : BAGELS SAVEURS DU FOUR « 3.49 » (prix régulier affiché 3.99) | lu par l'app : 3.49 $ pour 6 u (format deviné) | prix par unité : 0.58 $/unité | prix habituel : 1.00 $/unité
-S021 | Maxi | ingrédient : Bagels | circulaire : BAGELS GADOUA | BAGELS, 6 un. « 3.88 » | lu par l'app : 3.88 $ pour 6 u | prix par unité : 0.65 $/unité | prix habituel : 1.00 $/unité
-S022 | Metro | ingrédient : Bagels | circulaire : BAGELS | BAGELS « 3.49 » (prix régulier affiché 3.99) | lu par l'app : 3.49 $ pour 6 u (format deviné) | prix par unité : 0.58 $/unité | prix habituel : 1.00 $/unité
-S023 | Adonis | ingrédient : Beurre | circulaire : Saputo Beurre salé ou non salé 454 g « 6.99 » (prix régulier affiché 8.79) | lu par l'app : 6.99 $ pour 454 g | prix par unité : 15.40 $/kg | prix habituel : 14.85 $/kg
-S024 | Metro | ingrédient : Beurre | circulaire : BEURRE SELECTION 454 G | SELECTION BUTTER « prix membre 4.44 » (prix régulier affiché 6.49) | lu par l'app : 4.44 $ pour 454 g | prix par unité : 9.78 $/kg | prix habituel : 14.85 $/kg
-S025 | Walmart | ingrédient : Beurre | circulaire : Beurre Great Value 454 g « 4.97 » (prix régulier affiché 5.96) | lu par l'app : 4.97 $ pour 454 g | prix par unité : 10.95 $/kg | prix habituel : 14.85 $/kg
-S026 | Adonis | ingrédient : Bifteck (surlonge ou français) | circulaire : bifteck style français ou au poivre | french style or pepper steak « 9.99 /lb 22,02$ kg » (prix régulier affiché 13.99) | lu par l'app : 9.99 $ pour 1 lb | prix par unité : 22.02 $/kg | prix habituel : 35.80 $/kg
-S027 | Costco | ingrédient : Bifteck (surlonge ou français) | circulaire : Bifteck de contrefilet nourri à l'herbe Springvale New Zealand 290 g (0,64 lb) paquet de 10 « Prix en ligne 179.99 10 unités » (prix régulier affiché 229.99) | lu par l'app : 179.99 $ pour 290 g | prix par unité : 620.66 $/kg | prix habituel : 35.80 $/kg
-S028 | IGA | ingrédient : Bifteck (surlonge ou français) | circulaire : BIFTECK ATTENDRI OU SANDWICH « 10.99 /lb 24,23$/kg » | lu par l'app : 10.99 $ pour 1 lb | prix par unité : 24.23 $/kg | prix habituel : 35.80 $/kg
-S029 | Marché Tradition | ingrédient : Bifteck (surlonge ou français) | circulaire : BIFTECK FRANÇAIS OU RÔTI FRANÇAIS « 12.99 /lb 28,64$/kg » | lu par l'app : 12.99 $ pour 1 lb | prix par unité : 28.64 $/kg | prix habituel : 35.80 $/kg
-S030 | Maxi | ingrédient : Bifteck (surlonge ou français) | circulaire : BIFTECK DE CÔTE DÉSOSSÉ « 11.88 /lb » | lu par l'app : 11.88 $ pour 1 lb | prix par unité : 26.19 $/kg | prix habituel : 35.80 $/kg
-S031 | Metro | ingrédient : Bifteck (surlonge ou français) | circulaire : BIFTECK DE BAS DE PALETTE DÉSOSSÉ | BONELESS BOTTOM BLADE STEAK « 8.99 /lb » (prix régulier affiché 14.99) | lu par l'app : 8.99 $ pour 1 lb | prix par unité : 19.82 $/kg | prix habituel : 35.80 $/kg
-S032 | Super C | ingrédient : Bifteck (surlonge ou français) | circulaire : biftecks de côte d'aloyau | beef wing steaks « 12.99 /lb - 28,64$/kg » (prix régulier affiché 22.16) | lu par l'app : 12.99 $ pour 1 lb | prix par unité : 28.64 $/kg | prix habituel : 35.80 $/kg
-S033 | Walmart | ingrédient : Bifteck (surlonge ou français) | circulaire : Rouleaux Croustillants De Bifteck Grillé Et Fromage Crave 540 g « 11.97 » | lu par l'app : 11.97 $ pour 540 g | prix par unité : 22.17 $/kg | prix habituel : 35.80 $/kg
-S034 | Adonis | ingrédient : Bière | circulaire : bière Corona ou Stella Artois 355 ml | Corona or Stella Artois beer « 22.99 » | lu par l'app : 22.99 $ pour 4260 ml (format deviné) | prix par unité : 5.40 $/L | prix habituel : 5.00 $/L
-S035 | Costco | ingrédient : Bière | circulaire : Budweiser Zero - Bière sans alcool 30 × 355 ml « Prix en ligne 31.99 » (prix régulier affiché 37.99) | lu par l'app : 31.99 $ pour 10650 ml | prix par unité : 3.00 $/L | prix habituel : 5.00 $/L
-S036 | IGA | ingrédient : Bière | circulaire : BIÈRE BUD LIGHT (20 x 355 ml) « 29.99 +tx » (prix régulier affiché 35.49) | lu par l'app : 29.99 $ pour 7100 ml | prix par unité : 4.22 $/L | prix habituel : 5.00 $/L
-S037 | Marché Tradition | ingrédient : Bière | circulaire : BIÈRE CORONA EXTRA, HEINEKEN (12 x 330 mL) OU SAPPORO (12 x 355 mL) « 23.99 +tx » | lu par l'app : 23.99 $ pour 3960 ml | prix par unité : 6.06 $/L | prix habituel : 5.00 $/L
-S038 | Maxi | ingrédient : Bière | circulaire : BIÈRE CORONA, SOL, SAPPORO, STELLA ARTOIS, MODELO, GROLSCH, DOS EQUIS, KRONENBOURG 1664 BLANC, BLUE MOON OU HEINEKEN, 24x330/355 mL « À partir de 30.66 +tx » | lu par l'app : 30.66 $ pour 7920 ml | prix par unité : 3.87 $/L | prix habituel : 5.00 $/L
+S001 | IGA | Ail (gousses) | AIL FRAIS 150 G « Prix Membre Scène+ 3.99 » (rég. 5.99) | app : 3.99 $ pour 30 u | 0.13 $/unité | hab. 0.20 $/unité
+S002 | Adonis | Aubergines | aubergines « 1.99 /lb 4,39$ kg » | app : 1.99 $ pour 1 lb | 4.39 $/kg | hab. 4.42 $/kg
+S003 | Maxi | Aubergines | AUBERGINE OU COURGETTE VERTE | EGGPLANT OR GREEN ZUCCHINI « 2.88 /lb » | app : 2.88 $ pour 1 lb | 6.35 $/kg | hab. 4.42 $/kg
+S004 | Super C | Aubergines | aubergines | eggplants « 2.49 /lb » | app : 2.49 $ pour 1 lb | 5.49 $/kg | hab. 4.42 $/kg
+S005 | Adonis | Avocats | avocats 6 un. « 3.99 ch. » | app : 3.99 $ pour 6 u | 0.67 $/unité | hab. 1.59 $/unité
+S006 | IGA | Avocats | AVOCAT HASS « 2/ 3 ou 1.5 ch. » | app : 3 $ pour 2 u | 1.50 $/unité | hab. 1.59 $/unité
+S007 | Maxi | Avocats | PITAHAYA OU AVOCATS DÉLICES DU MARCHÉ, 5 UN. | DRAGON FRUIT OR AVOCADOS « 3.88 » | app : 3.88 $ pour 5 u | 0.78 $/unité | hab. 1.59 $/unité
+S008 | Metro | Avocats | AVOCATS CAISSE DE 2 KG | AVOCADOS « 9.99 » (rég. 10.99) | app : 9.99 $ pour 11 u | 0.91 $/unité | hab. 1.59 $/unité
+S009 | Provigo | Avocats | AVOCAT | AVOCADO « 1 ch. » | app : 1 $ pour 1 u | 1.00 $/unité | hab. 1.59 $/unité
+S010 | Adonis | Bacon | bacon fumé naturellement Mère Michel 375 g | Mère Michel naturally smoked bacon « 6.99 » (rég. 8.99) | app : 6.99 $ pour 375 g | 18.64 $/kg | hab. 13.90 $/kg
+S011 | IGA | Bacon | BACON TRANCHÉ MÈRE MICHEL 375 G « 3.88 » (rég. 7.99) | app : 3.88 $ pour 375 g | 10.35 $/kg | hab. 13.90 $/kg
+S012 | Marché Tradition | Bacon | BACON OLYMEL 375 G « Prix Membre Scène+ 4.99 » | app : 4.99 $ pour 375 g | 13.31 $/kg | hab. 13.90 $/kg
+S013 | Maxi | Bacon | BACON PC | BACON, 375 G « 7 » | app : 7 $ pour 375 g | 18.67 $/kg | hab. 13.90 $/kg
+S014 | Metro | Bacon | BACON MAPLE LEAF 375 G | MAPLE LEAF BACON « Annoncée à 6.99 » (rég. 8.99) | app : 6.99 $ pour 375 g | 18.64 $/kg | hab. 13.90 $/kg
+S015 | Provigo | Bacon | BACON PC®, 375 G | PC® BACON « 2/ 12 moins de 2 6,50$ ch. » | app : 12 $ pour 750 g | 16.00 $/kg | hab. 13.90 $/kg
+S016 | Super C | Bacon | bacon tranché Lafleur 500 g | Lafleur sliced bacon « 4.99 » (rég. 10.99) | app : 4.99 $ pour 500 g | 9.98 $/kg | hab. 13.90 $/kg
+S017 | Adonis | Bagels | bagels au sésame St-Viateur | St-Viateur sesame bagels « 4.99 » (rég. 6.49) | app : 4.99 $ pour 6 u (deviné) | 0.83 $/unité | hab. 1.00 $/unité
+S018 | IGA | Bagels | BAGELS OU BAGELWICH CHEF FRANKIE « Prix Membre Scène+ 4.49 » (rég. 5.99) | app : 4.49 $ pour 6 u (deviné) | 0.75 $/unité | hab. 1.00 $/unité
+S019 | Marché Tradition | Bagels | BAGELS SAVEURS DU FOUR « 3.49 » (rég. 3.99) | app : 3.49 $ pour 6 u (deviné) | 0.58 $/unité | hab. 1.00 $/unité
+S020 | Maxi | Bagels | BAGELS GADOUA | BAGELS, 6 un. « 3.88 » | app : 3.88 $ pour 6 u | 0.65 $/unité | hab. 1.00 $/unité
+S021 | Metro | Bagels | BAGELS | BAGELS « 3.49 » (rég. 3.99) | app : 3.49 $ pour 6 u (deviné) | 0.58 $/unité | hab. 1.00 $/unité
+S022 | Adonis | Beurre | Saputo Beurre salé ou non salé 454 g « 6.99 » (rég. 8.79) | app : 6.99 $ pour 454 g | 15.40 $/kg | hab. 14.85 $/kg
+S023 | Metro | Beurre | BEURRE SELECTION 454 G | SELECTION BUTTER « prix membre 4.44 » (rég. 6.49) | app : 4.44 $ pour 454 g | 9.78 $/kg | hab. 14.85 $/kg
+S024 | Walmart | Beurre | Beurre Great Value 454 g « 4.97 » (rég. 5.96) | app : 4.97 $ pour 454 g | 10.95 $/kg | hab. 14.85 $/kg
+S025 | Adonis | Bifteck (surlonge ou français) | bifteck style français ou au poivre | french style or pepper steak « 9.99 /lb 22,02$ kg » (rég. 13.99) | app : 9.99 $ pour 1 lb | 22.02 $/kg | hab. 35.80 $/kg
+S026 | Costco | Bifteck (surlonge ou français) | Bifteck de contrefilet nourri à l'herbe Springvale New Zealand 290 g (0,64 lb) paquet de 10 « Prix en ligne 179.99 10 unités » (rég. 229.99) | app : 179.99 $ pour 290 g | 620.66 $/kg | hab. 35.80 $/kg
+S027 | IGA | Bifteck (surlonge ou français) | BIFTECK ATTENDRI OU SANDWICH « 10.99 /lb 24,23$/kg » | app : 10.99 $ pour 1 lb | 24.23 $/kg | hab. 35.80 $/kg
+S028 | Marché Tradition | Bifteck (surlonge ou français) | BIFTECK FRANÇAIS OU RÔTI FRANÇAIS « 12.99 /lb 28,64$/kg » | app : 12.99 $ pour 1 lb | 28.64 $/kg | hab. 35.80 $/kg
+S029 | Maxi | Bifteck (surlonge ou français) | BIFTECK DE CÔTE DÉSOSSÉ « 11.88 /lb » | app : 11.88 $ pour 1 lb | 26.19 $/kg | hab. 35.80 $/kg
+S030 | Metro | Bifteck (surlonge ou français) | BIFTECK DE BAS DE PALETTE DÉSOSSÉ | BONELESS BOTTOM BLADE STEAK « 8.99 /lb » (rég. 14.99) | app : 8.99 $ pour 1 lb | 19.82 $/kg | hab. 35.80 $/kg
+S031 | Super C | Bifteck (surlonge ou français) | biftecks de côte d'aloyau | beef wing steaks « 12.99 /lb - 28,64$/kg » (rég. 22.16) | app : 12.99 $ pour 1 lb | 28.64 $/kg | hab. 35.80 $/kg
+S032 | Adonis | Bière | bière Corona ou Stella Artois 355 ml | Corona or Stella Artois beer « 22.99 » | app : 22.99 $ pour 4260 ml (deviné) | 5.40 $/L | hab. 5.00 $/L
+S033 | IGA | Bière | BIÈRE BUD LIGHT (20 x 355 ml) « 29.99 +tx » (rég. 35.49) | app : 29.99 $ pour 7100 ml | 4.22 $/L | hab. 5.00 $/L
+S034 | Marché Tradition | Bière | BIÈRE CORONA EXTRA, HEINEKEN (12 x 330 mL) OU SAPPORO (12 x 355 mL) « 23.99 +tx » | app : 23.99 $ pour 3960 ml | 6.06 $/L | hab. 5.00 $/L
+S035 | Maxi | Bière | BIÈRE CORONA, SOL, SAPPORO, STELLA ARTOIS, MODELO, GROLSCH, DOS EQUIS, KRONENBOURG 1664 BLANC, BLUE MOON OU HEINEKEN, 24x330/355 mL « À partir de 30.66 +tx » | app : 30.66 $ pour 7920 ml | 3.87 $/L | hab. 5.00 $/L
+S036 | Provigo | Bière | BIÈRE BUDWEISER, BUD LIGHT, COORS ORIGINAL OU LIGHT, LABATT BLEUE, MICHELOB ULTRA, MOLSON EXPORT OU CANADIAN OU DRY OU ULTRA, 18/20X355 ML « 31.99 » | app : 31.99 $ pour 7100 ml | 4.51 $/L | hab. 5.00 $/L
+S037 | Super C | Bière | bière Guinness, Kronenbourg 1664 500 ml | beer « 14.99 » | app : 14.99 $ pour 6000 ml (deviné) | 2.50 $/L | hab. 5.00 $/L
+S038 | Provigo | Bleuets | BLEUETS | BLUEBERRIES, 340 G « 7 » | app : 7 $ pour 340 g | 20.59 $/kg | hab. 10.36 $/kg
+S039 | Costco | Bouillon de poulet | Simply Campbell's bouillons de poulet sans sel ajouté, 6 x 946 ml « Prix en ligne 14.49 » (rég. 16.99) | app : 14.49 $ pour 5676 ml | 2.55 $/L | hab. 2.61 $/L
+S040 | Adonis | Brocoli (couronnes) | fenouil ou couronnes de brocoli « 2/ 5 ou 2,50$ l'unité » | app : 5 $ pour 2 u | 2.50 $/unité | hab. 2.75 $/unité
+S041 | Metro | Brocoli (couronnes) | BROCOLI | BROCCOLI « 2.44 ch. » (rég. 4.99) | app : 2.44 $ pour 1 u | 2.44 $/unité | hab. 2.75 $/unité
+S042 | Adonis | Bœuf haché mi-maigre | boeuf haché extra-maigre « 5.95 /lb » (rég. 10.69) | app : 5.95 $ pour 1 lb | 13.12 $/kg | hab. 20.25 $/kg
+S043 | Maxi | Bœuf haché mi-maigre | BOEUF HACHÉ MAIGRE FAMILLE FONTAINE | LEAN GROUND BEEF, 454 G « 9.88 » | app : 9.88 $ pour 454 g | 21.76 $/kg | hab. 20.25 $/kg

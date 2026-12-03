@@ -1,38 +1,41 @@
-S187 | Maxi | ingrédient : Noix (cajou, amandes, pistaches) | circulaire : NOIX MÉLANGÉES OU DE GRENOBLE PC | MIXED NUTS OR WALNUTS IN THE SHELL, 454 G « 6 +tx » | lu par l'app : 6 $ pour 454 g | prix par unité : 13.22 $/kg | prix habituel : 22.00 $/kg
-S188 | Walmart | ingrédient : Noix (cajou, amandes, pistaches) | circulaire : Arachides ou noix de cajou Planters 454 g « 3.97 » | lu par l'app : 3.97 $ pour 454 g | prix par unité : 8.74 $/kg | prix habituel : 22.00 $/kg
-S189 | IGA | ingrédient : Nouilles aux œufs | circulaire : NOUILLES AUX OEUFS NO YOLKS 340 G « 2.99 » | lu par l'app : 2.99 $ pour 340 g | prix par unité : 8.79 $/kg | prix habituel : 9.00 $/kg
-S190 | Super C | ingrédient : Nouilles de riz | circulaire : nouilles vermicelle de riz Lucky Koi 400 g | Lucky Koi rice noodles « 1.75 » | lu par l'app : 1.75 $ pour 400 g | prix par unité : 4.38 $/kg | prix habituel : 5.68 $/kg
-S191 | Adonis | ingrédient : Oignons | circulaire : OIGNONS JAUNES À BOUILLIR 10 LB | YELLOW BOILER ONIONS 10 LB « 1.95 ch. » (prix régulier affiché 5.99) | lu par l'app : 1.95 $ pour 30 u | prix par unité : 0.07 $/unité | prix habituel : 0.33 $/unité
-S192 | IGA | ingrédient : Oignons | circulaire : OIGNONS JAUNES 4,54 KG « 4 » (prix régulier affiché 7.99) | lu par l'app : 4 $ pour 30 u | prix par unité : 0.13 $/unité | prix habituel : 0.33 $/unité
-S193 | Marché Tradition | ingrédient : Oignons | circulaire : CAROTTES OU OIGNONS 1,36 KG « Prix Membre Scène+ 1.99 » (prix régulier affiché 2.99) | lu par l'app : 1.99 $ pour 9 u | prix par unité : 0.22 $/unité | prix habituel : 0.33 $/unité
-S194 | Maxi | ingrédient : Oignons | circulaire : CAROTTES OU OIGNONS JAUNES DÉLICES DU MARCHÉ, sac de 3 lb « 2.48 » | lu par l'app : 2.48 $ pour 9 u | prix par unité : 0.28 $/unité | prix habituel : 0.33 $/unité
-S195 | Metro | ingrédient : Oignons | circulaire : OIGNONS JAUNES SAC DE 5 LB | YELLOW ONIONS « 3.68 » (prix régulier affiché 4.99) | lu par l'app : 3.68 $ pour 15 u | prix par unité : 0.25 $/unité | prix habituel : 0.33 $/unité
-S196 | Provigo | ingrédient : Oignons | circulaire : CAROTTES OU OIGNONS JAUNES DÉLICES DU MARCHÉ, SAC DE 3 LB | FARMER'S MARKET™ CARROTS OR YELLOW ONIONS « 1.5 » | lu par l'app : 1.5 $ pour 9 u | prix par unité : 0.17 $/unité | prix habituel : 0.33 $/unité
-S197 | Super C | ingrédient : Oignons | circulaire : oignons rouges sac de 3 lb | red onions « 2.99 » (prix régulier affiché 4.99) | lu par l'app : 2.99 $ pour 9 u | prix par unité : 0.33 $/unité | prix habituel : 0.33 $/unité
-S198 | Walmart | ingrédient : Oignons | circulaire : Oignons jaunes Mon marché fraîcheur 1,36 kg « 2.44 » | lu par l'app : 2.44 $ pour 9 u | prix par unité : 0.27 $/unité | prix habituel : 0.33 $/unité
-S199 | Adonis | ingrédient : Oignons verts (botte) | circulaire : persils, menthe en bottes et oignons verts | parsley, mint bunch & green onions « 4/ 5 ou 1,25$ l'unité » | lu par l'app : 5 $ pour 4 u | prix par unité : 1.25 $/unité | prix habituel : 2.12 $/unité
-S200 | Adonis | ingrédient : Olives noires tranchées | circulaire : OLIVES VERTES LIBANAISES « 1.49 le 100 g » | lu par l'app : 1.49 $ pour 100 g | prix par unité : 14.90 $/kg | prix habituel : 10.00 $/kg
-S201 | IGA | ingrédient : Oranges | circulaire : ORANGES « 4.99 » (prix régulier affiché 5.99) | lu par l'app : 4.99 $ pour 8 u (format deviné) | prix par unité : 0.62 $/unité | prix habituel : 0.75 $/unité
-S202 | Maxi | ingrédient : Oranges | circulaire : CITRONS, SAC DE 2 LB OU ORANGES, SAC DE 3 LB DÉLICES DU MARCHÉ « 4.88 » | lu par l'app : 4.88 $ pour 8 u (format deviné) | prix par unité : 0.61 $/unité | prix habituel : 0.75 $/unité
-S203 | Provigo | ingrédient : Oranges | circulaire : ORANGE NAVEL SANS PÉPINS | ORANGE SEEDLESS NAVEL « 1.88 lb » | lu par l'app : 1.88 $ pour 2 u | prix par unité : 0.94 $/unité | prix habituel : 0.75 $/unité
-S204 | Super C | ingrédient : Oranges | circulaire : oranges navel | navel oranges « 2.88 » (prix régulier affiché 4.99) | lu par l'app : 2.88 $ pour 8 u (format deviné) | prix par unité : 0.36 $/unité | prix habituel : 0.75 $/unité
-S205 | Tigre Géant | ingrédient : Oranges | circulaire : oranges sans pépins en sac « 1.32 CH. » | lu par l'app : 1.32 $ pour 1 u | prix par unité : 1.32 $/unité | prix habituel : 0.75 $/unité
-S206 | Walmart | ingrédient : Oranges | circulaire : Oranges sans pépins en vrac « 1.97 lb » | lu par l'app : 1.97 $ pour 2 u | prix par unité : 0.98 $/unité | prix habituel : 0.75 $/unité
-S207 | Metro | ingrédient : Pain tranché de blé entier (tranches) | circulaire : PAIN TRANCHÉ | SLICED BREAD « 2/ 6 ou 3,99$ l'unité » | lu par l'app : 6 $ pour 2 u | prix par unité : 3.00 $/unité | prix habituel : 0.18 $/unité
-S208 | Provigo | ingrédient : Pains ciabatta | circulaire : PLATEAU CIABATTA RUSTIQUE, 2 PORTIONS « 7 » | lu par l'app : 7 $ pour 4 u (format deviné) | prix par unité : 1.75 $/unité | prix habituel : 0.90 $/unité
-S209 | Marché Tradition | ingrédient : Pains à hamburger | circulaire : BAGELS OU MUFFINS ANGLAIS POM PAINS À HAMBURGER OU À HOT-DOG POM ULTRA MOELLEUX « 3.99 » | lu par l'app : 3.99 $ pour 8 u (format deviné) | prix par unité : 0.50 $/unité | prix habituel : 0.50 $/unité
-S210 | Metro | ingrédient : Pains à hamburger | circulaire : PAINS À HOT-DOG OU À HAMBURGER SELECTION | SELECTION HOT DOG OR HAMBURGER BUNS « prix membre 2.99 » (prix régulier affiché 3.99) | lu par l'app : 2.99 $ pour 8 u (format deviné) | prix par unité : 0.37 $/unité | prix habituel : 0.50 $/unité
-S211 | Marché Tradition | ingrédient : Pains à hot-dog | circulaire : BAGELS OU MUFFINS ANGLAIS POM PAINS À HAMBURGER OU À HOT-DOG POM ULTRA MOELLEUX « 3.99 » | lu par l'app : 3.99 $ pour 8 u (format deviné) | prix par unité : 0.50 $/unité | prix habituel : 0.27 $/unité
-S212 | Metro | ingrédient : Pains à hot-dog | circulaire : PAINS À HOT-DOG OU À HAMBURGER SELECTION | SELECTION HOT DOG OR HAMBURGER BUNS « prix membre 2.99 » (prix régulier affiché 3.99) | lu par l'app : 2.99 $ pour 8 u (format deviné) | prix par unité : 0.37 $/unité | prix habituel : 0.27 $/unité
-S213 | Super C | ingrédient : Pains à sous-marin | circulaire : pains à sous-marin | submarine buns « 3.99 » (prix régulier affiché 4.99) | lu par l'app : 3.99 $ pour 6 u (format deviné) | prix par unité : 0.67 $/unité | prix habituel : 0.83 $/unité
-S214 | Maxi | ingrédient : Patates douces | circulaire : BANANES PLANTAINS, OU PATATES DOUCES « 0.88 /lb » | lu par l'app : 0.88 $ pour 1 lb | prix par unité : 1.94 $/kg | prix habituel : 4.29 $/kg
-S215 | Provigo | ingrédient : Patates douces | circulaire : COURGE POIVRÉE, BUTTERCUP, MUSQUEE OU SPAGHETTI OU PATATES DOUCES | ACORN, BUTTERCUP, BUTTERNUT OR SPAGHETTI SQUASH OR SWEET POTATOES « 1.5 lb » | lu par l'app : 1.5 $ pour 1 lb | prix par unité : 3.31 $/kg | prix habituel : 4.29 $/kg
-S216 | Walmart | ingrédient : Patates douces | circulaire : Patates douces en vrac « 1.44 lb » | lu par l'app : 1.44 $ pour 1 lb | prix par unité : 3.17 $/kg | prix habituel : 4.29 $/kg
-S217 | Adonis | ingrédient : Pilons de poulet | circulaire : pilons de poulet Halal « 1.95 /lb » (prix régulier affiché 5.49) | lu par l'app : 1.95 $ pour 1 lb | prix par unité : 4.30 $/kg | prix habituel : 9.75 $/kg
-S218 | Walmart | ingrédient : Pilons de poulet | circulaire : Emb. économique de pilons de poulet Olymel « 3.62 lb » | lu par l'app : 3.62 $ pour 1 lb | prix par unité : 7.98 $/kg | prix habituel : 9.75 $/kg
-S219 | IGA | ingrédient : Poireaux | circulaire : POIREAUX « 4/ 5 ou 1.25 ch. » | lu par l'app : 5 $ pour 4 u | prix par unité : 1.25 $/unité | prix habituel : 2.66 $/unité
-S220 | Marché Tradition | ingrédient : Poireaux | circulaire : POIREAUX « 2/ 3 ou 1,50$ ch. » | lu par l'app : 3 $ pour 2 u | prix par unité : 1.50 $/unité | prix habituel : 2.66 $/unité
-S221 | Maxi | ingrédient : Poireaux | circulaire : POIREAUX, 3 UN. OU POMMES DE TERRE ROUSSES ET DORÉES LITTLE GEMS PC, SAC DE 3 LB | LEEKS OR POTATOES « 5.88 » | lu par l'app : 5.88 $ pour 8 u | prix par unité : 0.73 $/unité | prix habituel : 2.66 $/unité
-S222 | Metro | ingrédient : Poireaux | circulaire : POIREAUX EN RONDELLES 250 G | SLICED LEEKS « 2.99 » (prix régulier affiché 3.99) | lu par l'app : 2.99 $ pour 1.5 u | prix par unité : 1.99 $/unité | prix habituel : 2.66 $/unité
-S223 | Adonis | ingrédient : Poires | circulaire : POIRES BOSC, ROUGES OU ANJOU | BOSC, RED OR ANJOU PEARS « 1.99 /lb » (prix régulier affiché 2.99) | lu par l'app : 1.99 $ pour 3 u | prix par unité : 0.66 $/unité | prix habituel : 1.00 $/unité
-S224 | Metro | ingrédient : Poires | circulaire : POIRES BARTLETT | BARTLETT PEARS « 2.48 /lb » | lu par l'app : 2.48 $ pour 3 u | prix par unité : 0.83 $/unité | prix habituel : 1.00 $/unité
+S210 | IGA | Poireaux | POIREAUX « 4/ 5 ou 1.25 ch. » | app : 5 $ pour 4 u | 1.25 $/unité | hab. 2.66 $/unité
+S211 | Marché Tradition | Poireaux | POIREAUX « 2/ 3 ou 1,50$ ch. » | app : 3 $ pour 2 u | 1.50 $/unité | hab. 2.66 $/unité
+S212 | Maxi | Poireaux | POIREAUX, 3 UN. OU POMMES DE TERRE ROUSSES ET DORÉES LITTLE GEMS PC, SAC DE 3 LB | LEEKS OR POTATOES « 5.88 » | app : 5.88 $ pour 3 u | 1.96 $/unité | hab. 2.66 $/unité
+S213 | Metro | Poireaux | POIREAUX EN RONDELLES 250 G | SLICED LEEKS « 2.99 » (rég. 3.99) | app : 2.99 $ pour 1.5 u | 1.99 $/unité | hab. 2.66 $/unité
+S214 | Adonis | Poires | POIRES BOSC, ROUGES OU ANJOU | BOSC, RED OR ANJOU PEARS « 1.99 /lb » (rég. 2.99) | app : 1.99 $ pour 3 u | 0.66 $/unité | hab. 1.00 $/unité
+S215 | Metro | Poires | POIRES BARTLETT | BARTLETT PEARS « 2.48 /lb » | app : 2.48 $ pour 3 u | 0.83 $/unité | hab. 1.00 $/unité
+S216 | Super C | Poires | poires Anjou, Bosc, ou rouges, poires Rocha, poires asiatiques jaunes | pears « 1.44 /lb » (rég. 2.99) | app : 1.44 $ pour 3 u | 0.48 $/unité | hab. 1.00 $/unité
+S217 | Tigre Géant | Poires | Poires Bartlett en sac, 2 lb « 3.97 CH. » | app : 3.97 $ pour 5 u | 0.79 $/unité | hab. 1.00 $/unité
+S218 | IGA | Poitrines de poulet désossées | POITRINES DE POULET FRAIS DÉSOSSÉES « 8.49 /lb 18,72$/kg » | app : 8.49 $ pour 1 lb | 18.72 $/kg | hab. 23.91 $/kg
+S219 | Maxi | Poitrines de poulet désossées | POITRINES DE POULET « 4.98 /lb » | app : 4.98 $ pour 1 lb | 10.98 $/kg | hab. 23.91 $/kg
+S220 | Metro | Poitrines de poulet désossées | POITRINES DE POULET FRAIS DÉSOSSÉES | FRESH BONELESS CHICKEN BREASTS « 8.99 /lb » (rég. 9.07) | app : 8.99 $ pour 1 lb | 19.82 $/kg | hab. 23.91 $/kg
+S221 | Provigo | Poitrines de poulet désossées | POITRINES DE POULET | CHICKEN BREASTS « 4.99 lb » | app : 4.99 $ pour 1 lb | 11.00 $/kg | hab. 23.91 $/kg
+S222 | Super C | Poitrines de poulet désossées | poitrines de poulet frais Exceldor | désossées, sans peau, format écono « 8.99 /lb » (rég. 10.99) | app : 8.99 $ pour 1 lb | 19.82 $/kg | hab. 23.91 $/kg
+S223 | Walmart | Poitrines de poulet désossées | Paq. de 3 poitrines de poulet frais désossées et sans peau Prime de Maple Leaf élevé sans antibiotiques « 6.34 lb » (rég. 7.43) | app : 6.34 $ pour 1 lb | 13.98 $/kg | hab. 23.91 $/kg
+S224 | Adonis | Poivrons | poivrons rouges, orange ou jaunes « 4.99 /lb 11,00$ kg » (rég. 5.99) | app : 4.99 $ pour 3 u | 1.66 $/unité | hab. 2.00 $/unité
+S225 | Maxi | Poivrons | POIVRONS DOUX DÉLICES DU MARCHÉ |SWEET PEPPERS, 3 un. « 5.88 » | app : 5.88 $ pour 3 u | 1.96 $/unité | hab. 2.00 $/unité
+S226 | Provigo | Poivrons | POIVRONS VARIÉS NATURELLEMENT IMPARFAITS SANS NOM®, SAC DE 2,5 LB | NO NAME® NATURALLY IMPERFECT™ SWEET PEPPERS « 8 » | app : 8 $ pour 6 u | 1.33 $/unité | hab. 2.00 $/unité
+S227 | Adonis | Pommes | pommes | apples « 1.99 /lb 4,39$ kg » (rég. 2.99) | app : 1.99 $ pour 3 u | 0.66 $/unité | hab. 1.00 $/unité
+S228 | Maxi | Pommes | POMMES CORTLAND, EMPIRE OU MCINTOSH DÉLICES DU MARCHÉ, sac de 4 lb « 3.48 » | app : 3.48 $ pour 12 u | 0.29 $/unité | hab. 1.00 $/unité
+S229 | Provigo | Pommes | POMMES EMPIRE, AMBROSIA OU GALA DÉLICES DU MARCHÉ | FARMER'S MARKET™ EMPIRE, AMBROSIA OR GALA APPLES, 4 LB « 7 » | app : 7 $ pour 12 u | 0.58 $/unité | hab. 1.00 $/unité
+S230 | Tigre Géant | Pommes | Pommes McIntosh ou Cortland en sac, 3lb « 2.44 CH. » | app : 2.44 $ pour 9 u | 0.27 $/unité | hab. 1.00 $/unité
+S231 | Maxi | Pommes de terre | RUTABAGAS, SAC DE 5 LB OU POMMES DE TERRE RUSSET DÉLICES DU MARCHÉ, SAC DE 10 LB | RUTABAGAS OR RUSSET POTATOES « 4.88 » | app : 4.88 $ pour 10 lb | 1.08 $/kg | hab. 2.20 $/kg
+S232 | Metro | Pommes de terre | RADIS EN FEUILLES OU PETITES POMMES DE TERRE SAC DE 3 LB | TOP RADISHES OR SMALL POTATOES « 0.99 » | app : 0.99 $ pour 3 lb | 0.73 $/kg | hab. 2.20 $/kg
+S233 | Super C | Pommes de terre | pommes de terre Russet sac de 10 lb | Russet potatoes « 3.99 » | app : 3.99 $ pour 10 lb | 0.88 $/kg | hab. 2.20 $/kg
+S234 | Walmart | Pommes de terre | Pommes de terre tout usage Mon marché fraîcheur 4,54 kg « 3.94 » | app : 3.94 $ pour 4.54 kg | 0.87 $/kg | hab. 2.20 $/kg
+S235 | IGA | Porc haché | PORC HACHÉ MAIGRE « Prix Membre Scène+ 1.97 /kg » (rég. 2.49) | app : 1.97 $ pour 1 lb | 4.34 $/kg | hab. 11.06 $/kg
+S236 | Metro | Poulet entier | POULET ENTIER FRAIS | FRESH WHOLE CHICKEN « 4.49 /lb » (rég. 4.99) | app : 4.49 $ pour 1 lb | 9.90 $/kg | hab. 10.78 $/kg
+S237 | Adonis | Pâte de tomate (156 ml) | pâte de tomates Lindo 700 g « 3.99 » (rég. 5.49) | app : 3.99 $ pour 4.49 u | 0.89 $/unité | hab. 1.22 $/unité
+S238 | Adonis | Pâtes courtes (penne, rotini) | PÂTES ALIMENTAIRES L'EPI D'OR 500 G | L'EPI D'OR PASTA « 1.25 » (rég. 1.99) | app : 1.25 $ pour 500 g | 2.50 $/kg | hab. 4.20 $/kg
+S239 | IGA | Pâtes courtes (penne, rotini) | PÂTES ALIMENTAIRES CATELLI 900 G « 3.79 » | app : 3.79 $ pour 900 g | 4.21 $/kg | hab. 4.20 $/kg
+S240 | Metro | Pâtes courtes (penne, rotini) | PÂTES ALIMENTAIRES CATELLI 454 G | CATELLI PASTA « 1.67 » (rég. 2.79) | app : 1.67 $ pour 454 g | 3.68 $/kg | hab. 4.20 $/kg
+S241 | Super C | Pâtes courtes (penne, rotini) | pâtes alimentaires Barilla 410 g | Barilla pasta « 1.99 » | app : 1.99 $ pour 410 g | 4.85 $/kg | hab. 4.20 $/kg
+S242 | Maxi | Raisins frais | RAISINS VERTS OU ROUGES | green or red seedless grapes « 3.98 /lb » | app : 3.98 $ pour 1 lb | 8.77 $/kg | hab. 6.60 $/kg
+S243 | Metro | Raisins frais | TRÈS GROS RAISINS ROUGES, VERTS OU NOIRS SANS PÉPINS | EXTRA LARGE SEEDLESS RED, GREEN OR BLACK GRAPES « 4.69 /lb » | app : 4.69 $ pour 1 lb | 10.34 $/kg | hab. 6.60 $/kg
+S244 | Super C | Raisins frais | raisins rouges ou verts sans pépins | red or green seedless grapes « 2.99 /lb » | app : 2.99 $ pour 1 lb | 6.59 $/kg | hab. 6.60 $/kg
+S245 | Maxi | Ricotta | FROMAGE BRIE ALEXIS DE PORTNEUF 125 G, FONDUE PARMESAN ROYAL 225 G, RICOTTA TRE STELLE 280 G OU CRAQUELINS PRETZEL CRISPS SNACK FACTORY 200 « 3.88 +tx » | app : 3.88 $ pour 280 g | 13.86 $/kg | hab. 19.35 $/kg
+S246 | Provigo | Ricotta | SAPUTO RICOTTA, 475 g « 9 » | app : 9 $ pour 475 g | 18.95 $/kg | hab. 19.35 $/kg
+S247 | IGA | Riz basmati | RIZ DAINTY Basmati, Jasmin 900 g « 6.49 » (rég. 8.49) | app : 6.49 $ pour 900 g | 7.21 $/kg | hab. 3.96 $/kg
+S248 | Super C | Riz basmati | riz basmati Dainty 900 g | Dainty basmati rice « 5.99 » | app : 5.99 $ pour 900 g | 6.66 $/kg | hab. 3.96 $/kg
+S249 | Metro | Riz blanc à grains longs | RIZ SELECTION 900 G | SELECTION RICE « 3.99 » (rég. 4.49) | app : 3.99 $ pour 900 g | 4.43 $/kg | hab. 2.95 $/kg
+S250 | Super C | Riz blanc à grains longs | riz jasmin Dainty 1,6 kg | Dainty jasmine rice « 8.99 » | app : 8.99 $ pour 1.6 kg | 5.62 $/kg | hab. 2.95 $/kg

@@ -1,36 +1,41 @@
-S114 | Marché Tradition | ingrédient : Crevettes crues décortiquées (surgelées) | circulaire : CREVETTES BLANCHES CRUES SURGELÉES COMPLIMENTS 340 G « 8.99 » (prix régulier affiché 9.99) | lu par l'app : 8.99 $ pour 340 g | prix par unité : 26.44 $/kg | prix habituel : 24.15 $/kg
-S115 | Maxi | ingrédient : Crevettes crues décortiquées (surgelées) | circulaire : CREVETTES BLANCHES DU PACIFIQUE SEAQUEST® | PACIFIC WHITE SHRIMP, 16-20/LB, 300 G « 6.5 » | lu par l'app : 6.5 $ pour 300 g | prix par unité : 21.67 $/kg | prix habituel : 24.15 $/kg
-S116 | Metro | ingrédient : Crevettes crues décortiquées (surgelées) | circulaire : CREVETTES SAUVAGES D'ARGENTINE IRRÉSISTIBLE 300 G | IRRÉSISTIBLE ARGENTINIAN WILD SHRIMP « 7.99 » (prix régulier affiché 9.99) | lu par l'app : 7.99 $ pour 300 g | prix par unité : 26.63 $/kg | prix habituel : 24.15 $/kg
-S117 | Provigo | ingrédient : Crevettes crues décortiquées (surgelées) | circulaire : CREVETTES TIGRÉES NOIRES, 400 G OU HORS-D'ŒUVRE DE CREVETTES, 340-454 G PC | PC® BLACK TIGER SHRIMP OR SHRIMP APPETIZERS « 10 » | lu par l'app : 10 $ pour 400 g | prix par unité : 25.00 $/kg | prix habituel : 24.15 $/kg
-S118 | Maxi | ingrédient : Croissants | circulaire : LA PETITE BRETONNE MICRO CROISSANTS OU CHOCOLATINES | MICRO CROISSANTS OR CHOCOLATINES « 3.88 » | lu par l'app : 3.88 $ pour 6 u (format deviné) | prix par unité : 0.65 $/unité | prix habituel : 0.80 $/unité
-S119 | Metro | ingrédient : Croissants | circulaire : CROISSANTS 100 % BEURRE | 100% BUTTER CROISSANTS « 5.99 » | lu par l'app : 5.99 $ pour 6 u (format deviné) | prix par unité : 1.00 $/unité | prix habituel : 0.80 $/unité
-S120 | Provigo | ingrédient : Croissants | circulaire : CROISSANTS OU PÂTISSERIES TOUT BEURRE, 4 UN. | ALL BUTTER CROISSANTS OR PASTRIES « 5 » | lu par l'app : 5 $ pour 4 u | prix par unité : 1.25 $/unité | prix habituel : 0.80 $/unité
-S121 | Adonis | ingrédient : Croustilles | circulaire : CROUSTILLES LAY'S OU JUS IRRÉSISTIBLE 235 G | LAY'S CHIPS OR IRRÉSISTIBLE JUICE « 3.99 » | lu par l'app : 3.99 $ pour 235 g | prix par unité : 16.98 $/kg | prix habituel : 17.96 $/kg
-S122 | Costco | ingrédient : Croustilles | circulaire : Ruffles - Croustilles à saveur assaisonnées, 612 g « Prix en ligne 8.99 » (prix régulier affiché 10.99) | lu par l'app : 8.99 $ pour 612 g | prix par unité : 14.69 $/kg | prix habituel : 17.96 $/kg
-S123 | IGA | ingrédient : Croustilles | circulaire : CROUSTILLES ROLD GOLD 370 G « Avec carte Scène+ 3.77 » | lu par l'app : 3.77 $ pour 370 g | prix par unité : 10.19 $/kg | prix habituel : 17.96 $/kg
-S124 | Marché Tradition | ingrédient : Croustilles | circulaire : CROUSTILLES RUFFLES (180 à 200 g) BRETZELS ROLD GOLD (295 ou 370 g) OU MAÏS SOUFFLÉ SMARTFOOD (150 à 220 g) « Prix Membre Scène+ 2.97 +tx » | lu par l'app : 2.97 $ pour 200 g | prix par unité : 14.85 $/kg | prix habituel : 17.96 $/kg
-S125 | Maxi | ingrédient : Croustilles | circulaire : CROUSTILLES PRINGLES FORMAT FÊTE, 179/188 g « 2.5 +tx » | lu par l'app : 2.5 $ pour 179 g | prix par unité : 13.97 $/kg | prix habituel : 17.96 $/kg
-S126 | Provigo | ingrédient : Croustilles | circulaire : CROUSTILLES FORMAT FÊTE PRINGLES, 179/188 G | PRINGLES PARTY STACK POTATO CHIPS « 2.5 » | lu par l'app : 2.5 $ pour 179 g | prix par unité : 13.97 $/kg | prix habituel : 17.96 $/kg
-S127 | Provigo | ingrédient : Cubes de bœuf à ragoût | circulaire : CUBES DE BŒUF À RAGOÛT | STEWING BEEF CUBES « 13.5 lb » | lu par l'app : 13.5 $ pour 1 lb | prix par unité : 29.76 $/kg | prix habituel : 27.67 $/kg
-S128 | IGA | ingrédient : Côtelettes de porc | circulaire : CÔTELETTES DE LONGE DE PORC FRAIS DÉSOSSÉES « 5.49 /lb 12,10$/kg » | lu par l'app : 5.49 $ pour 1 lb | prix par unité : 12.10 $/kg | prix habituel : 18.18 $/kg
-S129 | Marché Tradition | ingrédient : Côtelettes de porc | circulaire : CÔTELETTES DE LONGE DE PORC FRAIS « 2.49 /lb 5,49$/kg » | lu par l'app : 2.49 $ pour 1 lb | prix par unité : 5.49 $/kg | prix habituel : 18.18 $/kg
-S130 | Maxi | ingrédient : Côtelettes de porc | circulaire : CÔTELETTES DE PORC « 2.98 /lb » | lu par l'app : 2.98 $ pour 1 lb | prix par unité : 6.57 $/kg | prix habituel : 18.18 $/kg
-S131 | Metro | ingrédient : Côtelettes de porc | circulaire : CÔTELETTES DE PORC FRAIS | FRESH PORK LOIN CHOPS « 4.99 /lb » | lu par l'app : 4.99 $ pour 1 lb | prix par unité : 11.00 $/kg | prix habituel : 18.18 $/kg
-S132 | Provigo | ingrédient : Côtelettes de porc | circulaire : CÔTELETTES DE LONGE DE PORC, COMBINAISON DE COUPES, PORTIONS SURLONGE ET BOUT DE CÔTES | PORK LOIN COMBINATION CHOPS SIRLOIN AND RIB PORTION « 2.98 lb » | lu par l'app : 2.98 $ pour 1 lb | prix par unité : 6.57 $/kg | prix habituel : 18.18 $/kg
-S133 | Walmart | ingrédient : Côtelettes de porc | circulaire : Côtelettes de longe de porc désossées Maple Leaf coupe du centre et bouts de côtes « 6.34 lb » | lu par l'app : 6.34 $ pour 1 lb | prix par unité : 13.98 $/kg | prix habituel : 18.18 $/kg
-S134 | IGA | ingrédient : Côtes levées de porc | circulaire : CÔTES LEVÉES DE PORC FRAIS BENNY & CO. 635 G « 14.99 » (prix régulier affiché 18.99) | lu par l'app : 14.99 $ pour 635 g | prix par unité : 23.61 $/kg | prix habituel : 13.43 $/kg
-S135 | Adonis | ingrédient : Dattes dénoyautées | circulaire : DATTES MEDJOOL | MEDJOOL DATES « 8.99 /lb 22,02$ kg » | lu par l'app : 8.99 $ pour 1 lb | prix par unité : 19.82 $/kg | prix habituel : 10.00 $/kg
-S136 | Maxi | ingrédient : Eau pétillante | circulaire : EAU PÉTILLANTE AROMATISÉE PC MENU BLEU | SPARKLING WATER, 12x355 mL « 5.75 +tx » | lu par l'app : 5.75 $ pour 4260 ml | prix par unité : 1.35 $/L | prix habituel : 2.80 $/L
-S137 | Provigo | ingrédient : Eau pétillante | circulaire : EAU PETILLANTE PC" MENU BLEU OU CLAIR ET NET | PC BLUE MENU® OR FREE & CLEAR SPARKLING WATER, 1 L « 1.25 » | lu par l'app : 1.25 $ pour 1 L | prix par unité : 1.25 $/L | prix habituel : 2.80 $/L
-S138 | Provigo | ingrédient : Farine tout usage | circulaire : FARINE TOUT USAGE ROBIN HOOD OU FIVE ROSES, 10 KG | ROBIN HOOD OR FIVE ROSES ALL PURPOSE FLOUR « 12 » | lu par l'app : 12 $ pour 10 kg | prix par unité : 1.20 $/kg | prix habituel : 1.95 $/kg
-S139 | Adonis | ingrédient : Feta | circulaire : fromage tranché Castello, bocconcini Tre Stelle, feta Saputo 200 g | cheese « 3.99 » | lu par l'app : 3.99 $ pour 200 g | prix par unité : 19.95 $/kg | prix habituel : 29.35 $/kg
-S140 | Marché Tradition | ingrédient : Feta | circulaire : FROMAGE FETA, BOCCONCINI SAPUTO 200 G « 5.99 » | lu par l'app : 5.99 $ pour 200 g | prix par unité : 29.95 $/kg | prix habituel : 29.35 $/kg
-S141 | Maxi | ingrédient : Feta | circulaire : FROMAGE FETA TRE STELLE | FETA CHEESE, 850 g « 15 » | lu par l'app : 15 $ pour 850 g | prix par unité : 17.65 $/kg | prix habituel : 29.35 $/kg
-S142 | Metro | ingrédient : Feta | circulaire : FROMAGE FETA SELECTION 800 G « 18.49 » | lu par l'app : 18.49 $ pour 800 g | prix par unité : 23.11 $/kg | prix habituel : 29.35 $/kg
-S143 | Provigo | ingrédient : Feta | circulaire : SAPUTO FETA, BOCCONCINI, MOZZARELLA FRAÎCHE, 160-200 G « 7 » | lu par l'app : 7 $ pour 160 g | prix par unité : 43.75 $/kg | prix habituel : 29.35 $/kg
-S144 | Adonis | ingrédient : Filet de porc | circulaire : filets de porc frais | fresh pork tenderloin « 3.95 /lb 8,71$ kg » (prix régulier affiché 7.99) | lu par l'app : 3.95 $ pour 1 lb | prix par unité : 8.71 $/kg | prix habituel : 13.76 $/kg
-S145 | IGA | ingrédient : Filet de porc | circulaire : FILET DE PORC FRAIS ASSAISONNÉS « 7.99 /lb 17,61$/kg » | lu par l'app : 7.99 $ pour 1 lb | prix par unité : 17.61 $/kg | prix habituel : 13.76 $/kg
-S146 | Marché Tradition | ingrédient : Filet de porc | circulaire : FILETS DE PORC FRAIS « 3.99 /lb 8,80$/kg » | lu par l'app : 3.99 $ pour 1 lb | prix par unité : 8.80 $/kg | prix habituel : 13.76 $/kg
-S147 | Metro | ingrédient : Filet de porc | circulaire : FILETS DE PORC FRAIS | FRESH PORK TENDERLOINS « 5.99 /lb » | lu par l'app : 5.99 $ pour 1 lb | prix par unité : 13.21 $/kg | prix habituel : 13.76 $/kg
-S148 | Super C | ingrédient : Filet de porc | circulaire : filets de porc frais | fresh pork tenderloins « 5.99 /lb » (prix régulier affiché 6.99) | lu par l'app : 5.99 $ pour 1 lb | prix par unité : 13.21 $/kg | prix habituel : 13.76 $/kg
-S149 | Adonis | ingrédient : Filets de saumon | circulaire : Filet de saumon Atlantique frais | Fresh Atlantic salmon fillets « 9.95 /lb 21,94$ kg » (prix régulier affiché 15.99) | lu par l'app : 9.95 $ pour 1 lb | prix par unité : 21.94 $/kg | prix habituel : 27.37 $/kg
+S127 | Metro | Côtelettes de porc | CÔTELETTES DE PORC FRAIS | FRESH PORK LOIN CHOPS « 4.99 /lb » | app : 4.99 $ pour 1 lb | 11.00 $/kg | hab. 18.18 $/kg
+S128 | Provigo | Côtelettes de porc | CÔTELETTES DE LONGE DE PORC, COMBINAISON DE COUPES, PORTIONS SURLONGE ET BOUT DE CÔTES | PORK LOIN COMBINATION CHOPS SIRLOIN AND RIB PORTION « 2.98 lb » | app : 2.98 $ pour 1 lb | 6.57 $/kg | hab. 18.18 $/kg
+S129 | Walmart | Côtelettes de porc | Côtelettes de longe de porc désossées Maple Leaf coupe du centre et bouts de côtes « 6.34 lb » | app : 6.34 $ pour 1 lb | 13.98 $/kg | hab. 18.18 $/kg
+S130 | IGA | Côtes levées de porc | CÔTES LEVÉES DE PORC FRAIS BENNY & CO. 635 G « 14.99 » (rég. 18.99) | app : 14.99 $ pour 635 g | 23.61 $/kg | hab. 13.43 $/kg
+S131 | Adonis | Dattes dénoyautées | DATTES MEDJOOL | MEDJOOL DATES « 8.99 /lb 22,02$ kg » | app : 8.99 $ pour 1 lb | 19.82 $/kg | hab. 10.00 $/kg
+S132 | Maxi | Eau pétillante | EAU PÉTILLANTE AROMATISÉE PC MENU BLEU | SPARKLING WATER, 12x355 mL « 5.75 +tx » | app : 5.75 $ pour 4260 ml | 1.35 $/L | hab. 2.80 $/L
+S133 | Provigo | Eau pétillante | EAU PETILLANTE PC" MENU BLEU OU CLAIR ET NET | PC BLUE MENU® OR FREE & CLEAR SPARKLING WATER, 1 L « 1.25 » | app : 1.25 $ pour 1 L | 1.25 $/L | hab. 2.80 $/L
+S134 | Provigo | Farine tout usage | FARINE TOUT USAGE ROBIN HOOD OU FIVE ROSES, 10 KG | ROBIN HOOD OR FIVE ROSES ALL PURPOSE FLOUR « 12 » | app : 12 $ pour 10 kg | 1.20 $/kg | hab. 1.95 $/kg
+S135 | Adonis | Feta | fromage tranché Castello, bocconcini Tre Stelle, feta Saputo 200 g | cheese « 3.99 » | app : 3.99 $ pour 200 g | 19.95 $/kg | hab. 29.35 $/kg
+S136 | Marché Tradition | Feta | FROMAGE FETA, BOCCONCINI SAPUTO 200 G « 5.99 » | app : 5.99 $ pour 200 g | 29.95 $/kg | hab. 29.35 $/kg
+S137 | Maxi | Feta | FROMAGE FETA TRE STELLE | FETA CHEESE, 850 g « 15 » | app : 15 $ pour 850 g | 17.65 $/kg | hab. 29.35 $/kg
+S138 | Metro | Feta | FROMAGE FETA SELECTION 800 G « 18.49 » | app : 18.49 $ pour 800 g | 23.11 $/kg | hab. 29.35 $/kg
+S139 | Provigo | Feta | SAPUTO FETA, BOCCONCINI, MOZZARELLA FRAÎCHE, 160-200 G « 7 » | app : 7 $ pour 160 g | 43.75 $/kg | hab. 29.35 $/kg
+S140 | Adonis | Filet de porc | filets de porc frais | fresh pork tenderloin « 3.95 /lb 8,71$ kg » (rég. 7.99) | app : 3.95 $ pour 1 lb | 8.71 $/kg | hab. 13.76 $/kg
+S141 | Marché Tradition | Filet de porc | FILETS DE PORC FRAIS « 3.99 /lb 8,80$/kg » | app : 3.99 $ pour 1 lb | 8.80 $/kg | hab. 13.76 $/kg
+S142 | Metro | Filet de porc | FILETS DE PORC FRAIS | FRESH PORK TENDERLOINS « 5.99 /lb » | app : 5.99 $ pour 1 lb | 13.21 $/kg | hab. 13.76 $/kg
+S143 | Super C | Filet de porc | filets de porc frais | fresh pork tenderloins « 5.99 /lb » (rég. 6.99) | app : 5.99 $ pour 1 lb | 13.21 $/kg | hab. 13.76 $/kg
+S144 | Adonis | Filets de saumon | Filet de saumon Atlantique frais | Fresh Atlantic salmon fillets « 9.95 /lb 21,94$ kg » (rég. 15.99) | app : 9.95 $ pour 1 lb | 21.94 $/kg | hab. 27.37 $/kg
+S145 | Costco | Filets de saumon | Aysen Filets de saumon Coho en portions 4,54 kg (10 lb) « Prix en ligne 199.99 » (rég. 269.99) | app : 199.99 $ pour 4.54 kg | 44.05 $/kg | hab. 27.37 $/kg
+S146 | IGA | Filets de saumon | FILETS DE SAUMON ATLANTIQUE FRAIS « 14.99 /lb 33,05$/kg » | app : 14.99 $ pour 1 lb | 33.05 $/kg | hab. 27.37 $/kg
+S147 | Metro | Filets de saumon | FILET DE SAUMON COHO | COHO SALMON FILLET « 8.99 /lb » | app : 8.99 $ pour 1 lb | 19.82 $/kg | hab. 27.37 $/kg
+S148 | Adonis | Filets de tilapia | FILETS DE TILAPIA | FRESH TILAPIA FISH FILLETS « 10.99 /lb 24,23$ kg » (rég. 14.99) | app : 10.99 $ pour 1 lb | 24.23 $/kg | hab. 18.50 $/kg
+S149 | Maxi | Filets de tilapia | FILET DE TILAPIA | TILAPIA FILLET, 350 G « 11 » | app : 11 $ pour 350 g | 31.43 $/kg | hab. 18.50 $/kg
+S150 | Metro | Filets de tilapia | FILETS DE TILAPIA FRAIS | FRESH TILAPIA FILLETS « 10.99 /lb - 24,23$/kg » (rég. 13.99) | app : 10.99 $ pour 1 lb | 24.23 $/kg | hab. 18.50 $/kg
+S151 | Maxi | Filets de truite | FILET DE TRUITE STEELHEAD | STEELHEAD TROUT FILLET « 9.88 /lb » | app : 9.88 $ pour 1 lb | 21.78 $/kg | hab. 25.71 $/kg
+S152 | Provigo | Filets de truite | FILETS DE TRUITE STEELHEAD FRAIS | FRESH STEELHEAD TROUT FILLETS « 12 lb » | app : 12 $ pour 1 lb | 26.46 $/kg | hab. 25.71 $/kg
+S153 | Adonis | Fromage à la crème | FROMAGE À LA CRÈME KIRI 144 G | KIRI CREAM CHEESE « 2.75 » (rég. 5.99) | app : 2.75 $ pour 144 g | 19.10 $/kg | hab. 15.10 $/kg
+S154 | Marché Tradition | Fromage à la crème | FROMAGE À LA CRÈME COMPLIMENTS 250 G « 3.49 » | app : 3.49 $ pour 250 g | 13.96 $/kg | hab. 15.10 $/kg
+S155 | Maxi | Fromage à la crème | FROMAGE À LA CRÈME PHILADELPHIA | CREAM CHEESE, 227/350 G « 3.99 » | app : 3.99 $ pour 227 g | 17.58 $/kg | hab. 15.10 $/kg
+S156 | Metro | Fromage à la crème | FROMAGE À LA CRÈME PHILADELPHIA 520 G | PHILADELPHIA CREAM CHEESE « 3.97 » (rég. 6.49) | app : 3.97 $ pour 520 g | 7.63 $/kg | hab. 15.10 $/kg
+S157 | Walmart | Fromage à la crème | Fromage à la crème Philadelphia original ou sans lactose 250 g « 3.97 » (rég. 4.48) | app : 3.97 $ pour 250 g | 15.88 $/kg | hab. 15.10 $/kg
+S158 | Adonis | Haricots verts | haricots verts | green beans « 4.99 /lb 11,00$ kg » (rég. 6.99) | app : 4.99 $ pour 1 lb | 11.00 $/kg | hab. 4.55 $/kg
+S159 | Adonis | Jambon cuit | jambon parisien Torréfié Eiffel « 1.99 /lb » (rég. 2.99) | app : 1.99 $ pour 100 g | 19.90 $/kg | hab. 19.04 $/kg
+S160 | IGA | Jambon cuit | JAMBON FORÊT NOIRE COMPLIMENTS « 2.59 /100g » | app : 2.59 $ pour 100 g | 25.90 $/kg | hab. 19.04 $/kg
+S161 | Maxi | Jambon cuit | JAMBON FUMÉ P'TIT CAPRICE LAFLEUR | smoked ham, 550 g « 9 » | app : 9 $ pour 550 g | 16.36 $/kg | hab. 19.04 $/kg
+S162 | Metro | Jambon cuit | JAMBON FUMÉ FORÊT NOIRE LE PETIT CHARCUTIER 600 G | LE PETIT CHARCUTIER BLACK FOREST SMOKED HAM « 8 » | app : 8 $ pour 600 g | 13.33 $/kg | hab. 19.04 $/kg
+S163 | Super C | Jambon cuit | jambon cuit haché Le Petit Charcutier 600 g | The Deli-Shop chopped cooked ham « 8 » | app : 8 $ pour 600 g | 13.33 $/kg | hab. 19.04 $/kg
+S164 | IGA | Kraft Dinner, macaroni au fromage en boîte (200 g) | DÎNER KRAFT KD SUR LE POUCE 500 G « 1.99 » | app : 1.99 $ pour 2.5 u | 0.80 $/unité | hab. 1.79 $/unité
+S165 | Maxi | Kraft Dinner, macaroni au fromage en boîte (200 g) | MACARONI ET FROMAGE KD ORIGINAL | MACARONI AND CHEESE, 5X200 G « 5.5 » | app : 5.5 $ pour 5 u | 1.10 $/unité | hab. 1.79 $/unité
+S166 | Metro | Kraft Dinner, macaroni au fromage en boîte (200 g) | DÎNER KRAFT 200 G | KRAFT DINNER « 2 » | app : 2 $ pour 1 u | 2.00 $/unité | hab. 1.79 $/unité
+S167 | Walmart | Kraft Dinner, macaroni au fromage en boîte (200 g) | Macaroni et fromage Kraft Dinner KD+ Protéines 175 g « 3.67 » | app : 3.67 $ pour 0.88 u | 4.17 $/unité | hab. 1.79 $/unité

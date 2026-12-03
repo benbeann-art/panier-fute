@@ -1,39 +1,42 @@
-S075 | Metro | ingrédient : Champignons | circulaire : CHAMPIGNONS BLANCS ENTIERS MIEUX‑ÊTRE BIOLOGIQUE 227 G | LIFE SMART ORGANIC WHITE MUSHROOMS « 1.99 » (prix régulier affiché 2.99) | lu par l'app : 1.99 $ pour 227 g | prix par unité : 8.77 $/kg | prix habituel : 11.95 $/kg
-S076 | Maxi | ingrédient : Chapelure | circulaire : CHAPELURE GRAHAM SANS NOM | graham crumbs, 400 g « 4 » | lu par l'app : 4 $ pour 400 g | prix par unité : 10.00 $/kg | prix habituel : 10.34 $/kg
-S077 | IGA | ingrédient : Cheddar | circulaire : FROMAGE GRAND CHEDDAR 3 ANS OU BRIE DOUBLE CRÈME L'EXTRA AGROPUR « 3.29 /lb » (prix régulier affiché 19.14) | lu par l'app : 3.29 $ pour 100 g | prix par unité : 32.90 $/kg | prix habituel : 17.84 $/kg
-S078 | Maxi | ingrédient : Cheddar | circulaire : PRODUIT DE FROMAGE FONDU EXTRA CHEDDAR 390 G OU TARTINADE DE FROMAGE CHEEZ WHIZ 450 G KRAFT | PROCESSED CHEESE PRODUCT OR SPREAD « 3.99 » | lu par l'app : 3.99 $ pour 390 g | prix par unité : 10.23 $/kg | prix habituel : 17.84 $/kg
-S079 | Provigo | ingrédient : Cheddar | circulaire : HAVARTI, CHEDDAR OU BLEU CASTELLO | CASTELLO HAVARTI CHEDDAR OR BLUE CHEESE, 125-200 G « PC Optimum Prix membres** 6 » (prix régulier affiché 8) | lu par l'app : 6 $ pour 125 g | prix par unité : 48.00 $/kg | prix habituel : 17.84 $/kg
-S080 | Walmart | ingrédient : Cheddar | circulaire : Cheddar Balderson 250 g « 6.67 » (prix régulier affiché 10.47) | lu par l'app : 6.67 $ pour 250 g | prix par unité : 26.68 $/kg | prix habituel : 17.84 $/kg
-S081 | Adonis | ingrédient : Chocolat | circulaire : chocolats Lindt 150 g « 9.99 » | lu par l'app : 9.99 $ pour 150 g | prix par unité : 66.60 $/kg | prix habituel : 34.06 $/kg
-S082 | Costco | ingrédient : Chocolat | circulaire : Merci - Chocolats assortis, 675 g « Prix en ligne 18.99 » (prix régulier affiché 22.99) | lu par l'app : 18.99 $ pour 675 g | prix par unité : 28.13 $/kg | prix habituel : 34.06 $/kg
-S083 | IGA | ingrédient : Chocolat | circulaire : CHOCOLAT TOBLERONE 340 G « 8.99 » (prix régulier affiché 13.79) | lu par l'app : 8.99 $ pour 340 g | prix par unité : 26.44 $/kg | prix habituel : 34.06 $/kg
-S084 | Maxi | ingrédient : Chocolat | circulaire : BARRES DE CHOCOLAT SANS NOM® | CHOCOLATE BARS, 100 G « 1.88 +tx » | lu par l'app : 1.88 $ pour 100 g | prix par unité : 18.80 $/kg | prix habituel : 34.06 $/kg
-S085 | Metro | ingrédient : Chocolat | circulaire : CHOCOLAT BROOKSIDE 235 G | BROOKSIDE CHOCOLATE « 5.99 » (prix régulier affiché 7.29) | lu par l'app : 5.99 $ pour 235 g | prix par unité : 25.49 $/kg | prix habituel : 34.06 $/kg
-S086 | Provigo | ingrédient : Chocolat | circulaire : BARRES DE CHOCOLAT NESTLÉ | NESTLÉ CHOCOLATE BARS, 33-60 G « 2/ 2 moins de 2 1,79$ ch. » | lu par l'app : 2 $ pour 66 g | prix par unité : 30.30 $/kg | prix habituel : 34.06 $/kg
-S087 | Super C | ingrédient : Chocolat | circulaire : chocolat tablette Irrésistible 100 g | Irrésistible bar chocolate « 2.99 » | lu par l'app : 2.99 $ pour 100 g | prix par unité : 29.90 $/kg | prix habituel : 34.06 $/kg
-S088 | Walmart | ingrédient : Chocolat | circulaire : œuf en chocolat Surprise 150 g « 14.77 » | lu par l'app : 14.77 $ pour 150 g | prix par unité : 98.47 $/kg | prix habituel : 34.06 $/kg
-S089 | Metro | ingrédient : Chou vert | circulaire : CHOU VERT MOYEN | MEDIUM GREEN CABBAGE « 0.98 /lb » (prix régulier affiché 1.49) | lu par l'app : 0.98 $ pour 1 lb | prix par unité : 2.16 $/kg | prix habituel : 3.90 $/kg
-S090 | Metro | ingrédient : Chou-fleur | circulaire : CHOU-FLEUR BIOLOGIQUE | ORGANIC CAULIFLOWER « 5.99 ch. » | lu par l'app : 5.99 $ pour 1 u | prix par unité : 5.99 $/unité | prix habituel : 5.50 $/unité
-S091 | Adonis | ingrédient : Citrons | circulaire : CITRONS | LEMONS « 10/ 4.99 ou 0,50$ l'unité » | lu par l'app : 4.99 $ pour 10 u | prix par unité : 0.50 $/unité | prix habituel : 1.12 $/unité
-S092 | IGA | ingrédient : Citrons | circulaire : CITRONS BIOLOGIQUES 454 G « 2.97 » (prix régulier affiché 5.99) | lu par l'app : 2.97 $ pour 4 u | prix par unité : 0.74 $/unité | prix habituel : 1.12 $/unité
-S093 | Maxi | ingrédient : Citrons | circulaire : CITRONS, SAC DE 2 LB OU ORANGES, SAC DE 3 LB DÉLICES DU MARCHÉ « 4.88 » | lu par l'app : 4.88 $ pour 8 u | prix par unité : 0.61 $/unité | prix habituel : 1.12 $/unité
-S094 | Adonis | ingrédient : Clémentines | circulaire : CLÉMENTINES AVEC FEUILLES | CLEMENTINES WITH LEAVES « 2.99 /lb 6,59$ kg » | lu par l'app : 2.99 $ pour 6 u | prix par unité : 0.50 $/unité | prix habituel : 0.30 $/unité
-S095 | IGA | ingrédient : Clémentines | circulaire : CLÉMENTINES « Prix Membre Scène+ 3.99 » (prix régulier affiché 9.99) | lu par l'app : 3.99 $ pour 12 u (format deviné) | prix par unité : 0.33 $/unité | prix habituel : 0.30 $/unité
-S096 | Maxi | ingrédient : Clémentines | circulaire : CLÉMENTINES, 4 lb « 5.98 » | lu par l'app : 5.98 $ pour 24 u | prix par unité : 0.25 $/unité | prix habituel : 0.30 $/unité
-S097 | Metro | ingrédient : Clémentines | circulaire : CLÉMENTINES AVEC TIGE ET FEUILLES | CLEMENTINES WITH STEM AND LEAVES « 4.99 /lb » (prix régulier affiché 5.99) | lu par l'app : 4.99 $ pour 6 u | prix par unité : 0.83 $/unité | prix habituel : 0.30 $/unité
-S098 | Provigo | ingrédient : Clémentines | circulaire : CLÉMENTINES, 5 LB | CLEMENTINES « 5 » | lu par l'app : 5 $ pour 30 u | prix par unité : 0.17 $/unité | prix habituel : 0.30 $/unité
-S099 | Super C | ingrédient : Clémentines | circulaire : clémentines | clementines « 3.99 » (prix régulier affiché 5.99) | lu par l'app : 3.99 $ pour 12 u (format deviné) | prix par unité : 0.33 $/unité | prix habituel : 0.30 $/unité
-S100 | Adonis | ingrédient : Concombres | circulaire : concombres libanais « 2.99 /lb » | lu par l'app : 2.99 $ pour 2 u | prix par unité : 1.50 $/unité | prix habituel : 0.88 $/unité
-S101 | Maxi | ingrédient : Concombres | circulaire : MINI CONCOMBRES DÉLICES DU MARCHÉ | MINI CUCUMBERS, 6 un. « 3.88 » | lu par l'app : 3.88 $ pour 2 u | prix par unité : 1.94 $/unité | prix habituel : 0.88 $/unité
-S102 | Adonis | ingrédient : Coriandre fraîche (botte) | circulaire : CORIANDRE OU ANETH | DILL OR CORIANDER « 1.79 ch. » | lu par l'app : 1.79 $ pour 1 u | prix par unité : 1.79 $/unité | prix habituel : 2.25 $/unité
-S103 | Adonis | ingrédient : Courgettes | circulaire : COURGETTES BALADI | BALADI SQUASH « 2.49 /lb 5,49$ kg » | lu par l'app : 2.49 $ pour 1 lb | prix par unité : 5.49 $/kg | prix habituel : 6.25 $/kg
-S104 | Maxi | ingrédient : Courgettes | circulaire : AUBERGINE OU COURGETTE VERTE | EGGPLANT OR GREEN ZUCCHINI « 2.88 /lb » | lu par l'app : 2.88 $ pour 1 lb | prix par unité : 6.35 $/kg | prix habituel : 6.25 $/kg
-S105 | Super C | ingrédient : Courgettes | circulaire : courgettes vertes, jaunes ou grises | zucchini squashes or yellow, grey zucchini « 2.49 /lb » | lu par l'app : 2.49 $ pour 1 lb | prix par unité : 5.49 $/kg | prix habituel : 6.25 $/kg
-S106 | Super C | ingrédient : Couscous | circulaire : Couscous Cedar 907 g | Couscous Cedar « 3.49 » (prix régulier affiché 3.99) | lu par l'app : 3.49 $ pour 907 g | prix par unité : 3.85 $/kg | prix habituel : 4.57 $/kg
-S107 | Costco | ingrédient : Craquelins | circulaire : Craquelins Premium Plus, saupoudrés de sel, 1,35 kg « Prix en ligne 9.99 » (prix régulier affiché 11.99) | lu par l'app : 9.99 $ pour 1.35 kg | prix par unité : 7.40 $/kg | prix habituel : 13.78 $/kg
-S108 | IGA | ingrédient : Craquelins | circulaire : CRAQUELINS CHRISTIE RITZ 350 G « 4.99 » | lu par l'app : 4.99 $ pour 350 g | prix par unité : 14.26 $/kg | prix habituel : 13.78 $/kg
-S109 | Maxi | ingrédient : Craquelins | circulaire : CRAQUELINS PC® | SCALLOPED CRACKERS, 185 G « 1.99 » | lu par l'app : 1.99 $ pour 185 g | prix par unité : 10.76 $/kg | prix habituel : 13.78 $/kg
-S110 | Provigo | ingrédient : Craquelins | circulaire : CRAQUELINS AU LEVAIN PC, 142 G | PC® SOURDOUGH CRISPS « 2.5 » | lu par l'app : 2.5 $ pour 142 g | prix par unité : 17.61 $/kg | prix habituel : 13.78 $/kg
-S111 | Super C | ingrédient : Craquelins | circulaire : craquelins Premium Plus Christie 481 g | Christie Premium Plus crackers « 3.77 » | lu par l'app : 3.77 $ pour 481 g | prix par unité : 7.84 $/kg | prix habituel : 13.78 $/kg
-S112 | Walmart | ingrédient : Craquelins | circulaire : Craquelins RITZ de Christie 180 g « 1.98 » (prix régulier affiché 2.48) | lu par l'app : 1.98 $ pour 180 g | prix par unité : 11.00 $/kg | prix habituel : 13.78 $/kg
-S113 | IGA | ingrédient : Crevettes crues décortiquées (surgelées) | circulaire : CREVETTES CRUES SURGELÉES COMPLIMENTS 454 G « 14.99 » (prix régulier affiché 15.99) | lu par l'app : 14.99 $ pour 454 g | prix par unité : 33.02 $/kg | prix habituel : 24.15 $/kg
+S085 | Metro | Chou vert | CHOU VERT MOYEN | MEDIUM GREEN CABBAGE « 0.98 /lb » (rég. 1.49) | app : 0.98 $ pour 1 lb | 2.16 $/kg | hab. 3.90 $/kg
+S086 | Metro | Chou-fleur | CHOU-FLEUR BIOLOGIQUE | ORGANIC CAULIFLOWER « 5.99 ch. » | app : 5.99 $ pour 1 u | 5.99 $/unité | hab. 5.50 $/unité
+S087 | Adonis | Citrons | CITRONS | LEMONS « 10/ 4.99 ou 0,50$ l'unité » | app : 4.99 $ pour 10 u | 0.50 $/unité | hab. 1.12 $/unité
+S088 | IGA | Citrons | CITRONS BIOLOGIQUES 454 G « 2.97 » (rég. 5.99) | app : 2.97 $ pour 4 u | 0.74 $/unité | hab. 1.12 $/unité
+S089 | Maxi | Citrons | CITRONS, SAC DE 2 LB OU ORANGES, SAC DE 3 LB DÉLICES DU MARCHÉ « 4.88 » | app : 4.88 $ pour 8 u | 0.61 $/unité | hab. 1.12 $/unité
+S090 | Adonis | Clémentines | CLÉMENTINES AVEC FEUILLES | CLEMENTINES WITH LEAVES « 2.99 /lb 6,59$ kg » | app : 2.99 $ pour 6 u | 0.50 $/unité | hab. 0.30 $/unité
+S091 | IGA | Clémentines | CLÉMENTINES « Prix Membre Scène+ 3.99 » (rég. 9.99) | app : 3.99 $ pour 12 u (deviné) | 0.33 $/unité | hab. 0.30 $/unité
+S092 | Maxi | Clémentines | CLÉMENTINES, 4 lb « 5.98 » | app : 5.98 $ pour 24 u | 0.25 $/unité | hab. 0.30 $/unité
+S093 | Metro | Clémentines | CLÉMENTINES AVEC TIGE ET FEUILLES | CLEMENTINES WITH STEM AND LEAVES « 4.99 /lb » (rég. 5.99) | app : 4.99 $ pour 6 u | 0.83 $/unité | hab. 0.30 $/unité
+S094 | Provigo | Clémentines | CLÉMENTINES, 5 LB | CLEMENTINES « 5 » | app : 5 $ pour 30 u | 0.17 $/unité | hab. 0.30 $/unité
+S095 | Super C | Clémentines | clémentines | clementines « 3.99 » (rég. 5.99) | app : 3.99 $ pour 12 u (deviné) | 0.33 $/unité | hab. 0.30 $/unité
+S096 | Adonis | Concombres | concombres libanais « 2.99 /lb » | app : 2.99 $ pour 2 u | 1.50 $/unité | hab. 0.88 $/unité
+S097 | Maxi | Concombres | MINI CONCOMBRES DÉLICES DU MARCHÉ | MINI CUCUMBERS, 6 un. « 3.88 » | app : 3.88 $ pour 2 u | 1.94 $/unité | hab. 0.88 $/unité
+S098 | Adonis | Coriandre fraîche (botte) | CORIANDRE OU ANETH | DILL OR CORIANDER « 1.79 ch. » | app : 1.79 $ pour 1 u | 1.79 $/unité | hab. 2.25 $/unité
+S099 | Adonis | Courgettes | COURGETTES BALADI | BALADI SQUASH « 2.49 /lb 5,49$ kg » | app : 2.49 $ pour 1 lb | 5.49 $/kg | hab. 6.25 $/kg
+S100 | Maxi | Courgettes | AUBERGINE OU COURGETTE VERTE | EGGPLANT OR GREEN ZUCCHINI « 2.88 /lb » | app : 2.88 $ pour 1 lb | 6.35 $/kg | hab. 6.25 $/kg
+S101 | Super C | Courgettes | courgettes vertes, jaunes ou grises | zucchini squashes or yellow, grey zucchini « 2.49 /lb » | app : 2.49 $ pour 1 lb | 5.49 $/kg | hab. 6.25 $/kg
+S102 | Super C | Couscous | Couscous Cedar 907 g | Couscous Cedar « 3.49 » (rég. 3.99) | app : 3.49 $ pour 907 g | 3.85 $/kg | hab. 4.57 $/kg
+S103 | Costco | Craquelins | Craquelins Premium Plus, saupoudrés de sel, 1,35 kg « Prix en ligne 9.99 » (rég. 11.99) | app : 9.99 $ pour 1.35 kg | 7.40 $/kg | hab. 13.78 $/kg
+S104 | IGA | Craquelins | CRAQUELINS CHRISTIE RITZ 350 G « 4.99 » | app : 4.99 $ pour 350 g | 14.26 $/kg | hab. 13.78 $/kg
+S105 | Maxi | Craquelins | CRAQUELINS PC® | SCALLOPED CRACKERS, 185 G « 1.99 » | app : 1.99 $ pour 185 g | 10.76 $/kg | hab. 13.78 $/kg
+S106 | Provigo | Craquelins | CRAQUELINS AU LEVAIN PC, 142 G | PC® SOURDOUGH CRISPS « 2.5 » | app : 2.5 $ pour 142 g | 17.61 $/kg | hab. 13.78 $/kg
+S107 | Super C | Craquelins | craquelins Premium Plus Christie 481 g | Christie Premium Plus crackers « 3.77 » | app : 3.77 $ pour 481 g | 7.84 $/kg | hab. 13.78 $/kg
+S108 | Walmart | Craquelins | Craquelins RITZ de Christie 180 g « 1.98 » (rég. 2.48) | app : 1.98 $ pour 180 g | 11.00 $/kg | hab. 13.78 $/kg
+S109 | IGA | Crevettes crues décortiquées (surgelées) | CREVETTES CRUES SURGELÉES COMPLIMENTS 454 G « 14.99 » (rég. 15.99) | app : 14.99 $ pour 454 g | 33.02 $/kg | hab. 24.15 $/kg
+S110 | Marché Tradition | Crevettes crues décortiquées (surgelées) | CREVETTES BLANCHES CRUES SURGELÉES COMPLIMENTS 340 G « 8.99 » (rég. 9.99) | app : 8.99 $ pour 340 g | 26.44 $/kg | hab. 24.15 $/kg
+S111 | Maxi | Crevettes crues décortiquées (surgelées) | CREVETTES BLANCHES DU PACIFIQUE SEAQUEST® | PACIFIC WHITE SHRIMP, 16-20/LB, 300 G « 6.5 » | app : 6.5 $ pour 300 g | 21.67 $/kg | hab. 24.15 $/kg
+S112 | Metro | Crevettes crues décortiquées (surgelées) | CREVETTES SAUVAGES D'ARGENTINE IRRÉSISTIBLE 300 G | IRRÉSISTIBLE ARGENTINIAN WILD SHRIMP « 7.99 » (rég. 9.99) | app : 7.99 $ pour 300 g | 26.63 $/kg | hab. 24.15 $/kg
+S113 | Provigo | Crevettes crues décortiquées (surgelées) | CREVETTES TIGRÉES NOIRES, 400 G OU HORS-D'ŒUVRE DE CREVETTES, 340-454 G PC | PC® BLACK TIGER SHRIMP OR SHRIMP APPETIZERS « 10 » | app : 10 $ pour 400 g | 25.00 $/kg | hab. 24.15 $/kg
+S114 | Maxi | Croissants | LA PETITE BRETONNE MICRO CROISSANTS OU CHOCOLATINES | MICRO CROISSANTS OR CHOCOLATINES « 3.88 » | app : 3.88 $ pour 6 u (deviné) | 0.65 $/unité | hab. 0.80 $/unité
+S115 | Metro | Croissants | CROISSANTS 100 % BEURRE | 100% BUTTER CROISSANTS « 5.99 » | app : 5.99 $ pour 6 u (deviné) | 1.00 $/unité | hab. 0.80 $/unité
+S116 | Provigo | Croissants | CROISSANTS OU PÂTISSERIES TOUT BEURRE, 4 UN. | ALL BUTTER CROISSANTS OR PASTRIES « 5 » | app : 5 $ pour 4 u | 1.25 $/unité | hab. 0.80 $/unité
+S117 | Adonis | Croustilles | CROUSTILLES LAY'S OU JUS IRRÉSISTIBLE 235 G | LAY'S CHIPS OR IRRÉSISTIBLE JUICE « 3.99 » | app : 3.99 $ pour 235 g | 16.98 $/kg | hab. 17.96 $/kg
+S118 | Costco | Croustilles | Ruffles - Croustilles à saveur assaisonnées, 612 g « Prix en ligne 8.99 » (rég. 10.99) | app : 8.99 $ pour 612 g | 14.69 $/kg | hab. 17.96 $/kg
+S119 | IGA | Croustilles | CROUSTILLES ROLD GOLD 370 G « Avec carte Scène+ 3.77 » | app : 3.77 $ pour 370 g | 10.19 $/kg | hab. 17.96 $/kg
+S120 | Marché Tradition | Croustilles | CROUSTILLES RUFFLES (180 à 200 g) BRETZELS ROLD GOLD (295 ou 370 g) OU MAÏS SOUFFLÉ SMARTFOOD (150 à 220 g) « Prix Membre Scène+ 2.97 +tx » | app : 2.97 $ pour 200 g | 14.85 $/kg | hab. 17.96 $/kg
+S121 | Maxi | Croustilles | CROUSTILLES PRINGLES FORMAT FÊTE, 179/188 g « 2.5 +tx » | app : 2.5 $ pour 179 g | 13.97 $/kg | hab. 17.96 $/kg
+S122 | Provigo | Croustilles | CROUSTILLES FORMAT FÊTE PRINGLES, 179/188 G | PRINGLES PARTY STACK POTATO CHIPS « 2.5 » | app : 2.5 $ pour 179 g | 13.97 $/kg | hab. 17.96 $/kg
+S123 | Provigo | Cubes de bœuf à ragoût | CUBES DE BŒUF À RAGOÛT | STEWING BEEF CUBES « 13.5 lb » | app : 13.5 $ pour 1 lb | 29.76 $/kg | hab. 27.67 $/kg
+S124 | IGA | Côtelettes de porc | CÔTELETTES DE LONGE DE PORC FRAIS DÉSOSSÉES « 5.49 /lb 12,10$/kg » | app : 5.49 $ pour 1 lb | 12.10 $/kg | hab. 18.18 $/kg
+S125 | Marché Tradition | Côtelettes de porc | CÔTELETTES DE LONGE DE PORC FRAIS « 2.49 /lb 5,49$/kg » | app : 2.49 $ pour 1 lb | 5.49 $/kg | hab. 18.18 $/kg
+S126 | Maxi | Côtelettes de porc | CÔTELETTES DE PORC « 2.98 /lb » | app : 2.98 $ pour 1 lb | 6.57 $/kg | hab. 18.18 $/kg

@@ -1,36 +1,41 @@
-S039 | Provigo | ingrédient : Bière | circulaire : BIÈRE DÉSALCOOLISÉE PC | PC® DE-ALCOHOLIZED BEER, 12X355 ML « 9 » | lu par l'app : 9 $ pour 4260 ml | prix par unité : 2.11 $/L | prix habituel : 5.00 $/L
-S040 | Super C | ingrédient : Bière | circulaire : bière Guinness, Kronenbourg 1664 500 ml | beer « 14.99 » | lu par l'app : 14.99 $ pour 6000 ml (format deviné) | prix par unité : 2.50 $/L | prix habituel : 5.00 $/L
-S041 | Provigo | ingrédient : Bleuets | circulaire : BLEUETS | BLUEBERRIES, 340 G « 7 » | lu par l'app : 7 $ pour 340 g | prix par unité : 20.59 $/kg | prix habituel : 10.36 $/kg
-S042 | Costco | ingrédient : Bouillon de poulet | circulaire : Simply Campbell's bouillons de poulet sans sel ajouté, 6 x 946 ml « Prix en ligne 14.49 » (prix régulier affiché 16.99) | lu par l'app : 14.49 $ pour 5676 ml | prix par unité : 2.55 $/L | prix habituel : 2.61 $/L
-S043 | Adonis | ingrédient : Brocoli (couronnes) | circulaire : fenouil ou couronnes de brocoli « 2/ 5 ou 2,50$ l'unité » | lu par l'app : 5 $ pour 2 u | prix par unité : 2.50 $/unité | prix habituel : 2.75 $/unité
-S044 | Metro | ingrédient : Brocoli (couronnes) | circulaire : BROCOLI | BROCCOLI « 2.44 ch. » (prix régulier affiché 4.99) | lu par l'app : 2.44 $ pour 1 u | prix par unité : 2.44 $/unité | prix habituel : 2.75 $/unité
-S045 | Adonis | ingrédient : Bœuf haché mi-maigre | circulaire : boeuf haché extra-maigre « 5.95 /lb » (prix régulier affiché 10.69) | lu par l'app : 5.95 $ pour 1 lb | prix par unité : 13.12 $/kg | prix habituel : 20.25 $/kg
-S046 | Maxi | ingrédient : Bœuf haché mi-maigre | circulaire : BOEUF HACHÉ MAIGRE FAMILLE FONTAINE | LEAN GROUND BEEF, 454 G « 9.88 » | lu par l'app : 9.88 $ pour 454 g | prix par unité : 21.76 $/kg | prix habituel : 20.25 $/kg
-S047 | Metro | ingrédient : Bœuf haché mi-maigre | circulaire : BOEUF HACHÉ EXTRA-MAIGRE | EXTRA LEAN GROUND BEEF « 9.99 /lb » | lu par l'app : 9.99 $ pour 1 lb | prix par unité : 22.02 $/kg | prix habituel : 20.25 $/kg
-S048 | Super C | ingrédient : Bœuf haché mi-maigre | circulaire : boeuf haché mi-maigre | medium ground beef « 4.77 /lb - 10,52$/kg » | lu par l'app : 4.77 $ pour 1 lb | prix par unité : 10.52 $/kg | prix habituel : 20.25 $/kg
-S049 | Walmart | ingrédient : Bœuf haché mi-maigre | circulaire : Bœuf haché mi-maigre Mon marché fraîcheur « 6.34 lb » | lu par l'app : 6.34 $ pour 1 lb | prix par unité : 13.98 $/kg | prix habituel : 20.25 $/kg
-S050 | Adonis | ingrédient : Café (grains ou moulu) | circulaire : miel de fleurs sauvages Cedar ou café moulu original Maatouk | Cedar wild flower honey or Maatouk ground coffee original « 9.99 » (prix régulier affiché 10.99) | lu par l'app : 9.99 $ pour 450 g | prix par unité : 22.20 $/kg | prix habituel : 32.54 $/kg
-S051 | Costco | ingrédient : Café (grains ou moulu) | circulaire : Lavazza - Café à grains entiers Gran Crema Espresso Barista, 1 kg « Prix en ligne 27.99 » (prix régulier affiché 33.99) | lu par l'app : 27.99 $ pour 1 kg | prix par unité : 27.99 $/kg | prix habituel : 32.54 $/kg
-S052 | IGA | ingrédient : Café (grains ou moulu) | circulaire : CAFÉ EN GRAINS OU MOULU MELITTA 930 G « Avec carte Scène+ 26.99 » | lu par l'app : 26.99 $ pour 930 g | prix par unité : 29.02 $/kg | prix habituel : 32.54 $/kg
-S053 | Marché Tradition | ingrédient : Café (grains ou moulu) | circulaire : CAFÉ MOULU FOLGERS 816 G « 19.99 » | lu par l'app : 19.99 $ pour 816 g | prix par unité : 24.50 $/kg | prix habituel : 32.54 $/kg
-S054 | Maxi | ingrédient : Café (grains ou moulu) | circulaire : CAFÉ MOULU MAXWELL HOUSE | GROUND COFFEE, 631-900 G « 15.99 » | lu par l'app : 15.99 $ pour 631 g | prix par unité : 25.34 $/kg | prix habituel : 32.54 $/kg
-S055 | Metro | ingrédient : Café (grains ou moulu) | circulaire : CAFÉ MOULU IRRÉSISTIBLE 925 G | IRRÉSISTIBLE GROUND COFFEE « 19.99 » (prix régulier affiché 25.99) | lu par l'app : 19.99 $ pour 925 g | prix par unité : 21.61 $/kg | prix habituel : 32.54 $/kg
-S056 | Walmart | ingrédient : Café (grains ou moulu) | circulaire : Cafe moulu Tim Hortons 875 g « 22.97 » (prix régulier affiché 28.47) | lu par l'app : 22.97 $ pour 875 g | prix par unité : 26.25 $/kg | prix habituel : 32.54 $/kg
-S057 | Adonis | ingrédient : Café instantané | circulaire : café instantané Nescafé 170 g « 6.44 » (prix régulier affiché 9.29) | lu par l'app : 6.44 $ pour 170 g | prix par unité : 37.88 $/kg | prix habituel : 65.27 $/kg
-S058 | Costco | ingrédient : Café instantané | circulaire : Café instantané Nescafé, Mélange riche, 475 g « Prix en ligne 15.49 » (prix régulier affiché 18.99) | lu par l'app : 15.49 $ pour 475 g | prix par unité : 32.61 $/kg | prix habituel : 65.27 $/kg
-S059 | IGA | ingrédient : Café instantané | circulaire : CAFÉ NABOB, MAXWELL HOUSE OU CARTE NOIRE TASSIMO (8 à 16), MAXWELL HOUSE K-CUP (12) OU CAFÉ INSTANTANÉ MAXWELL HOUSE (150 g) « 6.99 » (prix régulier affiché 9.79) | lu par l'app : 6.99 $ pour 150 g | prix par unité : 46.60 $/kg | prix habituel : 65.27 $/kg
-S060 | Metro | ingrédient : Café instantané | circulaire : CAFÉ INSTANTANÉ MAXWELL HOUSE 150 G | MAXWELL HOUSE INSTANT COFFEE « 5.99 » (prix régulier affiché 9.79) | lu par l'app : 5.99 $ pour 150 g | prix par unité : 39.93 $/kg | prix habituel : 65.27 $/kg
-S061 | Super C | ingrédient : Café instantané | circulaire : café instantané Nescafé 170 g | Nescafé instant coffee « 6.44 » | lu par l'app : 6.44 $ pour 170 g | prix par unité : 37.88 $/kg | prix habituel : 65.27 $/kg
-S062 | Adonis | ingrédient : Canneberges séchées | circulaire : canneberges séchées « 1.69 le 100 g » | lu par l'app : 1.69 $ pour 100 g | prix par unité : 16.90 $/kg | prix habituel : 9.99 $/kg
-S063 | Costco | ingrédient : Canneberges séchées | circulaire : Canneberges séchées entières et juteuses Craisins d'Ocean Spray, 1,8 kg « Prix en ligne 14.99 » (prix régulier affiché 17.99) | lu par l'app : 14.99 $ pour 1.8 kg | prix par unité : 8.33 $/kg | prix habituel : 9.99 $/kg
-S064 | Adonis | ingrédient : Carottes | circulaire : betterave ou carottes 5 lb | carrots, beets « 3.99 » (prix régulier affiché 4.99) | lu par l'app : 3.99 $ pour 5 lb | prix par unité : 1.76 $/kg | prix habituel : 2.75 $/kg
-S065 | IGA | ingrédient : Carottes | circulaire : CAROTTES 4,54 KG « 4 » (prix régulier affiché 7.99) | lu par l'app : 4 $ pour 4.54 kg | prix par unité : 0.88 $/kg | prix habituel : 2.75 $/kg
-S066 | Marché Tradition | ingrédient : Carottes | circulaire : CAROTTES OU OIGNONS 1,36 KG « Prix Membre Scène+ 1.99 » (prix régulier affiché 2.99) | lu par l'app : 1.99 $ pour 1.36 kg | prix par unité : 1.46 $/kg | prix habituel : 2.75 $/kg
-S067 | Maxi | ingrédient : Carottes | circulaire : CAROTTES OU OIGNONS JAUNES DÉLICES DU MARCHÉ, sac de 3 lb « 2.48 » | lu par l'app : 2.48 $ pour 3 lb | prix par unité : 1.82 $/kg | prix habituel : 2.75 $/kg
-S068 | Metro | ingrédient : Carottes | circulaire : CAROTTES NANTAISES DOUCES OU MULTICOULEURS 454 G | SWEET NANTES OR MULTICOLORED CARROTS « 3.77 » (prix régulier affiché 3.99) | lu par l'app : 3.77 $ pour 454 g | prix par unité : 8.30 $/kg | prix habituel : 2.75 $/kg
-S069 | Provigo | ingrédient : Carottes | circulaire : CAROTTES OU OIGNONS JAUNES DÉLICES DU MARCHÉ, SAC DE 3 LB | FARMER'S MARKET™ CARROTS OR YELLOW ONIONS « 1.5 » | lu par l'app : 1.5 $ pour 3 lb | prix par unité : 1.10 $/kg | prix habituel : 2.75 $/kg
-S070 | Super C | ingrédient : Carottes | circulaire : carottes ou oignons jaunes sac de 3 lb | carrots or yellow onions « 2.99 » | lu par l'app : 2.99 $ pour 3 lb | prix par unité : 2.20 $/kg | prix habituel : 2.75 $/kg
-S071 | Walmart | ingrédient : Carottes | circulaire : Carottes Mon marché fraicheur 1,36 kg « 2.74 » | lu par l'app : 2.74 $ pour 1.36 kg | prix par unité : 2.01 $/kg | prix habituel : 2.75 $/kg
-S072 | Adonis | ingrédient : Champignons | circulaire : champignons blancs entier, blancs tranchée ou cremini 227 g « 1.95 ch. » (prix régulier affiché 2.99) | lu par l'app : 1.95 $ pour 227 g | prix par unité : 8.59 $/kg | prix habituel : 11.95 $/kg
-S073 | IGA | ingrédient : Champignons | circulaire : CHAMPIGNONS TRANCHÉS ENTIERS COMPLIMENTS 227 G « 2.49 » (prix régulier affiché 2.99) | lu par l'app : 2.49 $ pour 227 g | prix par unité : 10.97 $/kg | prix habituel : 11.95 $/kg
-S074 | Maxi | ingrédient : Champignons | circulaire : CHAMPIGNONS ENTIERS BLANCS OU CREMINI PC | WHOLE CREMINI OR WHITE MUSHROOMS, 227 g « 2.48 » | lu par l'app : 2.48 $ pour 227 g | prix par unité : 10.93 $/kg | prix habituel : 11.95 $/kg
+S044 | Metro | Bœuf haché mi-maigre | BOEUF HACHÉ EXTRA-MAIGRE | EXTRA LEAN GROUND BEEF « 9.99 /lb » | app : 9.99 $ pour 1 lb | 22.02 $/kg | hab. 20.25 $/kg
+S045 | Super C | Bœuf haché mi-maigre | boeuf haché mi-maigre | medium ground beef « 4.77 /lb - 10,52$/kg » | app : 4.77 $ pour 1 lb | 10.52 $/kg | hab. 20.25 $/kg
+S046 | Walmart | Bœuf haché mi-maigre | Bœuf haché mi-maigre Mon marché fraîcheur « 6.34 lb » | app : 6.34 $ pour 1 lb | 13.98 $/kg | hab. 20.25 $/kg
+S047 | Adonis | Café (grains ou moulu) | miel de fleurs sauvages Cedar ou café moulu original Maatouk | Cedar wild flower honey or Maatouk ground coffee original « 9.99 » (rég. 10.99) | app : 9.99 $ pour 450 g | 22.20 $/kg | hab. 32.54 $/kg
+S048 | Costco | Café (grains ou moulu) | Lavazza - Café à grains entiers Gran Crema Espresso Barista, 1 kg « Prix en ligne 27.99 » (rég. 33.99) | app : 27.99 $ pour 1 kg | 27.99 $/kg | hab. 32.54 $/kg
+S049 | IGA | Café (grains ou moulu) | CAFÉ EN GRAINS OU MOULU MELITTA 930 G « Avec carte Scène+ 26.99 » | app : 26.99 $ pour 930 g | 29.02 $/kg | hab. 32.54 $/kg
+S050 | Marché Tradition | Café (grains ou moulu) | CAFÉ MOULU FOLGERS 816 G « 19.99 » | app : 19.99 $ pour 816 g | 24.50 $/kg | hab. 32.54 $/kg
+S051 | Maxi | Café (grains ou moulu) | CAFÉ MOULU MAXWELL HOUSE | GROUND COFFEE, 631-900 G « 15.99 » | app : 15.99 $ pour 631 g | 25.34 $/kg | hab. 32.54 $/kg
+S052 | Metro | Café (grains ou moulu) | CAFÉ MOULU IRRÉSISTIBLE 925 G | IRRÉSISTIBLE GROUND COFFEE « 19.99 » (rég. 25.99) | app : 19.99 $ pour 925 g | 21.61 $/kg | hab. 32.54 $/kg
+S053 | Walmart | Café (grains ou moulu) | Cafe moulu Tim Hortons 875 g « 22.97 » (rég. 28.47) | app : 22.97 $ pour 875 g | 26.25 $/kg | hab. 32.54 $/kg
+S054 | Adonis | Café instantané | café instantané Nescafé 170 g « 6.44 » (rég. 9.29) | app : 6.44 $ pour 170 g | 37.88 $/kg | hab. 65.27 $/kg
+S055 | Costco | Café instantané | Café instantané Nescafé, Mélange riche, 475 g « Prix en ligne 15.49 » (rég. 18.99) | app : 15.49 $ pour 475 g | 32.61 $/kg | hab. 65.27 $/kg
+S056 | IGA | Café instantané | CAFÉ NABOB, MAXWELL HOUSE OU CARTE NOIRE TASSIMO (8 à 16), MAXWELL HOUSE K-CUP (12) OU CAFÉ INSTANTANÉ MAXWELL HOUSE (150 g) « 6.99 » (rég. 9.79) | app : 6.99 $ pour 150 g | 46.60 $/kg | hab. 65.27 $/kg
+S057 | Metro | Café instantané | CAFÉ INSTANTANÉ MAXWELL HOUSE 150 G | MAXWELL HOUSE INSTANT COFFEE « 5.99 » (rég. 9.79) | app : 5.99 $ pour 150 g | 39.93 $/kg | hab. 65.27 $/kg
+S058 | Super C | Café instantané | café instantané Nescafé 170 g | Nescafé instant coffee « 6.44 » | app : 6.44 $ pour 170 g | 37.88 $/kg | hab. 65.27 $/kg
+S059 | Adonis | Canneberges séchées | canneberges séchées « 1.69 le 100 g » | app : 1.69 $ pour 100 g | 16.90 $/kg | hab. 9.99 $/kg
+S060 | Costco | Canneberges séchées | Canneberges séchées entières et juteuses Craisins d'Ocean Spray, 1,8 kg « Prix en ligne 14.99 » (rég. 17.99) | app : 14.99 $ pour 1.8 kg | 8.33 $/kg | hab. 9.99 $/kg
+S061 | Adonis | Carottes | betterave ou carottes 5 lb | carrots, beets « 3.99 » (rég. 4.99) | app : 3.99 $ pour 5 lb | 1.76 $/kg | hab. 2.75 $/kg
+S062 | IGA | Carottes | CAROTTES 4,54 KG « 4 » (rég. 7.99) | app : 4 $ pour 4.54 kg | 0.88 $/kg | hab. 2.75 $/kg
+S063 | Marché Tradition | Carottes | CAROTTES OU OIGNONS 1,36 KG « Prix Membre Scène+ 1.99 » (rég. 2.99) | app : 1.99 $ pour 1.36 kg | 1.46 $/kg | hab. 2.75 $/kg
+S064 | Maxi | Carottes | CAROTTES OU OIGNONS JAUNES DÉLICES DU MARCHÉ, sac de 3 lb « 2.48 » | app : 2.48 $ pour 3 lb | 1.82 $/kg | hab. 2.75 $/kg
+S065 | Metro | Carottes | CAROTTES NANTAISES DOUCES OU MULTICOULEURS 454 G | SWEET NANTES OR MULTICOLORED CARROTS « 3.77 » (rég. 3.99) | app : 3.77 $ pour 454 g | 8.30 $/kg | hab. 2.75 $/kg
+S066 | Provigo | Carottes | CAROTTES OU OIGNONS JAUNES DÉLICES DU MARCHÉ, SAC DE 3 LB | FARMER'S MARKET™ CARROTS OR YELLOW ONIONS « 1.5 » | app : 1.5 $ pour 3 lb | 1.10 $/kg | hab. 2.75 $/kg
+S067 | Super C | Carottes | carottes ou oignons jaunes sac de 3 lb | carrots or yellow onions « 2.99 » | app : 2.99 $ pour 3 lb | 2.20 $/kg | hab. 2.75 $/kg
+S068 | Walmart | Carottes | Carottes Mon marché fraicheur 1,36 kg « 2.74 » | app : 2.74 $ pour 1.36 kg | 2.01 $/kg | hab. 2.75 $/kg
+S069 | Adonis | Champignons | champignons blancs entier, blancs tranchée ou cremini 227 g « 1.95 ch. » (rég. 2.99) | app : 1.95 $ pour 227 g | 8.59 $/kg | hab. 11.95 $/kg
+S070 | IGA | Champignons | CHAMPIGNONS TRANCHÉS ENTIERS COMPLIMENTS 227 G « 2.49 » (rég. 2.99) | app : 2.49 $ pour 227 g | 10.97 $/kg | hab. 11.95 $/kg
+S071 | Maxi | Champignons | CHAMPIGNONS ENTIERS BLANCS OU CREMINI PC | WHOLE CREMINI OR WHITE MUSHROOMS, 227 g « 2.48 » | app : 2.48 $ pour 227 g | 10.93 $/kg | hab. 11.95 $/kg
+S072 | Metro | Champignons | CHAMPIGNONS BLANCS ENTIERS MIEUX‑ÊTRE BIOLOGIQUE 227 G | LIFE SMART ORGANIC WHITE MUSHROOMS « 1.99 » (rég. 2.99) | app : 1.99 $ pour 227 g | 8.77 $/kg | hab. 11.95 $/kg
+S073 | Maxi | Chapelure | CHAPELURE GRAHAM SANS NOM | graham crumbs, 400 g « 4 » | app : 4 $ pour 400 g | 10.00 $/kg | hab. 10.34 $/kg
+S074 | IGA | Cheddar | FROMAGE GRAND CHEDDAR 3 ANS OU BRIE DOUBLE CRÈME L'EXTRA AGROPUR « 3.29 /lb » (rég. 19.14) | app : 3.29 $ pour 100 g | 32.90 $/kg | hab. 17.84 $/kg
+S075 | Maxi | Cheddar | FROMAGE HAVARTI, 170-200 G, CHEDDAR, 200 G OU BLEU, 125 G CASTELLO | cheese « 6 » | app : 6 $ pour 200 g | 30.00 $/kg | hab. 17.84 $/kg
+S076 | Provigo | Cheddar | HAVARTI, CHEDDAR OU BLEU CASTELLO | CASTELLO HAVARTI CHEDDAR OR BLUE CHEESE, 125-200 G « PC Optimum Prix membres** 6 » (rég. 8) | app : 6 $ pour 125 g | 48.00 $/kg | hab. 17.84 $/kg
+S077 | Walmart | Cheddar | Cheddar Balderson 250 g « 6.67 » (rég. 10.47) | app : 6.67 $ pour 250 g | 26.68 $/kg | hab. 17.84 $/kg
+S078 | Adonis | Chocolat | chocolats Lindt 150 g « 9.99 » | app : 9.99 $ pour 150 g | 66.60 $/kg | hab. 34.06 $/kg
+S079 | Costco | Chocolat | Merci - Chocolats assortis, 675 g « Prix en ligne 18.99 » (rég. 22.99) | app : 18.99 $ pour 675 g | 28.13 $/kg | hab. 34.06 $/kg
+S080 | IGA | Chocolat | CHOCOLAT TOBLERONE 340 G « 8.99 » (rég. 13.79) | app : 8.99 $ pour 340 g | 26.44 $/kg | hab. 34.06 $/kg
+S081 | Maxi | Chocolat | BARRES DE CHOCOLAT SANS NOM® | CHOCOLATE BARS, 100 G « 1.88 +tx » | app : 1.88 $ pour 100 g | 18.80 $/kg | hab. 34.06 $/kg
+S082 | Metro | Chocolat | CHOCOLAT BROOKSIDE 235 G | BROOKSIDE CHOCOLATE « 5.99 » (rég. 7.29) | app : 5.99 $ pour 235 g | 25.49 $/kg | hab. 34.06 $/kg
+S083 | Provigo | Chocolat | BARRES DE CHOCOLAT NESTLÉ | NESTLÉ CHOCOLATE BARS, 33-60 G « 2/ 2 moins de 2 1,79$ ch. » | app : 2 $ pour 66 g | 30.30 $/kg | hab. 34.06 $/kg
+S084 | Super C | Chocolat | chocolat tablette Irrésistible 100 g | Irrésistible bar chocolate « 2.99 » | app : 2.99 $ pour 100 g | 29.90 $/kg | hab. 34.06 $/kg

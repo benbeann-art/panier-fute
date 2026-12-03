@@ -1,37 +1,42 @@
-S150 | Costco | ingrédient : Filets de saumon | circulaire : Aysen Filets de saumon Coho en portions 4,54 kg (10 lb) « Prix en ligne 199.99 » (prix régulier affiché 269.99) | lu par l'app : 199.99 $ pour 4.54 kg | prix par unité : 44.05 $/kg | prix habituel : 27.37 $/kg
-S151 | IGA | ingrédient : Filets de saumon | circulaire : FILETS DE SAUMON ATLANTIQUE FRAIS « 14.99 /lb 33,05$/kg » | lu par l'app : 14.99 $ pour 1 lb | prix par unité : 33.05 $/kg | prix habituel : 27.37 $/kg
-S152 | Metro | ingrédient : Filets de saumon | circulaire : FILET DE SAUMON COHO | COHO SALMON FILLET « 8.99 /lb » | lu par l'app : 8.99 $ pour 1 lb | prix par unité : 19.82 $/kg | prix habituel : 27.37 $/kg
-S153 | Adonis | ingrédient : Filets de tilapia | circulaire : FILETS DE TILAPIA | FRESH TILAPIA FISH FILLETS « 10.99 /lb 24,23$ kg » (prix régulier affiché 14.99) | lu par l'app : 10.99 $ pour 1 lb | prix par unité : 24.23 $/kg | prix habituel : 18.50 $/kg
-S154 | Maxi | ingrédient : Filets de tilapia | circulaire : FILET DE TILAPIA | TILAPIA FILLET, 350 G « 11 » | lu par l'app : 11 $ pour 350 g | prix par unité : 31.43 $/kg | prix habituel : 18.50 $/kg
-S155 | Metro | ingrédient : Filets de tilapia | circulaire : FILETS DE TILAPIA FRAIS | FRESH TILAPIA FILLETS « 10.99 /lb - 24,23$/kg » (prix régulier affiché 13.99) | lu par l'app : 10.99 $ pour 1 lb | prix par unité : 24.23 $/kg | prix habituel : 18.50 $/kg
-S156 | Maxi | ingrédient : Filets de truite | circulaire : FILET DE TRUITE STEELHEAD | STEELHEAD TROUT FILLET « 9.88 /lb » | lu par l'app : 9.88 $ pour 1 lb | prix par unité : 21.78 $/kg | prix habituel : 25.71 $/kg
-S157 | Provigo | ingrédient : Filets de truite | circulaire : FILETS DE TRUITE STEELHEAD FRAIS | FRESH STEELHEAD TROUT FILLETS « 12 lb » | lu par l'app : 12 $ pour 1 lb | prix par unité : 26.46 $/kg | prix habituel : 25.71 $/kg
-S158 | Adonis | ingrédient : Fromage à la crème | circulaire : FROMAGE À LA CRÈME KIRI 144 G | KIRI CREAM CHEESE « 2.75 » (prix régulier affiché 5.99) | lu par l'app : 2.75 $ pour 144 g | prix par unité : 19.10 $/kg | prix habituel : 15.10 $/kg
-S159 | Marché Tradition | ingrédient : Fromage à la crème | circulaire : FROMAGE À LA CRÈME COMPLIMENTS 250 G « 3.49 » | lu par l'app : 3.49 $ pour 250 g | prix par unité : 13.96 $/kg | prix habituel : 15.10 $/kg
-S160 | Maxi | ingrédient : Fromage à la crème | circulaire : FROMAGE À LA CRÈME PHILADELPHIA | CREAM CHEESE, 227/350 G « 3.99 » | lu par l'app : 3.99 $ pour 227 g | prix par unité : 17.58 $/kg | prix habituel : 15.10 $/kg
-S161 | Metro | ingrédient : Fromage à la crème | circulaire : FROMAGE À LA CRÈME PHILADELPHIA 520 G | PHILADELPHIA CREAM CHEESE « 3.97 » (prix régulier affiché 6.49) | lu par l'app : 3.97 $ pour 520 g | prix par unité : 7.63 $/kg | prix habituel : 15.10 $/kg
-S162 | Walmart | ingrédient : Fromage à la crème | circulaire : Fromage à la crème Philadelphia original ou sans lactose 250 g « 3.97 » (prix régulier affiché 4.48) | lu par l'app : 3.97 $ pour 250 g | prix par unité : 15.88 $/kg | prix habituel : 15.10 $/kg
-S163 | Provigo | ingrédient : Gnocchis | circulaire : GNOCCHIS FARCIS TRUFFES ET RICOTTA EXPLOSION DE GOÛT PC, 280/350 G | PC® FLAVOUR EXPLOSION TRUFFLE & RICOTTA STUFFED GNOCCHI « 5 » | lu par l'app : 5 $ pour 280 g | prix par unité : 17.86 $/kg | prix habituel : 7.00 $/kg
-S164 | Adonis | ingrédient : Haricots verts | circulaire : haricots verts | green beans « 4.99 /lb 11,00$ kg » (prix régulier affiché 6.99) | lu par l'app : 4.99 $ pour 1 lb | prix par unité : 11.00 $/kg | prix habituel : 4.55 $/kg
-S165 | Adonis | ingrédient : Jambon cuit | circulaire : jambon parisien Torréfié Eiffel « 1.99 /lb » (prix régulier affiché 2.99) | lu par l'app : 1.99 $ pour 1 lb | prix par unité : 4.39 $/kg | prix habituel : 19.04 $/kg
-S166 | Costco | ingrédient : Jambon cuit | circulaire : Gracia - Jambon ibérique nourri de glands, 4 × 90 g « Prix en ligne 64.99 4 unités » (prix régulier affiché 84.99) | lu par l'app : 64.99 $ pour 360 g | prix par unité : 180.53 $/kg | prix habituel : 19.04 $/kg
-S167 | IGA | ingrédient : Jambon cuit | circulaire : JAMBON FORÊT NOIRE COMPLIMENTS « 2.59 /100g » | lu par l'app : 2.59 $ pour 100 g | prix par unité : 25.90 $/kg | prix habituel : 19.04 $/kg
-S168 | Maxi | ingrédient : Jambon cuit | circulaire : JAMBON FUMÉ P'TIT CAPRICE LAFLEUR | smoked ham, 550 g « 9 » | lu par l'app : 9 $ pour 550 g | prix par unité : 16.36 $/kg | prix habituel : 19.04 $/kg
-S169 | Metro | ingrédient : Jambon cuit | circulaire : JAMBON FUMÉ FORÊT NOIRE LE PETIT CHARCUTIER 600 G | LE PETIT CHARCUTIER BLACK FOREST SMOKED HAM « 8 » | lu par l'app : 8 $ pour 600 g | prix par unité : 13.33 $/kg | prix habituel : 19.04 $/kg
-S170 | Super C | ingrédient : Jambon cuit | circulaire : jambon cuit haché Le Petit Charcutier 600 g | The Deli-Shop chopped cooked ham « 8 » | lu par l'app : 8 $ pour 600 g | prix par unité : 13.33 $/kg | prix habituel : 19.04 $/kg
-S171 | Walmart | ingrédient : Jambon cuit | circulaire : Portion de jambon fumé au noyer avec os Great Value « 1.97 lb » | lu par l'app : 1.97 $ pour 1 lb | prix par unité : 4.34 $/kg | prix habituel : 19.04 $/kg
-S172 | IGA | ingrédient : Kraft Dinner, macaroni au fromage en boîte (200 g) | circulaire : DÎNER KRAFT KD SUR LE POUCE 500 G « 1.99 » | lu par l'app : 1.99 $ pour 2.5 u | prix par unité : 0.80 $/unité | prix habituel : 1.79 $/unité
-S173 | Maxi | ingrédient : Kraft Dinner, macaroni au fromage en boîte (200 g) | circulaire : MACARONI ET FROMAGE KD ORIGINAL | MACARONI AND CHEESE, 5X200 G « 5.5 » | lu par l'app : 5.5 $ pour 5 u | prix par unité : 1.10 $/unité | prix habituel : 1.79 $/unité
-S174 | Metro | ingrédient : Kraft Dinner, macaroni au fromage en boîte (200 g) | circulaire : DÎNER KRAFT 200 G | KRAFT DINNER « 2 » | lu par l'app : 2 $ pour 1 u | prix par unité : 2.00 $/unité | prix habituel : 1.79 $/unité
-S175 | Walmart | ingrédient : Kraft Dinner, macaroni au fromage en boîte (200 g) | circulaire : Macaroni et fromage Kraft Dinner KD+ Protéines 175 g « 3.67 » | lu par l'app : 3.67 $ pour 0.88 u | prix par unité : 4.17 $/unité | prix habituel : 1.79 $/unité
-S176 | Costco | ingrédient : Lait | circulaire : Grand Pré - Lait UHT, 6 × 1 L « Prix en ligne 21.49 » (prix régulier affiché 24.99) | lu par l'app : 21.49 $ pour 6 L | prix par unité : 3.58 $/L | prix habituel : 2.20 $/L
-S177 | Provigo | ingrédient : Lait de coco (400 ml) | circulaire : LAIT DE COCO AROY-D, 400 ML | AROY-D COCONUT MILK « 2 » | lu par l'app : 2 $ pour 1 u | prix par unité : 2.00 $/unité | prix habituel : 1.99 $/unité
-S178 | Adonis | ingrédient : Laitue romaine | circulaire : laitues coeurs de romaine | romaine hearts lettuce « 4.99 ch. » | lu par l'app : 4.99 $ pour 1 u | prix par unité : 4.99 $/unité | prix habituel : 2.67 $/unité
-S179 | Adonis | ingrédient : Légumes mélangés surgelés | circulaire : GOMBO ET FÈVE VERTE MONTANA OU LÉGUME SURGELÉ CEDAR 400 G | MONTANA OKRA AND BEAN CEDAR FROZEN VEGETABLE « 2.5 » | lu par l'app : 2.5 $ pour 400 g | prix par unité : 6.25 $/kg | prix habituel : 5.70 $/kg
-S180 | Maxi | ingrédient : Légumes mélangés surgelés | circulaire : LÉGUMES SURGELÉS PC | FROZEN VEGETABLES, 400 g « 5 » | lu par l'app : 5 $ pour 400 g | prix par unité : 12.50 $/kg | prix habituel : 5.70 $/kg
-S181 | Adonis | ingrédient : Macaronis | circulaire : PÂTES PENNE OU MACARONI MIKES 900 G | MIKES PASTA PENNE OR MACARONI « 18.99 » (prix régulier affiché 20.99) | lu par l'app : 18.99 $ pour 900 g | prix par unité : 21.10 $/kg | prix habituel : 5.40 $/kg
-S182 | Adonis | ingrédient : Mozzarella râpée | circulaire : fromage mozzarella en bloc Saputo 1 kg « 13.99 » (prix régulier affiché 21.49) | lu par l'app : 13.99 $ pour 1 kg | prix par unité : 13.99 $/kg | prix habituel : 18.10 $/kg
-S183 | Adonis | ingrédient : Navet | circulaire : Navets « 1.29 /lb » (prix régulier affiché 1.99) | lu par l'app : 1.29 $ pour 1 lb | prix par unité : 2.84 $/kg | prix habituel : 2.30 $/kg
-S184 | Adonis | ingrédient : Noix (cajou, amandes, pistaches) | circulaire : noix de grenoble Cedar 454 g « 8.99 » (prix régulier affiché 9.99) | lu par l'app : 8.99 $ pour 454 g | prix par unité : 19.80 $/kg | prix habituel : 22.00 $/kg
-S185 | Costco | ingrédient : Noix (cajou, amandes, pistaches) | circulaire : Yupik - Noix de cajou crues, 1 kg « Prix en ligne 15.99 » (prix régulier affiché 19.99) | lu par l'app : 15.99 $ pour 1 kg | prix par unité : 15.99 $/kg | prix habituel : 22.00 $/kg
-S186 | IGA | ingrédient : Noix (cajou, amandes, pistaches) | circulaire : NOIX DE GRENOBLE ROYAL NUTS 240 G « 9.99 » (prix régulier affiché 16.99) | lu par l'app : 9.99 $ pour 240 g | prix par unité : 41.62 $/kg | prix habituel : 22.00 $/kg
+S168 | Costco | Lait | Grand Pré - Lait UHT, 6 × 1 L « Prix en ligne 21.49 » (rég. 24.99) | app : 21.49 $ pour 6 L | 3.58 $/L | hab. 2.20 $/L
+S169 | Provigo | Lait de coco (400 ml) | LAIT DE COCO AROY-D, 400 ML | AROY-D COCONUT MILK « 2 » | app : 2 $ pour 1 u | 2.00 $/unité | hab. 1.99 $/unité
+S170 | Adonis | Laitue romaine | laitues coeurs de romaine | romaine hearts lettuce « 4.99 ch. » | app : 4.99 $ pour 1 u | 4.99 $/unité | hab. 2.67 $/unité
+S171 | Adonis | Légumes mélangés surgelés | GOMBO ET FÈVE VERTE MONTANA OU LÉGUME SURGELÉ CEDAR 400 G | MONTANA OKRA AND BEAN CEDAR FROZEN VEGETABLE « 2.5 » | app : 2.5 $ pour 400 g | 6.25 $/kg | hab. 5.70 $/kg
+S172 | Maxi | Légumes mélangés surgelés | LÉGUMES SURGELÉS PC | FROZEN VEGETABLES, 400 g « 5 » | app : 5 $ pour 400 g | 12.50 $/kg | hab. 5.70 $/kg
+S173 | Adonis | Macaronis | PÂTES PENNE OU MACARONI MIKES 900 G | MIKES PASTA PENNE OR MACARONI « 18.99 » (rég. 20.99) | app : 18.99 $ pour 900 g | 21.10 $/kg | hab. 5.40 $/kg
+S174 | Adonis | Mozzarella râpée | fromage mozzarella en bloc Saputo 1 kg « 13.99 » (rég. 21.49) | app : 13.99 $ pour 1 kg | 13.99 $/kg | hab. 18.10 $/kg
+S175 | Adonis | Navet | Navets « 1.29 /lb » (rég. 1.99) | app : 1.29 $ pour 1 lb | 2.84 $/kg | hab. 2.30 $/kg
+S176 | Adonis | Noix (cajou, amandes, pistaches) | noix de grenoble Cedar 454 g « 8.99 » (rég. 9.99) | app : 8.99 $ pour 454 g | 19.80 $/kg | hab. 22.00 $/kg
+S177 | Costco | Noix (cajou, amandes, pistaches) | Yupik - Noix de cajou crues, 1 kg « Prix en ligne 15.99 » (rég. 19.99) | app : 15.99 $ pour 1 kg | 15.99 $/kg | hab. 22.00 $/kg
+S178 | IGA | Noix (cajou, amandes, pistaches) | NOIX DE GRENOBLE ROYAL NUTS 240 G « 9.99 » (rég. 16.99) | app : 9.99 $ pour 240 g | 41.62 $/kg | hab. 22.00 $/kg
+S179 | Maxi | Noix (cajou, amandes, pistaches) | NOIX MÉLANGÉES OU DE GRENOBLE PC | MIXED NUTS OR WALNUTS IN THE SHELL, 454 G « 6 +tx » | app : 6 $ pour 454 g | 13.22 $/kg | hab. 22.00 $/kg
+S180 | Walmart | Noix (cajou, amandes, pistaches) | Arachides ou noix de cajou Planters 454 g « 3.97 » | app : 3.97 $ pour 454 g | 8.74 $/kg | hab. 22.00 $/kg
+S181 | IGA | Nouilles aux œufs | NOUILLES AUX OEUFS NO YOLKS 340 G « 2.99 » | app : 2.99 $ pour 340 g | 8.79 $/kg | hab. 9.00 $/kg
+S182 | Super C | Nouilles de riz | nouilles vermicelle de riz Lucky Koi 400 g | Lucky Koi rice noodles « 1.75 » | app : 1.75 $ pour 400 g | 4.38 $/kg | hab. 5.68 $/kg
+S183 | Adonis | Oignons | OIGNONS JAUNES À BOUILLIR 10 LB | YELLOW BOILER ONIONS 10 LB « 1.95 ch. » (rég. 5.99) | app : 1.95 $ pour 30 u | 0.07 $/unité | hab. 0.33 $/unité
+S184 | IGA | Oignons | OIGNONS JAUNES 4,54 KG « 4 » (rég. 7.99) | app : 4 $ pour 30 u | 0.13 $/unité | hab. 0.33 $/unité
+S185 | Marché Tradition | Oignons | CAROTTES OU OIGNONS 1,36 KG « Prix Membre Scène+ 1.99 » (rég. 2.99) | app : 1.99 $ pour 9 u | 0.22 $/unité | hab. 0.33 $/unité
+S186 | Maxi | Oignons | CAROTTES OU OIGNONS JAUNES DÉLICES DU MARCHÉ, sac de 3 lb « 2.48 » | app : 2.48 $ pour 9 u | 0.28 $/unité | hab. 0.33 $/unité
+S187 | Metro | Oignons | OIGNONS JAUNES SAC DE 5 LB | YELLOW ONIONS « 3.68 » (rég. 4.99) | app : 3.68 $ pour 15 u | 0.25 $/unité | hab. 0.33 $/unité
+S188 | Provigo | Oignons | CAROTTES OU OIGNONS JAUNES DÉLICES DU MARCHÉ, SAC DE 3 LB | FARMER'S MARKET™ CARROTS OR YELLOW ONIONS « 1.5 » | app : 1.5 $ pour 9 u | 0.17 $/unité | hab. 0.33 $/unité
+S189 | Super C | Oignons | oignons rouges sac de 3 lb | red onions « 2.99 » (rég. 4.99) | app : 2.99 $ pour 9 u | 0.33 $/unité | hab. 0.33 $/unité
+S190 | Walmart | Oignons | Oignons jaunes Mon marché fraîcheur 1,36 kg « 2.44 » | app : 2.44 $ pour 9 u | 0.27 $/unité | hab. 0.33 $/unité
+S191 | Adonis | Oignons verts (botte) | persils, menthe en bottes et oignons verts | parsley, mint bunch & green onions « 4/ 5 ou 1,25$ l'unité » | app : 5 $ pour 4 u | 1.25 $/unité | hab. 2.12 $/unité
+S192 | Adonis | Olives noires tranchées | OLIVES NOIRES LIBANAISES « 1.49 le 100 g » | app : 1.49 $ pour 100 g | 14.90 $/kg | hab. 10.00 $/kg
+S193 | IGA | Oranges | ORANGES « 4.99 » (rég. 5.99) | app : 4.99 $ pour 8 u (deviné) | 0.62 $/unité | hab. 0.75 $/unité
+S194 | Maxi | Oranges | CITRONS, SAC DE 2 LB OU ORANGES, SAC DE 3 LB DÉLICES DU MARCHÉ « 4.88 » | app : 4.88 $ pour 6 u | 0.81 $/unité | hab. 0.75 $/unité
+S195 | Provigo | Oranges | ORANGE NAVEL SANS PÉPINS | ORANGE SEEDLESS NAVEL « 1.88 lb » | app : 1.88 $ pour 2 u | 0.94 $/unité | hab. 0.75 $/unité
+S196 | Super C | Oranges | oranges navel | navel oranges « 2.88 » (rég. 4.99) | app : 2.88 $ pour 8 u (deviné) | 0.36 $/unité | hab. 0.75 $/unité
+S197 | Tigre Géant | Oranges | oranges sans pépins en sac « 1.32 CH. » | app : 1.32 $ pour 1 u | 1.32 $/unité | hab. 0.75 $/unité
+S198 | Walmart | Oranges | Oranges sans pépins en vrac « 1.97 lb » | app : 1.97 $ pour 2 u | 0.98 $/unité | hab. 0.75 $/unité
+S199 | Metro | Pain tranché de blé entier (tranches) | PAIN TRANCHÉ | SLICED BREAD « 2/ 6 ou 3,99$ l'unité » | app : 6 $ pour 40 u (deviné) | 0.15 $/unité | hab. 0.18 $/unité
+S200 | Marché Tradition | Pains à hamburger | BAGELS OU MUFFINS ANGLAIS POM PAINS À HAMBURGER OU À HOT-DOG POM ULTRA MOELLEUX « 3.99 » | app : 3.99 $ pour 8 u (deviné) | 0.50 $/unité | hab. 0.50 $/unité
+S201 | Metro | Pains à hamburger | PAINS À HOT-DOG OU À HAMBURGER SELECTION | SELECTION HOT DOG OR HAMBURGER BUNS « prix membre 2.99 » (rég. 3.99) | app : 2.99 $ pour 8 u (deviné) | 0.37 $/unité | hab. 0.50 $/unité
+S202 | Marché Tradition | Pains à hot-dog | BAGELS OU MUFFINS ANGLAIS POM PAINS À HAMBURGER OU À HOT-DOG POM ULTRA MOELLEUX « 3.99 » | app : 3.99 $ pour 8 u (deviné) | 0.50 $/unité | hab. 0.27 $/unité
+S203 | Metro | Pains à hot-dog | PAINS À HOT-DOG OU À HAMBURGER SELECTION | SELECTION HOT DOG OR HAMBURGER BUNS « prix membre 2.99 » (rég. 3.99) | app : 2.99 $ pour 8 u (deviné) | 0.37 $/unité | hab. 0.27 $/unité
+S204 | Super C | Pains à sous-marin | pains à sous-marin | submarine buns « 3.99 » (rég. 4.99) | app : 3.99 $ pour 6 u (deviné) | 0.67 $/unité | hab. 0.83 $/unité
+S205 | Maxi | Patates douces | BANANES PLANTAINS, OU PATATES DOUCES « 0.88 /lb » | app : 0.88 $ pour 1 lb | 1.94 $/kg | hab. 4.29 $/kg
+S206 | Provigo | Patates douces | COURGE POIVRÉE, BUTTERCUP, MUSQUEE OU SPAGHETTI OU PATATES DOUCES | ACORN, BUTTERCUP, BUTTERNUT OR SPAGHETTI SQUASH OR SWEET POTATOES « 1.5 lb » | app : 1.5 $ pour 1 lb | 3.31 $/kg | hab. 4.29 $/kg
+S207 | Walmart | Patates douces | Patates douces en vrac « 1.44 lb » | app : 1.44 $ pour 1 lb | 3.17 $/kg | hab. 4.29 $/kg
+S208 | Adonis | Pilons de poulet | pilons de poulet Halal « 1.95 /lb » (rég. 5.49) | app : 1.95 $ pour 1 lb | 4.30 $/kg | hab. 9.75 $/kg
+S209 | Walmart | Pilons de poulet | Emb. économique de pilons de poulet Olymel « 3.62 lb » | app : 3.62 $ pour 1 lb | 7.98 $/kg | hab. 9.75 $/kg

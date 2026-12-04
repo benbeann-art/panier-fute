@@ -1,7 +1,10 @@
 // Panier futé - reads the small print on the flyer photo when the size is not in the item's text.
-// Example: "Gros oeufs Selection 8,77 $" with "calibre gros, 30 un." printed in small letters on the photo.
-// No AI: Tesseract (free OCR) on the item picture, only for items whose size the robot can't read otherwise.
-// The text found is kept in r.ocr ("30 un."); the app reads the size from it like from the name.
+// Example: "Gros oeufs Selection 8,77 $" with "30 un." printed in small letters on the photo.
+// No AI: two free OCR programs read each picture and check each other:
+//   - Tesseract (several readings: bigger, black and white, white on dark)
+//   - RapidOCR (PaddleOCR models, python3 robot/ocr_rapid.py)
+// A size read by both comes first. The text found is kept in r.ocr ("30 un."); the app reads the size from it like
+// from the name, and only if it gives a believable price. Photos still unreadable are copied to OCR_KEEP_DIR.
 // Test without writing anything: node robot/ocr.mjs --test=<flyer week file.json>
 import fs from "node:fs";
 import os from "node:os";
@@ -15,6 +18,8 @@ const Flipp = require(path.join(ROOT, "flipp.js"));
 
 // sizes written on a package or in small print: "30 un.", "12 x 100 g", "1,36 kg", "500 ml", "sac de 3 lb"
 const SIZE_RE = /\b[1-9]\d*\s*[x×]\s*\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l)\b|\b[1-9]\d*(?:[.,]\d+)?\s*(?:kg|g|ml|l|lb|un\.?|unités?|unites?|oeufs|œufs|tranches)(?![a-zà-ÿ])/gi;
+// a carton of eggs, a bag of bread: a count printed alone on its line ("12") is the count
+const COUNTS = new Set(["4", "6", "8", "10", "12", "15", "18", "20", "24", "30"]);
 
 export function hasTesseract() { try { execFileSync("tesseract", ["--version"], { stdio: "ignore" }); return true; } catch { return false; } }
 
@@ -25,18 +30,16 @@ export function needsOcr(r) {
   return !Flipp.sizeOf(t, "g") && !Flipp.sizeOf(t, "ml") && !Flipp.sizeOf(t, "u");
 }
 
-export function sizesIn(text) {
-  const found = String(text || "").replace(/\s+/g, " ").match(SIZE_RE) || [];
-  return [...new Set(found.map((s) => s.trim()))].slice(0, 4).join(" ; ");
+const sizeList = (text) => [...new Set((String(text || "").replace(/\s+/g, " ").match(SIZE_RE) || []).map((s) => s.trim()))];
+export function sizesIn(text) { return sizeList(text).slice(0, 4).join(" ; "); }
+const key = (s) => s.toLowerCase().replace(/\s+/g, "").replace(/\.$/, "").replace(/unités?|unites?/, "un").replace(/œufs|oeufs/, "un").replace(",", ".");
+
+// a size we can use for this item (eggs, bread: a count)
+export function usableSize(r, txt) {
+  return !!txt && (Flipp.PACK[r.ing] ? ["u"] : ["u", "g", "ml"]).some((u) => { const z = Flipp.sizeOf({ ...r, name: r.name + " | " + txt }, u); return z && (u !== "u" || z.unite === "u"); });
 }
 
-async function ocrOne(url, dir) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("image " + res.status);
-  const f = path.join(dir, "img.jpg");
-  fs.writeFileSync(f, Buffer.from(await res.arrayBuffer()));
-  // the picture is small: bigger letters read better (ImageMagick when it is there)
-  // several readings (bigger, black and white, white on dark): small print is often light letters on a coloured band
+function tesseract(f, dir) {
   const imgs = [f];
   const mk = (name, args) => { try { execFileSync("convert", [f, ...args, path.join(dir, name)], { stdio: "ignore" }); imgs.push(path.join(dir, name)); } catch {} };
   mk("big.png", ["-resize", "300%", "-colorspace", "Gray", "-sharpen", "0x1"]);
@@ -49,26 +52,47 @@ async function ocrOne(url, dir) {
   return out;
 }
 
-// adds r.ocr ("" when nothing was found) to the items that need it; at most `max` pictures, politely, one at a time
-export async function addOcr(raw, { max = 200, pause = 300, log = false } = {}) {
-  if (!hasTesseract()) { console.log("OCR: tesseract is not installed, skipped"); return 0; }
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pfocr-"));
+function rapid(folder) {
+  try { return JSON.parse(execFileSync("python3", [path.join(ROOT, "robot", "ocr_rapid.py"), folder], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 1800000, maxBuffer: 64e6 })); }
+  catch { console.log("OCR: RapidOCR not available"); return null; }
+}
+
+// adds r.ocr ("" when nothing was found) to the items that need it; at most `max` pictures
+export async function addOcr(raw, { max = 250, log = false } = {}) {
+  const tess = hasTesseract();
   const todo = raw.filter(needsOcr).slice(0, max);
-  let n = 0, kept = 0;
-  for (const r of todo) {
-    try {
-      const txt = await ocrOne(r.img, dir);
-      r.ocr = sizesIn(txt);
-      const usable = r.ocr && (Flipp.PACK[r.ing] ? ["u"] : ["u", "g", "ml"]).some((u) => { const z = Flipp.sizeOf({ ...r, name: r.name + " | " + r.ocr }, u); return z && (u !== "u" || z.unite === "u"); }); // eggs, bread: a count
-      if (r.ocr) n++;
-      if (usable) {}
-      // still unreadable: keep the picture for the weekly check (someone reads it and writes the size in r.ocr)
-      else if (process.env.OCR_KEEP_DIR) { fs.mkdirSync(process.env.OCR_KEEP_DIR, { recursive: true }); const nm = `${String(++kept).padStart(3, "0")}-${r.mag}-${r.ing}`.replace(/[^\w.-]+/g, "_"); fs.copyFileSync(path.join(dir, "img.jpg"), path.join(process.env.OCR_KEEP_DIR, nm + ".jpg")); fs.appendFileSync(path.join(process.env.OCR_KEEP_DIR, "liste.txt"), `${nm}\t${r.mag}\t${r.ing}\t${r.name}\t${r.prix}\n`); }
-      if (log) console.log(`${r.mag} | ${r.name} | ${r.prix} $ -> ${r.ocr || "(rien)"}`);
-    } catch (e) { if (log) console.log(`${r.mag} | ${r.name}: ${e.message}`); }
-    await new Promise((res) => setTimeout(res, pause));
+  if (!todo.length) return 0;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pfocr-")), pics = path.join(dir, "pics");
+  fs.mkdirSync(pics);
+  // 1) download the pictures, politely
+  const file = new Map();
+  for (const [i, r] of todo.entries()) {
+    try { const res = await fetch(r.img); if (res.ok) { const f = path.join(pics, String(i).padStart(4, "0") + ".jpg"); fs.writeFileSync(f, Buffer.from(await res.arrayBuffer())); file.set(r, f); } } catch {}
+    await new Promise((ok) => setTimeout(ok, 150));
   }
-  console.log(`OCR: ${n} sizes found on ${todo.length} pictures`);
+  // 2) RapidOCR on all of them at once, then Tesseract one by one, and compare
+  const rap = rapid(pics) || {};
+  let n = 0, both = 0, kept = 0;
+  for (const r of todo) {
+    const f = file.get(r); if (!f) continue;
+    const lines = rap[path.basename(f)] || [];
+    const extra = Flipp.PACK[r.ing] ? lines.filter((l) => COUNTS.has(l.trim())).map((l) => l.trim() + " un.") : [];
+    const a = sizeList(lines.join(" \n ")).concat(extra), b = tess ? sizeList(tesseract(f, dir)) : [];
+    const kb = new Set(b.map(key)), agreed = a.filter((s) => kb.has(key(s)));
+    const all = [...new Set([...agreed, ...a, ...b])];
+    r.ocr = all.slice(0, 4).join(" ; ");
+    if (agreed.length) { r.ocrOk = 2; both++; }
+    const ok = usableSize(r, r.ocr);
+    if (ok) n++;
+    else if (process.env.OCR_KEEP_DIR) { // still unreadable: kept for the weekly check
+      fs.mkdirSync(process.env.OCR_KEEP_DIR, { recursive: true });
+      const nm = `${String(++kept).padStart(3, "0")}-${r.mag}-${r.ing}`.replace(/[^\w.-]+/g, "_");
+      fs.copyFileSync(f, path.join(process.env.OCR_KEEP_DIR, nm + ".jpg"));
+      fs.appendFileSync(path.join(process.env.OCR_KEEP_DIR, "liste.txt"), `${nm}\t${r.mag}\t${r.ing}\t${r.name}\t${r.prix}\n`);
+    }
+    if (log) console.log(`${r.mag} | ${r.name} | ${r.prix} $ -> ${r.ocr || "(rien)"}${agreed.length ? " [les 2 OCR d'accord]" : ""}${ok ? "" : " [pas utilisable]"}`);
+  }
+  console.log(`OCR: ${n} usable sizes on ${todo.length} pictures (${both} read the same by both programs)`);
   return n;
 }
 
@@ -76,6 +100,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const t = process.argv.find((a) => a.startsWith("--test="));
   if (t) {
     const wk = JSON.parse(fs.readFileSync(t.slice(7), "utf8"));
+    for (const r of wk.raw) { delete r.ocr; delete r.ocrOk; }
     await addOcr(wk.raw, { max: Number((process.argv.find((a) => a.startsWith("--max=")) || "--max=80").slice(6)), log: true });
   }
 }

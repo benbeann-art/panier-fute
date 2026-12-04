@@ -439,8 +439,8 @@
       let fromOcr = false;
       if (!s && r.ocr) fromOcr = true;
       if (!s && r.ocr) s = sizeOf(Object.assign({}, r, { name: r.name + " | " + r.ocr }), ing.u) || (perU ? sizeOf(Object.assign({}, r, { name: r.name + " | " + r.ocr }), perU[2].toLowerCase() === "ml" ? "ml" : "g") : null);
-      if (s && fromOcr && ing.u === "g" && refP(ing) > 0) { const g = s.qte * (GR[s.unite] || (s.unite === "ml" ? 1 : s.unite === "L" ? 1000 : 0)); const ratio = g > 0 ? r.prix / g / refP(ing) : 0; if (!(ratio >= 0.3 && ratio <= 2.5)) s = null; } // a size read on the photo must give a believable price
-      if (s && fromOcr && ing.u === "u" && ing.p > 0) { const ratio = r.prix / s.qte / ing.p; if (!(ratio >= 0.3 && ratio <= 2.5)) s = null; }
+      if (s && fromOcr && (ing.u === "g" || ing.u === "ml") && refP(ing) > 0) { const amt = s.qte * ({ kg: 1000, lb: 453.6, g: 1, ml: 1, L: 1000, l: 1000 }[s.unite] || 0); const ratio = amt > 0 ? r.prix / amt / refP(ing) : 0; if (!(ratio >= 0.4 && ratio <= 2.5)) s = null; } // a size read on the photo must give a believable price
+      if (s && fromOcr && ing.u === "u" && ing.p > 0) { const ratio = r.prix / s.qte / ing.p; if (!(ratio >= 0.4 && ratio <= 2.5)) s = null; }
       if (s && fix && s === fix && ing.u === "g" && perLbNotKg(r.prix, s, ing)) s = { qte: 1, unite: "lb" }; // "2,49 $" read as per kg but it is per lb
       let guessed = !!(s && fix && s === fix && fix.guess) || !!(s && s.g);
       if (s && fix && s === fix && fix.one) { const pm = String(r.pre || "").match(/^\s*(\d+)\s*(?:\/|pour\b)/i); if (pm && Number(pm[1]) > 1) s = { qte: fix.qte * Number(pm[1]), unite: fix.unite }; } // the size of one package, for "5/25 $"

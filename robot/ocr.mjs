@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const Flipp = require(path.join(ROOT, "flipp.js"));
 
 // sizes written on a package or in small print: "30 un.", "12 x 100 g", "1,36 kg", "500 ml", "sac de 3 lb"
-const SIZE_RE = /\b\d+\s*[x×]\s*\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l)\b|\b\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|lb|un\.?|unités?|unites?|oeufs|œufs|tranches)(?![a-zà-ÿ])/gi;
+const SIZE_RE = /\b[1-9]\d*\s*[x×]\s*\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l)\b|\b[1-9]\d*(?:[.,]\d+)?\s*(?:kg|g|ml|l|lb|un\.?|unités?|unites?|oeufs|œufs|tranches)(?![a-zà-ÿ])/gi;
 
 export function hasTesseract() { try { execFileSync("tesseract", ["--version"], { stdio: "ignore" }); return true; } catch { return false; } }
 
@@ -59,7 +59,7 @@ export async function addOcr(raw, { max = 200, pause = 300, log = false } = {}) 
     try {
       const txt = await ocrOne(r.img, dir);
       r.ocr = sizesIn(txt);
-      const usable = r.ocr && ["u", "g", "ml"].some((u) => Flipp.sizeOf({ ...r, name: r.name + " | " + r.ocr }, u));
+      const usable = r.ocr && (Flipp.PACK[r.ing] ? ["u"] : ["u", "g", "ml"]).some((u) => { const z = Flipp.sizeOf({ ...r, name: r.name + " | " + r.ocr }, u); return z && (u !== "u" || z.unite === "u"); }); // eggs, bread: a count
       if (r.ocr) n++;
       if (usable) {}
       // still unreadable: keep the picture for the weekly check (someone reads it and writes the size in r.ocr)

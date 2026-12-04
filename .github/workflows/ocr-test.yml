@@ -29,4 +29,10 @@ jobs:
           git fetch -q origin data
           W=$(git show origin/data:data/flyers/${{ github.event.inputs.region }}/index.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).sort().pop()))')
           git show origin/data:data/flyers/${{ github.event.inputs.region }}/$W.json > /tmp/week.json
-          node robot/ocr.mjs --test=/tmp/week.json --max=${{ github.event.inputs.max }}
+          OCR_KEEP_DIR=/tmp/sans-format node robot/ocr.mjs --test=/tmp/week.json --max=${{ github.event.inputs.max }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sans-format
+          path: /tmp/sans-format
+          if-no-files-found: ignore
+          retention-days: 7

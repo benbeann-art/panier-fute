@@ -2544,7 +2544,7 @@ function finishShopping() {
   logTrip({ date: today(), mags, total: Math.round(total * 100) / 100, saved: Math.round(Math.max(0, regular - total) * 100) / 100, src: "liste" });
   // what was bought goes to the home inventory, then the list is cleared for next time
   for (const it of bought) if (ING[it.id]) {
-    const r = ING[it.id].r, zone = /Surgelés/.test(r) ? "congel" : /Épicerie|Collations|Ménager|Garde-manger/.test(r) || /^(patate|oignon|ail|courge|banane)/.test(it.id) ? "garde" : "frigo";
+    const zone = zoneOf(it.id);
     const a2 = ch.assign[it.id], got = a2 && a2.packs && a2.size ? a2.packs * a2.size : it.buy; // a 1 L bottle, not the 5 ml the recipe needs
     addInv(zone, { n: ING[it.id].n.split(" (")[0], id: it.id, qte: invQtyTxt(it.id, got), amt: got, add: true });
   }
@@ -3218,6 +3218,17 @@ function addBox() {
   </div>`;
 }
 
+// What goes in the cart: the package as sold (the flyer's format), then what the recipes use; the rest is kept at home
+// "2 × 140 g — recettes : 285 g, le reste au frigo"
+function zoneOf(id) { const r = (ING[id] || {}).r || ""; return /Surgelés/.test(r) ? "congel" : /Épicerie|Collations|Ménager|Garde-manger/.test(r) || /^(patate|oignon|ail|courge|banane)/.test(id) ? "garde" : "frigo"; }
+function cartQty(it, ing, a) {
+  const p = packTxt(it.id, a), need = L.fmtQty(ing, it.buy);
+  if (!p) return need;
+  const z = zoneOf(it.id), opened = z === "garde" && ing.u === "ml" && !/^(huile|vinaigre)/.test(it.id); // an opened jar of salsa or broth goes in the fridge
+  const where = opened ? "au frigo" : { frigo: "au frigo", congel: "au congélateur", garde: "au garde-manger" }[z];
+  const extra = a.packs * a.size - it.buy > (ing.u === "u" ? 0.5 : it.buy * 0.03) ? `, le reste ${where}` : "";
+  return `<b>${p.replace(/^ · achète /, "")}</b> <span class="small mute">— recettes : ${need}${extra}</span>`;
+}
 // "· achète 1 pot de 500 ml": the package you pay for, when it differs from the amount the recipes use
 function packTxt(id, a) {
   const g = ING[id]; if (!g || !a || !a.packs || !a.size) return "";
@@ -3242,7 +3253,7 @@ function rList() {
     const ing = ING[it.id], a = ch.assign[it.id], done = !!S.coches[it.id];
     return `<button class="item ${done ? "done" : ""}" data-ck="${it.id}" aria-pressed="${done}">
       <span class="bx">${done ? "✓" : ""}</span>
-      <span><span class="nm">${esc(ing.n)}</span><span class="q">${L.fmtQty(ing, it.buy)}${it.partial ? ` (il en manque; tu en as déjà ${L.fmtQty(ing, it.partial)})` : ""}${packTxt(it.id, a)}${done ? " · " + esc(a.mag) : ""}</span></span>
+      <span><span class="nm">${esc(ing.n)}</span><span class="q">${cartQty(it, ing, a)}${it.partial ? ` (il en manque; tu en as déjà ${L.fmtQty(ing, it.partial)})` : ""}${done ? " · " + esc(a.mag) : ""}</span></span>
       <span class="p">${a.sp ? `<span class="tag mini ${noteCls(a.sp.cote)}">${noteTxt(a.sp.cote)}</span> ` : ""}${a.cost >= 0.5 ? "≈ " + L.FR(a.cost) + " $" : ""}</span></button>`;
   };
   const todo = list.filter((it) => !S.coches[it.id]);

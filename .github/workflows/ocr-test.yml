@@ -24,17 +24,13 @@ jobs:
         with:
           node-version: "22"
       - run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-fra imagemagick > /dev/null
-      - run: pip install -q rapidocr_onnxruntime
+      - run: pip install -q rapidocr_onnxruntime && pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q easyocr
       - name: Lire les photos de la semaine
         run: |
           git fetch -q origin data
           W=$(git show origin/data:data/flyers/${{ github.event.inputs.region }}/index.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).sort().pop()))')
           git show origin/data:data/flyers/${{ github.event.inputs.region }}/$W.json > /tmp/week.json
           OCR_KEEP_DIR=/tmp/sans-format node robot/ocr.mjs --test=/tmp/week.json --max=${{ github.event.inputs.max }}
-      - name: Lecture par Gemini (si la clé GEMINI_API_KEY est là)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node robot/vision.mjs --test=/tmp/week.json
       - name: Photos illisibles -> branche verif (pour les regarder)
         run: |
           [ -d /tmp/sans-format ] || exit 0

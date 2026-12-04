@@ -35,7 +35,7 @@ jobs:
         run: npm install --no-save --no-package-lock pdf-parse@1.1.1
       - name: Outils (lecture des petits caractères sur les photos, sans IA)
         continue-on-error: true
-        run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-fra imagemagick > /dev/null; pip install -q rapidocr_onnxruntime || true
+        run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-fra imagemagick > /dev/null; pip install -q rapidocr_onnxruntime && pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q easyocr || true
       - name: Reprendre les données des semaines passées
         run: |
           mkdir -p ../d
@@ -69,7 +69,6 @@ jobs:
         if: steps.when.outputs.skip != '1'
         env:
           OCR_KEEP_DIR: ../d/data/sans-format
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: rm -rf ../d/data/sans-format; node robot/circulaires.mjs --out=../d --backfill=${{ github.event.inputs.backfill || '2' }} ${{ github.event.inputs.force == 'oui' && '--force' || '' }}
       - name: Prix de 2026 (Noovo Moi, sites Maxi et Provigo) - sans IA
         if: steps.when.outputs.skip != '1' && steps.when.outputs.regdone != '1'

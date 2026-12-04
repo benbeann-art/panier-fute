@@ -1,9 +1,10 @@
 // Panier futé - reads the small print on the flyer photo when the size is not in the item's text.
 // Example: "Gros oeufs Selection 8,77 $" with "30 un." printed in small letters on the photo.
-// No AI: two free OCR programs read each picture and check each other:
+// No AI, no key: three free OCR programs read each picture and check each other:
 //   - Tesseract (several readings: bigger, black and white, white on dark)
 //   - RapidOCR (PaddleOCR models, python3 robot/ocr_rapid.py)
-// A size read by both comes first. The text found is kept in r.ocr ("30 un."); the app reads the size from it like
+//   - EasyOCR (python3 robot/ocr_easy.py)
+// A size read by two or three of them comes first. The text found is kept in r.ocr ("30 un."); the app reads the size from it like
 // from the name, and only if it gives a believable price. Photos still unreadable are copied to OCR_KEEP_DIR.
 // Test without writing anything: node robot/ocr.mjs --test=<flyer week file.json>
 import fs from "node:fs";
@@ -52,9 +53,9 @@ function tesseract(f, dir) {
   return out;
 }
 
-function rapid(folder) {
-  try { return JSON.parse(execFileSync("python3", [path.join(ROOT, "robot", "ocr_rapid.py"), folder], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 1800000, maxBuffer: 64e6 })); }
-  catch { console.log("OCR: RapidOCR not available"); return null; }
+function py(script, folder, label) {
+  try { return JSON.parse(execFileSync("python3", [path.join(ROOT, "robot", script), folder], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 3600000, maxBuffer: 64e6 })); }
+  catch { console.log(`OCR: ${label} not available`); return null; }
 }
 
 // adds r.ocr ("" when nothing was found) to the items that need it; at most `max` pictures
@@ -70,18 +71,20 @@ export async function addOcr(raw, { max = 250, log = false } = {}) {
     try { const res = await fetch(r.img); if (res.ok) { const f = path.join(pics, String(i).padStart(4, "0") + ".jpg"); fs.writeFileSync(f, Buffer.from(await res.arrayBuffer())); file.set(r, f); } } catch {}
     await new Promise((ok) => setTimeout(ok, 150));
   }
-  // 2) RapidOCR on all of them at once, then Tesseract one by one, and compare
-  const rap = rapid(pics) || {};
+  // 2) RapidOCR and EasyOCR on all of them at once, then Tesseract one by one; a size counts once per program
+  const rap = py("ocr_rapid.py", pics, "RapidOCR") || {}, easy = py("ocr_easy.py", pics, "EasyOCR") || {};
   let n = 0, both = 0, kept = 0;
+  const fromLines = (r, lines) => sizeList(lines.join(" \n ")).concat(Flipp.PACK[r.ing] ? lines.filter((l) => COUNTS.has(l.trim())).map((l) => l.trim() + " un.") : []);
   for (const r of todo) {
     const f = file.get(r); if (!f) continue;
-    const lines = rap[path.basename(f)] || [];
-    const extra = Flipp.PACK[r.ing] ? lines.filter((l) => COUNTS.has(l.trim())).map((l) => l.trim() + " un.") : [];
-    const a = sizeList(lines.join(" \n ")).concat(extra), b = tess ? sizeList(tesseract(f, dir)) : [];
-    const kb = new Set(b.map(key)), agreed = a.filter((s) => kb.has(key(s)));
-    const all = [...new Set([...agreed, ...a, ...b])];
-    r.ocr = all.slice(0, 4).join(" ; ");
-    if (agreed.length) { r.ocrOk = 2; both++; }
+    const reads = [fromLines(r, rap[path.basename(f)] || []), fromLines(r, easy[path.basename(f)] || []), tess ? sizeList(tesseract(f, dir)) : []];
+    const votes = new Map(), shown = new Map();
+    for (const list of reads) for (const k of new Set(list.map(key))) votes.set(k, (votes.get(k) || 0) + 1);
+    for (const list of reads) for (const s of list) if (!shown.has(key(s))) shown.set(key(s), s);
+    const order = [...votes.entries()].sort((x, y) => y[1] - x[1]);
+    const agreed = order.filter(([, v]) => v >= 2);
+    r.ocr = order.slice(0, 4).map(([k]) => shown.get(k)).join(" ; ");
+    if (agreed.length) { r.ocrOk = agreed[0][1]; both++; }
     const ok = usableSize(r, r.ocr);
     if (ok) n++;
     else if (process.env.OCR_KEEP_DIR) { // still unreadable: kept for the weekly check
@@ -90,9 +93,9 @@ export async function addOcr(raw, { max = 250, log = false } = {}) {
       fs.copyFileSync(f, path.join(process.env.OCR_KEEP_DIR, nm + ".jpg"));
       fs.appendFileSync(path.join(process.env.OCR_KEEP_DIR, "liste.txt"), `${nm}\t${r.mag}\t${r.ing}\t${r.name}\t${r.prix}\n`);
     }
-    if (log) console.log(`${r.mag} | ${r.name} | ${r.prix} $ -> ${r.ocr || "(rien)"}${agreed.length ? " [les 2 OCR d'accord]" : ""}${ok ? "" : " [pas utilisable]"}`);
+    if (log) console.log(`${r.mag} | ${r.name} | ${r.prix} $ -> ${r.ocr || "(rien)"}${agreed.length ? ` [${agreed[0][1]} lecteurs d'accord]` : ""}${ok ? "" : " [pas utilisable]"}`);
   }
-  console.log(`OCR: ${n} usable sizes on ${todo.length} pictures (${both} read the same by both programs)`);
+  console.log(`OCR: ${n} usable sizes on ${todo.length} pictures (${both} read the same by at least 2 programs)`);
   return n;
 }
 

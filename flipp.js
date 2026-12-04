@@ -416,8 +416,12 @@
   function toItems(raw, ING, opts) {
     opts = opts || {};
     const items = [], unknown = [];
+    // the same flyer item sent twice (IGA "Porc haché maigre 1,97 /lb" and again with "2,49" as its regular price): share the regular price
+    const ORIG = {};
+    for (const r of raw) { const k0 = r.mag + "|" + r.name; if (r.orig > r.prix && r.orig < r.prix * 1.6) ORIG[k0] = Math.max(ORIG[k0] || 0, r.orig); }
     for (let r of raw) {
       const ing = ING[r.ing]; if (!ing) continue;
+      if (!(r.orig > 0) && ORIG[r.mag + "|" + r.name] > r.prix) r = Object.assign({}, r, { orig: ORIG[r.mag + "|" + r.name] });
       // corrections for this exact flyer item (by me, or by the AI that looked at its picture): size and unit, and the price if it is still the same
       const ff = opts.fixes && opts.fixes[r.mag + "|" + r.ing + "|" + r.name];
       if (ff && ff.skip) continue;
@@ -470,7 +474,7 @@
       if (ing.u === "g" && !["lb", "kg", "g"].includes(s.unite)) { unknown.push(r); continue; }
       if (ing.u === "ml" && !["L", "ml"].includes(s.unite)) { unknown.push(r); continue; }
       if (["cs", "ct"].includes(ing.u)) { unknown.push(r); continue; }
-      items.push({ ing: r.ing, mag: r.mag, prix: r.prix, qte: s.qte, unite: s.unite, txt: (pretty(r.name).slice(0, 90) + (/membre/i.test(r.pre || "") ? " (prix membre)" : "") + (r.alt > 0 ? ` (ou ${String(r.alt.toFixed(2)).replace(".", ",")} $ l'unité)` : "")).trim(), img: r.img || "", reg: r.orig > r.prix ? r.orig : 0, story: r.story || "", pack: shown && s.unite === "u" ? shown : "", k, ...(ff ? { fix: ff.by || "moi" } : guessed ? { guess: true } : {}) });
+      items.push({ ing: r.ing, mag: r.mag, prix: r.prix, qte: s.qte, unite: s.unite, txt: (pretty(r.name).slice(0, 90) + (/membre|sc[eè]ne\+|optimum/i.test(r.pre || "") ? (r.orig > r.prix && r.orig < r.prix * 1.6 ? ` (prix membre, ${String(r.orig.toFixed(2)).replace(".", ",")} $${/^\s*\/?\s*(lb|kg)\b/i.test(r.post || "") && (s.unite === "lb" || s.unite === "kg") ? "/" + s.unite : ""} sans la carte)` : " (prix membre)") : "") + (r.alt > 0 ? ` (ou ${String(r.alt.toFixed(2)).replace(".", ",")} $ l'unité)` : "")).trim(), img: r.img || "", reg: r.orig > r.prix ? r.orig : 0, story: r.story || "", pack: shown && s.unite === "u" ? shown : "", k, ...(ff ? { fix: ff.by || "moi" } : guessed ? { guess: true } : {}) });
     }
     return { items, unknown };
   }

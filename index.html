@@ -148,6 +148,19 @@ body:has(#timers:not([hidden])){padding-bottom:calc(170px + env(safe-area-inset-
 .art .ph.fl{background:#fff}.art .ph.fl img{width:100%;object-fit:contain;padding:6px}
 .ph-empty{display:grid;place-items:center;background:#fff6cc;padding:8px;text-align:center;font-weight:800;font-size:14px;color:#6d5800}
 .art .tags2{position:absolute;top:6px;left:6px}.art .tags2 .tag{box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.fvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:6px 0 14px}
+.fvc{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:12px;padding:6px;cursor:pointer;font:inherit;color:inherit}
+.fvc .fvimg{display:block;width:100%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#eee}.fvc img{width:100%;height:100%;object-fit:cover;object-position:top}
+.fv{position:fixed;inset:0;z-index:300;background:#2b2b2b;display:flex;flex-direction:column}
+.fvbar{display:flex;gap:10px;align-items:center;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:#151515;color:#fff}.fvbar .x{color:#fff;font-size:28px}
+.fvs{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain}
+.fvp{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:8px 0}
+.fvpage{position:relative;width:min(100%,560px);background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+.fvi{position:absolute;padding:0;margin:0;border:0;background:none;cursor:default}.fvi img{width:100%;height:100%;object-fit:contain;display:block}
+.fvi.on{cursor:pointer}.fvn{position:absolute;top:-6px;left:-6px;min-width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.35);border:2px solid #fff}
+.fvn.c-g{background:#1f9d4c;color:#fff}.fvn.c-y{background:#f5c518;color:#151515}.fvn.c-o{background:#f26a21;color:#fff}.fvn.c-r{background:#d4241b;color:#fff}.fvn.c-n{background:#9a958c;color:#fff}
+.fvok{position:absolute;bottom:-4px;right:-4px;background:#1f9d4c;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:900;border:2px solid #fff}
+.fvinfo{position:absolute;left:0;right:0;bottom:0;background:var(--bg,#fff);color:var(--ink,#151515);padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.35)}
 .tags2{display:inline-flex;gap:4px;flex:none}.tags2 .tag{min-width:48px}.tags2 .tag small{left:0;right:0;text-align:center;bottom:2px}.tags2 .tag{padding-bottom:8px}
 .artw{position:relative;display:flex;content-visibility:auto;contain-intrinsic-size:auto 330px}.artw>.art{flex:1;min-width:0}.spchk{position:absolute;top:6px;right:6px;z-index:2;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:#fff;color:#151515;font-size:16px;line-height:1;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.2)}.artw .art .ok{right:48px}.art .also{display:block;margin:0 0 6px;padding:3px 8px;border:2px dashed var(--green);border-radius:8px;color:var(--green);font-size:12px;font-weight:700;line-height:1.2}
 .art .ok{position:absolute;top:8px;right:8px;background:var(--green);color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:999px}
@@ -2131,6 +2144,7 @@ function rSpec() {
   const hot = rows.filter((x) => x.c >= 8), rest = rows.filter((x) => !(x.c >= 8));
   const exp = SPEC && SPEC.fin < now;
   rSpec.list = () => shown.map(row).join(""); // the detailed list is drawn when it is opened
+  if (!BOOKS || BOOKS_WK !== (robotDir() || "") + (SPEC && SPEC.debut)) setTimeout(loadBooks, 0);
   $("#v-speciaux").innerHTML = `
   <div class="split"><div>
     ${(() => { const f = flyerState(); return f.ok ? "" : `<div class="warn"${f.lvl === "err" ? ' style="background:#fde3e1;border-color:#d4241b;color:#8a1510"' : ""}>${f.lvl === "err" ? "⚠️ " : ""}${f.txt}.${SPEC && SPEC.debut ? ` Tu vois encore les spéciaux du ${frDate(SPEC.debut)} au ${frDate(SPEC.fin)}.` : ""}${f.lvl === "err" || f.drop ? ` <button class="btn sm red" id="dropGo" style="margin-top:6px">Déposer la circulaire moi-même</button>` : ""}</div>`; })()}
@@ -2141,6 +2155,7 @@ function rSpec() {
     ${exp && flyerState().ok ? `<div class="warn">Ces spéciaux sont terminés. Touche « Mettre à jour les circulaires » pour voir ceux de la semaine.</div>` : ""}
     <p class="lead">Deux notes de 1 à 10 :<br><b>sem</b> : 10 = le moins cher de toutes les circulaires de la semaine, seulement dans tes épiceries cochées. −1 point par 5 % plus cher.<br><b>an</b> : 10 = le plus bas prix vu cette année dans tes épiceries cochées. S'il a déjà été moins cher, la note baisse de 1 point par 5 % plus cher (ex. 10 % plus cher = 8). Historique : ${S.histWeeks.length} semaine${S.histWeeks.length > 1 ? "s" : ""}.<br>${COTE_LEG}</p>
     <div class="row"><button class="btn red" data-go="menu-auto">Faire mon menu avec les spéciaux</button><button class="btn" id="majNow">Mettre à jour les circulaires</button></div><p class="small mute" id="majMsg"></p>
+    ${booksGrid()}
     <h2>Circulaires de la semaine</h2>
     <div class="seg" role="group" aria-label="Épicerie">${[""].concat(storesHere).map((s) => `<button data-store-f="${esc(s)}" aria-pressed="${S.store === s}">${s || "Toutes"}</button>`).join("")}</div>
     <p class="small mute" style="margin:8px 0">Touche un article pour le choisir, puis « Voir les recettes ».${S.store && FLYER[S.store] ? ` <a href="${FLYER[S.store]}" target="_blank" rel="noopener">Voir la vraie circulaire ${esc(S.store)} →</a>` : ""}</p>
@@ -2174,6 +2189,96 @@ function rSpec() {
         </form></details>
     </div>
   </div></div>`;
+}
+// ---------- The flyers themselves, page by page (like a paper flyer), with the notes on the items ----------
+// The robot keeps each store's flyer (cover, pages, where every item sits): data/flyers/<region>/<week>-livres.json
+let BOOKS = null, BOOKS_WK = "";
+async function loadBooks() {
+  const dir = robotDir(), wk = SPEC && SPEC.debut;
+  if (!dir || !wk || BOOKS_WK === dir + wk) return;
+  BOOKS_WK = dir + wk;
+  const f = await repoFile(`${dir}${wk}-livres.json`, true);
+  BOOKS = f && Array.isArray(f.books) ? f : { books: [] };
+  const g = $("#fvGrid"); if (g) g.outerHTML = booksGrid();
+}
+const https = (u) => String(u || "").replace(/^http:/, "https:");
+// flyer item id -> the best-noted special it gave (one flyer item can be 2 ingredients: "oignons ou carottes")
+function bookNotes() {
+  const byK = {};
+  for (const sp of allSpecials()) if (sp.k) byK[sp.k] = sp;
+  const out = {};
+  for (const r of RAWLAST || []) {
+    const sp = byK[r.mag + "|" + r.ing + "|" + r.name], ing = sp && ING[sp.ing];
+    if (!ing) continue;
+    const c = sp.mag === "Costco" ? null : L.cote(sp, ing), w = sp.mag === "Costco" ? costcoWeek(sp) : L.weekCote(sp, ing);
+    const was = out[r.fid];
+    if (!was || (c || 0) + (w || 0) > (was.c || 0) + (was.w || 0)) out[r.fid] = { sp, c, w };
+  }
+  return out;
+}
+function booksGrid() {
+  if (!robotDir()) return "";
+  // each checked store's food flyer; a store's other flyers only if several of our products are in them
+  if (!BOOKS) return `<div id="fvGrid"><p class="small mute">Chargement des circulaires…</p></div>`;
+  const notes = bookNotes(), noted = (x) => x.items.filter((it) => notes[it[0]]).length;
+  const b = BOOKS.books.filter((x) => !S.reg.stores.length || S.reg.stores.includes(x.mag)).map((x) => ({ x, n: noted(x) }))
+    .sort((p, q) => L.STORES.indexOf(p.x.mag) - L.STORES.indexOf(q.x.mag) || q.n - p.n)
+    .filter((o, i, a) => a.findIndex((y) => y.x.mag === o.x.mag) === i || o.n >= 10).map((o) => o.x);
+  if (!b.length) return `<div id="fvGrid"></div>`;
+  return `<div id="fvGrid"><h2>Feuilleter les circulaires</h2><div class="fvgrid">${b.map((x) => { const n = x.items.filter((it) => notes[it[0]]).length;
+    return `<button class="fvc" data-fv="${x.id}"><span class="fvimg"><img src="${esc(https(x.cover))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><b>${esc(x.mag)}</b>${b.filter((y) => y.mag === x.mag).length > 1 && b.find((y) => y.mag === x.mag) !== x ? `<span class="small">${esc(x.nom.replace(/^(Quebec|Québec|QC)\s*-\s*/i, "").slice(0, 40))}</span>` : ""}<span class="small mute">Jusqu'au ${frDate(x.au)} · ${x.pages.length} p.</span>${n ? `<span class="small" style="color:var(--green);font-weight:700">${n} article${n > 1 ? "s" : ""} noté${n > 1 ? "s" : ""}</span>` : ""}</button>`; }).join("")}</div></div>`;
+}
+function openBook(id) {
+  const bk = BOOKS && BOOKS.books.find((x) => String(x.id) === String(id));
+  if (!bk) return;
+  const notes = bookNotes(), base = BOOKS.img || "https://f.wishabi.net/page_items/";
+  const pageOf = (it) => { const cx = (it[1] + it[3]) / 2; const i = bk.pages.findIndex((p) => cx >= p[0] && cx < p[1]); return i; };
+  const per = bk.pages.map(() => []);
+  for (const it of bk.items) { const i = pageOf(it); if (i >= 0) per[i].push(it); }
+  const pct = (v) => (Math.round(v * 10000) / 100) + "%";
+  const pages = bk.pages.map((p, i) => { const pw = p[1] - p[0], ph = p[2];
+    return `<div class="fvp"><div class="fvpage" style="aspect-ratio:${pw}/${ph}">${per[i].map((it) => { const n = notes[it[0]];
+      const img = /^https?:/.test(it[5]) ? https(it[5]) : base + it[5] + "/extra_large.jpg";
+      return `<button class="fvi${n ? " on" : ""}" ${n ? `data-fvi="${it[0]}"` : "tabindex=-1"} style="left:${pct((it[1] - p[0]) / pw)};top:${pct(it[2] / ph)};width:${pct((it[3] - it[1]) / pw)};height:${pct((it[4] - it[2]) / ph)}" aria-label="${esc(it[6])}"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${n ? `<span class="fvn ${noteCls(n.c ?? n.w)}">${noteTxt(n.c ?? n.w)}</span>${S.sel.includes(n.sp.ing) && (!(S.selMag || {})[n.sp.ing] || S.selMag[n.sp.ing] === n.sp.mag) ? `<span class="fvok">✓</span>` : ""}` : ""}</button>`; }).join("")}</div></div>`; }).join("");
+  closeBook();
+  const el = document.createElement("div");
+  el.id = "fv"; el.className = "fv"; el.dataset.book = bk.id;
+  el.innerHTML = `<div class="fvbar"><button class="x" id="fvClose" aria-label="Fermer">×</button><b>${esc(bk.mag)}</b><span class="small" id="fvPg">1 / ${bk.pages.length}</span><span class="small mute">Jusqu'au ${frDate(bk.au)}</span></div>
+    <div class="fvs" id="fvS">${pages}</div><div class="fvinfo" id="fvInfo" hidden></div>`;
+  document.body.appendChild(el);
+  document.body.style.overflow = "hidden";
+  const sc = $("#fvS");
+  sc.addEventListener("scroll", () => { const n = Math.round(sc.scrollLeft / sc.clientWidth) + 1; $("#fvPg").textContent = `${n} / ${bk.pages.length}`; }, { passive: true });
+  history.pushState({ fv: 1 }, "");
+}
+function closeBook(back) {
+  const el = $("#fv"); if (!el) return;
+  el.remove(); document.body.style.overflow = "";
+  if (back && history.state && history.state.fv) history.back();
+}
+window.addEventListener("popstate", () => closeBook());
+// an item touched in the flyer: its notes, price, and choose it for the recipes
+function bookItem(fid) {
+  const n = bookNotes()[fid], box = $("#fvInfo");
+  if (!n || !box) return;
+  const sp = n.sp, ing = ING[sp.ing], picked = S.sel.includes(sp.ing) && (!(S.selMag || {})[sp.ing] || S.selMag[sp.ing] === sp.mag);
+  const nr = ingUse().rec[sp.ing] || 0, pu = L.unitPrice(sp, ing), h = pu ? L.histInfo(sp.ing, pu) : null;
+  box.hidden = false;
+  box.innerHTML = `<button class="x" id="fvInfoX" aria-label="Fermer" style="float:right">×</button>
+    <div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${sp.mag === "Costco" ? "" : `<span class="tags2"><span class="tag ${noteCls(n.c)}">${noteTxt(n.c)}<small>an</small></span><span class="tag ${noteCls(n.w)}">${noteTxt(n.w)}<small>sem</small></span></span>`}
+    <div><b>${esc(sp.txt || ing.n)}</b><div class="price">${L.fmtSpecial(sp)}</div></div></div>
+    <p class="small" style="margin:6px 0">${n.w === 10 ? "<b style='color:var(--green)'>Le moins cher cette semaine</b> · " : ""}${h ? (h.lowest ? "<b style='color:var(--green)'>Plus bas prix de l'année</b>" : `Déjà été moins cher : ${perUnitTxt(ing, h.min[2])} chez ${esc(h.min[1])}`) : ""}${nr ? ` · ${nr} recettes avec ça` : ""}</p>
+    <button class="btn ${picked ? "" : "red"}" data-sel="${sp.ing}" data-selmag="${esc(sp.mag)}">${picked ? "✓ Choisi (retirer)" : "Choisir pour mes recettes"}</button>`;
+}
+// after choosing in the flyer: the ✓ on the items and the button are redrawn, the page stays where it is
+function bookMarks() {
+  const el = $("#fv"); if (!el) return;
+  const notes = bookNotes();
+  for (const b of el.querySelectorAll(".fvi.on")) { const n = notes[b.dataset.fvi]; if (!n) continue;
+    const on = S.sel.includes(n.sp.ing) && (!(S.selMag || {})[n.sp.ing] || S.selMag[n.sp.ing] === n.sp.mag), ok = b.querySelector(".fvok");
+    if (on && !ok) b.insertAdjacentHTML("beforeend", `<span class="fvok">✓</span>`); else if (!on && ok) ok.remove(); }
+  const info = $("#fvInfo"), btn = info && info.querySelector("[data-sel]");
+  if (btn) { const fid = Object.keys(notes).find((k) => notes[k].sp.ing === btn.dataset.sel && notes[k].sp.mag === btn.dataset.selmag); if (fid) bookItem(fid); }
 }
 // ---------- Check a special against its flyer picture: by me (🔍) or by the AI, which corrects it by itself ----------
 // S.spFix[mag|ing|name] = { qte, unite, prix, p0, skip, by: "moi" | "ia", was } ; S.spChk = { wk, ok: { key: 1 }, n }
@@ -5966,11 +6071,15 @@ document.addEventListener("click", (e) => {
   if (d.keep) return keepIA(d.keep);
   if (d.askq) { window.scrollTo(0, 0); return iaAsk(S.q); }
   if (t.id === "majNow") return updateFlyers(false);
+  if (d.fv) return openBook(d.fv);
+  if (t.id === "fvClose") return closeBook(true);
+  if (t.id === "fvInfoX") { $("#fvInfo").hidden = true; return; }
+  if (d.fvi) return bookItem(d.fvi);
   if (d.sel) { const id = d.sel, mag = d.selmag || ""; S.selMag = S.selMag || {};
     if (!S.sel.includes(id)) { S.sel = S.sel.concat(id); S.selMag[id] = mag; spToList(id, mag); }
     else if (S.selMag[id] && mag && S.selMag[id] !== mag) { S.selMag[id] = mag; spToList(id, mag); } // the same product, at the other store: that one is the chosen card now
     else { S.sel = S.sel.filter((x) => x !== id); delete S.selMag[id]; spOffList(id); }
-    save(); updateBadge(); rSpec(); return; }
+    save(); updateBadge(); rSpec(); bookMarks(); return; }
   if (d.storeF !== undefined) { S.store = d.storeF; save(false); rSpec(); setTimeout(hydratePhotos, 50); return; }
   if (t.id === "selClear") { for (const id of S.sel) spOffList(id); S.sel = []; S.selMag = {}; save(); updateBadge(); return rSpec(); }
   if (d.tagf !== undefined) { S.tag = d.tagf; recLimit = 40; save(); return rRec(); }

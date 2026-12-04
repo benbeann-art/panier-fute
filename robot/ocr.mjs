@@ -36,9 +36,17 @@ async function ocrOne(url, dir) {
   const f = path.join(dir, "img.jpg");
   fs.writeFileSync(f, Buffer.from(await res.arrayBuffer()));
   // the picture is small: bigger letters read better (ImageMagick when it is there)
-  let src = f;
-  try { execFileSync("convert", [f, "-resize", "300%", "-colorspace", "Gray", "-sharpen", "0x1", path.join(dir, "big.png")], { stdio: "ignore" }); src = path.join(dir, "big.png"); } catch {}
-  return execFileSync("tesseract", [src, "stdout", "-l", "fra+eng", "--psm", "11"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 60000 });
+  // several readings (bigger, black and white, white on dark): small print is often light letters on a coloured band
+  const imgs = [f];
+  const mk = (name, args) => { try { execFileSync("convert", [f, ...args, path.join(dir, name)], { stdio: "ignore" }); imgs.push(path.join(dir, name)); } catch {} };
+  mk("big.png", ["-resize", "300%", "-colorspace", "Gray", "-sharpen", "0x1"]);
+  mk("bw.png", ["-resize", "400%", "-colorspace", "Gray", "-normalize", "-threshold", "55%"]);
+  mk("neg.png", ["-resize", "400%", "-colorspace", "Gray", "-negate", "-normalize", "-threshold", "55%"]);
+  let out = "";
+  for (const src of imgs) for (const psm of ["11", "6"]) {
+    try { out += "\n" + execFileSync("tesseract", [src, "stdout", "-l", "fra+eng", "--psm", psm], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 60000 }); } catch {}
+  }
+  return out;
 }
 
 // adds r.ocr ("" when nothing was found) to the items that need it; at most `max` pictures, politely, one at a time

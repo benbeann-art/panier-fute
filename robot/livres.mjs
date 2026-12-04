@@ -61,7 +61,7 @@ export function bookMatch(id, name) {
     const tk = Flipp.norm(seg).split(" ").filter(Boolean).slice(0, 3), s = " " + tk.join(" ") + " ";
     for (const w of alts) {
       if (w.includes(" ")) { if (s.includes(" " + w + " ") || s.includes(" " + w + "s ")) return true; continue; }
-      if (tk.some((t) => t === w || t === w + "s" || t === w + "x" || (w.length >= 6 && t.startsWith(w) && t.length <= w.length + 3))) return true;
+      if (tk.some((t) => t === w || t === w + "s" || t === w + "x" || (w.length >= 6 && t.startsWith(w)))) return true;
     }
   }
   return false;

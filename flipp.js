@@ -444,6 +444,12 @@
       if (s && fix && s === fix && ing.u === "g" && perLbNotKg(r.prix, s, ing)) s = { qte: 1, unite: "lb" }; // "2,49 $" read as per kg but it is per lb
       let guessed = !!(s && fix && s === fix && fix.guess) || !!(s && s.g);
       if (s && fix && s === fix && fix.one) { const pm = String(r.pre || "").match(/^\s*(\d+)\s*(?:\/|pour\b)/i); if (pm && Number(pm[1]) > 1) s = { qte: fix.qte * Number(pm[1]), unite: fix.unite }; } // the size of one package, for "5/25 $"
+      // fruits and vegetables sold one by one ("Couronne de brocoli 1,48 $", "Concombre anglais 1,25 $"): the price is for one,
+      // when it is not more than one can cost and nothing says bag, box or pack
+      if (!s && ing.u === "u" && MAXEACH[r.ing] && !PACK[r.ing] && !/\b(sac|paquet|paq|caisse|boite|boîte|filet|emballage|barquette|lb|kg)\b/i.test(r.name + " " + (r.ocr || ""))) {
+        const pm = String(r.pre || "").match(/^\s*(\d+)\s*(?:\/|pour\b)/i), m = pm ? Number(pm[1]) : 1;
+        if (r.prix / m <= MAXEACH[r.ing]) s = { qte: m, unite: "u" };
+      }
       if (!s && opts.guess && ing.u === "u" && PACK[r.ing] && !sizeOf(r, "g")) { s = { qte: PACK[r.ing], unite: "u" }; guessed = true; }
       if (!s) { unknown.push(r); continue; }
       // deli counter: "3,99 $/100 g, rég. 19,91 $/lb" sent by Flipp as "/lb". A regular price 4,4+ times the sale price is per lb vs per 100 g.

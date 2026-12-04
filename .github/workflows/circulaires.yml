@@ -69,6 +69,7 @@ jobs:
         if: steps.when.outputs.skip != '1'
         env:
           OCR_KEEP_DIR: ../d/data/sans-format
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: rm -rf ../d/data/sans-format; node robot/circulaires.mjs --out=../d --backfill=${{ github.event.inputs.backfill || '2' }} ${{ github.event.inputs.force == 'oui' && '--force' || '' }}
       - name: Prix de 2026 (Noovo Moi, sites Maxi et Provigo) - sans IA
         if: steps.when.outputs.skip != '1' && steps.when.outputs.regdone != '1'

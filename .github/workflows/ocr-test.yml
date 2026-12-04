@@ -30,6 +30,10 @@ jobs:
           W=$(git show origin/data:data/flyers/${{ github.event.inputs.region }}/index.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).sort().pop()))')
           git show origin/data:data/flyers/${{ github.event.inputs.region }}/$W.json > /tmp/week.json
           OCR_KEEP_DIR=/tmp/sans-format node robot/ocr.mjs --test=/tmp/week.json --max=${{ github.event.inputs.max }}
+      - name: Lecture par Gemini (si la clé GEMINI_API_KEY est là)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node robot/vision.mjs --test=/tmp/week.json
       - name: Photos illisibles -> branche verif (pour les regarder)
         run: |
           [ -d /tmp/sans-format ] || exit 0

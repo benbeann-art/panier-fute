@@ -342,6 +342,8 @@
   const NUM = (s) => Number(String(s).replace(",", "."));
   // about how many per pound, for fruits and vegetables counted by the unit
   // the most one fruit or vegetable costs, even on special
+  // usual count in a bag of fruits or vegetables sold one by one, when the flyer gives only the bag's price
+  const BAG = { avocat: 5, citron: 6, lime: 8, poivron: 3, oignon: 9, pomme: 9, poire: 6, concombre: 3, poireau: 3 };
   const MAXEACH = { oignon: 1.5, orange: 2, pomme: 2, poire: 2, clementine: 1, citron: 1.5, lime: 1, concombre: 3.5, poivron: 3.5, avocat: 3.5, poireau: 3, laitue: 5, brocoli: 5, chou_fleur: 6 };
   const EACH_LB = { ail: 90, orange: 2, pomme: 3, poire: 2.5, clementine: 6, citron: 4, lime: 7, concombre: 1.5, poivron: 2.5, oignon: 3, avocat: 2.5, brocoli: 1.5, chou_fleur: 0.5, laitue: 1, poireau: 2.5 };
   function sizeOf(r, ingU) {
@@ -449,6 +451,8 @@
       if (!s && ing.u === "u" && MAXEACH[r.ing] && !PACK[r.ing] && !/\b(sac|paquet|paq|caisse|boite|boîte|filet|emballage|barquette|lb|kg)\b/i.test(r.name + " " + (r.ocr || ""))) {
         const pm = String(r.pre || "").match(/^\s*(\d+)\s*(?:\/|pour\b)/i), m = pm ? Number(pm[1]) : 1;
         if (r.prix / m <= MAXEACH[r.ing]) s = { qte: m, unite: "u" };
+        // too much for one ("Avocats des Caraïbes 4,98 $"): it is a bag; its count is not written, so the usual bag (a guess: no note)
+        else if (opts.guess && BAG[r.ing]) { s = { qte: m * BAG[r.ing], unite: "u" }; guessed = true; }
       }
       if (!s && opts.guess && ing.u === "u" && PACK[r.ing] && !sizeOf(r, "g")) { s = { qte: PACK[r.ing], unite: "u" }; guessed = true; }
       if (!s) { unknown.push(r); continue; }

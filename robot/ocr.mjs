@@ -5,7 +5,8 @@
 //   - RapidOCR (PaddleOCR models, python3 robot/ocr_rapid.py)
 //   - EasyOCR (python3 robot/ocr_easy.py)
 //   - docTR (python3 robot/ocr_doctr.py)
-// The size read by the most programs comes first. The text found is kept in r.ocr ("30 un."); the app reads the size from it like
+// The size read by the most programs comes first. What none of them could read goes to a fifth reader,
+// Florence-2 (a small free vision model, python3 robot/ocr_florence.py), on enlarged pictures. The text found is kept in r.ocr ("30 un."); the app reads the size from it like
 // from the name, and only if it gives a believable price. Photos still unreadable are copied to OCR_KEEP_DIR.
 // Test without writing anything: node robot/ocr.mjs --test=<flyer week file.json>
 import fs from "node:fs";
@@ -75,6 +76,7 @@ export async function addOcr(raw, { max = 250, log = false } = {}) {
   // 2) RapidOCR and EasyOCR on all of them at once, then Tesseract one by one; a size counts once per program
   const rap = py("ocr_rapid.py", pics, "RapidOCR") || {}, easy = py("ocr_easy.py", pics, "EasyOCR") || {}, dtr = py("ocr_doctr.py", pics, "docTR") || {};
   let n = 0, both = 0, kept = 0;
+  const late = [];
   const fromLines = (r, lines) => sizeList(lines.join(" \n ")).concat(Flipp.PACK[r.ing] ? lines.filter((l) => COUNTS.has(l.trim())).map((l) => l.trim() + " un.") : []);
   for (const r of todo) {
     const f = file.get(r); if (!f) continue;
@@ -87,14 +89,24 @@ export async function addOcr(raw, { max = 250, log = false } = {}) {
     r.ocr = order.slice(0, 4).map(([k]) => shown.get(k)).join(" ; ");
     if (agreed.length) { r.ocrOk = agreed[0][1]; both++; }
     const ok = usableSize(r, r.ocr);
+    if (log) console.log(`${r.mag} | ${r.name} | ${r.prix} $ -> ${r.ocr || "(rien)"}${agreed.length ? ` [${agreed[0][1]} lecteurs d'accord]` : ""}${ok ? "" : " [pas utilisable]"}`);
     if (ok) n++;
-    else if (process.env.OCR_KEEP_DIR) { // still unreadable: kept for the weekly check
+    else late.push([r, f]);
+  }
+  // 3) the small print nobody could read: Florence-2, only on those pictures
+  if (late.length) {
+    const lp = path.join(dir, "late"); fs.mkdirSync(lp);
+    for (const [, f] of late) fs.copyFileSync(f, path.join(lp, path.basename(f)));
+    const flo = py("ocr_florence.py", lp, "Florence-2") || {};
+    for (const [r, f] of late) {
+      const found = fromLines(r, flo[path.basename(f)] || []);
+      if (found.length && usableSize(r, found.join(" ; "))) { r.ocr = found.slice(0, 4).join(" ; ") + (r.ocr ? " ; " + r.ocr : ""); r.ocrBy = "florence"; n++; if (log) console.log(`${r.mag} | ${r.name} | ${r.prix} $ -> ${r.ocr} [Florence-2]`); continue; }
+      if (!process.env.OCR_KEEP_DIR) continue; // still unreadable: kept for the weekly check
       fs.mkdirSync(process.env.OCR_KEEP_DIR, { recursive: true });
       const nm = `${String(++kept).padStart(3, "0")}-${r.mag}-${r.ing}`.replace(/[^\w.-]+/g, "_");
       fs.copyFileSync(f, path.join(process.env.OCR_KEEP_DIR, nm + ".jpg"));
       fs.appendFileSync(path.join(process.env.OCR_KEEP_DIR, "liste.txt"), `${nm}\t${r.mag}\t${r.ing}\t${r.name}\t${r.prix}\n`);
     }
-    if (log) console.log(`${r.mag} | ${r.name} | ${r.prix} $ -> ${r.ocr || "(rien)"}${agreed.length ? ` [${agreed[0][1]} lecteurs d'accord]` : ""}${ok ? "" : " [pas utilisable]"}`);
   }
   console.log(`OCR: ${n} usable sizes on ${todo.length} pictures (${both} read the same by at least 2 programs)`);
   return n;

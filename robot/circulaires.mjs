@@ -12,6 +12,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const Flipp = require(path.join(ROOT, "flipp.js"));
 import { addOcr } from "./ocr.mjs";
+import { flyerBooks, saveBooks } from "./livres.mjs";
 const args = process.argv.slice(2);
 const arg = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=").slice(1).join("=") : d; };
 const OUT = path.resolve(arg("out", ROOT));
@@ -42,7 +43,7 @@ async function flyers(reg) {
   const dir = `data/flyers/${reg.id}/`;
   const debut = weekKey(), file = `${dir}${debut}.json`;
   const old = read(file);
-  if (old && !force && JSON.parse(old).raw.length >= 80) { console.log(`${reg.name}: already done`); return; }
+  if (old && !force && JSON.parse(old).raw.length >= 80) { console.log(`${reg.name}: already done`); if (reg.id === "mtl" && !read(`${dir}${debut}-livres.json`)) await books(reg, dir, debut, JSON.parse(old).raw); return; }
   // searches like a person: one at a time, 4 to 10 s apart; then the item pages are downloaded quickly
   const raw = await Flipp.collect(reg.postal, debut, { pause: 4000, pauseMax: 10000, maxDetails: 400 });
   console.log(`${reg.name}: ${raw.length} flyer items for the week of ${debut}`);
@@ -55,6 +56,11 @@ async function flyers(reg) {
   const idx = JSON.parse(read(`${dir}index.json`) || "[]").filter((w) => w !== debut).concat(debut).sort();
   write(`${dir}index.json`, JSON.stringify(idx));
   prune(dir, ".json");
+  if (reg.id === "mtl") await books(reg, dir, debut, raw);
+}
+// the flyers page by page, for the flyer viewer (my region only: about 3 MB a week)
+async function books(reg, dir, debut, raw) {
+  try { const b = await flyerBooks(reg.postal, debut, raw); if (b.length) saveBooks(OUT, dir, debut, b); } catch (e) { console.log("livres: " + e.message); }
 }
 
 // ---------- 2) stores added by link (PDF or web page) ----------

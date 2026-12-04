@@ -2106,7 +2106,7 @@ function ingUse() {
 }
 function rSpec() {
   const items = allSpecials().filter((sp) => sp.perso || !S.reg.stores.length || S.reg.stores.includes(sp.mag)); // unchecked stores are hidden
-  L.setWeek(items, ING, S.reg.stores);
+  L.setWeek(items, ING, S.reg.stores); BOOKSP = null;
   const now = today(); // local date (UTC was already tomorrow every evening after 19 h)
   const rows = items.map((sp) => {
     const ing = ING[sp.ing];
@@ -2192,19 +2192,24 @@ function rSpec() {
 }
 // ---------- The flyers themselves, page by page (like a paper flyer), with the notes on the items ----------
 // The robot keeps each store's flyer (cover, pages, where every item sits): data/flyers/<region>/<week>-livres.json
-let BOOKS = null, BOOKS_WK = "";
+let BOOKS = null, BOOKS_WK = "", BOOKSP = null;
 async function loadBooks() {
   const dir = robotDir(), wk = SPEC && SPEC.debut;
   if (!dir || !wk || BOOKS_WK === dir + wk) return;
   BOOKS_WK = dir + wk;
-  const f = await repoFile(`${dir}${wk}-livres.json`, true);
+  const [f, w] = await Promise.all([repoFile(`${dir}${wk}-livres.json`, true), RAWLAST ? null : repoFile(`${dir}${wk}.json`, true)]);
+  // the week's raw items (the app opened from its saved specials has not read them): needed to put the notes on the flyer
+  if (!RAWLAST && w && Array.isArray(w.raw)) RAWLAST = w.raw.filter((r) => Flipp.matches(r.ing, r.name));
+  BOOKSP = null;
   BOOKS = f && Array.isArray(f.books) ? f : { books: [] };
   const g = $("#fvGrid"); if (g) g.outerHTML = booksGrid();
 }
 const https = (u) => String(u || "").replace(/^http:/, "https:");
 // flyer item id -> the best-noted special it gave (one flyer item can be 2 ingredients: "oignons ou carottes")
 function bookNotes() {
-  const byK = {};
+  // every flyer item we read gets its note, not only the best one of each store (2 brands of eggs at IGA: both noted)
+  if (!BOOKSP) { BOOKSP = {}; try { for (const sp of Flipp.toItems(RAWLAST || [], ING, { sizes: SIZES, fixes: S.spFix || {}, guess: true }).items) if (sp.k) BOOKSP[sp.k] = sp; } catch (e) {} }
+  const byK = Object.assign({}, BOOKSP);
   for (const sp of allSpecials()) if (sp.k) byK[sp.k] = sp;
   const out = {};
   for (const r of RAWLAST || []) {

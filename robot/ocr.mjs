@@ -59,7 +59,9 @@ export async function addOcr(raw, { max = 200, pause = 300, log = false } = {}) 
     try {
       const txt = await ocrOne(r.img, dir);
       r.ocr = sizesIn(txt);
+      const usable = r.ocr && ["u", "g", "ml"].some((u) => Flipp.sizeOf({ ...r, name: r.name + " | " + r.ocr }, u));
       if (r.ocr) n++;
+      if (usable) {}
       // still unreadable: keep the picture for the weekly check (someone reads it and writes the size in r.ocr)
       else if (process.env.OCR_KEEP_DIR) { fs.mkdirSync(process.env.OCR_KEEP_DIR, { recursive: true }); const nm = `${String(++kept).padStart(3, "0")}-${r.mag}-${r.ing}`.replace(/[^\w.-]+/g, "_"); fs.copyFileSync(path.join(dir, "img.jpg"), path.join(process.env.OCR_KEEP_DIR, nm + ".jpg")); fs.appendFileSync(path.join(process.env.OCR_KEEP_DIR, "liste.txt"), `${nm}\t${r.mag}\t${r.ing}\t${r.name}\t${r.prix}\n`); }
       if (log) console.log(`${r.mag} | ${r.name} | ${r.prix} $ -> ${r.ocr || "(rien)"}`);

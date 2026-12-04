@@ -23,7 +23,7 @@ jobs:
       - name: Reprendre les données
         run: mkdir -p ../d && git fetch -q origin data && git archive origin/data | tar -x -C ../d
       - name: Pages des circulaires
-        run: node robot/livres.mjs --out=../d --region=mtl
+        run: node robot/livres.mjs --out=../d --region=mtl --complete
       - name: Enregistrer (branche data)
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1389,7 +1389,7 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
     ketchup: ["ketchup", ["ketchup"], ["chips", "croustil", "saveur", "assaison"]],
     miel: ["miel", ["=miel"], ["moutarde", "ail", "barbecue", "bbq", "cereale", "pain", "yogourt", "the", "noix", "jambon", "granola", "barre", "biscuit", "graham", "poulet", "ailes", "porc", "saumon", "jambon", "bonbon", "pastille", "sirop", "rince", "lotion", "savon", "shampo", "baume", "creme", "corps", "pop", "vinaigrette", "sauce", "poire", "beurre", "tartinade"]],
     cassonade: ["cassonade", ["cassonade|sucre brun|sucre roux|sucre dore"], ["biscuit", "gruau", "avoine", "jambon", "sauce", "bonbon", "creme", "sirop"]],
-    sucre: ["sucre", ["=sucre"], ["sans sucre", "cassonade", "glacer", "glace", "brun", "biscuit", "bonbon", "sucre a la creme", "gomme", "boisson", "sirop", "cereale", "erable", "pois sucres", "edulcorant", "succedane", "sucrette", "splenda", "barre", "tarte", "beigne", "gateau", "muffin", "chocolat", "coco", "barbe", "lime", "cannelle", "vanille", "pop", "mais", "grain", "fruit", "dore", "roux", "noix", "the", "cafe", "jus", "glaçage", "glacage", "petit", "moins", "condense"]],
+    sucre: ["sucre", ["=sucre"], ["sans sucre", "cassonade", "glacer", "glace", "brun", "biscuit", "bonbon", "sucre a la creme", "gomme", "boisson", "sirop", "cereale", "erable", "pois sucres", "edulcorant", "succedane", "sucrette", "splenda", "barre", "tarte", "beigne", "gateau", "muffin", "chocolat", "coco", "barbe", "lime", "cannelle", "vanille", "pop", "mais", "grain", "fruit", "dore", "roux", "noix", "the", "cafe", "jus", "glaçage", "glacage", "petit", "moins", "condense", "kombucha", "0 sucre"]],
     fecule: ["fécule de maïs", ["fecule"], ["pomme de terre", "tapioca"]],
     sriracha: ["sriracha", ["sriracha"], ["mayo", "chips", "croustil", "poulet", "ailes", "nouille", "ramen"]],
     worcestershire: ["sauce worcestershire", ["worcestershire"], ["chips", "croustil"]],
@@ -1702,7 +1702,7 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
       if (ing.u === "u" && MAXEACH[r.ing] && r.prix / s.qte > MAXEACH[r.ing]) { unknown.push(r); continue; } // "3,99 $ ch." for one onion: it is a bag
       if (ing.u === "g" && !["lb", "kg", "g"].includes(s.unite)) { unknown.push(r); continue; }
       if (ing.u === "ml" && !["L", "ml"].includes(s.unite)) { unknown.push(r); continue; }
-      if (["cs", "ct"].includes(ing.u)) { unknown.push(r); continue; }
+      if (["cs", "ct"].includes(ing.u) && !["L", "ml"].includes(s.unite)) { unknown.push(r); continue; } // a bottle (ml, L) is counted in spoons; a spice in grams is not
       items.push({ ing: r.ing, mag: r.mag, prix: r.prix, qte: s.qte, unite: s.unite, txt: (pretty(r.name).slice(0, 90) + (/membre|sc[eè]ne\+|optimum/i.test(r.pre || "") ? (r.orig > r.prix && r.orig < r.prix * 1.6 ? ` (prix membre, ${String(r.orig.toFixed(2)).replace(".", ",")} $${/^\s*\/?\s*(lb|kg)\b/i.test(r.post || "") && (s.unite === "lb" || s.unite === "kg") ? "/" + s.unite : ""} sans la carte)` : " (prix membre)") : "") + (r.alt > 0 ? ` (ou ${String(r.alt.toFixed(2)).replace(".", ",")} $ l'unité)` : "")).trim(), img: r.img || "", reg: r.orig > r.prix ? r.orig : 0, story: r.story || "", pack: shown && s.unite === "u" ? shown : "", k, ...(ff ? { fix: ff.by || "moi" } : guessed ? { guess: true } : {}) });
     }
     return { items, unknown };

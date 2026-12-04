@@ -1,0 +1,84 @@
+001-Provigo-pois_chiches	Provigo	pois_chiches	SALADE DE POIS CHICHES ET ARTICHAUT, 8 PORTIONS	20
+002-Walmart-oignon	Walmart	oignon	Carottes ou oignons jaunes Mon marché fraîcheur	2.44
+003-Walmart-carotte	Walmart	carotte	Carottes ou oignons jaunes Mon marché fraîcheur	2.44
+004-Walmart-patate	Walmart	patate	Pommes de terre rouges, jaunes ou trio The Little Potato Co.	3.44
+005-Walmart-patate	Walmart	patate	Pommes de terre rouges, jaunes ou trio	3.44
+006-Provigo-patate	Provigo	patate	PURÉE DE POMMES DE TERRE, 8 À 10 PORTIONS	20
+007-Provigo-patate	Provigo	patate	POMMES DE TERRE À LA DAUPHINOISE, 8 À 10 PORTIONS	25
+008-Maxi-brocoli	Maxi	brocoli	COURONNE DE BROCOLI	1.48
+009-Super_C-concombre	Super C	concombre	concombre anglais sans pépins | seedless english cucumbers	1.25
+010-Walmart-concombre	Walmart	concombre	Concombre sans pépins	1.44
+011-Provigo-concombre	Provigo	concombre	CONCOMBRES ANGLAIS | ENGLISH CUCUMBERS	2
+012-Walmart-avocat	Walmart	avocat	Avocats des Caraïbes	4.98
+013-Walmart-cheddar	Walmart	cheddar	Cheddar affiné vieilli 9 mois Notre Excellence	14.47
+014-Provigo-fromage_creme	Provigo	fromage_creme	PLATEAU DE SAUMON FUMÉ ET FROMAGE À LA CRÈME, 4 À 6 PORTIONS	30
+015-Provigo-fromage_tranche	Provigo	fromage_tranche	PLATEAU DE FROMAGES TRANCHÉS, 6 À 8 PORTIONS	30
+016-Provigo-fromage_tranche	Provigo	fromage_tranche	PLATEAU DE LUXE DE FROMAGES TRANCHÉS, 12 À 15 PORTIONS	45
+017-Provigo-fromage_tranche	Provigo	fromage_tranche	PLATEAU DE LUXE DE VIANDES ET FROMAGES TRANCHÉS, CLASSIQUE : 8 À 10 PORTIONS	45
+018-Provigo-fromage_tranche	Provigo	fromage_tranche	PLATEAU DE VIANDES ET DE FROMAGES TRANCHÉS, 6 À 8 PORTIONS	30
+019-Walmart-yogourt	Walmart	yogourt	Yogourt Bulles nanö de iögo	3.27
+020-Walmart-yogourt	Walmart	yogourt	Contenant de yogourt biologique Olympic	11.47
+021-Metro-croissant	Metro	croissant	CROISSANTS 100 % BEURRE | 100% BUTTER CROISSANTS	5.99
+022-Maxi-croissant	Maxi	croissant	LA PETITE BRETONNE MICRO CROISSANTS OU CHOCOLATINES | MICRO CROISSANTS OR CHOCOLATINES	3.88
+023-Provigo-croissant	Provigo	croissant	PLATEAU DE MINI CROISSANTS À LA SALADE DE POULET, 6 À 8 PORTIONS	25
+024-Metro-croissant	Metro	croissant	PLATEAU CROISSANTS AU BEURRE	44.99
+025-Provigo-ciabatta	Provigo	ciabatta	PLATEAU CIABATTA RUSTIQUE, 2 PORTIONS	7
+026-Metro-bagel	Metro	bagel	BAGELS | BAGELS	3.49
+027-March_Tradition-bagel	Marché Tradition	bagel	BAGELS SAVEURS DU FOUR	3.49
+028-IGA-bagel	IGA	bagel	BAGELS OU BAGELWICH CHEF FRANKIE	4.49
+029-IGA-pates	IGA	pates	PÂTES ALIMENTAIRES CATELLI	2.99
+030-Walmart-k_chips	Walmart	k_chips	Croustilles de maïs biologiques Que Pasa	3.97
+031-Walmart-k_chips	Walmart	k_chips	Croustilles de maïs biologiques Que Pasa salées, non salées ou au maïs bleu	3.97
+032-IGA-k_chips	IGA	k_chips	CROUSTILLES RUFFLES	2.97
+033-Walmart-k_chips	Walmart	k_chips	Croustilles Miss Vickie's	3.97
+034-Walmart-k_chips	Walmart	k_chips	Croustilles Miss Vickie's	3.97
+035-Walmart-k_chips	Walmart	k_chips	Croustilles de maïs roulées biologiques Que Pasa	4.98
+036-Walmart-k_chips	Walmart	k_chips	Croustilles de maïs roulées biologiques Que Pasa	4.98
+037-Super_C-k_chips	Super C	k_chips	CROUSTILLES DE CORNICHONS	5.99
+038-IGA-k_chips	IGA	k_chips	CROUSTILLES PRINGLES	2.47
+039-IGA-k_chocolat	IGA	k_chocolat	CHOCOLAT NESTLÉ	7.99
+040-IGA-k_chocolat	IGA	k_chocolat	CHOCOLAT NESTLÉ	7.99
+041-Walmart-k_chocolat	Walmart	k_chocolat	Boules de chocolat Great Value	2.98
+042-Provigo-k_noix	Provigo	k_noix	SALADE CROQUANTE DE BROCOLI ET NOIX DE CAJOU, 8 PORTIONS	20
+043-Walmart-k_craquelins	Walmart	k_craquelins	Craquelins Goldfish	2.98
+044-Walmart-k_craquelins	Walmart	k_craquelins	Craquelins Crispers de format familial	3.98
+045-IGA-k_craquelins	IGA	k_craquelins	CRAQUELINS CHRISTIE TOWN HOUSE, CHEEZ-IT	2.47
+046-Provigo-k_craquelins	Provigo	k_craquelins	GRIGNOTINES FROMAGES, FRUITS ET CRAQUELINS, 12 À 15 PORTIONS	55
+047-Walmart-k_eau_gaz	Walmart	k_eau_gaz	Eau pétillante Great Value à saveur de mûre, lime, citron ou originale	4.96
+048-Walmart-k_eau_gaz	Walmart	k_eau_gaz	Eau pétillante Great Value	4.96
+049-Walmart-k_eau_gaz	Walmart	k_eau_gaz	Eau pétillante Great Value à saveur de mûre, lime, citron ou originale	4.96
+050-Walmart-k_eau_gaz	Walmart	k_eau_gaz	Machine à eau pétillante Mix de Sodastream	169.98
+051-IGA-k_biere	IGA	k_biere	BIÈRE BORÉALE	11.99
+052-IGA-k_biere	IGA	k_biere	BIÈRE DÉSALCOOLISÉE	19.99
+053-IGA-k_biere	IGA	k_biere	BIÈRE BRASSEUR DE MONTRÉAL ÉDITION TRICOLORE, ARCHIBALD ENSEMBLE CLASSIQUE, BORÉALE ESCAPADE OU/OR UNIBROUE BLANCHE DE CHAMBLY	19.99
+054-IGA-k_biere	IGA	k_biere	BIÈRE DÉSALCOOLISÉE	19.99
+055-IGA-k_biere	IGA	k_biere	BIÈRE BLANCHE DE CHAMBLY	19.99
+056-IGA-k_biere	IGA	k_biere	BIÈRE UNIBROUE	23.99
+057-IGA-k_biere	IGA	k_biere	BIÈRE STELLA ARTOIS	23.99
+058-IGA-k_biere	IGA	k_biere	BIÈRE UNIBROUE JUICY IPA	23.99
+059-IGA-k_biere	IGA	k_biere	BIÈRE MICHELOB ULTRA	29.99
+060-Super_C-k_biere	Super C	k_biere	bière Labatt Budweiser, Michelob Ultra | beer	33.5
+061-IGA-k_biere	IGA	k_biere	BIÈRE HEINEKEN	29.49
+062-IGA-k_biere	IGA	k_biere	BIÈRE HEINEKEN	29.49
+063-IGA-k_biere	IGA	k_biere	BIÈRE BORÉALE	7
+064-IGA-k_biere	IGA	k_biere	BIÈRE ARCHIBALD ENSEMBLE CLASSIQUE	19.99
+065-IGA-k_biere	IGA	k_biere	BIÈRE BRASSEUR DE MONTRÉAL ÉDITION TRICOLORE	19.99
+066-Walmart-sauce_teriyaki	Walmart	sauce_teriyaki	Sauce teriyaki VH	3.18
+067-Walmart-olives	Walmart	olives	Olives	4.18
+068-IGA-huile_olive	IGA	huile_olive	HUILE D'OLIVE EL BONHOMME	23.99
+069-IGA-moutarde	IGA	moutarde	MOUTARDE PRÉPARÉE MAILLE	4.49
+070-IGA-mayo	IGA	mayo	MAYONNAISE HELLMANN'S	4.49
+071-Walmart-miel	Walmart	miel	Miel liquide Canada n° 1 Great Value	6.28
+072-Super_C-miel	Super C	miel	miel Delphi | Delphi honey	8.99
+073-Maxi-miel	Maxi	miel	MELON MIEL OU CANTALOUP | HONEYDEW OR CANTALOUPE	4.88
+074-IGA-miel	IGA	miel	MIEL LE MIEL D'ÉMILIE	4.99
+075-Walmart-sucre	Walmart	sucre	Sucre Redpath	2.77
+076-IGA-sirop_erable	IGA	sirop_erable	SIROP D'ÉRABLE BEAURIVAGE	5.99
+077-IGA-sirop_erable	IGA	sirop_erable	SIROP D'ÉRABLE BEAURIVAGE OU COMPLIMENTS	5.99
+078-Provigo-pomme	Provigo	pomme	POMMES PARISIENNES, 8 À 10 PORTIONS	20
+079-Walmart-banane	Walmart	banane	Support pour manette et téléphone en forme de banane	29.96
+080-Super_C-clementine	Super C	clementine	clémentines | clementines	3.99
+081-IGA-clementine	IGA	clementine	CLÉMENTINES	3.99
+082-Adonis-raisins	Adonis	raisins	raisins verts, rouges ou noirs sans pépins	2.85
+083-Walmart-bleuets	Walmart	bleuets	Bleuet	3.84
+084-Metro-bleuets	Metro	bleuets	BLEUETS OU BLEUETS JUMBO	3.99

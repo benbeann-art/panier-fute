@@ -1,12 +1,11 @@
-// one-off: Flipp page tiles
-const head = (u) => fetch(u, { headers: { "user-agent": "Mozilla/5.0" } }).then((r) => [r.status, r.headers.get("content-type"), r.headers.get("content-length")]).catch((e) => [e.message]);
-const [, , d] = await fetch("https://backflipp.wishabi.com/flipp/data?locale=fr-ca&postal_code=H1E1A1").then(async (r) => [0, 0, await r.text()]);
-const f = JSON.parse(d).flyers.find((x) => x.merchant === "IGA");
-console.log(f.id, f.path, f.width, f.height, f.resolutions_csv, f.thumbnail_url);
-const base = "https://f.wishabi.net/" + f.path;
-const cands = [];
-for (const r of [...f.resolutions_csv.split(","), ...f.resolutions.map(String), "1", "100", "0"]) for (const t of ["0_0.jpg", "0-0.jpg", "0/0.jpg", "1_1.jpg", "tile_0_0.jpg", "0_0_0.jpg", "x0y0.jpg", "0x0.jpg"]) cands.push(base + r + "/" + t);
-for (const t of ["tiles/0/0_0.jpg", "tiles/1/0_0.jpg", "pages/1.jpg", "1.jpg", "page_1.jpg", "full.jpg"]) cands.push(base + t);
-cands.push(base + "0_0.jpg", base + "thumb.jpg", base + "1/0_0_0.jpg", `https://f.wishabi.net/flyers/${f.id}/first_page_thumbnail_400w.jpg`, `https://f.wishabi.net/flyers/${f.id}/web_organic/0.jpg`);
-for (const u of cands) { const h = await head(u); if (h[0] === 200) console.log("OK", u, h.join(" ")); }
-console.log("done", cands.length);
+// one-off: how flipp.com builds page image URLs
+const get = (u) => fetch(u, { headers: { "user-agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/120 Safari/537.36" } }).then(async (r) => [r.status, await r.text()]).catch((e) => [0, e.message]);
+const [st, html] = await get("https://flipp.com/fr-ca/montreal-qc/flyer/8253418-iga");
+console.log("html", st, html.length);
+const js = [...new Set([...html.matchAll(/(?:src|href)="([^"]+\.js[^"]*)"/g)].map((m) => new URL(m[1], "https://flipp.com/").href))];
+console.log(js.slice(0, 40).join("\n"));
+const seen = new Set();
+for (const u of js) {
+  const [s, t] = await get(u); if (s !== 200) continue;
+  for (const m of t.matchAll(/.{0,160}(wishabi|tile|resolution|\.path).{0,160}/g)) { const k = m[0]; if (/wishabi|tile_|tiles|\/tile|resolutions/.test(k) && !seen.has(k) && seen.size < 40) { seen.add(k); console.log("\n@", u.split("/").pop(), ":", k); } }
+}

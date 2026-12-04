@@ -12,7 +12,7 @@ on:
         default: "80"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   test:
@@ -30,9 +30,8 @@ jobs:
           W=$(git show origin/data:data/flyers/${{ github.event.inputs.region }}/index.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).sort().pop()))')
           git show origin/data:data/flyers/${{ github.event.inputs.region }}/$W.json > /tmp/week.json
           OCR_KEEP_DIR=/tmp/sans-format node robot/ocr.mjs --test=/tmp/week.json --max=${{ github.event.inputs.max }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sans-format
-          path: /tmp/sans-format
-          if-no-files-found: ignore
-          retention-days: 7
+      - name: Photos illisibles -> branche verif (pour les regarder)
+        run: |
+          [ -d /tmp/sans-format ] || exit 0
+          cd /tmp/sans-format && git init -q -b verif && git add -A && git -c user.name=robot -c user.email=robot@users.noreply.github.com commit -qm "Photos sans format lisible"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" verif

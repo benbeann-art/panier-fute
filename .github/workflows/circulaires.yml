@@ -68,17 +68,8 @@ jobs:
       - name: Lire les circulaires
         if: steps.when.outputs.skip != '1'
         env:
-          OCR_KEEP_DIR: /tmp/sans-format
-        run: node robot/circulaires.mjs --out=../d --backfill=${{ github.event.inputs.backfill || '2' }} ${{ github.event.inputs.force == 'oui' && '--force' || '' }}
-      - name: Photos sans format lisible (pour la vérification de la semaine)
-        if: steps.when.outputs.skip != '1'
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: sans-format
-          path: /tmp/sans-format
-          if-no-files-found: ignore
-          retention-days: 14
+          OCR_KEEP_DIR: ../d/data/sans-format
+        run: rm -rf ../d/data/sans-format; node robot/circulaires.mjs --out=../d --backfill=${{ github.event.inputs.backfill || '2' }} ${{ github.event.inputs.force == 'oui' && '--force' || '' }}
       - name: Prix de 2026 (Noovo Moi, sites Maxi et Provigo) - sans IA
         if: steps.when.outputs.skip != '1' && steps.when.outputs.regdone != '1'
         continue-on-error: true

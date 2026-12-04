@@ -55,8 +55,8 @@ function tesseract(f, dir) {
 }
 
 function py(script, folder, label) {
-  try { return JSON.parse(execFileSync("python3", [path.join(ROOT, "robot", script), folder], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 3600000, maxBuffer: 64e6 })); }
-  catch { console.log(`OCR: ${label} not available`); return null; }
+  try { return JSON.parse(execFileSync("python3", [path.join(ROOT, "robot", script), folder], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 3600000, maxBuffer: 64e6 })); }
+  catch (e) { console.log(`OCR: ${label} not available: ${String(e.stderr || e.message).trim().split("\n").slice(-3).join(" | ")}`); return null; }
 }
 
 // adds r.ocr ("" when nothing was found) to the items that need it; at most `max` pictures

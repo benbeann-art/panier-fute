@@ -1,14 +1,11 @@
-// one-off: where Flipp keeps the page images of a flyer
-const q = (u) => fetch(u, { headers: { accept: "application/json,*/*", "user-agent": "Mozilla/5.0" } }).then(async (r) => [r.status, r.headers.get("content-type"), await r.text()]);
-const [, , d] = await q("https://backflipp.wishabi.com/flipp/data?locale=fr-ca&postal_code=H1E1A1");
-const j = JSON.parse(d);
-console.log("data keys:", Object.keys(j).join(","));
-const fl = (j.flyers || []).filter((f) => /metro|super c|iga|maxi/i.test(f.merchant || f.merchant_name || ""));
-console.log("flyer keys:", Object.keys(fl[0] || {}).join(","));
-for (const f of fl.slice(0, 3)) console.log(JSON.stringify(f).slice(0, 1200));
-const fid = (fl[0] || {}).id || 8249653;
-for (const u of [`https://backflipp.wishabi.com/flipp/flyers/${fid}/pages`, `https://backflipp.wishabi.com/flipp/flyers/${fid}?locale=fr-ca&include=pages`]) {
-  const [st, ct, t] = await q(u); console.log("\n==", u, st, ct, t.slice(0, 400));
-}
-const [, , t2] = await q(`https://backflipp.wishabi.com/flipp/flyers/${fid}`);
-const p = JSON.parse(t2).pages || []; console.log("pages0:", JSON.stringify(p[0]));
+// one-off: Flipp page tiles
+const head = (u) => fetch(u, { headers: { "user-agent": "Mozilla/5.0" } }).then((r) => [r.status, r.headers.get("content-type"), r.headers.get("content-length")]).catch((e) => [e.message]);
+const [, , d] = await fetch("https://backflipp.wishabi.com/flipp/data?locale=fr-ca&postal_code=H1E1A1").then(async (r) => [0, 0, await r.text()]);
+const f = JSON.parse(d).flyers.find((x) => x.merchant === "IGA");
+console.log(f.id, f.path, f.width, f.height, f.resolutions_csv, f.thumbnail_url);
+const base = "https://f.wishabi.net/" + f.path;
+const cands = [];
+for (const r of ["0", "1", "2", "3", "4", "5", "1.0", "8.0"]) for (const t of ["0_0.jpg", "0-0.jpg", "0/0.jpg", "0_0.png", "0_0.webp"]) cands.push(base + r + "/" + t);
+cands.push(base + "0_0.jpg", base + "thumb.jpg", base + "1/0_0_0.jpg", `https://f.wishabi.net/flyers/${f.id}/first_page_thumbnail_400w.jpg`, `https://f.wishabi.net/flyers/${f.id}/web_organic/0.jpg`);
+for (const u of cands) { const h = await head(u); if (h[0] === 200) console.log("OK", u, h.join(" ")); }
+console.log("done", cands.length);

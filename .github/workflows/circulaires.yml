@@ -35,7 +35,7 @@ jobs:
         run: npm install --no-save --no-package-lock pdf-parse@1.1.1
       - name: Outils (lecture des petits caractères sur les photos, sans IA)
         continue-on-error: true
-        run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-fra imagemagick > /dev/null; pip install -q rapidocr_onnxruntime && pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q easyocr || true
+        run: sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-fra imagemagick > /dev/null; pip install -q rapidocr_onnxruntime && pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu && pip install -q easyocr "python-doctr[torch]" || true
       - name: Reprendre les données des semaines passées
         run: |
           mkdir -p ../d

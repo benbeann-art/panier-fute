@@ -1,10 +1,11 @@
 // Panier futé - reads the small print on the flyer photo when the size is not in the item's text.
 // Example: "Gros oeufs Selection 8,77 $" with "30 un." printed in small letters on the photo.
-// No AI, no key: three free OCR programs read each picture and check each other:
+// No AI, no key, no one to check by hand: four free OCR programs read each picture and check each other:
 //   - Tesseract (several readings: bigger, black and white, white on dark)
 //   - RapidOCR (PaddleOCR models, python3 robot/ocr_rapid.py)
 //   - EasyOCR (python3 robot/ocr_easy.py)
-// A size read by two or three of them comes first. The text found is kept in r.ocr ("30 un."); the app reads the size from it like
+//   - docTR (python3 robot/ocr_doctr.py)
+// The size read by the most programs comes first. The text found is kept in r.ocr ("30 un."); the app reads the size from it like
 // from the name, and only if it gives a believable price. Photos still unreadable are copied to OCR_KEEP_DIR.
 // Test without writing anything: node robot/ocr.mjs --test=<flyer week file.json>
 import fs from "node:fs";
@@ -72,12 +73,12 @@ export async function addOcr(raw, { max = 250, log = false } = {}) {
     await new Promise((ok) => setTimeout(ok, 150));
   }
   // 2) RapidOCR and EasyOCR on all of them at once, then Tesseract one by one; a size counts once per program
-  const rap = py("ocr_rapid.py", pics, "RapidOCR") || {}, easy = py("ocr_easy.py", pics, "EasyOCR") || {};
+  const rap = py("ocr_rapid.py", pics, "RapidOCR") || {}, easy = py("ocr_easy.py", pics, "EasyOCR") || {}, dtr = py("ocr_doctr.py", pics, "docTR") || {};
   let n = 0, both = 0, kept = 0;
   const fromLines = (r, lines) => sizeList(lines.join(" \n ")).concat(Flipp.PACK[r.ing] ? lines.filter((l) => COUNTS.has(l.trim())).map((l) => l.trim() + " un.") : []);
   for (const r of todo) {
     const f = file.get(r); if (!f) continue;
-    const reads = [fromLines(r, rap[path.basename(f)] || []), fromLines(r, easy[path.basename(f)] || []), tess ? sizeList(tesseract(f, dir)) : []];
+    const reads = [fromLines(r, rap[path.basename(f)] || []), fromLines(r, easy[path.basename(f)] || []), fromLines(r, dtr[path.basename(f)] || []), tess ? sizeList(tesseract(f, dir)) : []];
     const votes = new Map(), shown = new Map();
     for (const list of reads) for (const k of new Set(list.map(key))) votes.set(k, (votes.get(k) || 0) + 1);
     for (const list of reads) for (const s of list) if (!shown.has(key(s))) shown.set(key(s), s);

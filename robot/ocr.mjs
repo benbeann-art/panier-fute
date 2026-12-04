@@ -38,7 +38,7 @@ const key = (s) => s.toLowerCase().replace(/\s+/g, "").replace(/\.$/, "").replac
 
 // a size we can use for this item (eggs, bread: a count)
 export function usableSize(r, txt) {
-  return !!txt && (Flipp.PACK[r.ing] ? ["u"] : ["u", "g", "ml"]).some((u) => { const z = Flipp.sizeOf({ ...r, name: r.name + " | " + txt }, u); return z && (u !== "u" || z.unite === "u"); });
+  return !!txt && (Flipp.PACK[r.ing] ? ["u"] : ["u", "g", "ml"]).some((u) => { const z = Flipp.sizeOf({ ...r, name: r.name + " | " + txt }, u); return z && (u !== "u" || ["u", "lb", "kg"].includes(z.unite)); }); // a 3 lb bag of oranges counts too
 }
 
 function tesseract(f, dir) {

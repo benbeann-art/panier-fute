@@ -204,7 +204,8 @@ async function sites(debut) {
         // club / bulk packs only when nothing else is sold
         const normal = tiles.filter((t) => !/\bclub\b|\bvrac\b|\bcaisse\b/.test(Flipp.norm(t.title)));
         for (const t of normal.length ? normal : tiles) {
-          const pu = perUnit(t.packageSizing, ing.u, NUM(t.pricing.price)); if (!(pu > 0)) continue;
+          let pu = perUnit(t.packageSizing, ing.u, NUM(t.pricing.price)); if (!(pu > 0)) continue;
+          if (id === "concombre" && /\bmini/.test(Flipp.norm(t.title))) pu *= 3; // about 3 mini cucumbers make one (same rule as the flyers)
           const price = NUM(t.pricing.price), was = t.pricing.wasPrice ? NUM(String(t.pricing.wasPrice).replace(/[^\d,.]/g, "")) : 0;
           const regPu = was > price ? (pu * was) / price : pu;
           if (regPu >= ing.p * 0.2 && regPu <= ing.p * 4) regs.push({ pu: regPu, n: t.title });

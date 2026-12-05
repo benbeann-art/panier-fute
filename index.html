@@ -2335,7 +2335,7 @@ function bookCompare() {
   const all = [];
   for (const b of (BOOKS && BOOKS.books) || []) {
     if (S.reg.stores.length && !S.reg.stores.includes(b.mag)) continue;
-    for (const it of b.items) { const p = Number(it[7]), k = cmpKey(it[6]), z = cmpSize(it[6]); if (p > 0 && k && z && z.q > 0) all.push({ it, mag: b.mag, k, f: z.f, pu: p / z.q, p }); }
+    for (const it of b.items) { const p = Number(it[7]), k = cmpKey(it[6]), z = (cmpSize(it[6]) || (it[9] ? cmpSize(it[9]) : null)); if (p > 0 && k && z && z.q > 0) all.push({ it, mag: b.mag, k, f: z.f, pu: p / z.q, p }); }
   }
   const groups = {};
   for (const x of all) (groups[x.k + "|" + x.f] = groups[x.k + "|" + x.f] || []).push(x);
@@ -2356,7 +2356,7 @@ function bookCompare() {
 const puTxt = (pu, f) => f === "ml" ? `${String((pu * 1000).toFixed(2)).replace(".", ",")} $/L` : `${String((pu * 100).toFixed(2)).replace(".", ",")} $/100 g`;
 // the year of this product (all flyers of my stores, kept by the robot each week): needs 3 different weeks
 function prodYear(it) {
-  const k = cmpKey(it[6]), z = cmpSize(it[6]), p = Number(it[7]);
+  const k = cmpKey(it[6]), z = (cmpSize(it[6]) || (it[9] ? cmpSize(it[9]) : null)), p = Number(it[7]);
   if (!k || !z || !(p > 0)) return null;
   const h = (PRODHIST[k + "|" + z.f] || []).filter((e) => !S.reg.stores.length || S.reg.stores.includes(e[1]));
   if (new Set(h.map((e) => e[0])).size < 3) return null;

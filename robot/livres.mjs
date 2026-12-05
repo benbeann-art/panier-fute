@@ -124,10 +124,12 @@ export function regPct(price, d) {
 }
 export async function addDiscounts(books, opts = {}) {
   const todo = [];
-  for (const b of books) for (const it of b.items) if (!it[8] && Number(it[7]) > 0) todo.push(it);
-  const max = opts.max || 2500, list = todo.slice(0, max);
+  // items without a rebate, or without a size in their name (the size is in their page: "340 g")
+  for (const b of books) for (const it of b.items) if (Number(it[7]) > 0 && (!it[8] || !cmpSize(it[6]))) todo.push(it);
+  const max = opts.max || 4000, list = todo.slice(0, max);
   let i = 0, found = 0;
-  const worker = async () => { while (i < list.length) { const it = list[i++]; const d = await itemPage(it[0]); const p = regPct(Number(it[7]), d); if (p) { it[8] = p; found++; } await sleep(250 + Math.random() * 400); } };
+  const worker = async () => { while (i < list.length) { const it = list[i++]; const d = await itemPage(it[0]); if (!it[8]) { const p = regPct(Number(it[7]), d); if (p) { it[8] = p; found++; } }
+    if (d && !cmpSize(it[6])) { const z = String(d.description || "").match(/(\d+\s*[x×]\s*)?\d+(?:[.,]\d+)?\s*(?:[-–\/]\s*\d+(?:[.,]\d+)?\s*)?(kg|g|ml|l)\b/i); if (z) it[9] = z[0].slice(0, 24); } await sleep(250 + Math.random() * 400); } };
   await Promise.all([worker(), worker()]);
   console.log(`livres: prix régulier trouvé pour ${found} articles de plus (${list.length} pages lues)`);
 }
@@ -181,7 +183,7 @@ export async function siteRebates(books, { max = 600 } = {}) {
         tiles = tilesOf(await r.text()).filter((t) => !t.isSponsored);
       } catch { fails++; continue; }
       await sleep(1100 + Math.random() * 700);
-      const want = words(q), z = cmpSize(it[6]);
+      const want = words(q), z = cmpSize(it[6]) || (it[9] ? cmpSize(it[9]) : null);
       let reg = 0;
       for (const t of tiles) {
         const tw = words(`${t.brand || ""} ${t.title}`), common = [...want].filter((w) => tw.has(w)).length;
@@ -223,7 +225,7 @@ function saveProducts(d, debut, books) {
   const cut = new Date(new Date(debut + "T12:00:00Z").getTime() - 371 * 864e5).toISOString().slice(0, 10);
   const best = {};
   for (const b of books) for (const it of b.items) {
-    const p = Number(it[7]), k = cmpKey(it[6]), z = cmpSize(it[6]);
+    const p = Number(it[7]), k = cmpKey(it[6]), z = cmpSize(it[6]) || (it[9] ? cmpSize(it[9]) : null);
     if (!(p > 0) || !k || !z || !(z.q > 0)) continue;
     const key = k + "|" + z.f + "|" + b.mag, pu = Math.round((p / z.q) * 1e6) / 1e6;
     if (!best[key] || pu < best[key]) best[key] = pu;

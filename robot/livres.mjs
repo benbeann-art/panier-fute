@@ -152,6 +152,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
       week.raw = week.raw.filter((r) => !r.livre);
       const added = await addFromBooks(week.raw, books);
       await addDiscounts(books);
+      try { const { ocrRebates } = await import("./ocr.mjs"); await ocrRebates(books); } catch (e) { console.log("OCR rabais: " + e.message); }
       saveBooks(OUT, dir, debut, books);
       try { await Flipp.addDetails(added.filter((r) => String(r.ing).startsWith("k_")), { maxDetails: 200 }); } catch (e) {}
       fs.writeFileSync(path.join(OUT, dir, `${debut}.json`), JSON.stringify(week));

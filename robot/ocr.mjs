@@ -112,6 +112,38 @@ export async function addOcr(raw, { max = 250, log = false } = {}) {
   return n;
 }
 
+// Maxi and Provigo print the regular price only on the picture ("prix rég.: 3,99 $"): read it on the item's cutout.
+// Two programs must read the same regular price, else nothing (never a guess). it[8] = % off.
+const REG_RE = /r[ée]g(?:ulier)?\s*\.?\s*:?\s*(\d{1,3})\s*[,.]\s*(\d{2})/gi;
+const regsIn = (t) => [...String(t || "").replace(/\n/g, " ").matchAll(REG_RE)].map((m) => Number(m[1] + "." + m[2]));
+export async function ocrRebates(books, { stores = ["Maxi", "Provigo"], max = 700, img = "https://f.wishabi.net/page_items/" } = {}) {
+  const todo = [];
+  for (const b of books) if (stores.includes(b.mag)) for (const it of b.items) if (!it[8] && Number(it[7]) > 0) todo.push(it);
+  const list = todo.slice(0, max);
+  if (!list.length) return 0;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pfreg-")), pics = path.join(dir, "pics");
+  fs.mkdirSync(pics);
+  const file = new Map();
+  for (const [i, it] of list.entries()) {
+    const u = /^https?:/.test(it[5]) ? it[5].replace(/^http:/, "https:") : img + it[5] + "/extra_large.jpg";
+    try { const res = await fetch(u); if (res.ok) { const f = path.join(pics, String(i).padStart(4, "0") + ".jpg"); fs.writeFileSync(f, Buffer.from(await res.arrayBuffer())); file.set(it, f); } } catch {}
+    await new Promise((ok) => setTimeout(ok, 120));
+  }
+  const rap = py("ocr_rapid.py", pics, "RapidOCR") || {}, tess = hasTesseract();
+  let n = 0;
+  for (const it of list) {
+    const f = file.get(it); if (!f) continue;
+    const a = new Set(regsIn((rap[path.basename(f)] || []).join(" \n "))), b = new Set(tess ? regsIn(tesseract(f, dir)) : []);
+    const both = [...a].filter((v) => b.has(v)).sort((x, y) => x - y);
+    const price = Number(it[7]), reg = both.find((v) => v > price); // the lowest regular price above the sale price
+    if (!reg) continue;
+    const pct = Math.round((1 - price / reg) * 100);
+    if (pct >= 3 && pct <= 80) { it[8] = pct; n++; }
+  }
+  console.log(`OCR: prix régulier lu sur ${n} photos de ${list.length} (${stores.join(", ")})`);
+  return n;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
   const t = process.argv.find((a) => a.startsWith("--test="));
   if (t) {

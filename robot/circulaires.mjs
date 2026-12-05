@@ -11,7 +11,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const Flipp = require(path.join(ROOT, "flipp.js"));
-import { addOcr } from "./ocr.mjs";
+import { addOcr, ocrRebates } from "./ocr.mjs";
 import { flyerBooks, saveBooks, addFromBooks, addDiscounts } from "./livres.mjs";
 const args = process.argv.slice(2);
 const arg = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=").slice(1).join("=") : d; };
@@ -55,6 +55,7 @@ async function flyers(reg) {
   try { await Flipp.addDetails(raw.filter((r) => String(r.ing).startsWith("k_")), { maxDetails: 200 }); } catch (e) {}
   // still no size (eggs "30 un." in small print on the photo): read the picture (free OCR, no AI)
   try { await addOcr(raw, { max: 250 }); } catch (e) { console.log("OCR: " + e.message); }
+  if (bk.length) { try { await ocrRebates(bk); } catch (e) { console.log("OCR rabais: " + e.message); } }
   write(file, JSON.stringify({ debut, fin: addDays(debut, 6), made: new Date().toISOString(), region: reg.name, raw }));
   const idx = JSON.parse(read(`${dir}index.json`) || "[]").filter((w) => w !== debut).concat(debut).sort();
   write(`${dir}index.json`, JSON.stringify(idx));

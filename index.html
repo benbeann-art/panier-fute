@@ -2250,7 +2250,7 @@ function openBook(id) {
   const pages = bk.pages.map((p, i) => { const pw = p[1] - p[0], ph = p[2];
     return `<div class="fvp"><div class="fvpage" style="aspect-ratio:${pw}/${ph}">${per[i].map((it) => { const n = notes[it[0]];
       const img = /^https?:/.test(it[5]) ? https(it[5]) : base + it[5] + "/extra_large.jpg";
-      const rb = !n && Number(it[7]) > 0 ? otherNote(it) ?? "–" : 0; // not one of our products: the rebate written in the flyer, or the same product elsewhere ("–": nothing to compare)
+      const rb = !n && Number(it[7]) > 0 ? otherNote(it) ?? (NOTFOOD.test(Flipp.norm(String(it[6]).split("|")[0])) ? 0 : "–") : 0; // not one of our products: the rebate written in the flyer, or the same product elsewhere ("–": nothing to compare)
       // our products: the best of the year note and the rebate on the store's own regular price (like a flyer reader does)
       const nv = n ? badgeNote(n, it) : null;
       return `<button class="fvi${n || rb ? " on" : ""}" ${n ? `data-fvi="${it[0]}"` : rb ? `data-fvr="${it[0]}"` : "tabindex=-1"} style="left:${pct((it[1] - p[0]) / pw)};top:${pct(it[2] / ph)};width:${pct((it[3] - it[1]) / pw)};height:${pct((it[4] - it[2]) / ph)}" aria-label="${esc(it[6])}"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${rb ? `<span class="fvn rb ${rb === "–" ? "c-n" : noteCls(rb)}">${rb}</span>` : ""}${n ? `<span class="fvn ${noteCls(nv)}">${noteTxt(nv)}</span>${S.sel.includes(n.sp.ing) && (!(S.selMag || {})[n.sp.ing] || S.selMag[n.sp.ing] === n.sp.mag) ? `<span class="fvok">✓</span>` : ""}` : ""}</button>`; }).join("")}</div></div>`; }).join("");
@@ -2327,6 +2327,8 @@ function cmpSize(name) {
   const q = mx ? Number(mx[1]) * Number(mx[2]) : Number(m[1]), u = mx ? mx[3] : m[2];
   return { q: q * (u === "kg" || u === "l" ? 1000 : 1), f: u === "ml" || u === "l" ? "ml" : "g" };
 }
+// not food (batteries, diapers, dishes, gifts…): no grey "–" on them, there is nothing to compare for my groceries
+const NOTFOOD = /\b(piles?|couches?|jouets?|jeux|vaisselle|linge|pantoufles?|chaussettes?|bas de noel|jete|gobelets?|tasses?|verres?|ens cadeau|ensemble cadeau|porte cles|rince bouche|sirop contre|benylin|tylenol|advil|papier hygienique|mouchoirs?|essuie tout|serviettes? de table|detergents?|assouplisseur|shampo|revitalisant|savons?|gel douche|deodorant|dentifrice|brosses? a dents?|soie dentaire|rasoirs?|lames?|sacs? a ordures|sacs? de congelation|pellicule|papier d aluminium|ustensiles?|plaques? a biscuits|poeles?|casseroles?|chandelles?|bougies?|decorations?|guirlandes?|lumieres?|nourriture pour (chats?|chiens?)|litiere|jouet pour|cartes? cadeaux?|cosmetiques?|maquillage|parfums?|lotions?|creme pour (les )?mains|vitamines?|electroniques?|ecouteurs?|batteries?|ampoules?|nettoyants?|javellisant|lingettes?|tapis|coussins?|couvertures?|oreillers?|vetements?|pyjamas?|mitaines?|tuques?|foulards?)\b/;
 let BOOKCMP = null;
 function bookCompare() {
   if (BOOKCMP && BOOKCMP.src === BOOKS) return BOOKCMP.map;

@@ -109,7 +109,11 @@ export async function addFromBooks(raw, books) {
 // item's own page ("Rég. 19,99 $ à 20,99 $", or its regular price). Only real numbers of the flyer, never a guess.
 export function regPct(price, d) {
   if (!d || !(price > 0)) return 0;
-  let reg = Number(d.original_price) || 0;
+  const po = Number(String(d.percent_off || "").replace(/[^\d.]/g, "")) || 0;
+  if (po >= 3 && po <= 80) return Math.round(po);
+  let reg = Number(d.original_price) || Number(String(d.original_price_range || "").replace(",", ".").match(/\d+(?:\.\d+)?/)?.[0]) || 0;
+  const off = Number(String(d.dollars_off || "").replace(",", ".").replace(/[^\d.]/g, "")) || 0;
+  if (!reg && off > 0 && off < price * 4) reg = price + off;
   if (!reg) {
     const t = String(d.description || "") + " " + String(d.post_price_text || "") + " " + String(d.sale_story || "");
     const m = t.match(/r[ée]g(?:ulier|\.)?\s*:?\s*(\d+[.,]\d{2})/i);

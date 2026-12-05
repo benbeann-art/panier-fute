@@ -159,6 +159,7 @@ body:has(#timers:not([hidden])){padding-bottom:calc(170px + env(safe-area-inset-
 .fvi{position:absolute;padding:0;margin:0;border:0;background:none;cursor:default}.fvi img{width:100%;height:100%;object-fit:contain;display:block}
 .fvi.on{cursor:pointer}.fvn{position:absolute;top:-6px;left:-6px;min-width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.35);border:2px solid #fff}
 .fvn.c-g{background:#1f9d4c;color:#fff}.fvn.c-y{background:#f5c518;color:#151515}.fvn.c-o{background:#f26a21;color:#fff}.fvn.c-r{background:#d4241b;color:#fff}.fvn.c-n{background:#9a958c;color:#fff}
+.fvn.rb{border-radius:9px}
 .fvok{position:absolute;bottom:-4px;right:-4px;background:#1f9d4c;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:900;border:2px solid #fff}
 .fvinfo{position:absolute;left:0;right:0;bottom:0;background:var(--bg,#fff);color:var(--ink,#151515);padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.35)}
 .tags2{display:inline-flex;gap:4px;flex:none}.tags2 .tag{min-width:48px}.tags2 .tag small{left:0;right:0;text-align:center;bottom:2px}.tags2 .tag{padding-bottom:8px}
@@ -2232,7 +2233,7 @@ function booksGrid() {
     .sort((p, q) => L.STORES.indexOf(p.x.mag) - L.STORES.indexOf(q.x.mag) || q.n - p.n)
     .filter((o, i, a) => a.findIndex((y) => y.x.mag === o.x.mag) === i || o.n >= 10).map((o) => o.x);
   if (!b.length) return `<div id="fvGrid"></div>`;
-  return `<div id="fvGrid"><h2>Feuilleter les circulaires</h2><div class="fvgrid">${b.map((x) => { const n = x.items.filter((it) => notes[it[0]]).length;
+  return `<div id="fvGrid"><h2>Feuilleter les circulaires</h2><div class="fvgrid">${b.map((x) => { const n = x.items.filter((it) => notes[it[0]] || it[8] > 0).length;
     return `<button class="fvc" data-fv="${x.id}"><span class="fvimg"><img src="${esc(https(x.cover))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><b>${esc(x.mag)}</b>${b.filter((y) => y.mag === x.mag).length > 1 && b.find((y) => y.mag === x.mag) !== x ? `<span class="small">${esc(x.nom.replace(/^(Quebec|Québec|QC)\s*-\s*/i, "").slice(0, 40))}</span>` : ""}<span class="small mute">Jusqu'au ${frDate(x.au)} · ${x.pages.length} p.</span>${n ? `<span class="small" style="color:var(--green);font-weight:700">${n} article${n > 1 ? "s" : ""} noté${n > 1 ? "s" : ""}</span>` : ""}</button>`; }).join("")}</div></div>`;
 }
 function openBook(id) {
@@ -2246,7 +2247,8 @@ function openBook(id) {
   const pages = bk.pages.map((p, i) => { const pw = p[1] - p[0], ph = p[2];
     return `<div class="fvp"><div class="fvpage" style="aspect-ratio:${pw}/${ph}">${per[i].map((it) => { const n = notes[it[0]];
       const img = /^https?:/.test(it[5]) ? https(it[5]) : base + it[5] + "/extra_large.jpg";
-      return `<button class="fvi${n ? " on" : ""}" ${n ? `data-fvi="${it[0]}"` : "tabindex=-1"} style="left:${pct((it[1] - p[0]) / pw)};top:${pct(it[2] / ph)};width:${pct((it[3] - it[1]) / pw)};height:${pct((it[4] - it[2]) / ph)}" aria-label="${esc(it[6])}"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${n ? `<span class="fvn ${noteCls(n.c ?? n.w)}">${noteTxt(n.c ?? n.w)}</span>${S.sel.includes(n.sp.ing) && (!(S.selMag || {})[n.sp.ing] || S.selMag[n.sp.ing] === n.sp.mag) ? `<span class="fvok">✓</span>` : ""}` : ""}</button>`; }).join("")}</div></div>`; }).join("");
+      const rb = !n && it[8] > 0 ? rebateNote(it[8]) : 0; // not one of our products: the rebate written in the flyer
+      return `<button class="fvi${n || rb ? " on" : ""}" ${n ? `data-fvi="${it[0]}"` : rb ? `data-fvr="${it[0]}"` : "tabindex=-1"} style="left:${pct((it[1] - p[0]) / pw)};top:${pct(it[2] / ph)};width:${pct((it[3] - it[1]) / pw)};height:${pct((it[4] - it[2]) / ph)}" aria-label="${esc(it[6])}"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${rb ? `<span class="fvn rb ${noteCls(rb)}">${rb}</span>` : ""}${n ? `<span class="fvn ${noteCls(n.c ?? n.w)}">${noteTxt(n.c ?? n.w)}</span>${S.sel.includes(n.sp.ing) && (!(S.selMag || {})[n.sp.ing] || S.selMag[n.sp.ing] === n.sp.mag) ? `<span class="fvok">✓</span>` : ""}` : ""}</button>`; }).join("")}</div></div>`; }).join("");
   closeBook();
   const el = document.createElement("div");
   el.id = "fv"; el.className = "fv"; el.dataset.book = bk.id;
@@ -2276,6 +2278,19 @@ function bookItem(fid) {
     <div><b>${esc(sp.txt || ing.n)}</b><div class="price">${L.fmtSpecial(sp)}</div></div></div>
     <p class="small" style="margin:6px 0">${n.w === 10 ? "<b style='color:var(--green)'>Le moins cher cette semaine</b> · " : ""}${h ? (h.lowest ? "<b style='color:var(--green)'>Plus bas prix de l'année</b>" : `Déjà été moins cher : ${perUnitTxt(ing, h.min[2])} chez ${esc(h.min[1])}`) : ""}${nr ? ` · ${nr} recettes avec ça` : ""}</p>
     <button class="btn ${picked ? "" : "red"}" data-sel="${sp.ing}" data-selmag="${esc(sp.mag)}">${picked ? "✓ Choisi (retirer)" : "Choisir pour mes recettes"}</button>`;
+}
+// rebate note, like the other notes: 10 = half price or better, 1 point per 5 % off
+const rebateNote = (pct) => Math.max(1, Math.min(10, Math.round(pct / 5)));
+function bookRebate(fid) {
+  const bk = BOOKS && BOOKS.books.find((b) => b.items.some((it) => String(it[0]) === String(fid))), it = bk && bk.items.find((x) => String(x[0]) === String(fid)), box = $("#fvInfo");
+  if (!it || !box) return;
+  const reg = Number(it[7]) / (1 - it[8] / 100);
+  box.hidden = false;
+  box.innerHTML = `<button class="x" id="fvInfoX" aria-label="Fermer" style="float:right">×</button>
+    <div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap"><span class="tag ${noteCls(rebateNote(it[8]))}">${rebateNote(it[8])}<small>rabais</small></span>
+    <div><b>${esc(String(it[6]).split("|")[0].trim())}</b><div class="price">${String(Number(it[7]).toFixed(2)).replace(".", ",")} $</div></div></div>
+    <p class="small" style="margin:6px 0"><b>${it[8]} % de rabais</b> sur le prix régulier écrit dans la circulaire (environ ${String(reg.toFixed(2)).replace(".", ",")} $).</p>
+    <p class="small mute" style="margin:0">Pas dans tes recettes : la note compare seulement au prix régulier du magasin, pas aux autres épiceries ni à l'année.</p>`;
 }
 // after choosing in the flyer: the ✓ on the items and the button are redrawn, the page stays where it is
 function bookMarks() {
@@ -6082,6 +6097,7 @@ document.addEventListener("click", (e) => {
   if (t.id === "fvClose") return closeBook(true);
   if (t.id === "fvInfoX") { $("#fvInfo").hidden = true; return; }
   if (d.fvi) return bookItem(d.fvi);
+  if (d.fvr) return bookRebate(d.fvr);
   if (d.sel) { const id = d.sel, mag = d.selmag || ""; S.selMag = S.selMag || {};
     if (!S.sel.includes(id)) { S.sel = S.sel.concat(id); S.selMag[id] = mag; spToList(id, mag); }
     else if (S.selMag[id] && mag && S.selMag[id] !== mag) { S.selMag[id] = mag; spToList(id, mag); } // the same product, at the other store: that one is the chosen card now

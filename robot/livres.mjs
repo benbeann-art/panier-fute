@@ -16,6 +16,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const day = (s) => String(s || "").slice(0, 10);
 const r1 = (v) => Math.round(Number(v) * 10) / 10;
 
+const DET = new Map(); // flyer item id -> its own page (read once)
+async function itemPage(id) {
+  if (DET.has(id)) return DET.get(id);
+  const j = await getJson(`${BASE}/items/${id}?locale=fr-ca`);
+  const d = j && (j.item || j);
+  DET.set(id, d || null);
+  return d || null;
+}
 async function getJson(url) {
   for (let k = 0; k < 3; k++) {
     try { const r = await fetch(url, { headers: HEAD }); if (r.ok) return await r.json(); } catch (e) {}
@@ -41,7 +49,7 @@ export async function flyerBooks(postal, debut, raw) {
     const pages = j.pages.slice().sort((a, b) => a.page - b.page).map((p) => [r1(p.left), r1(p.right), r1(-p.bottom)]);
     const items = j.items.filter((it) => it.cutout_image_url && it.right > it.left).map((it) => {
       const m = String(it.cutout_image_url).match(/page_items\/(\d+\/\d+)\//);
-      return [Number(it.id), r1(it.left), r1(-it.top), r1(it.right), r1(-it.bottom), m ? m[1] : String(it.cutout_image_url), String(it.name || "").slice(0, 80), it.price ? String(it.price) : ""];
+      return [Number(it.id), r1(it.left), r1(-it.top), r1(it.right), r1(-it.bottom), m ? m[1] : String(it.cutout_image_url), String(it.name || "").slice(0, 80), it.price ? String(it.price) : "", Math.round(Number(it.discount) || 0)];
     });
     books.push({ mag: Flipp.storeOf(f.merchant), id: f.id, nom: f.name || "", du: day(f.valid_from), au: day(f.valid_to), cover: f.thumbnail_url || "", w: f.width, h: f.height, hits, pages, items });
     console.log(`livre ${f.merchant} ${f.id}: ${pages.length} pages, ${items.length} articles, ${hits} de nos articles`);
@@ -75,9 +83,8 @@ export async function addFromBooks(raw, books) {
   for (const b of books) for (const it of b.items) {
     const want = ids.filter((id) => !have.has(id + "|" + it[0]) && bookMatch(id, it[6]));
     if (!want.length) continue;
-    const j = await getJson(`${BASE}/items/${it[0]}?locale=fr-ca`);
+    const d = await itemPage(it[0]);
     await sleep(800 + Math.random() * 1200);
-    const d = j && (j.item || j);
     if (!d) continue;
     if (!shown) { shown = true; console.log("item page fields: " + Object.keys(d).join(",")); }
     const cat = String(d._L1 || d.category || "");
@@ -96,6 +103,29 @@ export async function addFromBooks(raw, books) {
   }
   console.log(`livres: ${added.length} articles de plus trouvés dans les circulaires (${added.slice(0, 40).map((x) => x.mag + " " + x.name.slice(0, 30)).join(" ; ")})`);
   return added;
+}
+
+// The rebate written in the flyer ("prix rég. 3,99 $"): Flipp gives it as a % for some items; for the others it is in the
+// item's own page ("Rég. 19,99 $ à 20,99 $", or its regular price). Only real numbers of the flyer, never a guess.
+export function regPct(price, d) {
+  if (!d || !(price > 0)) return 0;
+  let reg = Number(d.original_price) || 0;
+  if (!reg) {
+    const t = String(d.description || "") + " " + String(d.post_price_text || "") + " " + String(d.sale_story || "");
+    const m = t.match(/r[ée]g(?:ulier|\.)?\s*:?\s*(\d+[.,]\d{2})/i);
+    if (m) reg = Number(m[1].replace(",", "."));
+  }
+  const pct = reg > price ? Math.round((1 - price / reg) * 100) : 0;
+  return pct >= 3 && pct <= 80 ? pct : 0;
+}
+export async function addDiscounts(books, opts = {}) {
+  const todo = [];
+  for (const b of books) for (const it of b.items) if (!it[8] && Number(it[7]) > 0) todo.push(it);
+  const max = opts.max || 2500, list = todo.slice(0, max);
+  let i = 0, found = 0;
+  const worker = async () => { while (i < list.length) { const it = list[i++]; const d = await itemPage(it[0]); const p = regPct(Number(it[7]), d); if (p) { it[8] = p; found++; } await sleep(250 + Math.random() * 400); } };
+  await Promise.all([worker(), worker()]);
+  console.log(`livres: prix régulier trouvé pour ${found} articles de plus (${list.length} pages lues)`);
 }
 
 export function saveBooks(OUT, dir, debut, books) {
@@ -121,6 +151,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
     if (args.includes("--complete")) { // add the flyer items the search missed to this week's file
       week.raw = week.raw.filter((r) => !r.livre);
       const added = await addFromBooks(week.raw, books);
+      await addDiscounts(books);
+      saveBooks(OUT, dir, debut, books);
       try { await Flipp.addDetails(added.filter((r) => String(r.ing).startsWith("k_")), { maxDetails: 200 }); } catch (e) {}
       fs.writeFileSync(path.join(OUT, dir, `${debut}.json`), JSON.stringify(week));
     }

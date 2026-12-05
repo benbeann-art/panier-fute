@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const Flipp = require(path.join(ROOT, "flipp.js"));
 import { addOcr } from "./ocr.mjs";
-import { flyerBooks, saveBooks, addFromBooks } from "./livres.mjs";
+import { flyerBooks, saveBooks, addFromBooks, addDiscounts } from "./livres.mjs";
 const args = process.argv.slice(2);
 const arg = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=").slice(1).join("=") : d; };
 const OUT = path.resolve(arg("out", ROOT));
@@ -50,7 +50,7 @@ async function flyers(reg) {
   if (raw.length < 20) return;
   // my region: the whole flyers, page by page (viewer), and the items of our products the search missed
   let bk = [];
-  if (reg.id === "mtl") { try { bk = await flyerBooks(reg.postal, debut, raw); await addFromBooks(raw, bk); } catch (e) { console.log("livres: " + e.message); } }
+  if (reg.id === "mtl") { try { bk = await flyerBooks(reg.postal, debut, raw); await addFromBooks(raw, bk); await addDiscounts(bk); } catch (e) { console.log("livres: " + e.message); } }
   // snacks, coffee, drinks without a size in their name: the item's own page has it (compared per 100 g / per litre)
   try { await Flipp.addDetails(raw.filter((r) => String(r.ing).startsWith("k_")), { maxDetails: 200 }); } catch (e) {}
   // still no size (eggs "30 un." in small print on the photo): read the picture (free OCR, no AI)

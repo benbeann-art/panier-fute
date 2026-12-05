@@ -128,6 +128,75 @@ export async function addDiscounts(books, opts = {}) {
   console.log(`livres: prix régulier trouvé pour ${found} articles de plus (${list.length} pages lues)`);
 }
 
+// ---------- Maxi and Provigo: the regular price of a flyer item, from the store's own website ----------
+// The item's name is searched on maxi.ca / provigo.ca. A product of the site is the flyer item when
+//  - it has the flyer price now and the site shows its regular price ("was 2,49 $"), or
+//  - its brand and size are those of the flyer item (then its price on the site is its regular price).
+// Nothing found or not sure = no rebate (never a guess).
+const SITES = { Maxi: "https://www.maxi.ca/fr/search?search-bar=", Provigo: "https://www.provigo.ca/fr/search?search-bar=" };
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
+const NUMS = (v) => Number(String(v || "").replace(/[^\d,.]/g, "").replace(",", ".")) || 0;
+function tilesOf(html) {
+  const m = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+  if (!m) return [];
+  const out = [], seen = new Set();
+  try {
+    (function walk(o) {
+      if (Array.isArray(o)) { for (const v of o) walk(v); return; }
+      if (!o || typeof o !== "object") return;
+      if (o.title && o.pricing && typeof o.pricing === "object" && !seen.has(o.articleNumber)) { seen.add(o.articleNumber); out.push(o); }
+      for (const v of Object.values(o)) walk(v);
+    })(JSON.parse(m[1]));
+  } catch {}
+  return out;
+}
+const STOPQ = /\b(certaines?|vari[ée]t[ée]s?|produit|du|de|des|cat[ée]gorie|canada|no|format|surgel[ée]e?s?|ou)\b/gi;
+export function siteQuery(name) {
+  const fr = String(name).split("|")[0].split(/\bou\b|,/i)[0];
+  return fr.replace(/\d+(?:[.,]\d+)?\s*(?:[-–\/]\s*\d+(?:[.,]\d+)?\s*)?(kg|g|ml|l|lb|un\.?)\b/gi, " ").replace(/[®™*]/g, " ").replace(STOPQ, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+}
+const words = (t) => new Set(Flipp.norm(t).split(" ").filter((w) => w.length > 2 && !/\d/.test(w)));
+export async function siteRebates(books, { max = 600 } = {}) {
+  let asked = 0, found = 0;
+  for (const b of books) {
+    const base = SITES[b.mag];
+    if (!base) continue;
+    let fails = 0;
+    for (const it of b.items) {
+      if (asked >= max * 2 || fails >= 8) break;
+      const price = Number(it[7]);
+      if (it[8] || !(price > 0)) continue;
+      const q = siteQuery(it[6]);
+      if (!q || q.length < 3) continue;
+      asked++;
+      let tiles = [];
+      try {
+        const r = await fetch(base + encodeURIComponent(q), { headers: { "user-agent": UA, "accept-language": "fr-CA,fr;q=0.9" } });
+        if (!r.ok) { fails++; continue; }
+        fails = 0;
+        tiles = tilesOf(await r.text()).filter((t) => !t.isSponsored);
+      } catch { fails++; continue; }
+      await sleep(1100 + Math.random() * 700);
+      const want = words(q), z = cmpSize(it[6]);
+      let reg = 0;
+      for (const t of tiles) {
+        const tw = words(`${t.brand || ""} ${t.title}`), common = [...want].filter((w) => tw.has(w)).length;
+        if (common < Math.min(2, want.size)) continue;
+        const now = NUMS(t.pricing.price), was = NUMS(t.pricing.wasPrice);
+        if (now && Math.abs(now - price) <= 0.011 && was > now) { reg = was; break; } // on special on the site too, at the flyer price
+        // same brand and same size: the site's price (or its "was" price) is the everyday price
+        const ts = cmpSize(String(t.packageSizing || "").split(",")[0]);
+        const sameSize = z && ts && z.f === ts.f && Math.abs(z.q - ts.q) / z.q < 0.02;
+        if (sameSize && want.size >= 2 && common >= Math.min(3, want.size) && (was || now) > price) { reg = was || now; break; }
+      }
+      const pct = reg > price ? Math.round((1 - price / reg) * 100) : 0;
+      if (pct >= 3 && pct <= 80) { it[8] = pct; found++; }
+    }
+  }
+  console.log(`sites Maxi/Provigo: prix régulier trouvé pour ${found} articles (${asked} recherches)`);
+  return found;
+}
+
 // ---------- price history of every flyer product (also those not in my recipes), one year ----------
 // Same rules as the app (index.html cmpKey / cmpSize): the first 2 words of the name, the size written in it.
 const CMP_STOP = new Set(["de", "du", "des", "d", "la", "le", "les", "l", "ou", "et", "en", "a", "au", "aux", "avec", "certaines", "certains", "varietes", "variete", "format", "produit", "sac", "paquet", "pqt", "boite", "un", "une", "ch", "frais", "fraiche", "fraiches", "surgele", "surgeles", "surgelee", "surgelees", "assortis", "assorties", "the"]);
@@ -185,6 +254,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
       week.raw = week.raw.filter((r) => !r.livre);
       const added = await addFromBooks(week.raw, books);
       await addDiscounts(books);
+      try { await siteRebates(books); } catch (e) { console.log("sites: " + e.message); }
       try { const { ocrRebates } = await import("./ocr.mjs"); await ocrRebates(books); } catch (e) { console.log("OCR rabais: " + e.message); }
       saveBooks(OUT, dir, debut, books);
       try { await Flipp.addDetails(added.filter((r) => String(r.ing).startsWith("k_")), { maxDetails: 200 }); } catch (e) {}

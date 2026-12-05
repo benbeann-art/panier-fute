@@ -1298,7 +1298,7 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
     laitue: ["laitue romaine", ["laitue|romaine"], ["salade cesar|kit|ensemble|melange"]],
     tomate: ["tomates", ["tomate"], ["cerise", "raisin", "conserve", "sauce", "pate", "jus", "en des", "seche", "ketchup", "soupe", "bruschetta", "salsa", "broye", "entieres en", "passata", "boite", "cocktail", "ml", "aylmer", "hunt", "primo", "conserve", "coulis", "compliments", "plateau", "burrata", "portions"]],
     tomate_cerise: ["tomates cerises", ["tomate", "cerise|raisin|cocktail|bouchee|melodie"], ["seche", "sauce", "conserve", "jus", "boite", "pain", "roquette"]],
-    concombre: ["concombres", ["concombre"], ["cornichon", "salade", "marine", "tzatziki", "eau", "boisson"]],
+    concombre: ["concombres", ["concombre|cucumber"], ["cornichon", "salade", "marine", "tzatziki", "eau", "boisson"]],
     poireau: ["poireaux", ["poireau"], ["soupe", "potage"]],
     chou: ["chou vert", ["=chou|=choux"], ["fleur", "fleurs", "bruxelles", "salade", "rave", "kale", "frise", "chinois", "nappa", "bok", "rouge", "brocoli", "creme", "cou", "farci", "coleslaw", "pak", "choucroute", "ferment", "kimchi"]],
     citron: ["citrons", ["citron"], ["jus", "the", "vinaigrette", "gateau", "limonade", "boisson", "sorbet", "biscuit", "tarte", "yogourt", "eau", "lime", "saveur", "poivre", "aromat", "assaison", "muffin", "cari", "herbes", "pandoro", "confiture", "creme", "tartinade", "marmelade"]],
@@ -1400,7 +1400,7 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
     sirop_erable: ["sirop d'érable", ["sirop", "erable"], ["saveur", "biscuit", "cereale", "gruau", "bacon", "jambon", "saucisse", "bonbon", "beurre", "tire", "sucre", "the", "cafe", "creme", "yogourt", "barre", "noix"]],
     fromage_grains: ["fromage en grains", ["fromage", "grain|grains|crottes"], ["poutine kit", "chips"]],
     aubergine: ["aubergines", ["aubergine"], ["trempette", "baba", "parmigiana", "grille", "marine"]],
-    pomme: ["pommes", ["=pomme|=pommes"], ["terre", "jus", "compote", "compte", "applesnax", "collation", "coupe", "tarte", "chips", "croustil", "sauce", "cidre", "vinaigre", "chausson", "muffin", "barre", "boisson", "puree", "gateau", "beigne", "cannelle et", "sechees", "pain", "yogourt", "gourde", "collation", "frite", "rondelle", "grenade", "mout"]],
+    pomme: ["pommes", ["=pomme|=pommes|=apple|=apples"], ["terre", "jus", "compote", "compte", "applesnax", "collation", "coupe", "tarte", "chips", "croustil", "sauce", "cidre", "vinaigre", "chausson", "muffin", "barre", "boisson", "puree", "gateau", "beigne", "cannelle et", "sechees", "pain", "yogourt", "gourde", "collation", "frite", "rondelle", "grenade", "mout"]],
     ricotta: ["ricotta", ["ricotta"], ["ravioli", "cannelloni", "pizza", "lasagne", "tortellini", "gateau", "gnocchi", "farci"]],
     gnocchi: ["gnocchis", ["gnocchi"], ["sauce", "repas", "plat", "farci"]],
     haricots_blancs: ["haricots blancs", ["haricot|haricots|feve", "blanc|cannellini|romano"], ["sauce", "soupe", "lard", "beans", "au lard"]],
@@ -2195,12 +2195,13 @@ function rSpec() {
 }
 // ---------- The flyers themselves, page by page (like a paper flyer), with the notes on the items ----------
 // The robot keeps each store's flyer (cover, pages, where every item sits): data/flyers/<region>/<week>-livres.json
-let BOOKS = null, BOOKS_WK = "", BOOKSP = null;
+let BOOKS = null, BOOKS_WK = "", BOOKSP = null, PRODHIST = {};
 async function loadBooks() {
   const dir = robotDir(), wk = SPEC && SPEC.debut;
   if (!dir || !wk || BOOKS_WK === dir + wk) return;
   BOOKS_WK = dir + wk;
-  const [f, w] = await Promise.all([repoFile(`${dir}${wk}-livres.json`, true), RAWLAST ? null : repoFile(`${dir}${wk}.json`, true)]);
+  const [f, w, ph] = await Promise.all([repoFile(`${dir}${wk}-livres.json`, true), RAWLAST ? null : repoFile(`${dir}${wk}.json`, true), repoFile(`${dir}produits.json`, true)]);
+  PRODHIST = ph && typeof ph === "object" ? ph : {};
   // the week's raw items (the app opened from its saved specials has not read them): needed to put the notes on the flyer
   if (!RAWLAST && w && Array.isArray(w.raw)) RAWLAST = w.raw.filter((r) => Flipp.matches(r.ing, r.name));
   BOOKSP = null;
@@ -2300,13 +2301,15 @@ function bookRebate(fid) {
   const lines = [];
   if (c) lines.push(c.best ? `Moins cher cette semaine chez <b>${esc(c.best.mag)}</b> : ${esc(String(c.best.it[6]).split("|")[0].trim())} à <b>${money(c.best.p)}</b> (${puTxt(c.best.pu, c.f)} contre ${puTxt(c.pu, c.f)} ici).`
     : `<b style="color:var(--green)">Le moins cher cette semaine</b> (${puTxt(c.pu, c.f)}), comparé dans ${c.n} épiceries.`);
+  const y = prodYear(it);
+  if (y) lines.push(y.note === 10 ? `<b style="color:var(--green)">Plus bas prix de l'année</b> (${y.weeks} semaines de circulaires).` : `Déjà été moins cher : ${puTxt(y.min[2], y.f)} chez ${esc(y.min[1])} (${frDate(y.min[0])}).`);
   if (it[8] > 0) lines.push(`<b>${it[8]} % de rabais</b> sur le prix régulier du magasin (environ ${money(Number(it[7]) / (1 - it[8] / 100))}).`);
   box.hidden = false;
   box.innerHTML = `<button class="x" id="fvInfoX" aria-label="Fermer" style="float:right">×</button>
     <div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap"><span class="tag ${noteCls(v)}">${noteTxt(v)}<small>/10</small></span>
     <div><b>${esc(String(it[6]).split("|")[0].trim())}</b><div class="price">${money(it[7])}</div></div></div>
     ${lines.length ? lines.map((l) => `<p class="small" style="margin:6px 0">${l}</p>`).join("") : `<p class="small" style="margin:6px 0">Pas de note : ce produit n'est dans aucune autre circulaire de tes épiceries cette semaine, et son prix régulier n'est pas écrit.</p>`}
-    <p class="small mute" style="margin:0">Pas dans tes recettes : comparé au même produit dans les autres circulaires de la semaine et à son prix régulier.</p>`;
+    <p class="small mute" style="margin:0">Pas dans tes recettes : comparé au même produit dans les autres circulaires (cette semaine et depuis un an) et à son prix régulier.</p>`;
 }
 // ---------- Items that are not in my recipes: compared with the same product in the other flyers of the week ----------
 // Same product = the same first words (« jus de tomate », « tomates aylmer ») and a size written in the name (g or ml).
@@ -2349,11 +2352,21 @@ function bookCompare() {
   return map;
 }
 const puTxt = (pu, f) => f === "ml" ? `${String((pu * 1000).toFixed(2)).replace(".", ",")} $/L` : `${String((pu * 100).toFixed(2)).replace(".", ",")} $/100 g`;
-// the best of the two real notes we have for an item outside my recipes
+// the year of this product (all flyers of my stores, kept by the robot each week): needs 3 different weeks
+function prodYear(it) {
+  const k = cmpKey(it[6]), z = cmpSize(it[6]), p = Number(it[7]);
+  if (!k || !z || !(p > 0)) return null;
+  const h = (PRODHIST[k + "|" + z.f] || []).filter((e) => !S.reg.stores.length || S.reg.stores.includes(e[1]));
+  if (new Set(h.map((e) => e[0])).size < 3) return null;
+  const pu = p / z.q, min = h.reduce((a, b) => (b[2] < a[2] ? b : a));
+  const note = pu <= min[2] * 1.0001 ? 10 : Math.max(1, Math.min(9, 10 - Math.round((pu / min[2] - 1) / 0.05)));
+  return { note, min, pu, f: z.f, weeks: new Set(h.map((e) => e[0])).size };
+}
+// the best of the real notes we have for an item outside my recipes: this week elsewhere, its year, its rebate
 function otherNote(it) {
-  const c = bookCompare()[it[0]], r = it[8] > 0 ? rebateNote(it[8]) : null;
-  if (!c && r == null) return null;
-  return Math.max(c ? c.note : 0, r || 0);
+  const c = bookCompare()[it[0]], r = it[8] > 0 ? rebateNote(it[8]) : null, y = prodYear(it);
+  if (!c && r == null && !y) return null;
+  return Math.max(c ? c.note : 0, r || 0, y ? y.note : 0);
 }
 // after choosing in the flyer: the ✓ on the items and the button are redrawn, the page stays where it is
 function bookMarks() {

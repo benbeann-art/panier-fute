@@ -128,9 +128,42 @@ export async function addDiscounts(books, opts = {}) {
   console.log(`livres: prix régulier trouvé pour ${found} articles de plus (${list.length} pages lues)`);
 }
 
+// ---------- price history of every flyer product (also those not in my recipes), one year ----------
+// Same rules as the app (index.html cmpKey / cmpSize): the first 2 words of the name, the size written in it.
+const CMP_STOP = new Set(["de", "du", "des", "d", "la", "le", "les", "l", "ou", "et", "en", "a", "au", "aux", "avec", "certaines", "certains", "varietes", "variete", "format", "produit", "sac", "paquet", "pqt", "boite", "un", "une", "ch", "frais", "fraiche", "fraiches", "surgele", "surgeles", "surgelee", "surgelees", "assortis", "assorties", "the"]);
+export function cmpKey(name) {
+  const w = Flipp.norm(String(name || "").split("|")[0]).split(" ").filter((t) => t && !/\d/.test(t) && !CMP_STOP.has(t) && !/^(g|kg|ml|l|lb|x|mm)$/.test(t));
+  return w.length >= 2 ? w.slice(0, 2).map((t) => (t.length > 3 ? t.replace(/(s|x)$/, "") : t)).join(" ") : "";
+}
+export function cmpSize(name) {
+  const t = String(name || "").split("|")[0].toLowerCase().replace(/,/g, ".");
+  const mx = t.match(/(\d+)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\b/);
+  const m = mx || t.match(/(\d+(?:\.\d+)?)\s*(?:[-–\/]\s*\d+(?:\.\d+)?\s*)?(kg|g|ml|l)\b/);
+  if (!m) return null;
+  const q = mx ? Number(mx[1]) * Number(mx[2]) : Number(m[1]), u = mx ? mx[3] : m[2];
+  return { q: q * (u === "kg" || u === "l" ? 1000 : 1), f: u === "ml" || u === "l" ? "ml" : "g" };
+}
+function saveProducts(d, debut, books) {
+  const f = path.join(d, "produits.json");
+  let h = {};
+  try { h = JSON.parse(fs.readFileSync(f, "utf8")); } catch {}
+  const cut = new Date(new Date(debut + "T12:00:00Z").getTime() - 371 * 864e5).toISOString().slice(0, 10);
+  const best = {};
+  for (const b of books) for (const it of b.items) {
+    const p = Number(it[7]), k = cmpKey(it[6]), z = cmpSize(it[6]);
+    if (!(p > 0) || !k || !z || !(z.q > 0)) continue;
+    const key = k + "|" + z.f + "|" + b.mag, pu = Math.round((p / z.q) * 1e6) / 1e6;
+    if (!best[key] || pu < best[key]) best[key] = pu;
+  }
+  for (const [key, pu] of Object.entries(best)) { const [k, fm, mag] = key.split("|"); const kk = k + "|" + fm; (h[kk] = (h[kk] || []).filter((e) => !(e[0] === debut && e[1] === mag))).push([debut, mag, pu]); }
+  for (const kk of Object.keys(h)) { h[kk] = h[kk].filter((e) => e[0] >= cut); if (!h[kk].length) delete h[kk]; }
+  fs.writeFileSync(f, JSON.stringify(h));
+}
+
 export function saveBooks(OUT, dir, debut, books) {
   const d = path.join(OUT, dir);
   fs.mkdirSync(d, { recursive: true });
+  try { saveProducts(d, debut, books); } catch (e) { console.log("produits: " + e.message); }
   for (const f of fs.readdirSync(d)) if (/-livres\.json$/.test(f) && f !== `${debut}-livres.json`) fs.unlinkSync(path.join(d, f));
   fs.writeFileSync(path.join(d, `${debut}-livres.json`), JSON.stringify({ debut, made: new Date().toISOString(), img: BOOKIMG, books }));
 }

@@ -2109,7 +2109,7 @@ function ingUse() {
 }
 function rSpec() {
   const items = allSpecials().filter((sp) => sp.perso || !S.reg.stores.length || S.reg.stores.includes(sp.mag)); // unchecked stores are hidden
-  L.setWeek(items, ING, S.reg.stores); BOOKSP = null;
+  L.setWeek(items, ING, S.reg.stores); BOOKSP = null; BOOKCMP = null;
   const now = today(); // local date (UTC was already tomorrow every evening after 19 h)
   const rows = items.map((sp) => {
     const ing = ING[sp.ing];
@@ -2235,7 +2235,7 @@ function booksGrid() {
     .sort((p, q) => L.STORES.indexOf(p.x.mag) - L.STORES.indexOf(q.x.mag) || q.n - p.n)
     .filter((o, i, a) => a.findIndex((y) => y.x.mag === o.x.mag) === i || o.n >= 10).map((o) => o.x);
   if (!b.length) return `<div id="fvGrid"></div>`;
-  return `<div id="fvGrid"><h2>Feuilleter les circulaires</h2><div class="fvgrid">${b.map((x) => { const n = x.items.filter((it) => notes[it[0]] || it[8] > 0).length;
+  return `<div id="fvGrid"><h2>Feuilleter les circulaires</h2><div class="fvgrid">${b.map((x) => { const n = x.items.filter((it) => notes[it[0]] || otherNote(it) != null).length;
     return `<button class="fvc" data-fv="${x.id}"><span class="fvimg"><img src="${esc(https(x.cover))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><b>${esc(x.mag)}</b>${b.filter((y) => y.mag === x.mag).length > 1 && b.find((y) => y.mag === x.mag) !== x ? `<span class="small">${esc(x.nom.replace(/^(Quebec|Québec|QC)\s*-\s*/i, "").slice(0, 40))}</span>` : ""}<span class="small mute">Jusqu'au ${frDate(x.au)} · ${x.pages.length} p.</span>${n ? `<span class="small" style="color:var(--green);font-weight:700">${n} article${n > 1 ? "s" : ""} noté${n > 1 ? "s" : ""}</span>` : ""}</button>`; }).join("")}</div></div>`;
 }
 function openBook(id) {
@@ -2249,10 +2249,10 @@ function openBook(id) {
   const pages = bk.pages.map((p, i) => { const pw = p[1] - p[0], ph = p[2];
     return `<div class="fvp"><div class="fvpage" style="aspect-ratio:${pw}/${ph}">${per[i].map((it) => { const n = notes[it[0]];
       const img = /^https?:/.test(it[5]) ? https(it[5]) : base + it[5] + "/extra_large.jpg";
-      const rb = !n && it[8] > 0 ? rebateNote(it[8]) : 0; // not one of our products: the rebate written in the flyer
+      const rb = !n && Number(it[7]) > 0 ? otherNote(it) ?? "–" : 0; // not one of our products: the rebate written in the flyer, or the same product elsewhere ("–": nothing to compare)
       // our products: the best of the year note and the rebate on the store's own regular price (like a flyer reader does)
       const nv = n ? badgeNote(n, it) : null;
-      return `<button class="fvi${n || rb ? " on" : ""}" ${n ? `data-fvi="${it[0]}"` : rb ? `data-fvr="${it[0]}"` : "tabindex=-1"} style="left:${pct((it[1] - p[0]) / pw)};top:${pct(it[2] / ph)};width:${pct((it[3] - it[1]) / pw)};height:${pct((it[4] - it[2]) / ph)}" aria-label="${esc(it[6])}"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${rb ? `<span class="fvn rb ${noteCls(rb)}">${rb}</span>` : ""}${n ? `<span class="fvn ${noteCls(nv)}">${noteTxt(nv)}</span>${S.sel.includes(n.sp.ing) && (!(S.selMag || {})[n.sp.ing] || S.selMag[n.sp.ing] === n.sp.mag) ? `<span class="fvok">✓</span>` : ""}` : ""}</button>`; }).join("")}</div></div>`; }).join("");
+      return `<button class="fvi${n || rb ? " on" : ""}" ${n ? `data-fvi="${it[0]}"` : rb ? `data-fvr="${it[0]}"` : "tabindex=-1"} style="left:${pct((it[1] - p[0]) / pw)};top:${pct(it[2] / ph)};width:${pct((it[3] - it[1]) / pw)};height:${pct((it[4] - it[2]) / ph)}" aria-label="${esc(it[6])}"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${rb ? `<span class="fvn rb ${rb === "–" ? "c-n" : noteCls(rb)}">${rb}</span>` : ""}${n ? `<span class="fvn ${noteCls(nv)}">${noteTxt(nv)}</span>${S.sel.includes(n.sp.ing) && (!(S.selMag || {})[n.sp.ing] || S.selMag[n.sp.ing] === n.sp.mag) ? `<span class="fvok">✓</span>` : ""}` : ""}</button>`; }).join("")}</div></div>`; }).join("");
   closeBook();
   const el = document.createElement("div");
   el.id = "fv"; el.className = "fv"; el.dataset.book = bk.id;
@@ -2281,6 +2281,8 @@ function bookItem(fid) {
     <div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${sp.mag === "Costco" ? "" : `<span class="tags2"><span class="tag ${noteCls(n.c)}">${noteTxt(n.c)}<small>an</small></span><span class="tag ${noteCls(n.w)}">${noteTxt(n.w)}<small>sem</small></span></span>`}
     <div><b>${esc(sp.txt || ing.n)}</b><div class="price">${L.fmtSpecial(sp)}</div></div></div>
     ${(() => { const bk = BOOKS && BOOKS.books.find((b) => b.items.some((x) => String(x[0]) === String(fid))), it = bk && bk.items.find((x) => String(x[0]) === String(fid)), p = bookPct(n, it); return p ? `<p class="small" style="margin:6px 0 0"><b>${p} % de rabais</b> sur le prix régulier du magasin (note rabais ${rebateNote(p)}/10)</p>` : ""; })()}
+    ${(() => { if (n.w === 10) return ""; const ok = (x) => x.ing === sp.ing && x !== sp && (!S.reg.stores.length || S.reg.stores.includes(x.mag)) && L.unitPrice(x, ing) > 0; const b = allSpecials().filter(ok).sort((x, y) => L.unitPrice(x, ing) - L.unitPrice(y, ing))[0];
+      return b && pu && L.unitPrice(b, ing) < pu ? `<p class="small" style="margin:6px 0 0">Moins cher cette semaine chez <b>${esc(b.mag)}</b> : ${esc(b.txt || ing.n)} à <b>${L.fmtSpecial(b)}</b> (${perUnitTxt(ing, L.unitPrice(b, ing))} contre ${perUnitTxt(ing, pu)} ici).</p>` : ""; })()}
     <p class="small" style="margin:6px 0">${n.w === 10 ? "<b style='color:var(--green)'>Le moins cher cette semaine</b> · " : ""}${h ? (h.lowest ? "<b style='color:var(--green)'>Plus bas prix de l'année</b>" : `Déjà été moins cher : ${perUnitTxt(ing, h.min[2])} chez ${esc(h.min[1])}`) : ""}${nr ? ` · ${nr} recettes avec ça` : ""}</p>
     <button class="btn ${picked ? "" : "red"}" data-sel="${sp.ing}" data-selmag="${esc(sp.mag)}">${picked ? "✓ Choisi (retirer)" : "Choisir pour mes recettes"}</button>`;
 }
@@ -2294,13 +2296,64 @@ function badgeNote(n, it) {
 function bookRebate(fid) {
   const bk = BOOKS && BOOKS.books.find((b) => b.items.some((it) => String(it[0]) === String(fid))), it = bk && bk.items.find((x) => String(x[0]) === String(fid)), box = $("#fvInfo");
   if (!it || !box) return;
-  const reg = Number(it[7]) / (1 - it[8] / 100);
+  const c = bookCompare()[it[0]], v = otherNote(it), money = (x) => String(Number(x).toFixed(2)).replace(".", ",") + " $";
+  const lines = [];
+  if (c) lines.push(c.best ? `Moins cher cette semaine chez <b>${esc(c.best.mag)}</b> : ${esc(String(c.best.it[6]).split("|")[0].trim())} à <b>${money(c.best.p)}</b> (${puTxt(c.best.pu, c.f)} contre ${puTxt(c.pu, c.f)} ici).`
+    : `<b style="color:var(--green)">Le moins cher cette semaine</b> (${puTxt(c.pu, c.f)}), comparé dans ${c.n} épiceries.`);
+  if (it[8] > 0) lines.push(`<b>${it[8]} % de rabais</b> sur le prix régulier du magasin (environ ${money(Number(it[7]) / (1 - it[8] / 100))}).`);
   box.hidden = false;
   box.innerHTML = `<button class="x" id="fvInfoX" aria-label="Fermer" style="float:right">×</button>
-    <div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap"><span class="tag ${noteCls(rebateNote(it[8]))}">${rebateNote(it[8])}<small>rabais</small></span>
-    <div><b>${esc(String(it[6]).split("|")[0].trim())}</b><div class="price">${String(Number(it[7]).toFixed(2)).replace(".", ",")} $</div></div></div>
-    <p class="small" style="margin:6px 0"><b>${it[8]} % de rabais</b> sur le prix régulier écrit dans la circulaire (environ ${String(reg.toFixed(2)).replace(".", ",")} $).</p>
-    <p class="small mute" style="margin:0">Pas dans tes recettes : la note compare seulement au prix régulier du magasin, pas aux autres épiceries ni à l'année.</p>`;
+    <div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap"><span class="tag ${noteCls(v)}">${noteTxt(v)}<small>/10</small></span>
+    <div><b>${esc(String(it[6]).split("|")[0].trim())}</b><div class="price">${money(it[7])}</div></div></div>
+    ${lines.length ? lines.map((l) => `<p class="small" style="margin:6px 0">${l}</p>`).join("") : `<p class="small" style="margin:6px 0">Pas de note : ce produit n'est dans aucune autre circulaire de tes épiceries cette semaine, et son prix régulier n'est pas écrit.</p>`}
+    <p class="small mute" style="margin:0">Pas dans tes recettes : comparé au même produit dans les autres circulaires de la semaine et à son prix régulier.</p>`;
+}
+// ---------- Items that are not in my recipes: compared with the same product in the other flyers of the week ----------
+// Same product = the same first words (« jus de tomate », « tomates aylmer ») and a size written in the name (g or ml).
+// Note 10 = the cheapest per gram / ml this week, 1 point less per 5 % dearer. Only real flyer prices; no size = not compared.
+const CMP_STOP = new Set(["de", "du", "des", "d", "la", "le", "les", "l", "ou", "et", "en", "a", "au", "aux", "avec", "certaines", "certains", "varietes", "variete", "format", "produit", "sac", "paquet", "pqt", "boite", "un", "une", "ch", "frais", "fraiche", "fraiches", "surgele", "surgeles", "surgelee", "surgelees", "assortis", "assorties", "the"]);
+function cmpKey(name) {
+  const w = Flipp.norm(String(name || "").split("|")[0]).split(" ").filter((t) => t && !/\d/.test(t) && !CMP_STOP.has(t) && !/^(g|kg|ml|l|lb|x|mm)$/.test(t));
+  return w.length >= 2 ? w.slice(0, 2).map((t) => (t.length > 3 ? t.replace(/(s|x)$/, "") : t)).join(" ") : ""; // « tomates » = « tomate »
+}
+function cmpSize(name) {
+  const t = String(name || "").split("|")[0].toLowerCase().replace(/,/g, ".");
+  const mx = t.match(/(\d+)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\b/);
+  const m = mx || t.match(/(\d+(?:\.\d+)?)\s*(?:[-–\/]\s*\d+(?:\.\d+)?\s*)?(kg|g|ml|l)\b/);
+  if (!m) return null;
+  const q = mx ? Number(mx[1]) * Number(mx[2]) : Number(m[1]), u = mx ? mx[3] : m[2];
+  return { q: q * (u === "kg" || u === "l" ? 1000 : 1), f: u === "ml" || u === "l" ? "ml" : "g" };
+}
+let BOOKCMP = null;
+function bookCompare() {
+  if (BOOKCMP && BOOKCMP.src === BOOKS) return BOOKCMP.map;
+  const all = [];
+  for (const b of (BOOKS && BOOKS.books) || []) {
+    if (S.reg.stores.length && !S.reg.stores.includes(b.mag)) continue;
+    for (const it of b.items) { const p = Number(it[7]), k = cmpKey(it[6]), z = cmpSize(it[6]); if (p > 0 && k && z && z.q > 0) all.push({ it, mag: b.mag, k, f: z.f, pu: p / z.q, p }); }
+  }
+  const groups = {};
+  for (const x of all) (groups[x.k + "|" + x.f] = groups[x.k + "|" + x.f] || []).push(x);
+  const map = {};
+  for (const g of Object.values(groups)) {
+    const mags = new Set(g.map((x) => x.mag));
+    if (mags.size < 2) continue; // compared with another store, or not at all
+    const best = g.reduce((a, b) => (b.pu < a.pu ? b : a));
+    for (const x of g) {
+      if (x.pu > best.pu * 3) continue; // a different product with the same first words
+      const note = x.pu <= best.pu * 1.0001 ? 10 : Math.max(1, Math.min(9, 10 - Math.round((x.pu / best.pu - 1) / 0.05)));
+      map[x.it[0]] = { note, best: x === best ? null : best, f: x.f, pu: x.pu, n: mags.size };
+    }
+  }
+  BOOKCMP = { src: BOOKS, map };
+  return map;
+}
+const puTxt = (pu, f) => f === "ml" ? `${String((pu * 1000).toFixed(2)).replace(".", ",")} $/L` : `${String((pu * 100).toFixed(2)).replace(".", ",")} $/100 g`;
+// the best of the two real notes we have for an item outside my recipes
+function otherNote(it) {
+  const c = bookCompare()[it[0]], r = it[8] > 0 ? rebateNote(it[8]) : null;
+  if (!c && r == null) return null;
+  return Math.max(c ? c.note : 0, r || 0);
 }
 // after choosing in the flyer: the ✓ on the items and the button are redrawn, the page stays where it is
 function bookMarks() {

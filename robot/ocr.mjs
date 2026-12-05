@@ -55,6 +55,13 @@ function tesseract(f, dir) {
   return out;
 }
 
+// one quick reading (the regular price is printed in plain small letters): enlarged, gray, 1 layout
+function tessQuick(f, dir) {
+  const big = path.join(dir, "q.png");
+  try { execFileSync("convert", [f, "-resize", "300%", "-colorspace", "Gray", "-sharpen", "0x1", big], { stdio: "ignore" }); } catch { return ""; }
+  try { return execFileSync("tesseract", [big, "stdout", "-l", "fra+eng", "--psm", "6"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 30000 }); } catch { return ""; }
+}
+
 function py(script, folder, label) {
   try { return JSON.parse(execFileSync("python3", [path.join(ROOT, "robot", script), folder], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 3600000, maxBuffer: 64e6 })); }
   catch (e) { console.log(`OCR: ${label} not available: ${String(e.stderr || e.message).trim().split("\n").slice(-3).join(" | ")}`); return null; }
@@ -133,7 +140,7 @@ export async function ocrRebates(books, { stores = ["Maxi", "Provigo"], max = 70
   let n = 0;
   for (const it of list) {
     const f = file.get(it); if (!f) continue;
-    const a = new Set(regsIn((rap[path.basename(f)] || []).join(" \n "))), b = new Set(tess ? regsIn(tesseract(f, dir)) : []);
+    const a = new Set(regsIn((rap[path.basename(f)] || []).join(" \n "))), b = new Set(tess ? regsIn(tessQuick(f, dir)) : []);
     const both = [...a].filter((v) => b.has(v)).sort((x, y) => x - y);
     const price = Number(it[7]), reg = both.find((v) => v > price); // the lowest regular price above the sale price
     if (!reg) continue;

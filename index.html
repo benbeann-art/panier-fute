@@ -2220,7 +2220,9 @@ function bookNotes() {
     if (!ing) continue;
     const c = sp.mag === "Costco" ? null : L.cote(sp, ing), w = sp.mag === "Costco" ? costcoWeek(sp) : L.weekCote(sp, ing);
     const was = out[r.fid];
-    if (!was || (c || 0) + (w || 0) > (was.c || 0) + (was.w || 0)) out[r.fid] = { sp, c, w };
+    const rb = r.orig > r.prix && r.orig < r.prix * 6 ? Math.round((1 - r.prix / r.orig) * 100) : 0; // the store's own regular price
+    if (!was || (c || 0) + (w || 0) > (was.c || 0) + (was.w || 0)) out[r.fid] = { sp, c, w, rb: Math.max(rb, (was && was.rb) || 0) };
+    else if (rb > (was.rb || 0)) was.rb = rb;
   }
   return out;
 }
@@ -2248,7 +2250,9 @@ function openBook(id) {
     return `<div class="fvp"><div class="fvpage" style="aspect-ratio:${pw}/${ph}">${per[i].map((it) => { const n = notes[it[0]];
       const img = /^https?:/.test(it[5]) ? https(it[5]) : base + it[5] + "/extra_large.jpg";
       const rb = !n && it[8] > 0 ? rebateNote(it[8]) : 0; // not one of our products: the rebate written in the flyer
-      return `<button class="fvi${n || rb ? " on" : ""}" ${n ? `data-fvi="${it[0]}"` : rb ? `data-fvr="${it[0]}"` : "tabindex=-1"} style="left:${pct((it[1] - p[0]) / pw)};top:${pct(it[2] / ph)};width:${pct((it[3] - it[1]) / pw)};height:${pct((it[4] - it[2]) / ph)}" aria-label="${esc(it[6])}"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${rb ? `<span class="fvn rb ${noteCls(rb)}">${rb}</span>` : ""}${n ? `<span class="fvn ${noteCls(n.c ?? n.w)}">${noteTxt(n.c ?? n.w)}</span>${S.sel.includes(n.sp.ing) && (!(S.selMag || {})[n.sp.ing] || S.selMag[n.sp.ing] === n.sp.mag) ? `<span class="fvok">✓</span>` : ""}` : ""}</button>`; }).join("")}</div></div>`; }).join("");
+      // our products: the best of the year note and the rebate on the store's own regular price (like a flyer reader does)
+      const nv = n ? badgeNote(n, it) : null;
+      return `<button class="fvi${n || rb ? " on" : ""}" ${n ? `data-fvi="${it[0]}"` : rb ? `data-fvr="${it[0]}"` : "tabindex=-1"} style="left:${pct((it[1] - p[0]) / pw)};top:${pct(it[2] / ph)};width:${pct((it[3] - it[1]) / pw)};height:${pct((it[4] - it[2]) / ph)}" aria-label="${esc(it[6])}"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${rb ? `<span class="fvn rb ${noteCls(rb)}">${rb}</span>` : ""}${n ? `<span class="fvn ${noteCls(nv)}">${noteTxt(nv)}</span>${S.sel.includes(n.sp.ing) && (!(S.selMag || {})[n.sp.ing] || S.selMag[n.sp.ing] === n.sp.mag) ? `<span class="fvok">✓</span>` : ""}` : ""}</button>`; }).join("")}</div></div>`; }).join("");
   closeBook();
   const el = document.createElement("div");
   el.id = "fv"; el.className = "fv"; el.dataset.book = bk.id;
@@ -2276,11 +2280,17 @@ function bookItem(fid) {
   box.innerHTML = `<button class="x" id="fvInfoX" aria-label="Fermer" style="float:right">×</button>
     <div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${sp.mag === "Costco" ? "" : `<span class="tags2"><span class="tag ${noteCls(n.c)}">${noteTxt(n.c)}<small>an</small></span><span class="tag ${noteCls(n.w)}">${noteTxt(n.w)}<small>sem</small></span></span>`}
     <div><b>${esc(sp.txt || ing.n)}</b><div class="price">${L.fmtSpecial(sp)}</div></div></div>
+    ${(() => { const bk = BOOKS && BOOKS.books.find((b) => b.items.some((x) => String(x[0]) === String(fid))), it = bk && bk.items.find((x) => String(x[0]) === String(fid)), p = bookPct(n, it); return p ? `<p class="small" style="margin:6px 0 0"><b>${p} % de rabais</b> sur le prix régulier du magasin (note rabais ${rebateNote(p)}/10)</p>` : ""; })()}
     <p class="small" style="margin:6px 0">${n.w === 10 ? "<b style='color:var(--green)'>Le moins cher cette semaine</b> · " : ""}${h ? (h.lowest ? "<b style='color:var(--green)'>Plus bas prix de l'année</b>" : `Déjà été moins cher : ${perUnitTxt(ing, h.min[2])} chez ${esc(h.min[1])}`) : ""}${nr ? ` · ${nr} recettes avec ça` : ""}</p>
     <button class="btn ${picked ? "" : "red"}" data-sel="${sp.ing}" data-selmag="${esc(sp.mag)}">${picked ? "✓ Choisi (retirer)" : "Choisir pour mes recettes"}</button>`;
 }
 // rebate note, like the other notes: 10 = half price or better, 1 point per 5 % off
 const rebateNote = (pct) => Math.max(1, Math.min(10, Math.round(pct / 5)));
+const bookPct = (n, it) => Math.max((it && it[8]) || 0, (n && n.rb) || 0);
+function badgeNote(n, it) {
+  const p = bookPct(n, it), r = p ? rebateNote(p) : null, c = n.c ?? n.w;
+  return r == null ? c : c == null ? r : Math.max(r, c);
+}
 function bookRebate(fid) {
   const bk = BOOKS && BOOKS.books.find((b) => b.items.some((it) => String(it[0]) === String(fid))), it = bk && bk.items.find((x) => String(x[0]) === String(fid)), box = $("#fvInfo");
   if (!it || !box) return;

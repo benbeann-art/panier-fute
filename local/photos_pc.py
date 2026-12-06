@@ -16,7 +16,7 @@ n = int(nums[0]) if nums else 100000
 FR = [("pains à sous-marin", "sub rolls"), ("pain à sous-marin", "sub roll"), ("fromage en grains", "cheese curds"), ("poitrines de poulet désossées", "chicken breasts"), (" et ", " and "), (" au ", " with "), (" aux ", " with "), (" à la ", " with "), ("de grand-maman", "grandma-style"), ("maison", "homemade"), ("classique", "classic"),
       ("sous-marins au bœuf", "beef submarine sandwiches"), ("pain sous-marin", "long toasted sub roll"), ("sur pain sous-marin", "on a long toasted sub roll"),
       ("sous-marin", "submarine sandwich on a long toasted sub roll"), ("sous-marins", "submarine sandwiches on long toasted sub rolls"),
-      ("guédille", "Quebec guedille: a toasted hot dog bun stuffed with salad filling"), ("hot chicken", "Quebec hot chicken sandwich smothered in brown gravy with green peas"),
+      ("guédille", "guedille: a soft split-top roll overflowing with creamy salad and shredded lettuce, no sausage, no meat stick"), ("hot chicken", "Quebec hot chicken: open-faced sliced white bread sandwich with shredded chicken, drowned in brown gravy, green peas on the side, on a plate, no bun"),
       ("croque-monsieur", "croque monsieur, grilled ham and cheese sandwich with melted cheese on top"), ("croque-madame", "croque madame sandwich with a fried egg on top"),
       ("pan bagnat", "pan bagnat round tuna sandwich"), ("panini", "pressed panini sandwich with grill marks"), ("club sandwich", "club sandwich cut in triangles with toothpicks"),
       ("sloppy joes", "sloppy joe sandwiches"), ("philly cheesesteak", "Philly cheesesteak sandwich"), ("philly", "Philly cheesesteak-style sandwich"),
@@ -40,7 +40,7 @@ FR = [("pains à sous-marin", "sub rolls"), ("pain à sous-marin", "sub roll"), 
 # longest first, so "pâté chinois" wins over "pâté" and "sous-marins au bœuf" over "sous-marin"
 FR.sort(key=lambda p: -len(p[0]))
 # food eaten by hand is shown on a board, not in a bowl
-HAND = "sous-marin|sandwich|guédille|croque|panini|burger|wrap|burrito|quesadilla|tacos|chimichanga|tostada|calzone|pizza|hot chicken|sloppy|philly|pan bagnat|banh mi|pita"
+HAND = "sous-marin|sandwich|guédille|croque|panini|burger|wrap|burrito|quesadilla|tacos|chimichanga|tostada|calzone|pizza|sloppy|philly|pan bagnat|banh mi|pita"
 def en(t):
     t = t.lower()
     out, i = "", 0

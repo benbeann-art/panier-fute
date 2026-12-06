@@ -3860,6 +3860,7 @@ function rRec() {
         ${searching ? `<button class="btn" data-qclear="1" aria-label="Effacer la recherche">✕</button>` : ""}</div>
       <p class="small mute" style="margin:6px 0 0">Instantané, sans IA : par nom, viande ou ingrédient.</p>
     </div>
+    ${searching ? "" : camCard()}
     <p class="lead">${searching ? `Résultats pour « ${esc(S.q.trim())} » dans toutes les recettes, les plus proches en premier.` : `${REC.length} recettes. Celles qui profitent le plus des spéciaux sont en premier.`}</p>
     ${searching ? "" : `<details class="card" style="margin-bottom:12px" ${iaAskBusy || iaAskMsg ? "open" : ""}><summary><b>🤖 Demander une nouvelle recette à l'IA</b></summary>
       <label class="f" for="askTxt" style="margin-top:8px">Une recette qui n'est pas dans l'app ${aiOn() ? `(${AI.PROVIDERS[AI.ready(AIS).includes(AIS.main) ? AIS.main : AI.ready(AIS)[0]].name})` : ""}</label>
@@ -5982,6 +5983,64 @@ async function weeklyAuto() {
   if (!S.siteRegDate && AIS.regAuto !== false && webOK() && regBatches().some(regDue)) await updateRegPrices(2, true); // only without the Maxi / Provigo website prices
 }
 
+// ---------- Camera in Recettes: photo of the food I want to use -> recipes of the library, or a new one ----------
+let camIngs = [], camBusy = false, camMsg = "", camOther = [];
+function camRecipes() {
+  if (!camIngs.length) return [];
+  const want = new Set(camIngs), bans = banIds(), have = haveSet();
+  return REC.filter((r) => S.aime[r.id] !== -1 && !isBanned(r, bans)).map((r) => {
+    const used = r.i.filter((l) => want.has(l[0])).map((l) => l[0]);
+    const main = r.i.filter((l) => ING[l[0]] && ING[l[0]].r !== "Garde-manger et épices");
+    const miss = main.filter((l) => !want.has(l[0]) && !have.has(l[0])).map((l) => l[0]);
+    return { r, used, miss, main: want.has(r.p) };
+  }).filter((x) => x.used.length >= Math.min(2, camIngs.length) || (x.main && x.used.length))
+    .sort((a, b) => b.used.length - a.used.length || (b.main - a.main) || a.miss.length - b.miss.length).slice(0, 12);
+}
+function camCard() {
+  const nm = (id) => esc(ING[id].n.split(" (")[0]);
+  const found = camRecipes();
+  return `<div class="card" id="camCard" style="margin-bottom:12px;border:3px solid var(--green,#1f9d4c);padding:12px">
+    <div style="font-weight:800;font-size:18px;margin-bottom:6px">📷 Qu'est-ce que je fais avec ça ?</div>
+    <p class="small mute" style="margin:0 0 8px">Prends en photo les aliments que tu veux utiliser (frigo, comptoir…). L'app te montre les recettes qui les utilisent, ou en invente une.</p>
+    ${aiOn() ? `<div class="row" style="gap:8px"><label class="btn red" for="camShot">${camBusy ? "L'IA regarde ta photo…" : "📷 Prendre une photo"}</label><input type="file" id="camShot" accept="image/*" capture="environment" multiple hidden ${camBusy ? "disabled" : ""}>
+      <label class="btn sm" for="camPick">🖼️ Choisir des photos</label><input type="file" id="camPick" accept="image/*" multiple hidden ${camBusy ? "disabled" : ""}>
+      ${camIngs.length ? `<button class="btn sm" data-camclear="1">Recommencer</button>` : ""}</div>`
+    : `<p class="small mute" style="margin:0">Ajoute ta clé Gemini dans Réglages (roue dentée) : l'IA reconnaît les aliments sur la photo.</p>`}
+    ${camMsg ? `<p class="small" id="camMsg" style="margin:8px 0 0">${esc(camMsg)}</p>` : ""}
+    ${camIngs.length ? `<div class="chips" style="margin-top:8px">${camIngs.map((id) => `<button class="chip" data-camrm="${id}" aria-label="Enlever ${nm(id)}" style="background:var(--green,#1f9d4c);color:#fff;border-color:var(--green,#1f9d4c)">✓ ${nm(id)} ✕</button>`).join("")}</div>
+      ${camOther.length ? `<p class="small mute" style="margin:6px 0 0">Vu aussi, pas dans les ingrédients de l'app : ${esc(camOther.join(", "))}</p>` : ""}
+      <h3 style="margin:12px 0 6px">${found.length ? `${found.length} recette${found.length > 1 ? "s" : ""} de l'app avec ça` : "Aucune recette de l'app n'utilise ces aliments ensemble"}</h3>
+      ${found.length ? `<div class="recs">${found.map((x) => recCard(x.r, x.used.map((id) => ING[id].n.split(" (")[0]))
+        .replace('<div class="foot">', `<p class="small mute" style="margin:4px 0 0">${x.miss.length ? `Il te manque : ${x.miss.slice(0, 5).map(nm).join(", ")}${x.miss.length > 5 ? "…" : ""}` : "<b style='color:var(--green,#1f9d4c)'>Tu as tout (avec ton garde-manger)</b>"}</p><div class="foot">`)).join("")}</div>` : ""}
+      <button class="btn ${found.length ? "" : "red"}" data-camnew="1" style="margin-top:10px" ${iaAskBusy ? "disabled" : ""}>🤖 ${found.length ? "Inventer une autre recette avec ça" : "Inventer une recette avec ça"}</button>` : ""}
+  </div>`;
+}
+async function camRead(files) {
+  files = [...(files || [])].filter((f) => /^image\//.test(f.type)).slice(0, 4);
+  if (!files.length || camBusy) return;
+  camBusy = true; camMsg = "L'IA regarde ta photo…"; rRec();
+  const prompt = `Voici une ou des photos d'aliments qu'une famille veut utiliser pour cuisiner (frigo, comptoir, épicerie).
+Nomme chaque aliment que tu VOIS vraiment (n'en invente pas). Pour chacun, donne l'identifiant le plus proche dans cette liste, ou null s'il n'y est pas :
+${invIdCatalog()}
+Réponds UNIQUEMENT par ce JSON : {"items":[{"n":"nom en français","id":"identifiant ou null"}]}`;
+  try {
+    const j = AI.extractJSON(await askAI(prompt, { images: await Promise.all(files.map((f) => shrinkImg(f, 1600))), maxTokens: 4000, json: true }), "object");
+    const items = (j && Array.isArray(j.items) ? j.items : []).filter((x) => x && x.n);
+    const ids = items.map((x) => x.id).filter((id) => ING[id]);
+    camIngs = [...new Set(camIngs.concat(ids))];
+    camOther = [...new Set(camOther.concat(items.filter((x) => !ING[x.id]).map((x) => String(x.n).slice(0, 40))))].slice(0, 12);
+    camMsg = ids.length ? `${ids.length} aliment${ids.length > 1 ? "s" : ""} reconnu${ids.length > 1 ? "s" : ""}. Touche un aliment pour l'enlever ; prends une autre photo pour en ajouter.` : "Je n'ai reconnu aucun aliment de l'app sur cette photo. Essaie de plus près, avec plus de lumière.";
+    camBusy = false; rRec();
+    if (ids.length && !camRecipes().length) camNew(); // nothing in the library: the AI invents one right away
+  } catch (e) { camBusy = false; camMsg = "Ça n'a pas marché : " + (e.message || "erreur"); rRec(); }
+}
+function camNew() {
+  if (!camIngs.length) return;
+  const names = camIngs.map((id) => ING[id].n.split(" (")[0]).join(", ");
+  iaAsk(`une recette qui utilise surtout ces aliments que j'ai déjà : ${names}`);
+  setTimeout(() => { const h = [...document.querySelectorAll("#v-recettes h2")].find((x) => /Propositions/.test(x.textContent)); const d = document.querySelector("#askForm"); (h || d || {}).scrollIntoView?.({ block: "start", behavior: "smooth" }); }, 100);
+}
+
 // ---------- AI: new recipes for our tastes, perfect scaling ----------
 const AI_STEP_RULE = `Dans les étapes, n'écris JAMAIS une quantité en chiffres : écris le jeton {=id} juste après le nom de l'ingrédient, la première fois qu'il est utilisé (ex. « Faire fondre le beurre {=beurre} et dorer les poireaux {=poireau} émincés »). L'application le remplace par la bonne quantité. Chaque ingrédient de "i" doit être utilisé dans une étape qui dit QUAND l'ajouter (ex. pour un ragoût : « Quand il reste 40 min, ajouter les carottes {=carotte} et le navet {=navet} en morceaux »), et tout ingrédient nommé dans les étapes doit être dans "i". Les quantités en g sont de vrais grammes (4 c. à soupe de farine = 32 g). Écris les durées en chiffres (ex. « 45 min », « 1 h 30 », « 2 h »). Températures en °F seulement, jamais en °C. Températures internes de Santé Canada : volaille 165 °F (entière 180 °F), viande hachée 160 °F (volaille hachée 165 °F), porc 160 °F, bœuf en morceaux 145 °F mi-saignant, poisson 158 °F, crevettes 165 °F.`;
 const ingCatalog = () => Object.entries(ING).map(([k, v]) => `${k} = ${v.n} [${v.u}]`).join("\n");
@@ -6171,6 +6230,9 @@ document.addEventListener("click", (e) => {
   if (d.keep) return keepIA(d.keep);
   if (d.askq) { window.scrollTo(0, 0); return iaAsk(S.q); }
   if (t.id === "majNow") return updateFlyers(false);
+  if (d.camrm) { camIngs = camIngs.filter((x) => x !== d.camrm); if (!camIngs.length) camMsg = ""; return rRec(); }
+  if (d.camclear) { camIngs = []; camOther = []; camMsg = ""; return rRec(); }
+  if (d.camnew) return camNew();
   if (d.fv) return openBook(d.fv);
   if (t.id === "fvClose") return closeBook(true);
   if (t.id === "fvInfoX") { $("#fvInfo").hidden = true; return; }
@@ -6320,6 +6382,7 @@ document.addEventListener("change", (e) => {
   if (t.id === "aiPhotoBy") { AIS.photoBy = t.value; saveAI(); return; }
   if (t.id === "aiMaj") { AIS.autoMaj = t.checked; saveAI(); return; }
   if (t.id === "myPhoto" && t.files && t.files[0]) return setMyPhoto(S.open, t.files[0]);
+  if (t.id === "camShot" || t.id === "camPick") { const f = [...(t.files || [])]; t.value = ""; camRead(f); return; }
   if (t.id === "impPhoto") { impFiles = [...(t.files || [])].filter((f) => /^image\//.test(f.type)).slice(0, 4); impOpen = true; return rRec(); }
   if (t.id === "impDish") { impDish = t.files && t.files[0] && /^image\//.test(t.files[0].type) ? t.files[0] : null; impOpen = true; return rRec(); }
   if (t.id === "rPostal") { const v = t.value.replace(/\s/g, "").toUpperCase(); if (/^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(v)) { setPostal(v); } else toast("Code postal invalide (ex. H2X 1Y4)"); return; }

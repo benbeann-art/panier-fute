@@ -3088,17 +3088,20 @@ function rMenu() {
   if (!S.menu.length) {
     $("#v-menu").innerHTML = `<h1>Menu de la semaine</h1>${menuCols().length ? colMenuBox() + "<h2>Repas</h2>" : ""}<div class="empty"><p>Aucune recette choisie.</p>
       <p class="mute small">L'app choisit des recettes variées qui utilisent le plus de spéciaux et que tu aimes. Par défaut, chaque recette est pour ${S.reg.pers} personnes, ${S.reg.jours} jours, ${S.reg.rpj} repas par jour (réglable dans chaque recette et dans Réglages → Ma famille). Ça couvre les 7 soupers et les 7 dîners.</p>
-      ${expiryBox()}<div class="row" style="justify-content:center"><button class="btn red" data-go="menu-auto">Choisir automatiquement</button><button class="btn" data-go="recettes">Choisir moi-même</button></div></div>`;
+      ${minceMenuBox(null)}${expiryBox()}<div class="row" style="justify-content:center"><button class="btn red" data-go="menu-auto">Choisir automatiquement</button><button class="btn" data-go="recettes">Choisir moi-même</button></div></div>`;
     return;
   }
   const cell = (i) => {
     const r = BYID[plan.slots[i]];
     const lunch = !(i & 1);
+    const me = r && myNumbers() && isMince(r) ? `<i style="color:#6b4e00">Pour toi : ${fracTxt(myPortion(r))} ≈ ${Math.round(kcalOf(r).k * myPortion(r))} cal</i>` : "";
     return `<button class="meal ${r ? "" : "empty"}" ${r ? `data-open="${r.id}"` : `data-go="recettes"`}><b>${lunch ? "Dîner" : "Souper"}</b>
-      <span>${r ? esc(r.n) : "À choisir"}${r && lunch ? `<i>${LUNCH[r.l][0]}${r.l === "froid" ? " · sac réfrigérant" : ""}</i>` : ""}</span></button>`;
+      <span>${r ? esc(r.n) : "À choisir"}${r && lunch ? `<i>${LUNCH[r.l][0]}${r.l === "froid" ? " · sac réfrigérant" : ""}</i>` : ""}${me}</span></button>`;
   };
-  const goal = Number(S.kcalJour) || 0;
-  const dayKcal = (d) => { let k = 0, n = 0; for (const i of [d * 2, d * 2 + 1]) { const r = BYID[plan.slots[i]]; if (r) { const x = kcalOf(r); if (x.ok) { k += x.k; n++; } } }
+  const nums = myNumbers(), goal = Number(S.kcalJour) || (nums ? nums.goal : 0);
+  // with my numbers: my portion of each meal (1, 1 1/2 or 2 portions of a Minceur recipe)
+  const pf = (r) => (nums && isMince(r) ? myPortion(r) : 1);
+  const dayKcal = (d) => { let k = 0, n = 0; for (const i of [d * 2, d * 2 + 1]) { const r = BYID[plan.slots[i]]; if (r) { const x = kcalOf(r); if (x.ok) { k += Math.round(x.k * pf(r)); n++; } } }
     const cr = colOfDay(d); if (cr && n) { const x = kcalOf(cr); if (x.ok) k += x.k * colCfg().rpj; } return n ? k : 0; };
   const kcalLine = (d) => { const k = dayKcal(d); if (!k) return ""; const left = goal - k;
     const wc = !!colOfDay(d);
@@ -3115,6 +3118,7 @@ function rMenu() {
   }).join("");
   $("#v-menu").innerHTML = `<h1>Menu de la semaine</h1>
     <p class="lead">${plan.empty ? `<b>Il manque ${plan.empty} repas.</b> Ajoute une recette ou laisse l'app compléter.` : "Les 7 soupers et les 7 dîners sont prévus."}</p>
+    ${minceMenuBox(plan, dayKcal)}
     ${expiryBox()}
     ${(() => { const c = menuCost(), b = Number(S.reg.budget) || 0; return `<p style="margin:0 0 10px"><b>Coût estimé de la semaine : ${L.FR(c, 0)} $</b>${b ? ` <span style="color:${c > b ? "var(--red)" : "var(--green)"};font-weight:700">(budget ${L.FR(b, 0)} $${c > b ? " — dépassé de " + L.FR(c - b, 0) + " $" : " — respecté"})</span>` : ""}</p>`; })()}
     ${frigoNote()}
@@ -3125,6 +3129,25 @@ function rMenu() {
     ${colMenuBox()}
     ${frigoBox()}
     ${plan.unused.length ? `<p class="small mute">${plan.unused.length} recette(s) en trop pour cette semaine (pas dans la liste d'épicerie, gardées pour la semaine prochaine) : ${plan.unused.map((id) => esc(BYID[id].n)).join(", ")}.</p>` : ""}`;
+}
+// "My Minceur menu with my numbers": my goal, my meal budget, how this week's menu fits (with my portions)
+function minceMenuBox(plan, dayKcal) {
+  const n = myNumbers(), goal = Number(S.kcalJour) || (n ? n.goal : 0);
+  const head = `<div class="card" style="margin-bottom:12px;border:2px solid #2e8b47"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>🥗 Mon menu minceur</b>
+    <button class="btn red sm" data-go="menu-mince">Faire mon menu Minceur${n ? " selon mes chiffres" : ""}</button></div>`;
+  if (!n) return head + `<p class="small mute" style="margin:6px 0 0">Remplis ton poids et « Mes chiffres » dans l'onglet Minceur : le menu sera choisi et ajusté pour toi (calories, protéines, portions).</p></div>`;
+  let stats = "";
+  if (plan && dayKcal) {
+    const days = [...Array(7)].map((_, d) => dayKcal(d)).filter((k) => k > 0);
+    let prot = 0, np = 0;
+    for (const id of plan.slots) { const r = BYID[id]; if (r) { prot += nutrition(r).prot * (isMince(r) ? myPortion(r) : 1); np++; } }
+    if (days.length) {
+      const avg = Math.round(days.reduce((a, b) => a + b, 0) / days.length), target = n.meal * 2, pDay = np ? Math.round((prot / np) * 2) : 0, over = days.filter((k) => k > target * 1.1).length;
+      stats = `<p class="small" style="margin:8px 0 0">Ce menu, avec tes portions : <b>≈ ${L.FR(avg, 0)} cal</b> par jour pour le dîner + le souper (cible ≈ ${L.FR(target, 0)}) ·
+        <b>≈ ${pDay} g de protéines</b> (sur ${n.prot} g à viser dans la journée).${over ? ` <b style="color:var(--red)">${over} jour${over > 1 ? "s" : ""} au-dessus</b> : choisis une recette Minceur à la place.` : ` <b style="color:var(--green)">Ça entre dans ton objectif.</b>`}</p>`;
+    }
+  }
+  return head + `<p class="small" style="margin:6px 0 0">Objectif <b>${L.FR(goal, 0)} cal/jour</b> · dîner ou souper <b>≈ ${L.FR(n.meal, 0)} cal</b> · protéines <b>≈ ${n.prot} g/jour</b> · perte d'environ <b>${L.FR(n.lbWeek, 1).replace(/,0$/, "")} lb/semaine</b>.</p>${stats}</div>`;
 }
 // Estimated cost of one recipe at its chosen size (best price in my stores, pantry items free)
 function recipeCost(r) {
@@ -3689,7 +3712,7 @@ function rMince() {
   const by = S.msort || (myNumbers() ? "toi" : "spec");
   pool.sort(by === "toi" ? (a, b) => fitScore(b) + scoreOf(b.id).save / 5 - fitScore(a) - scoreOf(a.id).save / 5 : by === "kcal" ? (a, b) => kcalOf(a).k - kcalOf(b).k : by === "gros" ? (a, b) => kcalOf(b).w / kcalOf(b).k - kcalOf(a).w / kcalOf(a).k : by === "prot" ? (a, b) => protPer100(b) - protPer100(a)
     : (a, b) => scoreOf(b.id).save - scoreOf(a.id).save || kcalOf(a).k - kcalOf(b).k);
-  $("#v-minceur").innerHTML = `<h1>Minceur</h1>${minceTop()}
+  $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}
     <p class="lead">${pool.length} recettes à <b>350 calories ou moins</b> par portion, avec une <b>grosse assiette</b> (400 g et plus) : beaucoup de légumes, des protéines maigres, peu de gras. Elles s'ajoutent au menu et à la liste d'épicerie comme les autres.</p>
     <div class="seg" role="group" aria-label="Ordre">${(myNumbers() ? [["toi", "Pour toi"]] : []).concat([["spec", "Avec les spéciaux"], ["kcal", "Moins de calories"], ["prot", "Plus de protéines"], ["gros", "Plus grosse assiette"]]).map(([k, t]) => `<button data-msort="${k}" aria-pressed="${by === k}">${t}</button>`).join("")}</div>
     <div class="seg" role="group" aria-label="Sorte de plat" style="margin-top:8px">${[["", "Toutes"]].concat(cats.map((c) => [c, c])).map(([k, t]) => `<button data-mcat="${esc(k)}" aria-pressed="${(S.mcat || "") === k}">${esc(t)}</button>`).join("")}</div>
@@ -3732,6 +3755,51 @@ function youChip(r) {
   const m = myPortion(r), x = kcalOf(r); if (!x.ok || !myNumbers()) return "";
   return `<span class="chip" style="background:#fff4d6;border-color:#c99a1a;color:#6b4e00">Pour toi : ${fracTxt(m)} ≈ ${Math.round(x.k * m)} kcal · ${Math.round(nutrition(r).prot * m)} g protéines</span>`;
 }
+// ---------- Minceur camera: photo of my plate -> calories, protein, fit to my meal budget, lighter recipes of the app ----------
+let plateBusy = false, plateMsg = "", plateRes = null;
+const plateDay = () => (S.repas || []).filter((x) => x.d === today());
+function plateCard() {
+  const n = myNumbers(), goal = Number(S.kcalJour) || (n && n.goal) || 0, day = plateDay(), tot = day.reduce((t, x) => t + x.k, 0), pr = day.reduce((t, x) => t + (x.p || 0), 0);
+  const r = plateRes, meal = n ? n.meal : 0;
+  const alike = r ? REC.filter((x) => isMince(x) && S.aime[x.id] !== -1).map((x) => ({ x, s: searchScore(x, searchWords(r.plat), true) })).filter((o) => o.s > 0).sort((a, b) => b.s - a.s).slice(0, 4).map((o) => o.x) : [];
+  return `<div class="card" id="plateCard" style="margin-bottom:12px;border:3px solid #2e8b47;padding:12px">
+    <div style="font-weight:800;font-size:18px;margin-bottom:6px">📷 Combien de calories dans mon assiette ?</div>
+    <p class="small mute" style="margin:0 0 8px">Prends ton plat en photo avant de manger : l'IA estime les calories et les protéines, et te dit si ça entre dans ton objectif.</p>
+    ${aiOn() ? `<div class="row" style="gap:8px"><label class="btn red" for="plateShot">${plateBusy ? "L'IA regarde ton assiette…" : "📷 Photo de mon assiette"}</label><input type="file" id="plateShot" accept="image/*" capture="environment" hidden ${plateBusy ? "disabled" : ""}>
+      <label class="btn sm" for="platePick">🖼️ Choisir une photo</label><input type="file" id="platePick" accept="image/*" hidden ${plateBusy ? "disabled" : ""}></div>`
+    : `<p class="small mute" style="margin:0">Ajoute ta clé Gemini dans Réglages (roue dentée) pour utiliser la photo.</p>`}
+    ${plateMsg ? `<p class="small" style="margin:8px 0 0">${esc(plateMsg)}</p>` : ""}
+    ${r ? `<div style="margin-top:10px;padding:10px;border-radius:12px;background:var(--bg2,#f4f1ea)">
+      <b style="font-size:17px">${esc(r.plat)}</b><div class="small mute">Environ ${L.FR(r.g, 0)} g dans l'assiette</div>
+      <div class="row" style="gap:8px;margin-top:6px"><span class="tag ${meal ? (r.kcal <= meal * 1.05 ? "c-g" : r.kcal <= meal * 1.3 ? "c-y" : "c-r") : "c-n"}" style="font-size:16px">≈ ${L.FR(r.kcal, 0)} cal</span><span class="tag c-n">${L.FR(r.prot, 0)} g protéines</span></div>
+      ${meal ? `<p class="small" style="margin:6px 0 0">${r.kcal <= meal * 1.05 ? `<b style="color:var(--green)">Ça entre dans ton repas</b> (≈ ${L.FR(meal, 0)} cal pour un dîner ou un souper).` : `<b style="color:var(--red)">${L.FR(r.kcal - meal, 0)} cal de plus</b> que ton repas idéal (≈ ${L.FR(meal, 0)} cal).`}</p>` : `<p class="small mute" style="margin:6px 0 0">Remplis « Mes chiffres » plus bas : l'app te dira si ça entre dans ton objectif.</p>`}
+      ${(r.conseils || []).length ? `<ul class="small" style="margin:6px 0 0;padding-left:18px">${r.conseils.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+      <div class="row" style="gap:8px;margin-top:8px">${r.saved ? `<span class="small"><b>✓ Ajouté à aujourd'hui</b></span>` : `<button class="btn sm red" data-plateadd="1">J'ai mangé ça</button>`}<button class="btn sm" data-plateclear="1">Effacer</button></div>
+      ${alike.length ? `<p class="small" style="margin:10px 0 4px"><b>Version Minceur dans l'app :</b></p><div class="chips">${alike.map((x) => `<button class="chip" data-open="${x.id}">${esc(x.n)} · ${kcalOf(x).k} cal</button>`).join("")}</div>` : ""}
+    </div>` : ""}
+    ${day.length ? `<p class="small" style="margin:10px 0 0"><b>Aujourd'hui (photos) : ${L.FR(tot, 0)} cal · ${L.FR(pr, 0)} g protéines</b>${goal ? ` sur ${L.FR(goal, 0)} cal — <span style="color:${tot > goal ? "var(--red)" : "var(--green)"}">${tot > goal ? `${L.FR(tot - goal, 0)} de trop` : `reste ${L.FR(goal - tot, 0)}`}</span>` : ""}
+      <button class="btn sm" data-plateundo="1" style="margin-left:6px">Enlever le dernier</button></p>` : ""}
+  </div>`;
+}
+async function plateRead(files) {
+  const f = [...(files || [])].find((x) => /^image\//.test(x.type));
+  if (!f || plateBusy) return;
+  plateBusy = true; plateMsg = "L'IA regarde ton assiette…"; plateRes = null; rMince();
+  const prompt = `Voici la photo d'une assiette (repas maison au Québec). Estime de façon réaliste :
+- le nom du plat en français,
+- le poids total de nourriture dans l'assiette en grammes (compare avec l'assiette, les ustensiles),
+- les calories et les protéines (g) de TOUT ce qui est dans l'assiette, sauces et gras compris,
+- 1 à 3 conseils courts pour alléger ce plat la prochaine fois (sans être moralisateur).
+Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"kcal":620,"prot":35,"conseils":["…"]}`;
+  try {
+    const j = AI.extractJSON(await askAI(prompt, { images: [await shrinkImg(f, 1600)], maxTokens: 2000, json: true }), "object");
+    if (!j || !(Number(j.kcal) > 0)) throw new Error("je n'ai pas reconnu de plat");
+    plateRes = { plat: String(j.plat || "Mon assiette").slice(0, 80), g: Math.round(Number(j.g) || 0), kcal: Math.round(Number(j.kcal)), prot: Math.round(Number(j.prot) || 0), conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 3).map((c) => String(c).slice(0, 160)) };
+    plateMsg = "Estimation de l'IA (± 20 %) :";
+  } catch (e) { plateMsg = "Ça n'a pas marché : " + (e.message || "erreur"); }
+  plateBusy = false; rMince();
+}
+
 // Goal, weight follow-up and "Minceur menu" button, at the top of the Minceur page
 function minceTop() {
   const goal = Number(S.kcalJour) || 0, u = S.poidsU || "lb", W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d));
@@ -6230,6 +6298,9 @@ document.addEventListener("click", (e) => {
   if (d.keep) return keepIA(d.keep);
   if (d.askq) { window.scrollTo(0, 0); return iaAsk(S.q); }
   if (t.id === "majNow") return updateFlyers(false);
+  if (d.plateadd && plateRes) { S.repas = (S.repas || []).filter((x) => x.d >= addDays(today(), -60)); S.repas.push({ d: today(), n: plateRes.plat, k: plateRes.kcal, p: plateRes.prot }); plateRes.saved = true; save(); return rMince(); }
+  if (d.plateclear) { plateRes = null; plateMsg = ""; return rMince(); }
+  if (d.plateundo) { const i = (S.repas || []).map((x) => x.d).lastIndexOf(today()); if (i >= 0) S.repas.splice(i, 1); save(); return rMince(); }
   if (d.camrm) { camIngs = camIngs.filter((x) => x !== d.camrm); if (!camIngs.length) camMsg = ""; return rRec(); }
   if (d.camclear) { camIngs = []; camOther = []; camMsg = ""; return rRec(); }
   if (d.camnew) return camNew();
@@ -6382,6 +6453,7 @@ document.addEventListener("change", (e) => {
   if (t.id === "aiPhotoBy") { AIS.photoBy = t.value; saveAI(); return; }
   if (t.id === "aiMaj") { AIS.autoMaj = t.checked; saveAI(); return; }
   if (t.id === "myPhoto" && t.files && t.files[0]) return setMyPhoto(S.open, t.files[0]);
+  if (t.id === "plateShot" || t.id === "platePick") { const f = [...(t.files || [])]; t.value = ""; plateRead(f); return; }
   if (t.id === "camShot" || t.id === "camPick") { const f = [...(t.files || [])]; t.value = ""; camRead(f); return; }
   if (t.id === "impPhoto") { impFiles = [...(t.files || [])].filter((f) => /^image\//.test(f.type)).slice(0, 4); impOpen = true; return rRec(); }
   if (t.id === "impDish") { impDish = t.files && t.files[0] && /^image\//.test(t.files[0].type) ? t.files[0] : null; impOpen = true; return rRec(); }

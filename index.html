@@ -2969,21 +2969,64 @@ function amtOrPack(text, id) {
   const pk = L.packOf(id, ING);
   return k != null && pk ? k * pk : null;
 }
-// typical keeping time (days) by zone and aisle, used when the AI gives no date
+// How long things keep at home, in days: [fridge, pantry, freezer] (opened jars and cans counted as opened;
+// fresh meat and fish raw). Sources: MAPAQ / Santé Canada keeping guides, rounded. 0 = does not keep there.
+const KEEP = {
+  // meat and fish (raw)
+  poulet_poitrine: [2, 0, 270], poulet_cuisse: [2, 0, 270], poulet_pilon: [2, 0, 270], poulet_entier: [2, 0, 365], dinde_hachee: [2, 0, 120],
+  boeuf_hache: [2, 0, 120], porc_hache: [2, 0, 120], boeuf_cubes: [3, 0, 270], boeuf_bifteck: [4, 0, 270], boeuf_roti: [4, 0, 270],
+  porc_filet: [4, 0, 270], porc_epaule: [4, 0, 270], porc_cotelettes: [4, 0, 270], cotes_levees: [4, 0, 270], saucisses: [2, 0, 60],
+  wieners: [14, 0, 60], jambon: [7, 0, 60], bacon: [7, 0, 30], dinde_tranchee: [5, 0, 60], lard_sale: [30, 0, 180],
+  saumon: [2, 0, 180], truite: [2, 0, 180], tilapia: [2, 0, 180], sole: [2, 0, 180], crevettes: [2, 0, 180], thon: [3, 1095, 60],
+  // dairy and eggs
+  oeufs: [35, 0, 0], lait: [7, 0, 90], creme: [7, 0, 60], beurre: [60, 2, 270], mozzarella: [21, 0, 180], cheddar: [30, 0, 180], parmesan: [60, 0, 180],
+  fromage_creme: [14, 0, 60], creme_sure: [14, 0, 0], fromage_tranche: [14, 0, 90], yogourt: [14, 0, 60], feta: [30, 0, 90], fromage_grains: [5, 2, 90],
+  ricotta: [7, 0, 60], gruyere: [30, 0, 180],
+  // bread
+  pain_tranche: [10, 5, 90], pain_hotdog: [10, 5, 90], pain_burger: [10, 5, 90], kaiser: [7, 3, 90], baguette: [3, 2, 90], ciabatta: [5, 3, 90], bagel: [10, 4, 90],
+  pain_sousmarin: [7, 3, 90], croissant: [5, 3, 60], pita: [14, 5, 90], tortilla: [30, 14, 180], tortilla_mais: [21, 10, 180], pate_pizza: [3, 0, 90],
+  // fruits and vegetables
+  tofu: [14, 0, 150], oignon: [60, 30, 240], ail: [90, 90, 0], carotte: [21, 5, 240], celeri: [14, 2, 240], patate: [21, 30, 240], patate_douce: [14, 21, 240],
+  poivron: [7, 3, 240], brocoli: [5, 1, 240], chou_fleur: [7, 2, 240], courgette: [5, 2, 240], champignons: [5, 1, 240], epinards: [5, 1, 240], laitue: [5, 1, 0],
+  tomate: [7, 5, 240], tomate_cerise: [7, 4, 240], concombre: [7, 2, 0], poireau: [10, 2, 240], chou: [30, 3, 240], citron: [21, 7, 120], lime: [21, 7, 120],
+  coriandre: [5, 1, 120], persil: [7, 1, 120], oignon_vert: [7, 1, 120], gingembre: [21, 7, 180], avocat: [7, 4, 120], feves_germees: [3, 0, 0],
+  pois_mange_tout: [5, 1, 240], navet: [21, 7, 240], panais: [21, 7, 240], aubergine: [5, 2, 240], pomme: [30, 7, 240], courge: [14, 60, 240],
+  haricots_verts: [5, 1, 240], kale: [5, 1, 240], banane: [5, 5, 120], poire: [7, 4, 120], clementine: [14, 7, 0], orange: [21, 10, 0], raisins: [7, 2, 240],
+  bleuets: [7, 1, 270], fraises: [4, 1, 270], graines_citrouille_fraiches: [3, 1, 90],
+  // frozen goods (in the fridge = thawed)
+  mais: [3, 0, 240], petits_pois: [3, 0, 240], legumes_mel: [3, 0, 240], pate_tarte: [3, 0, 180], edamame: [3, 0, 240],
+  // grocery: dry goods keep a year in the pantry; cans, cartons and jars once opened go in the fridge
+  tomates_des: [4, 730, 90], sauce_tomate: [5, 730, 90], pate_tomate: [7, 730, 90], lait_coco: [5, 730, 60], bouillon_poulet: [5, 365, 90], bouillon_legumes: [5, 365, 90],
+  bouillon_boeuf: [5, 365, 90], salsa: [14, 365, 0], pesto: [7, 365, 180], sauce_bbq: [120, 365, 0], sauce_teriyaki: [90, 365, 0], sauce_hoisin: [90, 365, 0],
+  vinaigrette_cesar: [60, 365, 0], ananas: [5, 730, 90], olives: [30, 730, 0], mais_conserve: [4, 730, 90], pois_chiches: [4, 730, 90], haricots_noirs: [4, 730, 90],
+  haricots_rouges: [4, 730, 90], haricots_blancs: [4, 730, 90], citrouille_puree: [5, 730, 90], vin_rouge: [5, 365, 0], vin_blanc: [5, 365, 0], biere: [120, 180, 0],
+  sirop_erable: [365, 365, 0], beurre_tournesol: [90, 180, 0], gnocchi: [21, 180, 90], kd: [3, 365, 0],
+  // dry goods (rice, pasta, flour, oats, seeds, dried fruit): a year, wherever they are
+  lentilles: [365, 365, 365], riz: [365, 365, 365], riz_basmati: [365, 365, 365], pates: [365, 365, 365], spaghetti: [365, 365, 365], macaroni: [365, 365, 365], lasagne: [365, 365, 365], nouilles_oeufs: [365, 365, 365], nouilles_riz: [365, 365, 365], nouilles_lomein: [365, 365, 365], couscous: [365, 365, 365], quinoa: [365, 365, 365], orge: [365, 365, 365], chapelure: [365, 365, 365], farine: [365, 365, 365], pois_jaunes: [365, 365, 365], feves_seches: [365, 365, 365], riz_arborio: [365, 365, 365], semoule_mais: [365, 365, 365], avoine: [365, 365, 365], dattes: [365, 365, 365], raisins_secs: [365, 365, 365], graines_tournesol: [365, 365, 365], graines_citrouille: [365, 365, 365], mais_eclater: [365, 365, 365], graines_lin: [365, 365, 365], farine_ble: [365, 365, 365], pates_sg: [365, 365, 365],
+  // pantry: condiments open in the fridge keep for months (ketchup ≈ 6 months), spices about 2 years
+  ketchup: [180, 365, 0], moutarde: [365, 365, 0], mayo: [60, 90, 0], sauce_soya: [365, 730, 0], tamari: [365, 730, 0], sriracha: [180, 365, 0],
+  worcestershire: [365, 730, 0], miel: [730, 730, 0], vinaigre: [730, 730, 0], melasse: [365, 730, 0], huile: [365, 365, 0], huile_olive: [365, 365, 0], huile_sesame: [365, 180, 0],
+};
+const KEEP_AISLE = { // [fridge, pantry, freezer] when the product has no line above
+  "Viandes": [3, 0, 180], "Poissons et fruits de mer": [2, 0, 180], "Produits laitiers et œufs": [10, 0, 60], "Boulangerie": [7, 4, 90], "Fruits et légumes": [7, 3, 240],
+  "Surgelés": [3, 0, 240], "Épicerie": [5, 365, 90], "Garde-manger et épices": [180, 730, 0], "Collations et boissons": [30, 180, 0],
+};
+// typical keeping time (days) by zone, used when the AI gives no date (and to check the AI's date)
 function shelfDays(id, zone) {
-  const r = (ING[id] || {}).r || "";
-  if (zone === "congel") return /Viandes|Poissons/.test(r) ? 120 : 180;
-  if (zone === "garde") return /Fruits/.test(r) ? 14 : 365;
-  if (/Viandes|Poissons/.test(r)) return 3;
-  if (/laitiers/.test(r)) return id === "oeufs" ? 28 : 10;
-  if (/Fruits/.test(r)) return 7;
-  if (/Boulangerie/.test(r)) return 5;
-  return 14;
+  const k = KEEP[id] || KEEP_AISLE[(ING[id] || {}).r] || [14, 365, 180];
+  const v = k[{ frigo: 0, garde: 1, congel: 2 }[zone] ?? 0];
+  if (v) return v;
+  // "does not keep there" (meat in the pantry, eggs in the freezer): the closest sensible place's time
+  return zone === "garde" ? Math.min(k[0] || 2, 2) : zone === "congel" ? (k[0] || 14) : (k[1] || 2);
 }
 function addInv(zone, item) {
   const L2 = zoneList(zone), same = L2.find((x) => (item.id && x.id === item.id) || norm(x.n) === norm(item.n));
   const amt = item.amt != null ? item.amt : item.id ? amtOrPack(item.qte, item.id) : null;
-  const exp = item.exp || (item.days ? addDays(today(), Number(item.days)) : item.id ? addDays(today(), shelfDays(item.id, zone)) : "");
+  // the AI's date is not trusted below half the usual keeping time of a long-keeping product (it said "tomorrow" for ketchup)
+  const usual = item.id ? shelfDays(item.id, zone) : 0, aiDays = Number(item.days) || 0;
+  // and not above 3 times the usual time (raw chicken does not keep 3 weeks in the fridge)
+  const days = aiDays ? Math.min(Math.max(aiDays, usual >= 60 ? Math.round(usual / 2) : 1), usual ? usual * 3 : aiDays) : 0;
+  const exp = item.exp || (days ? addDays(today(), days) : item.id ? addDays(today(), usual) : "");
   if (same && item.add && same.amt != null && amt != null) { same.amt = Math.round((same.amt + amt) * 100) / 100; same.qte = invQtyTxt(same.id || item.id, same.amt); same.date = today(); same.exp = exp || same.exp; same.at = Date.now(); } // bought more: add to what is left
   else if (same) { same.qte = item.qte || same.qte; same.amt = amt != null ? amt : same.amt; same.date = today(); same.exp = exp || same.exp; }
   else L2.push({ n: item.n, id: item.id || null, qte: item.qte || "", amt, date: today(), exp, at: Date.now() });
@@ -5975,6 +6018,16 @@ async function updateFlyers(silent) {
 // The AI is asked a price per kg / L / unit; it is converted to the app's own unit. Wild answers are refused.
 function regRef(id) { const u = ING[id].u; return u === "g" ? "kg" : u === "ml" ? "L" : "unité"; }
 function toUnitPrice(id, price) { const u = ING[id].u; return u === "g" || u === "ml" ? price / 1000 : price; }
+// once: ketchup, mustard, sauces already in the house got a far too short date from the AI
+function expFix1205() {
+  if (S.expFix1206) return; S.expFix1206 = 1;
+  for (const z of ["frigo", "garde", "congel"]) for (const x of ((S.inv || {})[z] || [])) {
+    if (!x.id) continue; const usual = shelfDays(x.id, z), from = x.date || today();
+    const tooShort = usual >= 60 && (!x.exp || x.exp < addDays(from, Math.round(usual / 2))), tooLong = x.exp && x.exp > addDays(from, usual * 3);
+    if (tooShort || tooLong) x.exp = addDays(from, usual);
+  }
+  save(false);
+}
 function regFix1127() {
   if (S.regFixV === 1) return;
   for (const id of Object.keys(S.regPrices || {})) { const g = ING[id]; const base = g ? (g.p0 != null ? g.p0 : g.p) : 0; const x = S.regPrices[id]; if (!g || !(base > 0) || x.p > base * 2 || x.p < base * 0.45) { delete S.regPrices[id]; if (g && g.p0 != null) g.p = g.p0; } }
@@ -6041,7 +6094,7 @@ async function weeklyAuto() {
   try { await topUpSnackSpecials(); } catch (e) {}
   try { await ensureCoords(); await loadRegistry(); addNearCustom(); } catch (e) {}
   try { await robotHistory(); } catch (e) {}
-  try { siteFix(); receiptFix1122(); dropFix1126(); banClean(); regFix1127(); await robotWebHistory(); } catch (e) {}
+  try { siteFix(); receiptFix1122(); dropFix1126(); banClean(); regFix1127(); expFix1205(); await robotWebHistory(); } catch (e) {}
   try { await robotSitePrices(); } catch (e) {}
   if (aiOn() && SPEC && nearCustom().length) { try { await mergeCustom(); } catch (e) {} }
   if (aiOn() && SPEC && S.reg.stores.includes("Bonanza") && !(S.bonanza && S.bonanza.v === 2 && S.bonanza.date >= addDays(today(), -6) && SPEC.items.some((x) => x.mag === "Bonanza"))) { try { await mergeBonanza(false); } catch (e) {} }

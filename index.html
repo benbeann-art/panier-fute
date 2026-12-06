@@ -151,6 +151,7 @@ body:has(#timers:not([hidden])){padding-bottom:calc(170px + env(safe-area-inset-
 .fvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:6px 0 14px}
 .fvc{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:12px;padding:6px;cursor:pointer;font:inherit;color:inherit}
 .fvc .fvimg{display:block;width:100%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#eee}.fvc img{width:100%;height:100%;object-fit:cover;object-position:top}
+#zp{position:fixed;inset:0;z-index:320;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}#zp .ph{width:100%;height:auto;aspect-ratio:auto;border-radius:0;background:none}#zp img,#zp svg{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain}#zp .zpn{color:#fff;font-weight:800;font-size:18px;padding:14px 16px;text-align:center}#zp .close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;float:none}
 .fv{position:fixed;inset:0;z-index:300;background:#2b2b2b;display:flex;flex-direction:column}
 .fvbar{display:flex;gap:10px;align-items:center;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:#151515;color:#fff}.fvbar .x{color:#fff;font-size:28px}
 .fvs{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain}
@@ -2278,6 +2279,21 @@ function closeBook(back) {
   if (back && history.state && history.state.fv) history.back();
 }
 window.addEventListener("popstate", () => closeBook());
+// a recipe photo touched: full screen; touching it again, ×, or the phone's back button closes it
+function zoomPic(id) {
+  const r = BYID[id]; if (!r) return;
+  closeZoom();
+  const el = document.createElement("div"); el.id = "zp";
+  el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button>${pic(r).replace(' loading="lazy"', "")}<div class="zpn">${esc(r.n)}</div>`;
+  document.body.appendChild(el); document.body.style.overflow = "hidden";
+  history.pushState({ zp: 1 }, "");
+}
+function closeZoom(back) {
+  const el = $("#zp"); if (!el) return;
+  el.remove(); if (!$("#fv") && !$("#sheet").classList.contains("on")) document.body.style.overflow = "";
+  if (back && history.state && history.state.zp) history.back();
+}
+window.addEventListener("popstate", () => closeZoom());
 // an item touched in the flyer: its notes, price, and choose it for the recipes
 function bookItem(fid) {
   const n = bookNotes()[fid], box = $("#fvInfo");
@@ -3106,7 +3122,7 @@ function rHome() {
     ${z === "garde" ? `<label class="chk" style="margin-top:10px"><input type="checkbox" id="spicesHome" ${S.spicesHome !== false ? "checked" : ""}>J'ai les épices et condiments de base (sel, poivre, huile, épices…)</label>` : ""}
     <h2>Recettes avec ce que j'ai</h2>
     ${aiOn() ? `<button class="btn sm red" id="invAsk" style="margin-bottom:10px">Demander à l'IA une recette avec mon stock</button>` : ""}
-    ${rec.length ? `<div class="recs">${rec.map((x) => `<article class="rec"><button class="pic" data-open="${x.r.id}" aria-label="Voir la recette">${pic(x.r)}</button>
+    ${rec.length ? `<div class="recs">${rec.map((x) => `<article class="rec"><button class="pic" data-zoom="${x.r.id}" aria-label="Voir la photo en grand">${pic(x.r)}</button>
       <button class="nm" data-open="${x.r.id}">${esc(x.r.n)}</button>
       ${x.urgent ? `<p class="small" style="margin:0;color:var(--red);font-weight:700">Utilise ce qui expire bientôt</p>` : ""}
       <p class="small" style="margin:0">${x.miss.length ? `Il manque : ${x.miss.slice(0, 5).map((id) => esc(ING[id].n.split(" (")[0])).join(", ")}${x.miss.length > 5 ? "…" : ""}` : "<b style='color:var(--green)'>Tu as tout !</b>"}</p>
@@ -3124,7 +3140,7 @@ function colMenuBox() {
   return `<h2>Collations de la semaine</h2>
     <p class="small mute" style="margin:0 0 8px">${c.pers} personne${c.pers > 1 ? "s" : ""} × ${c.jours} jours × ${c.rpj} collation${c.rpj > 1 ? "s" : ""} par jour (à changer en haut de l'onglet Collations). Les collations au four se font d'avance, les fruits et légumes se coupent le matin.</p>
     ${cols.map((id) => { const r = BYID[id];
-      return `<div class="cook"><button class="thumb" data-open="${r.id}" aria-label="Voir la recette">${pic(r)}</button><div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
+      return `<div class="cook"><button class="thumb" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button><div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="small mute">${r.lot ? `${esc(r.lot)} · ` : ""}À préparer : <b>${(r.g || []).includes("a_l_avance") ? dayName(-1) + " (avant la semaine)" : "le matin même (ou la veille)"}</b> ${r.lot ? "" : ` · ${L.portions(c)} collations`}${(() => { const n = nutrition(r); return kcalOf(r).ok && n.kcal ? ` · <b>${Math.round(n.kcal / 10) * 10} cal</b> chacune` : ""; })()} · ≈ ${L.FR(recipeCost(r), 2)} $</div>
       ${isCooked(r.id) ? `<button class="btn sm" data-uncook="${r.id}" title="Annuler">✓ Préparée</button>` : `<button class="btn sm red" data-cooked="${r.id}">C'est préparé</button>`}
       <button class="btn sm" data-coltg="${r.id}">Retirer</button></div></div>`; }).join("")}
@@ -3161,7 +3177,7 @@ function rMenu() {
   const cooks = plan.info.map((x) => {
     const r = BYID[x.id];
     const when = x.cook.day < 0 ? dayName(-1) + " soir (avant le début)" : dayName(x.cook.day) + " soir";
-    return `<div class="cook"><button class="thumb" data-open="${r.id}" aria-label="Voir la recette">${pic(r)}</button><div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
+    return `<div class="cook"><button class="thumb" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button><div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="small mute">À cuisiner : <b>${when}</b> · ${cfgTxt(cfgOf(r.id))} · ${x.slots.length} repas${x.extra ? ` · ${x.extra} repas de surplus <button class="btn sm" data-frz="${r.id}" data-por="${x.extra * cfgOf(r.id).pers}">Mettre au congélateur</button>` : ""}</div></div>
       ${isCooked(r.id) ? `<button class="btn sm" data-uncook="${r.id}" title="Annuler">✓ Cuisinée</button>` : `<button class="btn sm red" data-cooked="${r.id}">C'est cuisiné</button>`}
       <button class="btn sm" data-rm="${r.id}">Retirer</button></div>`;
@@ -3922,7 +3938,7 @@ function minceSnacks() {
   if (!list.length) return "";
   return `<h2 style="margin-top:22px">Collations minceur (150 calories ou moins)</h2>
     <div class="recs">${list.map(({ r, x }) => { const on = (S.col || []).includes(r.id);
-      return `<article class="rec"><button class="pic" data-open="${r.id}" aria-label="Voir la collation">${pic(r)}</button><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
+      return `<article class="rec"><button class="pic" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="chips"><span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">≈ ${x.k} kcal par portion</span><span class="chip">${fmtTime(r.t)}</span></div>
       <div class="foot"><span></span><button class="btn sm ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans la liste" : "+ Ajouter"}</button></div></article>`; }).join("")}</div>`;
 }
@@ -3930,7 +3946,7 @@ function minceSnacks() {
 function recCard(r, mine, you) {
   mine = mine || [];
     const s = scoreOf(r.id), on = S.menu.includes(r.id);
-    return `<article class="rec"><button class="pic" data-open="${r.id}" aria-label="Voir la recette">${pic(r)}</button><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
+    return `<article class="rec"><button class="pic" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="chips">${r.ia ? `<span class="chip sp">Nouvelle (IA)</span>` : ""}${S.aime[r.id] === 1 ? `<span class="chip">J'aime</span>` : ""}<span class="chip">${esc(r.c)}</span><span class="chip">Lunch : ${LUNCH[r.l][0]}</span><span class="chip">${fmtTime(r.t)}</span>${kcalChip(r)}${you ? youChip(r) : ""}
       ${mine.map((n) => `<span class="chip" style="background:var(--red);color:#fff;border-color:var(--red)">✓ ${esc(n)}</span>`).join("")}
       ${s.hits.filter((h) => !mine.includes(ING[h.id].n.split(" (")[0])).slice(0, 3).map((h) => `<span class="chip sp">${esc(ING[h.id].n.split(" (")[0])} ${noteTxt(h.cote)}/10</span>`).join("")}</div>
@@ -3987,7 +4003,7 @@ function rRec() {
         ${iaAskMsg ? `<p class="small mute" style="margin:8px 0 0">${esc(iaAskMsg)}</p>` : ""}`
       : `<p class="small mute" style="margin:0">Ajoute ta clé Gemini dans Réglages (roue dentée) pour demander des recettes à l'IA.</p>`}
     </details>`}
-    ${iaProps.length ? `<h2 style="margin-top:4px">Propositions de l'IA</h2><div class="recs" style="margin-bottom:18px">${iaProps.map((r) => `<article class="rec" style="outline:2px solid var(--yel)"><button class="pic" data-open="${r.id}" aria-label="Voir la recette">${pic(r)}</button>
+    ${iaProps.length ? `<h2 style="margin-top:4px">Propositions de l'IA</h2><div class="recs" style="margin-bottom:18px">${iaProps.map((r) => `<article class="rec" style="outline:2px solid var(--yel)"><button class="pic" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button>
       <button class="nm" data-open="${r.id}">${esc(r.n)}</button><p class="small" style="margin:0">${esc(r.why)}</p>
       <div class="chips"><span class="chip">${esc(r.c)}</span><span class="chip">Lunch : ${LUNCH[r.l][0]}</span><span class="chip">${fmtTime(r.t)}</span></div>
       <div class="foot"><button class="btn sm" data-open="${r.id}">Voir</button><button class="btn sm red" data-keep="${r.id}">Garder dans l'app</button></div></article>`).join("")}</div>` : ""}
@@ -4122,7 +4138,7 @@ function openRec(id) {
   const lines = L.scaleRecipe(r, ING, c, aj && aj.q);
   const like = S.aime[id] || 0;
   $("#sheetIn").innerHTML = `<button class="close" id="closeSheet" aria-label="Fermer">×</button>
-    <div class="hero">${pic(r)}</div>
+    <div class="hero" data-zoom="${r.id}" role="button" aria-label="Voir la photo en grand">${pic(r)}</div>
     <p class="small mute" id="photoCredit" style="margin:-6px 0 6px">${MYPH[r.id] && Photos.url(r.id) ? "Ta photo" : Photos.url(r.id) ? "Photo faite par l'IA" : REPO_PH.has(r.id) ? "Photo faite par l'IA (Gemini) pour cette recette" : "Pas encore de photo Gemini : c'est un dessin"}</p>
     <div class="row small" style="margin:0 0 8px">
       <label class="btn sm" for="myPhoto" title="Ou glisse une photo sur l'image">📷 Mettre ma photo</label><input type="file" id="myPhoto" accept="image/*" hidden>
@@ -4184,7 +4200,7 @@ function rCol() {
   const usedIng = [...new Set(COL.flatMap((r) => r.i.map((l) => l[0])))].filter((k) => ix[k] && ix[k][0].cote >= 2 && !/épices/.test(ING[k].r))
     .sort((a, b) => (ix[b][0].cote || 0) - (ix[a][0].cote || 0));
   const card = (x) => { const r = x.r, on = S.col.includes(r.id);
-    return `<article class="rec"><button class="pic" data-open="${r.id}" aria-label="Voir la collation">${pic(r)}</button><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
+    return `<article class="rec"><button class="pic" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="chips"><span class="chip">${esc(r.sc)}</span><span class="chip">${fmtTime(r.t)}</span>${(() => { const n = nutrition(r); return kcalOf(r).ok && n.kcal ? `<span class="chip"><b>${Math.round(n.kcal / 10) * 10} cal</b> · ${Math.round(n.prot)} g prot.</span>` : ""; })()}${(r.g || []).includes("a_l_avance") ? `<span class="chip">À faire d'avance</span>` : ""}
       ${x.h.slice(0, 3).map((h) => `<span class="chip sp">${esc(ING[h.k].n.split(" (")[0])} ${noteTxt(h.sp.cote)}/10 · ${esc(h.sp.mag)}</span>`).join("")}</div>
       <p class="small mute" style="margin:6px 0 0">${esc(String(r.keep || "").split(/(?<=\.) /)[0])}</p>
@@ -6310,9 +6326,11 @@ Réponds UNIQUEMENT en JSON : {"q":{"id":quantité,...},"conseils":["...","..."]
 
 // ---------- events ----------
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("button, [data-go], [data-vf]");
+  if (e.target.closest("#zp")) return closeZoom(true);
+  const t = e.target.closest("button, [data-go], [data-vf], [data-zoom]");
   if (!t) { if (e.target.id === "sheet") closeRec(); return; }
   const d = t.dataset;
+  if (d.zoom) return zoomPic(d.zoom);
   if (d.v) return show(d.v, false);
   if (d.open) return openRec(d.open);
   if (d.spchk) return openSpCheck(d.spchk);

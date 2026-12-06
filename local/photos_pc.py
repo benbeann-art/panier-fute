@@ -17,7 +17,7 @@ n = int(nums[0]) if nums else 100000
 FR = [("pains à sous-marin", "sub rolls"), ("pain à sous-marin", "sub roll"), ("fromage en grains", "cheese curds"), ("poitrines de poulet désossées", "chicken breasts"), (" et ", " and "), (" au ", " with "), (" aux ", " with "), (" à la ", " with "), ("de grand-maman", "grandma-style"), ("maison", "homemade"), ("classique", "classic"),
       ("sous-marins au bœuf", "beef submarine sandwiches"), ("pain sous-marin", "long toasted sub roll"), ("sur pain sous-marin", "on a long toasted sub roll"),
       ("sous-marin", "submarine sandwich on a long toasted sub roll"), ("sous-marins", "submarine sandwiches on long toasted sub rolls"),
-      ("guédille", "guedille: a soft split-top roll overflowing with creamy salad and shredded lettuce, no sausage, no meat stick"), ("hot chicken", "Quebec hot chicken plate: two slices of soft white sandwich bread stacked with sliced chicken between them, the top slice and whole sandwich completely drowned in thick brown gravy, a heap of green peas sitting on top of the gravy-covered bread, french fries beside it, white plate, diner style, no cheese, no bun"),
+      ("guédille", "guedille: a soft split-top roll overflowing with creamy salad and shredded lettuce, no sausage, no meat stick"), ("hot chicken", "Quebec hot chicken: a white bread sandwich lying flat on a plate, brown gravy poured over the top slice of bread so the top of the bread is completely covered and glossy with gravy, gravy running down onto the plate, green peas on top of the gravy, chicken barely visible at the edges, french fries on the side, white plate, overhead three-quarter view, no cheese, no bun"),
       ("croque-monsieur", "croque monsieur, grilled ham and cheese sandwich with melted cheese on top"), ("croque-madame", "croque madame sandwich with a fried egg on top"),
       ("pan bagnat", "pan bagnat round tuna sandwich"), ("panini", "pressed panini sandwich with grill marks"), ("club sandwich", "club sandwich cut in triangles with toothpicks"),
       ("sloppy joes", "sloppy joe sandwiches"), ("philly cheesesteak", "Philly cheesesteak sandwich"), ("philly", "Philly cheesesteak-style sandwich"),
@@ -80,7 +80,7 @@ for i, t in enumerate(todo):
     if tries:
         out = os.path.join(ROOT, "photos-ia", "essais"); os.makedirs(out, exist_ok=True)
         for k in range(tries):
-            g = torch.Generator("cuda" if gpu else "cpu").manual_seed(9000 + k)
+            g = torch.Generator("cuda" if gpu else "cpu").manual_seed(9100 + k)
             pipe(prompt=prompt, num_inference_steps=4, guidance_scale=0.0, width=1024, height=576, generator=g).images[0].save(os.path.join(out, f"{pid}-{k}.jpg"), quality=86)
         print(f"{tries} essais : photos-ia/essais/{pid}-*.jpg", flush=True)
         continue

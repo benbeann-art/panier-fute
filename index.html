@@ -151,6 +151,7 @@ body:has(#timers:not([hidden])){padding-bottom:calc(170px + env(safe-area-inset-
 .fvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:6px 0 14px}
 .fvc{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:12px;padding:6px;cursor:pointer;font:inherit;color:inherit}
 .fvc .fvimg{display:block;width:100%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#eee}.fvc img{width:100%;height:100%;object-fit:cover;object-position:top}
+#exo{position:fixed;inset:0;z-index:330;color:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}#exo .btn{background:#fff;color:#151515;border-color:#fff}
 #zp{position:fixed;inset:0;z-index:320;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}#zp .ph{width:100%;height:auto;aspect-ratio:auto;border-radius:0;background:none}#zp img,#zp svg{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain}#zp .zpn{color:#fff;font-weight:800;font-size:18px;padding:14px 16px;text-align:center}#zp .close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;float:none}
 .fv{position:fixed;inset:0;z-index:300;background:#2b2b2b;display:flex;flex-direction:column}
 .fvbar{display:flex;gap:10px;align-items:center;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));background:#151515;color:#fff}.fvbar .x{color:#fff;font-size:28px}
@@ -3941,11 +3942,174 @@ function rSuivi() {
       <p class="small mute" style="margin:6px 0 0">Pèse-toi le matin, après la toilette et avant de manger : c'est plus juste. Le poids varie de 1 à 3 lb d'un jour à l'autre (eau, sel) : regarde la tendance.</p>
       ${suGoalBox()}
     </div>
+    ${exoCard(d)}
     ${suCharts()}
     ${suTable()}
     ${suYearCard()}`;
   suHydrate();
 }
+// ---------- BOUGER: steps of the day + an easy home workout of 5, 10 or 15 minutes, different every day, same plan every month ----------
+// MET values (Compendium of Physical Activities, light to moderate home moves); "how" is what to do, "easy" makes it easier
+const EXO = {
+  marche: { n: "Marche sur place", met: 3.5, how: "Marche sur place en balançant les bras, dos droit.", easy: "Plus lentement, en tenant une chaise." },
+  genoux: { n: "Genoux hauts (lents)", met: 4.5, how: "Marche sur place en montant les genoux vers les hanches.", easy: "Monte les genoux moins haut." },
+  jacks: { n: "Jumping jacks sans saut", met: 4, how: "Un pied sur le côté en levant les bras, on revient, puis l'autre pied.", easy: "Lève les bras seulement aux épaules." },
+  boxe: { n: "Boxe dans le vide", met: 4, how: "Debout, genoux souples : coups de poing devant toi, un bras puis l'autre.", easy: "Plus lentement, sans tourner le corps." },
+  chaise: { n: "Assis-debout sur une chaise", met: 5, how: "Assieds-toi sur une chaise et relève-toi sans les mains, pieds à plat.", easy: "Aide-toi des mains sur les cuisses." },
+  squat: { n: "Squats", met: 5, how: "Pieds à la largeur des épaules, descends les fesses vers l'arrière comme pour t'asseoir, puis remonte.", easy: "Descends moins bas, une chaise derrière toi." },
+  fente: { n: "Fentes arrière avec appui", met: 4, how: "Une main sur une chaise : recule un pied, plie un peu les 2 genoux, reviens. Change de côté.", easy: "Petit pas vers l'arrière." },
+  mollets: { n: "Montées sur la pointe des pieds", met: 3, how: "Mains sur le comptoir, monte sur la pointe des pieds puis redescends doucement.", easy: "Moins haut." },
+  mur: { n: "Pompes au mur", met: 3.8, how: "Mains sur le mur à la hauteur des épaules, pieds reculés : plie les bras puis pousse.", easy: "Rapproche les pieds du mur." },
+  comptoir: { n: "Pompes sur le comptoir", met: 4, how: "Mains sur le bord du comptoir, corps droit : descends la poitrine puis pousse.", easy: "Fais-les au mur." },
+  bras: { n: "Cercles de bras", met: 2.5, how: "Bras tendus sur les côtés : petits cercles vers l'avant, puis vers l'arrière.", easy: "Bras un peu pliés." },
+  planchemur: { n: "Planche au mur", met: 3, how: "Avant-bras sur le mur, corps droit et ventre serré : tiens la position.", easy: "Pieds plus près du mur." },
+  planche: { n: "Planche sur les genoux", met: 3.5, how: "Au sol sur les avant-bras et les genoux, dos droit, ventre serré : tiens.", easy: "Fais-la au mur." },
+  pont: { n: "Pont fessier", met: 3, how: "Couché sur le dos, genoux pliés : lève les fesses en serrant, puis redescends.", easy: "Moins haut." },
+  crunch: { n: "Genou-coude debout", met: 4, how: "Debout : monte un genou et amène le coude opposé vers lui. Alterne.", easy: "Le genou seulement, sans le coude." },
+  marche_esc: { n: "Montées de marche", met: 5, how: "Monte sur la 1re marche de l'escalier, un pied puis l'autre, redescends. Tiens la rampe.", easy: "Plus lentement, toujours en tenant la rampe." },
+  talons: { n: "Talons-fesses", met: 4, how: "Marche sur place en amenant les talons vers les fesses.", easy: "Plus lentement." },
+  equilibre: { n: "Équilibre sur un pied", met: 2.5, how: "Tiens-toi sur un pied 15 s, puis l'autre. Une main près d'une chaise.", easy: "Le bout du pied qui touche le sol." },
+  rotation: { n: "Rotations du tronc", met: 3, how: "Debout, bras pliés devant : tourne le haut du corps à gauche puis à droite.", easy: "Plus petit mouvement." },
+  chienoiseau: { n: "Chien-oiseau", met: 3, how: "À quatre pattes : allonge un bras et la jambe opposée, reviens, change de côté.", easy: "Seulement les bras, puis seulement les jambes." },
+  e_mollets: { n: "Étirement des mollets", met: 2.3, how: "Mains au mur, une jambe reculée, talon au sol. 30 s chaque côté.", easy: "Moins reculé." },
+  e_cuisses: { n: "Étirement des cuisses", met: 2.3, how: "Debout, une main sur une chaise : prends ton pied derrière toi. 30 s chaque côté.", easy: "Pose le pied sur une chaise derrière toi." },
+  e_dos: { n: "Chat-vache", met: 2.3, how: "À quatre pattes (ou assis) : arrondis le dos, puis creuse-le, lentement avec la respiration.", easy: "Assis sur une chaise, mains sur les genoux." },
+  e_ischio: { n: "Étirement de l'arrière des jambes", met: 2.3, how: "Assis au bord d'une chaise, une jambe tendue : penche-toi vers l'avant, dos droit. 30 s chaque côté.", easy: "Moins penché." },
+  e_epaules: { n: "Étirement des épaules et du cou", met: 2.3, how: "Un bras devant toi tiré par l'autre, puis l'oreille vers l'épaule. Doucement.", easy: "Plus doucement." },
+};
+// one theme per day of the week (Monday first); weeks 3-4 of the month use a little harder moves
+const EXO_DAYS = [
+  { t: "Cardio doux", a: ["marche", "jacks", "boxe", "genoux", "marche"], b: ["genoux", "jacks", "boxe", "talons", "genoux"] },
+  { t: "Jambes", a: ["marche", "chaise", "mollets", "fente", "pont"], b: ["genoux", "squat", "mollets", "fente", "marche_esc"] },
+  { t: "Haut du corps et dos", a: ["marche", "mur", "bras", "planchemur", "rotation"], b: ["boxe", "comptoir", "bras", "planche", "chienoiseau"] },
+  { t: "Cardio et équilibre", a: ["marche", "talons", "equilibre", "jacks", "crunch"], b: ["genoux", "talons", "equilibre", "jacks", "crunch"] },
+  { t: "Tout le corps", a: ["jacks", "chaise", "mur", "crunch", "pont"], b: ["jacks", "squat", "comptoir", "crunch", "marche_esc"] },
+  { t: "Ventre et dos", a: ["marche", "crunch", "planchemur", "pont", "chienoiseau"], b: ["genoux", "crunch", "planche", "pont", "chienoiseau"] },
+  { t: "Étirements (repos actif)", a: ["e_mollets", "e_cuisses", "e_dos", "e_ischio", "e_epaules"], b: ["e_mollets", "e_cuisses", "e_dos", "e_ischio", "e_epaules"], stretch: true },
+];
+const EXO_WEEK = [[30, 30], [35, 25], [40, 20], [45, 15]]; // seconds of effort / rest in each minute, week 1 to 4 of the month
+const exoWeek = (d) => Math.min(3, Math.floor((Number(d.slice(8, 10)) - 1) / 7)); // days 29-31 repeat week 4
+const exoDow = (d) => (new Date(d + "T12:00").getDay() + 6) % 7; // 0 = Monday
+const exoKg = () => lastKg() || 80;
+const EXO_DOW = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+function exoPlan(d, min) {
+  const day = EXO_DAYS[exoDow(d)], w = exoWeek(d), list = w >= 2 ? day.b : day.a, [on, off] = day.stretch ? [60, 0] : EXO_WEEK[w], rounds = Math.max(1, Math.round((min || 10) / 5));
+  const steps = [];
+  for (let r = 0; r < rounds; r++) list.forEach((id, i) => { steps.push({ id, sec: on, r }); if (off && !(r === rounds - 1 && i === list.length - 1)) steps.push({ rest: true, sec: off, next: list[(i + 1) % list.length] }); });
+  return { d, day, w, list, on, off, rounds, min: rounds * 5, steps, kcal: exoKcal(steps) };
+}
+function exoKcal(steps, upto) { // MET x 3.5 x kg / 200 per minute; rest counts as easy standing (MET 2)
+  const kg = exoKg(); let k = 0, s = 0;
+  for (const st of steps) { const sec = upto == null ? st.sec : Math.max(0, Math.min(st.sec, upto - s)); s += st.sec; k += ((st.rest ? 2 : EXO[st.id].met) * 3.5 * kg / 200) * (sec / 60); if (upto != null && s >= upto) break; }
+  return Math.round(k);
+}
+const exoLvl = () => (S.exo && S.exo.min) || 10;
+const exoDone = (d) => ((S.exo && S.exo.done) || {})[d];
+// steps: about 0.57 cal per lb of weight per mile, 2000 steps a mile
+const stepKcal = (n) => Math.round(n * 0.000285 * exoKg() / 0.45359237);
+const usualSteps = (d) => { const p = S.prof || {}; const we = exoDow(d) >= 5; return Number(we ? p.pasWe : p.pasSem) || 0; };
+const exoMissed = (x) => !exoDone(x) && x < today() && x >= ((S.exo && S.exo.start) || today());
+function exoCard(d) {
+  if (!S.exo || !S.exo.start) { S.exo = S.exo || {}; S.exo.start = today(); save(false); }
+  const p = exoPlan(d, exoLvl()), done = exoDone(d), steps = ((S.pas || {})[d]) || 0, us = usualSteps(d), past = d < today();
+  const wk = []; const mon = addDays(d, -exoDow(d));
+  for (let i = 0; i < 7; i++) { const x = addDays(mon, i), pl = exoPlan(x, exoLvl()), dn = exoDone(x); wk.push({ x, pl, dn }); }
+  const wDone = wk.filter((o) => o.dn), wMiss = wk.filter((o) => exoMissed(o.x));
+  const mPre = d.slice(0, 7), mDays = Object.entries((S.exo && S.exo.done) || {}).filter(([k]) => k.startsWith(mPre));
+  let mMiss = 0; for (let x = mPre + "-01"; x < today() && x.startsWith(mPre); x = addDays(x, 1)) if (exoMissed(x)) mMiss += exoPlan(x, exoLvl()).kcal;
+  return `<div class="card" style="margin-bottom:12px;border:3px solid #f26a21;padding:12px">
+    <div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:18px">🏃 Bouger</b>
+      <div class="seg" role="group" aria-label="Durée" style="margin:0">${[5, 10, 15].map((m) => `<button data-exomin="${m}" aria-pressed="${exoLvl() === m}">${m} min</button>`).join("")}</div></div>
+
+    <div style="margin-top:10px"><b>👣 Mes pas ${d === today() ? "aujourd'hui" : "du " + suDate(d)}</b>
+      <form id="pasForm" class="row" style="margin-top:6px;align-items:center;flex-wrap:nowrap"><input type="number" id="pasVal" inputmode="numeric" min="0" max="80000" step="1" value="${steps || ""}" placeholder="ex. 6500" style="max-width:120px"><span class="small">pas</span><button class="btn sm">OK</button>
+        ${d === today() ? `<button type="button" class="btn sm ${pedo.on ? "" : "red"}" data-pedo="1">${pedo.on ? "⏹ Arrêter" : "▶ Compter mes pas"}</button>` : ""}</form>
+      ${pedo.on && d === today() ? `<p style="margin:6px 0 0;font-size:22px;font-weight:900">${L.FR(pedo.n, 0)} pas comptés</p><p class="small mute" style="margin:0">Garde le cell dans ta poche, l'app ouverte : l'écran reste allumé. Les pas s'ajoutent à ta journée quand tu arrêtes.</p>` : ""}
+      ${steps ? `<p class="small" style="margin:6px 0 0">≈ <b>${L.FR(stepKcal(steps), 0)} cal</b> en marchant${us ? ` · ton habitude : ${L.FR(us, 0)} pas${steps > us ? ` → <b style="color:var(--green)">+${L.FR(stepKcal(steps - us), 0)} cal de plus</b> que d'habitude` : steps < us ? ` → ${L.FR(stepKcal(us - steps), 0)} cal de moins que d'habitude` : ""}` : ""}.</p>` : ""}
+      <p class="small mute" style="margin:4px 0 0">Le plus juste : écris le nombre de pas de Samsung Health (il compte toute la journée, même l'app fermée). Le bouton « Compter mes pas » compte seulement pendant que Panier futé est ouvert.</p></div>
+
+    <hr style="border:0;border-top:1px solid var(--line,#ddd);margin:12px 0">
+    <b>${EXO_DOW[exoDow(d)]} · ${p.day.t}</b> <span class="small mute">· semaine ${p.w + 1} du mois${p.day.stretch ? "" : ` (${p.on} s d'effort, ${p.off} s de repos)`}</span>
+    <ol class="small" style="margin:6px 0 0;padding-left:20px">${p.list.map((id) => `<li style="margin:3px 0"><b>${EXO[id].n}</b> — ${EXO[id].how} <span class="mute">Plus facile : ${EXO[id].easy}</span></li>`).join("")}</ol>
+    <p class="small" style="margin:6px 0 0">${p.rounds > 1 ? `${p.rounds} tours de ces 5 exercices · ` : ""}${p.min} min · ≈ <b>${p.kcal} cal</b></p>
+    ${done ? `<p style="margin:8px 0 0"><b style="color:var(--green)">✓ Fait : ${Math.round(done.s / 60)} min, ≈ ${done.k} cal brûlées</b> <button class="btn sm" data-exoundo="${d}">Annuler</button></p>`
+      : `<div class="row" style="gap:8px;margin-top:8px">${d === today() ? `<button class="btn red" data-exogo="${d}">▶ Commencer (${p.min} min)</button>` : ""}<button class="btn sm" data-exotick="${d}">☐ Je l'ai fait</button></div>
+        ${past && exoMissed(d) ? `<p class="small" style="margin:6px 0 0;color:var(--red)">Pas fait : tu aurais brûlé ≈ ${p.kcal} cal.</p>` : ""}`}
+
+    <hr style="border:0;border-top:1px solid var(--line,#ddd);margin:12px 0">
+    <b>Ma semaine</b>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px;text-align:center">${wk.map((o) => `<button data-sudgo="${o.x}" style="border:1px solid var(--line,#ddd);border-radius:10px;padding:4px 0;background:${o.dn ? "#1f9d4c" : exoMissed(o.x) ? "#fde3e1" : o.x === d ? "#fff3e8" : "transparent"};color:${o.dn ? "#fff" : "inherit"};font:inherit">
+      <div class="small" style="font-weight:700">${EXO_DOW[exoDow(o.x)].slice(0, 3)}</div><div style="font-size:18px">${o.dn ? "✓" : exoMissed(o.x) ? "✗" : "·"}</div><div class="small">${o.dn ? o.dn.k : o.pl.kcal}</div></button>`).join("")}</div>
+    <p class="small" style="margin:6px 0 0">${wDone.length}/7 faits · <b>${wDone.reduce((t, o) => t + o.dn.k, 0)} cal</b> brûlées${wMiss.length ? ` · <span style="color:var(--red)">manqués : tu aurais brûlé ${wMiss.reduce((t, o) => t + o.pl.kcal, 0)} cal de plus</span>` : ""}.</p>
+    <p class="small mute" style="margin:2px 0 0">Ce mois-ci : ${mDays.length} jour${mDays.length > 1 ? "s" : ""}, ${mDays.reduce((t, [, v]) => t + v.k, 0)} cal${mMiss ? ` (${mMiss} cal manquées)` : ""}. Le programme recommence chaque mois : semaines 1-2 plus douces, semaines 3-4 un peu plus fortes.</p>
+    <p class="small mute" style="margin:6px 0 0">Va à ton rythme : tu dois pouvoir parler en le faisant. Arrête si tu as mal à la poitrine, des étourdissements ou une douleur aux articulations. Si tu as un problème de santé, parles-en à ton médecin avant de commencer.</p>
+  </div>`;
+}
+// the guided workout: big countdown, next move, a beep and a buzz at each change
+let exoRun = null;
+function exoStart(d) {
+  const p = exoPlan(d, exoLvl());
+  try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {}
+  exoRun = { d, p, i: 0, t0: Date.now(), acc: 0, paused: false, timer: setInterval(exoTick, 250) };
+  keepAwake(true); exoDraw(); history.pushState({ exo: 1 }, "");
+}
+function exoElapsed(r = exoRun) { return r.acc + (r.paused ? 0 : (Date.now() - r.t0) / 1000); }
+function exoBlip(hi) { try { const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t0 = audioCtx.currentTime; o.frequency.value = hi ? 990 : 660; o.connect(g); g.connect(audioCtx.destination); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35); o.start(t0); o.stop(t0 + 0.37); } catch (e) {} try { navigator.vibrate && navigator.vibrate(hi ? [200, 80, 200] : 150); } catch (e) {} }
+function exoTick() {
+  const r = exoRun; if (!r) return;
+  const el = exoElapsed(); let s = 0, i = 0;
+  while (i < r.p.steps.length && s + r.p.steps[i].sec <= el) { s += r.p.steps[i].sec; i++; }
+  if (i >= r.p.steps.length) return exoEnd(true);
+  if (i !== r.i) { r.i = i; exoBlip(!r.p.steps[i].rest); }
+  const left = Math.ceil(s + r.p.steps[i].sec - el); if (left !== r.left) { r.left = left; if (left <= 3 && left > 0) exoBlip(false); exoDraw(); }
+}
+function exoDraw() {
+  const r = exoRun; if (!r) return;
+  let el = $("#exo"); if (!el) { el = document.createElement("div"); el.id = "exo"; document.body.appendChild(el); document.body.style.overflow = "hidden"; }
+  const st = r.p.steps[r.i], nx = r.p.steps.slice(r.i + 1).find((x) => !x.rest), ex = EXO[st.rest ? st.next : st.id], total = r.p.steps.reduce((t, x) => t + x.sec, 0), elp = exoElapsed();
+  el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px"><b>${r.p.day.t} · ${Math.floor(elp / 60)}:${String(Math.floor(elp % 60)).padStart(2, "0")} / ${r.p.min}:00</b><button class="btn sm" data-exostop="1">Arrêter</button></div>
+    <div style="height:8px;background:#ffffff33;margin:0 14px;border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.min(100, (elp / total) * 100)}%;background:#fff"></div></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px">
+      <div style="font-size:20px;font-weight:800;opacity:.9">${st.rest ? "Repos · ensuite :" : "C'est parti !"}</div>
+      <div style="font-size:30px;font-weight:900;margin:6px 0">${ex.n}</div>
+      <div style="font-size:110px;font-weight:900;line-height:1">${r.left != null ? r.left : st.sec}</div>
+      <p style="font-size:17px;max-width:520px;margin:12px 0 0">${ex.how}</p><p style="font-size:15px;opacity:.85;margin:6px 0 0">Plus facile : ${ex.easy}</p>
+      ${!st.rest && nx ? `<p style="font-size:15px;opacity:.85;margin:14px 0 0">Ensuite : ${EXO[nx.id].n}</p>` : ""}</div>
+    <div class="row" style="justify-content:center;gap:10px;padding:14px 14px calc(18px + env(safe-area-inset-bottom))"><button class="btn" data-exopause="1" style="min-width:130px">${r.paused ? "▶ Continuer" : "⏸ Pause"}</button><button class="btn" data-exoskip="1">Passer ⏭</button></div>`;
+  el.style.background = st.rest ? "#2e6f8e" : "#e0561b";
+}
+function exoEnd(finished) {
+  const r = exoRun; if (!r) return;
+  clearInterval(r.timer); exoRun = null; keepAwake(false);
+  const el = $("#exo"); if (el) el.remove(); document.body.style.overflow = "";
+  const secs = finished ? r.p.steps.reduce((t, x) => t + x.sec, 0) : Math.round(exoElapsed(r)), k = exoKcal(r.p.steps, secs);
+  if (secs >= 60) { S.exo = S.exo || {}; S.exo.done = S.exo.done || {}; const old = S.exo.done[r.d]; S.exo.done[r.d] = { s: secs + (old && !finished ? old.s : 0), k: k + (old && !finished ? old.k : 0), min: r.p.min }; save(); }
+  toast(finished ? `Bravo ! ${r.p.min} min, ≈ ${k} cal brûlées 💪` : secs >= 60 ? `Arrêté : ${Math.round(secs / 60)} min comptées, ≈ ${k} cal` : "Arrêté");
+  if (history.state && history.state.exo) history.back();
+  if (S.view === "suivi") rSuivi();
+}
+window.addEventListener("popstate", () => { if (exoRun) exoEnd(false); }); // the phone's back button stops the workout (minutes done are kept)
+// step counter while the app is open (phone's motion sensor): a step is a peak of the acceleration
+const pedo = { on: false, n: 0, f: 9.8, last: 0, up: false };
+function pedoMotion(e) {
+  const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+  const m = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z); pedo.f = pedo.f * 0.8 + m * 0.2; // smoothed
+  const now = Date.now();
+  if (!pedo.up && pedo.f > 11.2 && now - pedo.last > 280) { pedo.up = true; pedo.last = now; pedo.n++; if (pedo.n % 5 === 0 && S.view === "suivi") { const b = document.querySelector("#v-suivi [data-pedo]"); const p = b && b.closest("form") && b.closest("form").nextElementSibling; if (p) p.textContent = `${L.FR(pedo.n, 0)} pas comptés`; } }
+  if (pedo.up && pedo.f < 10.2) pedo.up = false;
+}
+async function pedoToggle() {
+  if (!pedo.on) {
+    try { if (typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission) { const r = await DeviceMotionEvent.requestPermission(); if (r !== "granted") return toast("Le cell n'a pas permis de compter les pas"); } } catch (e) {}
+    if (!("DeviceMotionEvent" in window)) return toast("Ce cell ne permet pas de compter les pas ici : écris le nombre de Samsung Health");
+    pedo.on = true; pedo.n = 0; pedo.last = 0; window.addEventListener("devicemotion", pedoMotion); keepAwake(true);
+  } else {
+    pedo.on = false; window.removeEventListener("devicemotion", pedoMotion); keepAwake(false);
+    if (pedo.n) { S.pas = S.pas || {}; S.pas[today()] = (S.pas[today()] || 0) + pedo.n; save(); toast(`${L.FR(pedo.n, 0)} pas ajoutés`); }
+  }
+  rSuivi();
+}
+
 // the weight I am aiming for: how far, how much done, and when at this pace
 function suPace() { // lb (or kg) per week, from the trend of the last 4 weeks
   const rows = suRows(addDays(today(), -34), today()), tr = suTrend(rows).map((v, i) => [i, v]).filter(([, v]) => v != null);
@@ -4020,17 +4184,17 @@ function suTable() {
   const from = suAll ? first : [first, addDays(to, -13)].sort()[1], rows = suRows(from, to).reverse(), goal = suGoal(), u = S.poidsU || "lb";
   return `<div class="card" style="margin-bottom:12px"><b>Jour par jour</b>
     <div style="overflow-x:auto;margin-top:8px"><table class="small" style="width:100%;border-collapse:collapse">
-      <thead><tr style="text-align:left;border-bottom:2px solid var(--line,#ccc)"><th style="padding:4px">Jour</th><th>Poids</th><th>Écart</th><th>Calories</th>${goal ? "<th>Objectif</th>" : ""}</tr></thead>
+      <thead><tr style="text-align:left;border-bottom:2px solid var(--line,#ccc)"><th style="padding:4px">Jour</th><th>Poids</th><th>Écart</th><th>Calories</th>${goal ? "<th>Objectif</th>" : ""}<th>Bouger</th></tr></thead>
       <tbody>${rows.map((r) => `<tr style="border-bottom:1px solid var(--line,#eee)"><td style="padding:5px 4px;white-space:nowrap"><button class="linkish" data-sudgo="${r.d}" style="border:0;background:none;padding:0;font:inherit;text-decoration:underline;color:inherit">${suDate(r.d)}</button></td>
         <td>${r.w != null ? suFmt(r.w) + " " + u : "–"}</td>
         <td style="color:${r.dw == null ? "inherit" : r.dw <= 0 ? "var(--green)" : "var(--red)"}">${r.dw == null ? "" : suSign(r.dw)}</td>
-        <td>${r.k ? L.FR(r.k, 0) : "–"}</td>${goal ? `<td>${r.k ? (r.k <= goal ? `<span style="color:var(--green)">✓ −${L.FR(goal - r.k, 0)}</span>` : `<span style="color:var(--red)">+${L.FR(r.k - goal, 0)}</span>`) : ""}</td>` : ""}</tr>`).join("")}</tbody></table></div>
+        <td>${r.k ? L.FR(r.k, 0) : "–"}</td>${goal ? `<td>${r.k ? (r.k <= goal ? `<span style="color:var(--green)">✓ −${L.FR(goal - r.k, 0)}</span>` : `<span style="color:var(--red)">+${L.FR(r.k - goal, 0)}</span>`) : ""}</td>` : ""}<td>${exoDone(r.d) ? `<span style="color:var(--green)">✓ ${exoDone(r.d).k}</span>` : exoMissed(r.d) ? `<span class="mute">✗</span>` : ""}${(S.pas || {})[r.d] ? `<div class="mute">${L.FR(S.pas[r.d], 0)} pas</div>` : ""}</td></tr>`).join("")}</tbody></table></div>
     ${first < addDays(to, -13) ? `<div class="row" style="justify-content:center;margin-top:8px"><button class="btn sm" data-suall="1">${suAll ? "Voir seulement les 14 derniers jours" : "Voir tous les jours"}</button></div>` : ""}
     <p class="small mute" style="margin:6px 0 0">Touche une date pour voir ou corriger cette journée.</p></div>`;
 }
 // the year: month by month, then the totals
 function suYearCard() {
-  const days = [...new Set((S.repas || []).map((x) => x.d).concat(suWeights().map((x) => x.d)))];
+  const days = [...new Set((S.repas || []).map((x) => x.d).concat(suWeights().map((x) => x.d), Object.keys((S.exo && S.exo.done) || {})))];
   if (!days.length) return "";
   const years = [...new Set(days.map((d) => d.slice(0, 4)))].sort().reverse(), y = years.includes(suYear) ? suYear : years[0];
   const W = suWeights().filter((x) => x.d.startsWith(y)), goal = suGoal(), u = S.poidsU || "lb";
@@ -4038,8 +4202,9 @@ function suYearCard() {
   const MO = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
   const months = MO.map((name, i) => {
     const p = `${y}-${String(i + 1).padStart(2, "0")}`, mw = W.filter((x) => x.d.startsWith(p)), mk = Object.entries(km).filter(([d]) => d.startsWith(p)).map(([, k]) => k);
-    if (!mw.length && !mk.length) return null;
-    return { name, a: mw[0] && mw[0].v, b: mw.length && mw[mw.length - 1].v, n: mw.length, avg: mk.length ? mk.reduce((t, k) => t + k, 0) / mk.length : 0, kd: mk.length, ok: goal ? mk.filter((k) => k <= goal).length : 0 };
+    const ex = Object.entries((S.exo && S.exo.done) || {}).filter(([d]) => d.startsWith(p)).map(([, v]) => v);
+    if (!mw.length && !mk.length && !ex.length) return null;
+    return { name, a: mw[0] && mw[0].v, b: mw.length && mw[mw.length - 1].v, n: mw.length, avg: mk.length ? mk.reduce((t, k) => t + k, 0) / mk.length : 0, kd: mk.length, ok: goal ? mk.filter((k) => k <= goal).length : 0, ed: ex.length, ek: ex.reduce((t, v) => t + v.k, 0) };
   }).filter(Boolean);
   const allK = Object.values(km), first = W[0], last = W[W.length - 1], diff = first && last ? last.v - first.v : 0;
   const weeks = first && last ? Math.max(1, (new Date(last.d) - new Date(first.d)) / 6048e5) : 1;
@@ -4048,13 +4213,14 @@ function suYearCard() {
     ${W.length >= 2 ? `<p style="margin:8px 0 0;font-size:17px">Du ${suDate(first.d)} au ${suDate(last.d)} : <b style="color:${diff <= 0 ? "var(--green)" : "var(--red)"}">${suSign(diff)} ${u}</b>
       <span class="small">(${suFmt(first.v)} → ${suFmt(last.v)} ${u}, ${suSign(diff / weeks)} ${u} par semaine en moyenne)</span></p>` : ""}
     ${Number(S.poidsCible) && last ? `<p class="small" style="margin:6px 0 0">🎯 But : ${suFmt(Number(S.poidsCible))} ${u} · ${Math.abs(last.v - Number(S.poidsCible)) < 0.05 || (first.v >= Number(S.poidsCible) ? last.v <= Number(S.poidsCible) : last.v >= Number(S.poidsCible)) ? "<b style=\"color:var(--green)\">atteint</b>" : `il restait ${suFmt(Math.abs(last.v - Number(S.poidsCible)))} ${u} à la dernière pesée de l'année`}</p>` : ""}
+    ${(() => { const ex = Object.entries((S.exo && S.exo.done) || {}).filter(([d]) => d.startsWith(y)).map(([, v]) => v); return ex.length ? `<p class="small" style="margin:6px 0 0">🏃 ${ex.length} jour${ex.length > 1 ? "s" : ""} d'exercice · ${Math.round(ex.reduce((t, v) => t + v.s, 0) / 60)} min · <b>${L.FR(ex.reduce((t, v) => t + v.k, 0), 0)} cal</b> brûlées</p>` : ""; })()}
     ${allK.length ? `<p class="small" style="margin:6px 0 0">${allK.length} jour${allK.length > 1 ? "s" : ""} de repas notés · moyenne <b>${L.FR(allK.reduce((t, k) => t + k, 0) / allK.length, 0)} cal</b> par jour${goal ? ` · ${allK.filter((k) => k <= goal).length} jours dans l'objectif` : ""}</p>` : ""}
     <div style="overflow-x:auto;margin-top:8px"><table class="small" style="width:100%;border-collapse:collapse">
-      <thead><tr style="text-align:left;border-bottom:2px solid var(--line,#ccc)"><th style="padding:4px">Mois</th><th>Poids</th><th>Écart</th><th>Cal/jour</th><th>Jours notés</th></tr></thead>
+      <thead><tr style="text-align:left;border-bottom:2px solid var(--line,#ccc)"><th style="padding:4px">Mois</th><th>Poids</th><th>Écart</th><th>Cal/jour</th><th>Jours notés</th><th>Exercice</th></tr></thead>
       <tbody>${months.map((m) => { const dm = m.n ? m.b - m.a : null; return `<tr style="border-bottom:1px solid var(--line,#eee)"><td style="padding:5px 4px">${m.name}</td>
         <td style="white-space:nowrap">${m.n ? (m.n > 1 ? `${suFmt(m.a)} → ${suFmt(m.b)}` : suFmt(m.a)) : "–"}</td>
         <td style="color:${dm == null || !m.n ? "inherit" : dm <= 0 ? "var(--green)" : "var(--red)"}">${m.n > 1 ? suSign(dm) : ""}</td>
-        <td>${m.kd ? L.FR(m.avg, 0) : "–"}</td><td>${m.kd}${goal && m.kd ? ` <span class="mute">(${m.ok} ✓)</span>` : ""}</td></tr>`; }).join("")}</tbody></table></div>
+        <td>${m.kd ? L.FR(m.avg, 0) : "–"}</td><td>${m.kd}${goal && m.kd ? ` <span class="mute">(${m.ok} ✓)</span>` : ""}</td><td>${m.ed ? `${m.ed} j · ${m.ek} cal` : "–"}</td></tr>`; }).join("")}</tbody></table></div>
     <p class="small mute" style="margin:6px 0 0">Écart du mois : de la première à la dernière pesée du mois. ✓ = jours sous ton objectif de calories.</p></div>`;
 }
 async function suRead(files) {
@@ -4114,7 +4280,7 @@ function minceTop() {
   </div>`;
 }
 let profOpen = false;
-const PROF_KEYS = ["nomProfil", "prof", "poids", "poidsU", "kcalJour", "repas", "poidsCible", "poidsDepart"];
+const PROF_KEYS = ["nomProfil", "prof", "poids", "poidsU", "kcalJour", "repas", "poidsCible", "poidsDepart", "exo", "pas"];
 function ensureProfiles() { if (!Array.isArray(S.profils) || !S.profils.length) { S.profils = [{}]; S.profIdx = 0; } if (!S.nomProfil) S.nomProfil = "Moi"; }
 function keepProfile() { ensureProfiles(); const o = {}; for (const k of PROF_KEYS) if (S[k] !== undefined) o[k] = JSON.parse(JSON.stringify(S[k])); S.profils[S.profIdx || 0] = o; }
 function loadProfile(i) { keepProfile(); const o = S.profils[i] || {}; for (const k of PROF_KEYS) { if (o[k] !== undefined) S[k] = JSON.parse(JSON.stringify(o[k])); else delete S[k]; } S.profIdx = i; ensureProfiles(); save(); rMince(); }
@@ -6590,6 +6756,14 @@ document.addEventListener("click", (e) => {
   if (d.sudel) { const x = (S.repas || []).find((m) => m.id === d.sudel); if (!x || !confirm(`Enlever « ${x.n || "ce repas"} » (${L.FR(Number(x.k) || 0, 0)} cal) ?`)) return; S.repas = S.repas.filter((m) => m.id !== d.sudel); if (x.ph) MealPh.del(x.id); save(); return rSuivi(); }
   if (d.super) { suPer = Number(d.super); return rSuivi(); }
   if (d.suall) { suAll = !suAll; return rSuivi(); }
+  if (d.exomin) { S.exo = S.exo || {}; S.exo.min = Number(d.exomin); save(); return rSuivi(); }
+  if (d.exogo) return exoStart(d.exogo);
+  if (d.exotick) { const p = exoPlan(d.exotick, exoLvl()); S.exo = S.exo || {}; S.exo.done = S.exo.done || {}; S.exo.done[d.exotick] = { s: p.min * 60, k: p.kcal, min: p.min }; save(); toast(`✓ Coché : ≈ ${p.kcal} cal`); return rSuivi(); }
+  if (d.exoundo) { if (S.exo && S.exo.done) delete S.exo.done[d.exoundo]; save(); return rSuivi(); }
+  if (d.exostop) return exoEnd(false);
+  if (d.exopause && exoRun) { if (exoRun.paused) { exoRun.paused = false; exoRun.t0 = Date.now(); } else { exoRun.acc = exoElapsed(); exoRun.paused = true; } return exoDraw(); }
+  if (d.exoskip && exoRun) { let s = 0; for (let i = 0; i <= exoRun.i; i++) s += exoRun.p.steps[i].sec; exoRun.acc = s; exoRun.t0 = Date.now(); exoRun.left = null; return exoTick(); }
+  if (d.pedo) return pedoToggle();
   if (d.sudepart) { const W = suWeights(); if (!W.length) return; const w = W[W.length - 1]; S.poidsDepart = { d: w.d, v: w.v }; save(); toast("Nouveau départ : " + suFmt(w.v) + " " + (S.poidsU || "lb")); return rSuivi(); }
   if (d.suzoom) { const x = (S.repas || []).find((m) => m.id === d.suzoom); MealPh.url(d.suzoom).then((u) => u && zoomSrc(u, x ? `${x.n} · ${L.FR(Number(x.k) || 0, 0)} cal` : "")); return; }
   if (d.poidsdel) { const W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d)); W.pop(); S.poids = W; save(); return rMince(); }
@@ -6894,6 +7068,7 @@ document.addEventListener("submit", (e) => {
   if (e.target.id === "kcalForm") { e.preventDefault(); const v = Math.round(Number($("#kcalJour").value) || 0); S.kcalJour = v >= 800 && v <= 5000 ? v : 0; save(); toast(S.kcalJour ? `Objectif : ${S.kcalJour} calories par jour` : "Objectif enlevé"); return rMince(); }
   if (e.target.id === "suManual") { e.preventDefault(); const d = suDay || today(), n = $("#suMn").value.trim().slice(0, 80), k = Math.round(Number($("#suMk").value) || 0), p = Math.round(Number($("#suMp").value) || 0); if (!n) return;
     S.repas = (S.repas || []).concat({ id: d + "-" + Date.now().toString(36), d, t: d === today() ? new Date().toTimeString().slice(0, 5) : "", n, k, p }); save(); toast(`Ajouté : ${L.FR(k, 0)} cal`); return rSuivi(); }
+  if (e.target.id === "pasForm") { e.preventDefault(); const v = Math.round(Number($("#pasVal").value) || 0), d = suDay || today(); S.pas = S.pas || {}; if (v > 0) S.pas[d] = v; else delete S.pas[d]; save(); toast(v ? `${L.FR(v, 0)} pas : ≈ ${L.FR(stepKcal(v), 0)} cal` : "Pas effacés"); return rSuivi(); }
   if (e.target.id === "suCible") { e.preventDefault(); const raw = String($("#suCv").value).trim(); if (!raw) { delete S.poidsCible; save(); return rSuivi(); } const v = Number(raw.replace(",", ".")); if (!(v > 20 && v < 1000)) return toast("Écris le poids visé, par exemple 190");
     S.poidsCible = Math.round(v * 10) / 10; save(); toast("But enregistré : " + suFmt(S.poidsCible) + " " + (S.poidsU || "lb")); return rSuivi(); }
   if (e.target.id === "suPoids") { e.preventDefault(); const v = Number(String($("#suPv").value).replace(",", ".")); if (!(v > 20 && v < 1000)) return toast("Écris ton poids, par exemple 210");

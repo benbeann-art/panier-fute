@@ -619,7 +619,8 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
     if (f === 1) return String(w + 1);
     return (w ? String(w) : "") + (FRAC[f] || (w ? "" : "¼"));
   }
-  function fmtQty(ing, q, exact) {
+  const gramsOr = (g) => " ou ≈ " + (g >= 995 ? FR(g / 1000, 1).replace(/,0$/, "") + " kg" : (g < 100 ? Math.max(5, Math.round(g / 5) * 5) : Math.round(g / 10) * 10) + " g");
+  function fmtQty(ing, q, exact, grams) {
     if (ing.u === "g") {
       if (q >= 995) { // 999 g rounds to 1000 g: say 1 kg
         const kg = FR(q / 1000, 1) + " kg";
@@ -631,7 +632,11 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
     if (ing.u === "u" && ing.n.startsWith("Ail")) {
       // a head has about 10 cloves: only talk about heads when it is close to one or more
       const n = Math.max(1, Math.ceil(q - 0.05)), h = Math.round(n / 10);
-      return n + (n > 1 ? " gousses" : " gousse") + (n >= 8 ? " (≈ " + Math.max(1, h) + " tête" + (h > 1 ? "s" : "") + ")" : "");
+      return n + (n > 1 ? " gousses" : " gousse") + (n >= 8 ? " (≈ " + Math.max(1, h) + " tête" + (h > 1 ? "s" : "") + ")" : "") + (grams && ing.w ? gramsOr(n * ing.w) : "");
+    }
+    if (ing.u === "u" && grams && ing.w) { // fresh produce: "2 bottes ou ≈ 120 g", "3 ou ≈ 450 g"
+      const n = Math.max(1, Math.ceil(q - 0.05)), bunch = /\(botte\)/.test(ing.n);
+      return n + (bunch ? (n > 1 ? " bottes" : " botte") : "") + gramsOr(q * ing.w);
     }
     if (ing.u === "u") return exact ? String(Math.round(q * 100) / 100).replace(".", ",") : String(Math.max(1, Math.ceil(q - 0.05)));
     if (ing.u === "cs") return q < 0.9 ? fmtSpoon(q * 3) + " c. à thé" : fmtSpoon(q) + " c. à soupe"; // ⅓ tablespoon is 1 teaspoon
@@ -4014,7 +4019,7 @@ function rRec() {
     ${!pool.length && !["mes", "ia", "aime"].includes(S.rf) ? `<div class="empty" style="margin-top:12px">Aucune recette trouvée${colHits.length ? ` dans les repas. Dans les <b>collations</b> : ${colHits.slice(0, 6).map((r) => `<button class="btn sm" data-open="${r.id}">${esc(r.n)}</button>`).join(" ")} <button class="btn sm red" data-go="collations">Voir les collations →</button>` : ""}${S.cat || S.cuis || S.tag ? ` avec les filtres choisis (${[S.cat, S.cuis, { vite: "Vite fait", sante: "Santé", vege: "Végé" }[S.tag]].filter(Boolean).join(", ")}). <button class="btn sm red" id="clrF">Enlever les filtres</button>` :colHits.length ? "" : "."}${aiOn() && S.q.trim() ? ` <button class="btn sm red" data-askq="1">Demander « ${esc(S.q.trim())} » à l'IA</button>` : ""}</div>` : ""}`;
 }
 // ---------- calories per portion (NUT table, raw weights; a recipe is written for 12 portions) ----------
-const UNIT_G = {"thon":170,"tortilla_mais":26,"oeufs":50,"citrouille_puree":800,"pois_chiches":540,"lentilles":540,"haricots_noirs":540,"haricots_rouges":540,"tofu":454,"oignon":150,"ail":5,"poivron":160,"brocoli":300,"chou_fleur":600,"courgette":200,"laitue":500,"tomate":120,"concombre":300,"poireau":250,"citron":60,"lime":45,"coriandre":40,"persil":40,"oignon_vert":100,"avocat":150,"fromage_tranche":20,"pain_tranche":35,"kaiser":60,"baguette":270,"tortilla":60,"pita":60,"croissant":55,"ciabatta":90,"bagel":100,"pain_sousmarin":80,"tomates_des":796,"pate_tomate":156,"lait_coco":400,"ananas":398,"mais_conserve":398,"sel":6,"poivre":2,"pate_tarte":250,"aubergine":450,"pomme":180,"pain_burger":60,"pain_hotdog":45,"kd":200,"haricots_blancs":540,"poire":180,"clementine":75,"orange":130}; // grams in one unit (for the size of a portion)
+const UNIT_G = {"thon":170,"tortilla_mais":26,"oeufs":50,"citrouille_puree":800,"pois_chiches":540,"lentilles":540,"haricots_noirs":540,"haricots_rouges":540,"tofu":454,"oignon":150,"ail":5,"poivron":160,"brocoli":300,"chou_fleur":600,"courgette":200,"laitue":500,"tomate":120,"concombre":300,"poireau":250,"citron":60,"lime":45,"coriandre":60,"persil":60,"oignon_vert":100,"avocat":150,"fromage_tranche":20,"pain_tranche":35,"kaiser":60,"baguette":270,"tortilla":60,"pita":60,"croissant":55,"ciabatta":90,"bagel":100,"pain_sousmarin":80,"tomates_des":796,"pate_tomate":156,"lait_coco":400,"ananas":398,"mais_conserve":398,"sel":6,"poivre":2,"pate_tarte":250,"aubergine":450,"pomme":180,"pain_burger":60,"pain_hotdog":45,"kd":200,"haricots_blancs":540,"poire":180,"clementine":75,"orange":130}; // grams in one unit (for the size of a portion)
 const KC_DRY = new Set(["riz", "riz_basmati", "pates", "spaghetti", "macaroni", "lasagne", "nouilles_oeufs", "nouilles_riz", "nouilles_lomein", "pates_sg", "couscous", "quinoa", "orge", "pois_jaunes", "feves_seches", "riz_arborio", "avoine", "kd"]);
 const kcalCache = new Map();
 function kcalOf(r) { // {k: kcal per portion, w: grams per portion (cooked), ok: every ingredient known}
@@ -4146,7 +4151,7 @@ function openRec(id) {
     <button class="btn red" id="cookGo" style="margin-top:12px;width:100%">Mode cuisine pas à pas</button>
     <h3 style="margin:22px 0 4px;font-weight:900">Ingrédients</h3>
     <ul class="ings">${lines.map(([k, q, isAj]) => { const sp = ix[k]; const mix = k === "cannelle" && r.s.some((t) => /\{Σ/.test(t)) ? lines.filter((l) => ["cannelle", "gingembre_moulu", "muscade", "girofle"].includes(l[0])).reduce((t, l) => t + l[1], 0) : 0;
-      return `<li><span>${esc(ING[k].n)}${k === "citrouille_puree" ? `<br><span class="small mute">ou ${freshPumpkinTxt(q)} : cuite et en purée, pas râpée (voir plus haut)</span>` : ""}${mix ? `<br><span class="small mute">ou ${L.fmtQty(ING.cannelle, mix)} d'épices pour tarte à la citrouille toutes prêtes à la place des ${lines.filter((l) => ["cannelle", "gingembre_moulu", "muscade", "girofle"].includes(l[0])).length} épices</span>` : ""}${sp ? ` <span class="tag mini ${noteCls(sp[0].cote)}">${noteTxt(sp[0].cote)}</span> <span class="small mute">${esc(sp[0].mag)}</span>` : ""}</span><span class="q">${L.fmtQty(ING[k], q, ING[k].u !== "u")}${ING[k].u === "g" && cupTxt(k, q) ? `<br><span class="small mute">${cupTxt(k, q)}</span>` : ""}${isAj ? ` <span class="chip sp">IA</span>` : ""}</span></li>`; }).join("")}</ul>
+      return `<li><span>${esc(ING[k].n)}${k === "citrouille_puree" ? `<br><span class="small mute">ou ${freshPumpkinTxt(q)} : cuite et en purée, pas râpée (voir plus haut)</span>` : ""}${mix ? `<br><span class="small mute">ou ${L.fmtQty(ING.cannelle, mix)} d'épices pour tarte à la citrouille toutes prêtes à la place des ${lines.filter((l) => ["cannelle", "gingembre_moulu", "muscade", "girofle"].includes(l[0])).length} épices</span>` : ""}${sp ? ` <span class="tag mini ${noteCls(sp[0].cote)}">${noteTxt(sp[0].cote)}</span> <span class="small mute">${esc(sp[0].mag)}</span>` : ""}</span><span class="q">${L.fmtQty(ING[k], q, ING[k].u !== "u", true)}${ING[k].u === "g" && cupTxt(k, q) ? `<br><span class="small mute">${cupTxt(k, q)}</span>` : ""}${isAj ? ` <span class="chip sp">IA</span>` : ""}</span></li>`; }).join("")}</ul>
     <h3 style="margin:22px 0 4px;font-weight:900">Étapes</h3>
     <p class="small mute" style="margin:0 0 8px">${r.lot ? "Les quantités sont pour une citrouille : multiplie-les par le nombre de citrouilles." : r.col ? "Les étapes sont écrites pour 12 collations ; les quantités entre parenthèses suivent ton nombre de collations." : "Les étapes sont écrites pour 12 portions ; pour une plus grosse recette, prends une plus grande casserole ou cuis en 2 fois."}</p>
     <div class="row" style="margin:0 0 8px"><label class="chk"><input type="checkbox" id="awake" ${wakeOn ? "checked" : ""}>Garder l'écran allumé pendant que je cuisine</label></div>
@@ -4612,7 +4617,7 @@ function prepList(r) {
   const PKS = ["cannelle", "gingembre_moulu", "muscade", "girofle"], pkMix = r.s.some((t) => /\{Σ/.test(t)); let pkQ = 0; const pkN = [];
   for (const [id, q] of L.scaleRecipe(r, ING, cfgOf(r.id), ajustOf(r.id))) {
     const ing = ING[id]; if (!ing) continue;
-    const name = ing.n.split(" (")[0], qt = L.fmtQty(ing, q, ing.u !== "u"); // whole eggs, apples… like in the steps
+    const name = ing.n.split(" (")[0], qt = L.fmtQty(ing, q, ing.u !== "u", true); // whole eggs, apples… like in the steps
     if (PREP[id]) out.veg.push(`${name} (${qt}) : ${prepVerb(r, id)}`);
     else if (ing.r === "Viandes" || ing.r === "Poissons et fruits de mer") out.meat.push(`${name} (${qt}) : ${meatCut(r, id)}`);
     else if (ing.u === "ct" || ing.u === "cs") { out.spices.push(`${name} : ${qt}`); if (pkMix && PKS.includes(id)) { pkQ += q; pkN.push(name.toLowerCase()); } }
@@ -4815,7 +4820,7 @@ function stepsOf(r) {
     if (id === "citrouille_puree") { const n = Math.max(1, Math.ceil(v - 0.05)); return `${v < 0.95 ? (v < 0.4 ? "⅓ de" : v < 0.6 ? "la moitié de" : "⅔ de") + " la boîte" : n + (n > 1 ? " boîtes" : " boîte")}, ou ${freshPumpkinTxt(v)}`; }
     if (g.u === "u" && /conserve|\(\d+ ?(ml|g)\)/i.test(g.n)) { const n = f ? Math.max(1, Math.round(v)) : Math.ceil(v); return n + (n > 1 ? " boîtes" : " boîte"); }
     const c = g.u === "g" ? cupTxt(id, v) : "";
-    return String(L.fmtQty(g, v)).replace(/ \((≈[^()]*)\)/g, ", $1") + (c ? ", " + c : "");
+    return String(L.fmtQty(g, v, false, true)).replace(/ \((≈[^()]*)\)/g, ", $1") + (c ? ", " + c : "");
   };
   const nm = (id) => { const g = ING[id]; if (!g) return id; const n = g.n.split(" (")[0]; return n.charAt(0).toLowerCase() + n.slice(1); };
   const sum = (ids) => { const g = ING[ids[0]]; let v = 0; for (const id of ids) v += q[id] || 0; return g && v ? String(L.fmtQty(g, v)) : ""; };
@@ -6658,7 +6663,9 @@ function start() {
 const getJSON = (name, inline) => (inline ? Promise.resolve(inline) : fetch(name).then((r) => r.json()));
 Promise.all([getJSON("recettes.json", window.DATA_RECETTES), getJSON("speciaux.json", window.DATA_SPECIAUX).catch(() => null)])
   .then(([d, sp]) => {
-    DATA = d; ING = d.ing; REC = d.rec; COL = d.col || []; BYID = Object.fromEntries(REC.concat(COL).map((r) => [r.id, r]));
+    DATA = d; ING = d.ing; REC = d.rec; COL = d.col || [];
+    BYID = Object.fromEntries(REC.concat(COL).map((r) => [r.id, r]));
+    for (const k in UNIT_G) if (ING[k] && ING[k].u === "u" && /^Fruits/.test(ING[k].r) && !/^(?:citron|lime)$/.test(k)) ING[k].w = UNIT_G[k]; // lemons and limes are for juice: a count says it better // "1 botte ou ≈ 60 g"
     if (sp && (!SPEC || sp.debut > SPEC.debut)) SPEC = sp;
     if (S.spec && S.spec.items && (!SPEC || S.spec.debut >= SPEC.debut)) SPEC = S.spec;
     initCatalog();

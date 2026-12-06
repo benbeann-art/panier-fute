@@ -3939,11 +3939,38 @@ function rSuivi() {
       <form id="suPoids" class="row" style="margin-top:8px;align-items:center;flex-wrap:nowrap"><input type="number" id="suPv" inputmode="decimal" step="0.1" min="40" max="900" value="${wDay ? suFmt(wDay.v) : ""}" placeholder="${W.length ? suFmt(W[W.length - 1].v) : u === "lb" ? "ex. 210" : "ex. 95"}" style="max-width:120px">
         <button type="button" class="btn sm" data-poidsu="1">${u}</button><button class="btn sm red">${wDay ? "Corriger" : "Enregistrer"}</button></form>
       <p class="small mute" style="margin:6px 0 0">Pèse-toi le matin, après la toilette et avant de manger : c'est plus juste. Le poids varie de 1 à 3 lb d'un jour à l'autre (eau, sel) : regarde la tendance.</p>
+      ${suGoalBox()}
     </div>
     ${suCharts()}
     ${suTable()}
     ${suYearCard()}`;
   suHydrate();
+}
+// the weight I am aiming for: how far, how much done, and when at this pace
+function suPace() { // lb (or kg) per week, from the trend of the last 4 weeks
+  const rows = suRows(addDays(today(), -34), today()), tr = suTrend(rows).map((v, i) => [i, v]).filter(([, v]) => v != null);
+  const a = tr.find(([i]) => i >= 6), b = tr[tr.length - 1];
+  return a && b && b[0] - a[0] >= 10 ? ((b[1] - a[1]) / (b[0] - a[0])) * 7 : null;
+}
+function suGoalBox() {
+  const u = S.poidsU || "lb", W = suWeights(), cur = W.length ? W[W.length - 1].v : null, tg = Number(S.poidsCible) || 0;
+  const form = `<form id="suCible" class="row" style="margin-top:8px;align-items:center;flex-wrap:nowrap"><label for="suCv" class="small" style="white-space:nowrap">Poids visé</label>
+    <input type="number" id="suCv" inputmode="decimal" step="0.5" min="40" max="900" value="${tg ? suFmt(tg) : ""}" placeholder="${u === "lb" ? "ex. 190" : "ex. 85"}" style="max-width:110px"><span class="small">${u}</span><button class="btn sm">${tg ? "Changer" : "OK"}</button></form>`;
+  if (!tg) return `<hr style="border:0;border-top:1px solid var(--line,#ddd);margin:12px 0"><b>🎯 Mon but</b>${form}<p class="small mute" style="margin:4px 0 0">Mets le poids que tu veux atteindre : l'app te montre le chemin fait, ce qui reste et la date prévue à ton rythme.</p>`;
+  if (cur == null) return `<hr style="border:0;border-top:1px solid var(--line,#ddd);margin:12px 0"><b>🎯 Mon but : ${suFmt(tg)} ${u}</b>${form}<p class="small mute" style="margin:4px 0 0">Entre ton poids pour voir ce qui reste.</p>`;
+  const start = S.poidsDepart && W.some((x) => x.d >= S.poidsDepart.d) ? S.poidsDepart.v : W[0].v, down = start >= tg;
+  const left = down ? cur - tg : tg - cur, total = Math.abs(start - tg), done = total ? Math.max(0, Math.min(100, Math.round(((total - Math.max(0, left)) / total) * 100))) : 100;
+  const pace = suPace(), good = pace != null && (down ? pace < -0.05 : pace > 0.05);
+  const weeks = good && left > 0 ? left / Math.abs(pace) : null, eta = weeks ? addDays(today(), Math.round(weeks * 7)) : null;
+  const fast = down && pace != null && pace < -(u === "lb" ? 2.2 : 1); // more than about 1 kg a week
+  return `<hr style="border:0;border-top:1px solid var(--line,#ddd);margin:12px 0"><b>🎯 Mon but : ${suFmt(tg)} ${u}</b>
+    ${left <= 0 ? `<p style="margin:6px 0 0;font-size:18px"><b style="color:var(--green)">But atteint ! 🎉</b> Tu es à ${suFmt(cur)} ${u}.</p>`
+    : `<p style="margin:6px 0 0">Il reste <b style="font-size:18px">${suFmt(left)} ${u}</b> à ${down ? "perdre" : "prendre"} (départ ${suFmt(start)} → maintenant ${suFmt(cur)}).</p>`}
+    <div style="height:12px;border-radius:6px;background:#e4e0d8;overflow:hidden;margin:6px 0"><div style="height:100%;width:${done}%;background:#2e8b47"></div></div>
+    <p class="small" style="margin:0">${done} % du chemin fait${left > 0 ? (eta ? ` · à ton rythme (${suSign(pace)} ${u} par semaine), tu y seras vers le <b>${suDate(eta)}</b>` : pace == null ? " · pèse-toi pendant 2 semaines pour voir la date prévue" : ` · ces dernières semaines, la tendance ne va pas vers ton but`) : ""}.</p>
+    ${fast ? `<p class="small" style="margin:4px 0 0;color:var(--red)">Tu perds plus de 1 kg par semaine : c'est rapide. Assure-toi de manger assez de protéines, et parles-en à ton médecin si ça continue.</p>` : ""}
+    <details style="margin-top:6px"><summary class="small" style="cursor:pointer">Changer le but ou le point de départ</summary>${form}
+      <p class="small mute" style="margin:4px 0 0">Départ : ${S.poidsDepart ? `${suFmt(S.poidsDepart.v)} ${u} le ${suDate(S.poidsDepart.d)}` : `ta première pesée (${suFmt(W[0].v)} ${u}, ${suDate(W[0].d)})`}. <button class="btn sm" data-sudepart="1">Repartir d'aujourd'hui</button></p></details>`;
 }
 async function suHydrate() { for (const im of document.querySelectorAll("#v-suivi img[data-mph]")) { const u = await MealPh.url(im.dataset.mph); if (u) im.src = u; else im.closest(".suth") && (im.closest(".suth").style.display = "none"); } }
 
@@ -3965,14 +3992,15 @@ function suCharts() {
   const Wd = 320, H = 150, X = (i) => 34 + (i * (Wd - 44)) / Math.max(1, rows.length - 1);
   let wsvg = `<p class="small mute">Pèse-toi au moins 2 jours pour voir ta courbe.</p>`;
   if (ws.length >= 2) {
-    const tr = suTrend(rows), vals = ws.map((r) => r.w), lo = Math.floor(Math.min(...vals) - 1), hi = Math.ceil(Math.max(...vals) + 1), Y = (v) => 10 + ((hi - v) / (hi - lo)) * (H - 30);
+    const tg = Number(S.poidsCible) || 0, tr = suTrend(rows), vals = ws.map((r) => r.w), lo = Math.floor(Math.min(...vals, tg || Infinity) - 1), hi = Math.ceil(Math.max(...vals, tg || -Infinity) + 1), Y = (v) => 10 + ((hi - v) / (hi - lo)) * (H - 30);
     const tline = tr.map((v, i) => (v == null ? null : `${X(i).toFixed(1)},${Y(v).toFixed(1)}`)).filter(Boolean).join(" ");
     wsvg = `<svg viewBox="0 0 ${Wd} ${H}" style="width:100%;height:auto" role="img" aria-label="Courbe du poids">
       ${[hi, (hi + lo) / 2, lo].map((v) => `<line x1="34" x2="${Wd - 6}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ddd"/><text x="2" y="${Y(v) + 3}" font-size="9" fill="currentColor">${suFmt(v)}</text>`).join("")}
+      ${tg ? `<line x1="34" x2="${Wd - 6}" y1="${Y(tg)}" y2="${Y(tg)}" stroke="#d4241b" stroke-dasharray="5 3" stroke-width="1.5"/><text x="${Wd - 8}" y="${Y(tg) - 3}" font-size="9" fill="#d4241b" text-anchor="end">But ${suFmt(tg)}</text>` : ""}
       <polyline points="${tline}" fill="none" stroke="#2e8b47" stroke-width="3" stroke-linejoin="round"/>
       ${rows.map((r, i) => (r.w == null ? "" : `<circle cx="${X(i).toFixed(1)}" cy="${Y(r.w).toFixed(1)}" r="${rows.length > 120 ? 1.5 : 2.5}" fill="#8fbf9c"/>`)).join("")}
       <text x="34" y="${H - 4}" font-size="9" fill="currentColor">${suDate(from)}</text><text x="${Wd - 6}" y="${H - 4}" font-size="9" fill="currentColor" text-anchor="end">${suDate(to)}</text></svg>
-      <p class="small" style="margin:2px 0 0">Points : tes pesées · ligne : ta tendance (moyenne de 7 jours). ${ws.length >= 2 ? `Sur la période : <b style="color:${ws[ws.length - 1].w <= ws[0].w ? "var(--green)" : "var(--red)"}">${suSign(ws[ws.length - 1].w - ws[0].w)} ${u}</b>` : ""}</p>`;
+      <p class="small" style="margin:2px 0 0">Points : tes pesées · ligne : ta tendance (moyenne de 7 jours)${Number(S.poidsCible) ? " · pointillé rouge : ton but" : ""}. ${ws.length >= 2 ? `Sur la période : <b style="color:${ws[ws.length - 1].w <= ws[0].w ? "var(--green)" : "var(--red)"}">${suSign(ws[ws.length - 1].w - ws[0].w)} ${u}</b>` : ""}</p>`;
   }
   let ksvg = `<p class="small mute">Prends tes repas en photo pour voir tes calories ici.</p>`;
   if (ks.length) {
@@ -4019,6 +4047,7 @@ function suYearCard() {
       ${years.length > 1 ? `<select id="suYear" style="max-width:100px">${years.map((v) => `<option ${v === y ? "selected" : ""}>${v}</option>`).join("")}</select>` : `<b>${y}</b>`}</div>
     ${W.length >= 2 ? `<p style="margin:8px 0 0;font-size:17px">Du ${suDate(first.d)} au ${suDate(last.d)} : <b style="color:${diff <= 0 ? "var(--green)" : "var(--red)"}">${suSign(diff)} ${u}</b>
       <span class="small">(${suFmt(first.v)} → ${suFmt(last.v)} ${u}, ${suSign(diff / weeks)} ${u} par semaine en moyenne)</span></p>` : ""}
+    ${Number(S.poidsCible) && last ? `<p class="small" style="margin:6px 0 0">🎯 But : ${suFmt(Number(S.poidsCible))} ${u} · ${Math.abs(last.v - Number(S.poidsCible)) < 0.05 || (first.v >= Number(S.poidsCible) ? last.v <= Number(S.poidsCible) : last.v >= Number(S.poidsCible)) ? "<b style=\"color:var(--green)\">atteint</b>" : `il restait ${suFmt(Math.abs(last.v - Number(S.poidsCible)))} ${u} à la dernière pesée de l'année`}</p>` : ""}
     ${allK.length ? `<p class="small" style="margin:6px 0 0">${allK.length} jour${allK.length > 1 ? "s" : ""} de repas notés · moyenne <b>${L.FR(allK.reduce((t, k) => t + k, 0) / allK.length, 0)} cal</b> par jour${goal ? ` · ${allK.filter((k) => k <= goal).length} jours dans l'objectif` : ""}</p>` : ""}
     <div style="overflow-x:auto;margin-top:8px"><table class="small" style="width:100%;border-collapse:collapse">
       <thead><tr style="text-align:left;border-bottom:2px solid var(--line,#ccc)"><th style="padding:4px">Mois</th><th>Poids</th><th>Écart</th><th>Cal/jour</th><th>Jours notés</th></tr></thead>
@@ -4085,7 +4114,7 @@ function minceTop() {
   </div>`;
 }
 let profOpen = false;
-const PROF_KEYS = ["nomProfil", "prof", "poids", "poidsU", "kcalJour", "repas"];
+const PROF_KEYS = ["nomProfil", "prof", "poids", "poidsU", "kcalJour", "repas", "poidsCible", "poidsDepart"];
 function ensureProfiles() { if (!Array.isArray(S.profils) || !S.profils.length) { S.profils = [{}]; S.profIdx = 0; } if (!S.nomProfil) S.nomProfil = "Moi"; }
 function keepProfile() { ensureProfiles(); const o = {}; for (const k of PROF_KEYS) if (S[k] !== undefined) o[k] = JSON.parse(JSON.stringify(S[k])); S.profils[S.profIdx || 0] = o; }
 function loadProfile(i) { keepProfile(); const o = S.profils[i] || {}; for (const k of PROF_KEYS) { if (o[k] !== undefined) S[k] = JSON.parse(JSON.stringify(o[k])); else delete S[k]; } S.profIdx = i; ensureProfiles(); save(); rMince(); }
@@ -6552,7 +6581,7 @@ document.addEventListener("click", (e) => {
   if (d.qclear) { S.q = ""; recLimit = 40; save(); rRec(); const el = $("#q"); if (el) el.focus(); return; }
   if (d.profnew) { keepProfile(); S.profils.push({ nomProfil: "Profil " + (S.profils.length + 1) }); profOpen = true; return loadProfile(S.profils.length - 1); }
   if (d.profdel) { ensureProfiles(); if (S.profils.length < 2 || !confirm(`Supprimer le profil « ${S.nomProfil} » (son poids et ses chiffres) ?`)) return; const i = S.profIdx || 0; S.profils.splice(i, 1); S.profIdx = 0; const o = S.profils[0] || {}; for (const k of PROF_KEYS) { if (o[k] !== undefined) S[k] = JSON.parse(JSON.stringify(o[k])); else delete S[k]; } save(); return rMince(); }
-  if (d.poidsu) { const nu = (S.poidsU || "lb") === "lb" ? "kg" : "lb", f = nu === "kg" ? 0.45359237 : 1 / 0.45359237; S.poids = (S.poids || []).map((x) => ({ d: x.d, v: Math.round(x.v * f * 10) / 10 })); S.poidsU = nu; save(); return S.view === "suivi" ? rSuivi() : rMince(); }
+  if (d.poidsu) { const nu = (S.poidsU || "lb") === "lb" ? "kg" : "lb", f = nu === "kg" ? 0.45359237 : 1 / 0.45359237; S.poids = (S.poids || []).map((x) => ({ d: x.d, v: Math.round(x.v * f * 10) / 10 })); if (S.poidsCible) S.poidsCible = Math.round(S.poidsCible * f * 10) / 10; if (S.poidsDepart) S.poidsDepart.v = Math.round(S.poidsDepart.v * f * 10) / 10; S.poidsU = nu; save(); return S.view === "suivi" ? rSuivi() : rMince(); }
   if (d.sud != null) { suDay = d.sud === "0" ? null : addDays(suDay || today(), Number(d.sud)); if (suDay && suDay >= today()) suDay = null; suRes = null; suPhoto = null; return rSuivi(); }
   if (d.sudgo) { suDay = d.sudgo === today() ? null : d.sudgo; suRes = null; rSuivi(); return window.scrollTo(0, 0); }
   if (d.suport && suRes) { suRes.f = Number(d.suport); return rSuivi(); }
@@ -6561,6 +6590,7 @@ document.addEventListener("click", (e) => {
   if (d.sudel) { const x = (S.repas || []).find((m) => m.id === d.sudel); if (!x || !confirm(`Enlever « ${x.n || "ce repas"} » (${L.FR(Number(x.k) || 0, 0)} cal) ?`)) return; S.repas = S.repas.filter((m) => m.id !== d.sudel); if (x.ph) MealPh.del(x.id); save(); return rSuivi(); }
   if (d.super) { suPer = Number(d.super); return rSuivi(); }
   if (d.suall) { suAll = !suAll; return rSuivi(); }
+  if (d.sudepart) { const W = suWeights(); if (!W.length) return; const w = W[W.length - 1]; S.poidsDepart = { d: w.d, v: w.v }; save(); toast("Nouveau départ : " + suFmt(w.v) + " " + (S.poidsU || "lb")); return rSuivi(); }
   if (d.suzoom) { const x = (S.repas || []).find((m) => m.id === d.suzoom); MealPh.url(d.suzoom).then((u) => u && zoomSrc(u, x ? `${x.n} · ${L.FR(Number(x.k) || 0, 0)} cal` : "")); return; }
   if (d.poidsdel) { const W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d)); W.pop(); S.poids = W; save(); return rMince(); }
   if (d.ing) { S.rf = "spec"; S.q = ING[d.ing].n.split(" (")[0]; S.cat = ""; S.cuis = ""; S.tag = ""; return show("recettes", false); }
@@ -6864,6 +6894,8 @@ document.addEventListener("submit", (e) => {
   if (e.target.id === "kcalForm") { e.preventDefault(); const v = Math.round(Number($("#kcalJour").value) || 0); S.kcalJour = v >= 800 && v <= 5000 ? v : 0; save(); toast(S.kcalJour ? `Objectif : ${S.kcalJour} calories par jour` : "Objectif enlevé"); return rMince(); }
   if (e.target.id === "suManual") { e.preventDefault(); const d = suDay || today(), n = $("#suMn").value.trim().slice(0, 80), k = Math.round(Number($("#suMk").value) || 0), p = Math.round(Number($("#suMp").value) || 0); if (!n) return;
     S.repas = (S.repas || []).concat({ id: d + "-" + Date.now().toString(36), d, t: d === today() ? new Date().toTimeString().slice(0, 5) : "", n, k, p }); save(); toast(`Ajouté : ${L.FR(k, 0)} cal`); return rSuivi(); }
+  if (e.target.id === "suCible") { e.preventDefault(); const raw = String($("#suCv").value).trim(); if (!raw) { delete S.poidsCible; save(); return rSuivi(); } const v = Number(raw.replace(",", ".")); if (!(v > 20 && v < 1000)) return toast("Écris le poids visé, par exemple 190");
+    S.poidsCible = Math.round(v * 10) / 10; save(); toast("But enregistré : " + suFmt(S.poidsCible) + " " + (S.poidsU || "lb")); return rSuivi(); }
   if (e.target.id === "suPoids") { e.preventDefault(); const v = Number(String($("#suPv").value).replace(",", ".")); if (!(v > 20 && v < 1000)) return toast("Écris ton poids, par exemple 210");
     const d = suDay || today(); S.poids = (S.poids || []).filter((x) => x.d !== d).concat({ d, v: Math.round(v * 10) / 10 }); save(); toast("Poids enregistré"); return rSuivi(); }
   if (e.target.id === "poidsForm") { e.preventDefault(); const v = Number(String($("#poidsVal").value).replace(",", ".")); if (!(v > 20 && v < 1000)) return toast("Écris ton poids, par exemple 210");

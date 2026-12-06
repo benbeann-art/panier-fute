@@ -10,13 +10,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHOTOS = os.path.join(ROOT, "photos")
 args = sys.argv[1:]
 redo = args[args.index("--refaire") + 1] if "--refaire" in args else ""
-nums = [a for a in args if a.isdigit()]
+tries = int(args[args.index("--essais") + 1]) if "--essais" in args else 0 # several versions of one photo, to pick the best (photos-ia/essais)
+nums = [a for a in args if a.isdigit() and (not tries or a != str(tries))]
 n = int(nums[0]) if nums else 100000
 # the image model reads English: the French words of the dish names, translated
 FR = [("pains à sous-marin", "sub rolls"), ("pain à sous-marin", "sub roll"), ("fromage en grains", "cheese curds"), ("poitrines de poulet désossées", "chicken breasts"), (" et ", " and "), (" au ", " with "), (" aux ", " with "), (" à la ", " with "), ("de grand-maman", "grandma-style"), ("maison", "homemade"), ("classique", "classic"),
       ("sous-marins au bœuf", "beef submarine sandwiches"), ("pain sous-marin", "long toasted sub roll"), ("sur pain sous-marin", "on a long toasted sub roll"),
       ("sous-marin", "submarine sandwich on a long toasted sub roll"), ("sous-marins", "submarine sandwiches on long toasted sub rolls"),
-      ("guédille", "guedille: a soft split-top roll overflowing with creamy salad and shredded lettuce, no sausage, no meat stick"), ("hot chicken", "Quebec hot chicken: a closed sandwich of two slices of white bread with chicken inside, cut in two triangles, the whole sandwich covered in brown gravy, green peas on top of the bread, french fries on the side, white plate, no cheese"),
+      ("guédille", "guedille: a soft split-top roll overflowing with creamy salad and shredded lettuce, no sausage, no meat stick"), ("hot chicken", "Quebec hot chicken plate: two slices of soft white sandwich bread stacked with sliced chicken between them, the top slice and whole sandwich completely drowned in thick brown gravy, a heap of green peas sitting on top of the gravy-covered bread, french fries beside it, white plate, diner style, no cheese, no bun"),
       ("croque-monsieur", "croque monsieur, grilled ham and cheese sandwich with melted cheese on top"), ("croque-madame", "croque madame sandwich with a fried egg on top"),
       ("pan bagnat", "pan bagnat round tuna sandwich"), ("panini", "pressed panini sandwich with grill marks"), ("club sandwich", "club sandwich cut in triangles with toothpicks"),
       ("sloppy joes", "sloppy joe sandwiches"), ("philly cheesesteak", "Philly cheesesteak sandwich"), ("philly", "Philly cheesesteak-style sandwich"),
@@ -57,7 +58,9 @@ def load_idx():
     except Exception: return []
 done = set(load_idx())
 todo = [l.rstrip("\n").split("|") for l in open(os.path.join(ROOT, "revue", "photos-a-faire.txt"), encoding="utf-8") if l.strip()]
-if redo: todo = [t for t in todo if re.search(redo, t[2], re.I)][:n]
+keep_path = os.path.join(ROOT, "photos-ia", "garder.txt") # photos picked by hand: never made again
+keep = set(open(keep_path, encoding="utf-8").read().split()) if os.path.exists(keep_path) else set()
+if redo: todo = [t for t in todo if re.search(redo, t[2], re.I) and (t[0] not in keep or "--essais" in args)][:n]
 else: todo = [t for t in todo if t[0] not in done][:n]
 print(f"{len(todo)} recettes sans photo", flush=True)
 if not todo: sys.exit(0)
@@ -74,6 +77,13 @@ for i, t in enumerate(todo):
     prompt = (f"professional food photography of {en(dish)}, made with {en(ings)}, "
               + ("served on a wooden cutting board" if hand else "served in a ceramic bowl or plate")
               + " on a rustic wooden kitchen table, natural window light, appetizing, realistic, high detail, no text")
+    if tries:
+        out = os.path.join(ROOT, "photos-ia", "essais"); os.makedirs(out, exist_ok=True)
+        for k in range(tries):
+            g = torch.Generator("cuda" if gpu else "cpu").manual_seed(9000 + k)
+            pipe(prompt=prompt, num_inference_steps=4, guidance_scale=0.0, width=1024, height=576, generator=g).images[0].save(os.path.join(out, f"{pid}-{k}.jpg"), quality=86)
+        print(f"{tries} essais : photos-ia/essais/{pid}-*.jpg", flush=True)
+        continue
     g = torch.Generator("cuda" if gpu else "cpu").manual_seed((7000 if redo else 1000) + i)
     img = pipe(prompt=prompt, num_inference_steps=4, guidance_scale=0.0, width=1024, height=576, generator=g).images[0]
     img.save(os.path.join(PHOTOS, pid + ".jpg"), quality=86)

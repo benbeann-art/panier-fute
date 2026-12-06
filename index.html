@@ -4565,7 +4565,7 @@ const prepInf = (w) => { const k = Object.keys(PREP_ADJ).find((s) => w.toLowerCa
 // What the recipe itself says about one ingredient: "concombre {=concombre} râpé et égoutté" -> "râper et égoutter"
 function cutOf(r, id, opts) {
   const txt = r.s.join(" "), tok = `\\{[=+]${id}(?:@[\\d.]+)?\\}`;
-  const CUT = "en (?:petits bouquets|bouquets|petits dés|dés|gros cubes|petits cubes|cubes(?: de \\d+(?:,\\d+)? cm)?|fines lanières|lanières|rondelles|fines tranches|tranches(?: minces| fines)?|julienne|quartiers|deux|portions|bouchées|gros morceaux|petits morceaux|morceaux)";
+  const CUT = "en (?:frites|bâtonnets|petits bouquets|bouquets|petits dés|dés|gros cubes|petits cubes|cubes(?: de \\d+(?:,\\d+)? cm)?|fines lanières|lanières|rondelles|fines tranches|tranches(?: minces| fines)?|julienne|quartiers|deux|portions|bouchées|gros morceaux|petits morceaux|morceaux)";
   const ADJ = "(râpée?s?|hachée?s?|émincée?s?|tranchée?s?|effilochée?s?|émiettée?s?)", AND = "(?:\\s+et\\s+(?:bien\\s+)?(pressée?s?|égouttée?s?))?";
   let verb = "", m;
   if ((m = txt.match(new RegExp(tok + "\\s*(?:\\([^)]*\\)\\s*)?(?:bien\\s+|finement\\s+)?(?:" + ADJ + "|(" + CUT + "))" + AND, "iu")))) {

@@ -16,7 +16,7 @@ n = int(nums[0]) if nums else 100000
 FR = [("pains à sous-marin", "sub rolls"), ("pain à sous-marin", "sub roll"), ("fromage en grains", "cheese curds"), ("poitrines de poulet désossées", "chicken breasts"), (" et ", " and "), (" au ", " with "), (" aux ", " with "), (" à la ", " with "), ("de grand-maman", "grandma-style"), ("maison", "homemade"), ("classique", "classic"),
       ("sous-marins au bœuf", "beef submarine sandwiches"), ("pain sous-marin", "long toasted sub roll"), ("sur pain sous-marin", "on a long toasted sub roll"),
       ("sous-marin", "submarine sandwich on a long toasted sub roll"), ("sous-marins", "submarine sandwiches on long toasted sub rolls"),
-      ("guédille", "guedille: a soft split-top roll overflowing with creamy salad and shredded lettuce, no sausage, no meat stick"), ("hot chicken", "Quebec hot chicken: open-faced sliced white bread sandwich with shredded chicken, drowned in brown gravy, green peas on the side, on a plate, no bun"),
+      ("guédille", "guedille: a soft split-top roll overflowing with creamy salad and shredded lettuce, no sausage, no meat stick"), ("hot chicken", "Quebec hot chicken: open-faced sandwich of white bread slices with sliced chicken, drowned in brown gravy, green peas spooned on top, french fries with gravy on the side, white plate, no cheese"),
       ("croque-monsieur", "croque monsieur, grilled ham and cheese sandwich with melted cheese on top"), ("croque-madame", "croque madame sandwich with a fried egg on top"),
       ("pan bagnat", "pan bagnat round tuna sandwich"), ("panini", "pressed panini sandwich with grill marks"), ("club sandwich", "club sandwich cut in triangles with toothpicks"),
       ("sloppy joes", "sloppy joe sandwiches"), ("philly cheesesteak", "Philly cheesesteak sandwich"), ("philly", "Philly cheesesteak-style sandwich"),
@@ -70,7 +70,7 @@ t0 = time.time()
 for i, t in enumerate(todo):
     pid, name, ings = t[0], t[2], t[3] if len(t) > 3 else ""
     dish = re.sub(r"\s*\([^)]*\)", "", name) # "(se congèlent)", "(15 min)" are not food
-    hand = re.search(HAND, name, re.I)
+    hand = re.search(HAND, name, re.I) and not re.search("hot chicken|hot hamburger", name, re.I) # eaten with a fork, on a plate
     prompt = (f"professional food photography of {en(dish)}, made with {en(ings)}, "
               + ("served on a wooden cutting board" if hand else "served in a ceramic bowl or plate")
               + " on a rustic wooden kitchen table, natural window light, appetizing, realistic, high detail, no text")

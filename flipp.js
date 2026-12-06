@@ -110,6 +110,7 @@
     yogourt_grec: ["yogourt grec", ["yogourt|yaourt|yogurt", "grec|greek|grecque"], ["glace", "glacee", "barre", "boisson", "a boire", "tube", "enrobe", "chien", "chat", "bebe", "pretzel", "raisins", "croustil", "biscuit", "nourriture", "cereale", "liquide", "coupes", "cremeux", "x 100 g", "x 100g", "activia", "bouchee", "lyophilis", "fondant", "source 0", "=source"]],
     feta: ["feta", ["feta"], ["pizza", "trempette", "spanakopita", "salade", "pate", "feuillete"]],
     pain_tranche: ["pain tranché", ["=pain|=pains"], ["raisin", "kaiser", "hamburger", "hot", "burger", "naan", "pita", "baguette", "dore", "miettes", "gateau", "viande", "sous marin", "bagel", "croissant", "ail", "epice", "banane", "courgette", "mais", "sucre", "chocolat", "fromage", "sandwich", "chapelure", "pizza", "panini", "ciabatta", "tortilla", "brioche", "muffin", "pita", "croute", "plat", "pudding", "pouding", "farine", "levure", "machine", "grille", "papier", "cereale", "savon", "repas", "chiens", "chats", "sushi", "panettone", "croustille", "chips", "four", "fonte"]],
+    pain_blanc: ["pain blanc", ["=pain|=pains", "blanc|white"], ["raisin", "kaiser", "hamburger", "hot", "burger", "naan", "pita", "baguette", "dore", "miettes", "gateau", "viande", "sous marin", "bagel", "croissant", "ail", "epice", "banane", "courgette", "mais", "sucre", "chocolat", "fromage", "sandwich", "chapelure", "pizza", "panini", "ciabatta", "tortilla", "brioche", "muffin", "pita", "croute", "plat", "pudding", "pouding", "farine", "levure", "machine", "grille", "papier", "cereale", "savon", "repas", "chiens", "chats", "sushi", "panettone", "croustille", "chips", "four", "fonte"]],
     kaiser: ["pains kaiser", ["kaiser"], []],
     baguette: ["baguette", ["baguette"], ["pizza", "chips", "croustil", "fromage", "garnie", "sandwich", "ail", "craquelin", "grissol", "melba"]],
     tortilla: ["tortillas", ["tortilla|wrap"], ["croustil", "chips", "nachos", "soupe", "trempette", "kit", "ensemble", "chips", "poulet", "porc", "mais", "coquille", "snack", "c est pret"]],
@@ -338,8 +339,8 @@
   // Price -> what it buys, without AI. Returns {qte, unite} or null when the size is unknown.
   // usual count in one package, for "unit" ingredients sold in packs (used only when the AI can't tell)
   // sold in packages (a "ch." price is for a bag of bread, a box of eggs, not for one slice or one egg)
-  const PACKED = new Set(["oeufs", "pain_tranche", "kaiser", "bagel", "tortilla", "pita", "croissant", "ciabatta", "pain_sousmarin", "pain_hotdog", "pain_burger", "fromage_tranche", "tortilla_mais"]);
-  const PACK = { clementine: 12, poire: 6, orange: 8, oeufs: 12, pain_tranche: 20, kaiser: 6, bagel: 6, tortilla: 10, pita: 6, croissant: 6, ciabatta: 4, pain_sousmarin: 6, pain_hotdog: 8, pain_burger: 8, fromage_tranche: 16, ail: 10, tortilla_mais: 30 };
+  const PACKED = new Set(["oeufs", "pain_tranche", "pain_blanc", "kaiser", "bagel", "tortilla", "pita", "croissant", "ciabatta", "pain_sousmarin", "pain_hotdog", "pain_burger", "fromage_tranche", "tortilla_mais"]);
+  const PACK = { clementine: 12, poire: 6, orange: 8, oeufs: 12, pain_tranche: 20, pain_blanc: 20, kaiser: 6, bagel: 6, tortilla: 10, pita: 6, croissant: 6, ciabatta: 4, pain_sousmarin: 6, pain_hotdog: 8, pain_burger: 8, fromage_tranche: 16, ail: 10, tortilla_mais: 30 };
   const NUM = (s) => Number(String(s).replace(",", "."));
   // about how many per pound, for fruits and vegetables counted by the unit
   // the most one fruit or vegetable costs, even on special

@@ -5013,7 +5013,9 @@ Règles : prix au lb → unite "lb", qte 1 ; paquet de 375 g à 3,33 $ → prix 
 const RAWBASE = "https://raw.githubusercontent.com/benbeann-art/panier-fute/main/";
 const RAWDATA = "https://raw.githubusercontent.com/benbeann-art/panier-fute/data/";
 async function repoFile(rel, json) {
-  for (const u of [RAWDATA + rel, rel, RAWBASE + rel]) {
+  // installed on my computer (not github.io): the robot's files are right next to the app
+  const local = !/github\.io$/.test(location.hostname);
+  for (const u of local ? [rel, RAWDATA + rel, RAWBASE + rel] : [RAWDATA + rel, rel, RAWBASE + rel]) {
     try { const r = await fetch(u + "?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const t = await r.text(); if (!json) return /^\s*</.test(t) ? null : t; return JSON.parse(t); } } catch (e) {}
   }
   return null;

@@ -14,8 +14,8 @@ def log(*a):
 
 # what the person does, in English (the video model reads English); floor moves are filmed from the side, in landscape
 EX = {
-    "marche": ("marching in place, swinging her arms, upright posture", "stand"),
-    "genoux": ("marching in place lifting her knees high toward her hips, slow controlled pace", "stand"),
+    "marche": ("marching in place: with every step one knee lifts up to hip height and the foot clearly leaves the floor, alternating left and right in a steady rhythm, arms swinging naturally, upright posture", "stand"),
+    "genoux": ("high knees march in place: lifting each knee high above hip height, alternating left and right, feet clearly off the floor, slow controlled pace", "stand"),
     "jacks": ("low-impact jumping jacks without jumping: stepping one foot out to the side while raising both arms overhead, then back, alternating sides", "stand"),
     "boxe": ("shadow boxing, throwing slow alternating straight punches forward, knees soft", "stand"),
     "chaise": ("sit-to-stand exercise: sitting down on a wooden kitchen chair and standing back up without using her hands, feet flat, repeated", "stand"),
@@ -69,17 +69,18 @@ if vram >= 20: pipe.to("cuda")
 else: pipe.enable_model_cpu_offload() # smaller cards: parts go to the card one at a time
 pipe.set_progress_bar_config(disable=True)
 NEG = ("cartoon, anime, illustration, 3d render, blurry, low quality, deformed body, bad anatomy, extra limbs, extra legs, extra arms, missing limbs, "
-       "fused fingers, distorted face, text, subtitles, watermark, logo, still image, frozen, jittery, revealing clothing, cleavage, nudity")
+       "fused fingers, distorted face, text, subtitles, watermark, logo, still image, frozen, jittery, feet stuck to the floor, standing still, "
+       "green screen, chroma key, composited, cutout, halo around the person, outline, plain empty wall, studio backdrop, revealing clothing, cleavage, nudity")
 t0 = time.time()
 for i, eid in enumerate(todo):
     desc, pose = EX[eid]
     prompt = (f"Realistic home workout video. A slim, fit, smiling young woman in her twenties with long blonde hair in a ponytail, wearing a fitted black athletic tank top, "
-              f"grey full-length leggings and white sneakers, demonstrating an exercise: {desc}. Bright clean modern living room, "
+              f"grey full-length leggings and white sneakers, demonstrating an exercise: {desc}. She is in a real, lived-in, bright living room with a sofa, a rug, plants and a window behind her, "
               + ("filmed from the side, her whole body visible on the mat, " if pose == "floor" else "her whole body visible from head to feet, front view, ")
-              + "static camera on a tripod, smooth steady repeated movement, natural daylight, photorealistic, sharp, real person")
+              + "filmed on location with a phone camera on a tripod, natural soft shadows on the floor, consistent daylight on her and the room, smooth steady repeated movement, photorealistic, sharp, real person")
     h, w = (480, 832) if pose == "floor" else (832, 480)
     g = torch.Generator("cpu").manual_seed(4242 + i)
-    frames = pipe(prompt=prompt, negative_prompt=NEG, height=h, width=w, num_frames=81, guidance_scale=5.0, num_inference_steps=30, generator=g).frames[0]
+    frames = pipe(prompt=prompt, negative_prompt=NEG, height=h, width=w, num_frames=81, guidance_scale=6.0, num_inference_steps=40, generator=g).frames[0]
     export_to_video(frames, os.path.join(OUT, eid + ".mp4"), fps=16)
     idx = load_idx()
     if eid not in idx:

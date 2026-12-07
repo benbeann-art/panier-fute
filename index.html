@@ -3971,6 +3971,9 @@ const EXO = {
   equilibre: { n: "Équilibre sur un pied", met: 2.5, how: "Tiens-toi sur un pied 15 s, puis l'autre. Une main près d'une chaise.", easy: "Le bout du pied qui touche le sol." },
   rotation: { n: "Rotations du tronc", met: 3, how: "Debout, bras pliés devant : tourne le haut du corps à gauche puis à droite.", easy: "Plus petit mouvement." },
   chienoiseau: { n: "Chien-oiseau", met: 3, how: "À quatre pattes : allonge un bras et la jambe opposée, reviens, change de côté.", easy: "Seulement les bras, puis seulement les jambes." },
+  deadbug: { n: "Insecte mort (dead bug)", met: 3.5, how: "Couché sur le dos, bras vers le plafond, genoux pliés en l'air : allonge un bras derrière et la jambe opposée, le bas du dos collé au sol. Alterne.", easy: "Bouge seulement les jambes." },
+  superman: { n: "Superman", met: 3, how: "Couché sur le ventre, bras devant : lève un peu les bras et les jambes, tiens 2 s, redescends.", easy: "Lève seulement les bras, puis seulement les jambes." },
+  chaisemur: { n: "Chaise au mur", met: 4, how: "Dos contre le mur, glisse vers le bas comme assis sur une chaise invisible, genoux au-dessus des chevilles. Tiens.", easy: "Descends moins bas." },
   e_mollets: { n: "Étirement des mollets", met: 2.3, how: "Mains au mur, une jambe reculée, talon au sol. 30 s chaque côté.", easy: "Moins reculé." },
   e_cuisses: { n: "Étirement des cuisses", met: 2.3, how: "Debout, une main sur une chaise : prends ton pied derrière toi. 30 s chaque côté.", easy: "Pose le pied sur une chaise derrière toi." },
   e_dos: { n: "Chat-vache", met: 2.3, how: "À quatre pattes (ou assis) : arrondis le dos, puis creuse-le, lentement avec la respiration.", easy: "Assis sur une chaise, mains sur les genoux." },
@@ -3980,11 +3983,11 @@ const EXO = {
 // one theme per day of the week (Monday first); weeks 3-4 of the month use a little harder moves
 const EXO_DAYS = [
   { t: "Cardio doux", a: ["marche", "jacks", "boxe", "genoux", "marche"], b: ["genoux", "jacks", "boxe", "talons", "genoux"] },
-  { t: "Jambes", a: ["marche", "chaise", "mollets", "fente", "pont"], b: ["genoux", "squat", "mollets", "fente", "marche_esc"] },
-  { t: "Haut du corps et dos", a: ["marche", "mur", "bras", "planchemur", "rotation"], b: ["boxe", "comptoir", "bras", "planche", "chienoiseau"] },
+  { t: "Jambes", a: ["marche", "chaise", "mollets", "fente", "pont"], b: ["genoux", "squat", "chaisemur", "fente", "marche_esc"] },
+  { t: "Haut du corps et dos", a: ["marche", "mur", "bras", "planchemur", "rotation"], b: ["boxe", "comptoir", "superman", "planche", "bras"] },
   { t: "Cardio et équilibre", a: ["marche", "talons", "equilibre", "jacks", "crunch"], b: ["genoux", "talons", "equilibre", "jacks", "crunch"] },
-  { t: "Tout le corps", a: ["jacks", "chaise", "mur", "crunch", "pont"], b: ["jacks", "squat", "comptoir", "crunch", "marche_esc"] },
-  { t: "Ventre et dos", a: ["marche", "crunch", "planchemur", "pont", "chienoiseau"], b: ["genoux", "crunch", "planche", "pont", "chienoiseau"] },
+  { t: "Tout le corps", a: ["jacks", "chaise", "mur", "crunch", "pont"], b: ["jacks", "squat", "comptoir", "deadbug", "marche_esc"] },
+  { t: "Ventre et dos", a: ["marche", "crunch", "planchemur", "pont", "chienoiseau"], b: ["genoux", "deadbug", "planche", "pont", "chienoiseau"] },
   { t: "Étirements (repos actif)", a: ["e_mollets", "e_cuisses", "e_dos", "e_ischio", "e_epaules"], b: ["e_mollets", "e_cuisses", "e_dos", "e_ischio", "e_epaules"], stretch: true },
 ];
 const EXO_WEEK = [[30, 30], [35, 25], [40, 20], [45, 15]]; // seconds of effort / rest in each minute, week 1 to 4 of the month
@@ -4042,6 +4045,7 @@ function exoCard(d) {
       <div class="small" style="font-weight:700">${EXO_DOW[exoDow(o.x)].slice(0, 3)}</div><div style="font-size:18px">${o.dn ? "✓" : exoMissed(o.x) ? "✗" : "·"}</div><div class="small">${o.dn ? o.dn.k : o.pl.kcal}</div></button>`).join("")}</div>
     <p class="small" style="margin:6px 0 0">${wDone.length}/7 faits · <b>${wDone.reduce((t, o) => t + o.dn.k, 0)} cal</b> brûlées${wMiss.length ? ` · <span style="color:var(--red)">manqués : tu aurais brûlé ${wMiss.reduce((t, o) => t + o.pl.kcal, 0)} cal de plus</span>` : ""}.</p>
     <p class="small mute" style="margin:2px 0 0">Ce mois-ci : ${mDays.length} jour${mDays.length > 1 ? "s" : ""}, ${mDays.reduce((t, [, v]) => t + v.k, 0)} cal${mMiss ? ` (${mMiss} cal manquées)` : ""}. Le programme recommence chaque mois : semaines 1-2 plus douces, semaines 3-4 un peu plus fortes.</p>
+    <p class="small mute" style="margin:2px 0 0">Ce sont les exercices de base conseillés pour commencer quand on bouge peu : marche, assis-debout, pompes au mur puis au comptoir, pont fessier, planche, chien-oiseau, insecte mort (calisthénie au poids du corps, sans équipement). Repère santé : au moins 150 minutes d'activité modérée par semaine, avec du renforcement musculaire 2 jours ou plus (OMS).</p>
     <p class="small mute" style="margin:6px 0 0">Va à ton rythme : tu dois pouvoir parler en le faisant. Arrête si tu as mal à la poitrine, des étourdissements ou une douleur aux articulations. Si tu as un problème de santé, parles-en à ton médecin avant de commencer.</p>
   </div>`;
 }

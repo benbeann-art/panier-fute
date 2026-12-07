@@ -3974,6 +3974,31 @@ const EXO = {
   deadbug: { n: "Insecte mort (dead bug)", met: 3.5, how: "Couché sur le dos, bras vers le plafond, genoux pliés en l'air : allonge un bras derrière et la jambe opposée, le bas du dos collé au sol. Alterne.", easy: "Bouge seulement les jambes." },
   superman: { n: "Superman", met: 3, how: "Couché sur le ventre, bras devant : lève un peu les bras et les jambes, tiens 2 s, redescends.", easy: "Lève seulement les bras, puis seulement les jambes." },
   chaisemur: { n: "Chaise au mur", met: 4, how: "Dos contre le mur, glisse vers le bas comme assis sur une chaise invisible, genoux au-dessus des chevilles. Tiens.", easy: "Descends moins bas." },
+  pompe_genoux: { n: "Pompes sur les genoux", met: 4, how: "Mains au sol sous les épaules, genoux au sol, corps droit des genoux à la tête : descends la poitrine, puis pousse.", easy: "Pompes au comptoir." },
+  pompe: { n: "Pompes", met: 5, how: "Mains sous les épaules, corps droit des talons à la tête, ventre serré : descends la poitrine près du sol, puis pousse.", easy: "Sur les genoux." },
+  dips: { n: "Dips sur une chaise", met: 5, how: "Mains sur le bord d'une chaise solide derrière toi, fesses dans le vide : plie les coudes vers l'arrière, puis remonte.", easy: "Pieds plus près, genoux pliés." },
+  planche_full: { n: "Planche", met: 4, how: "Sur les avant-bras et la pointe des pieds, corps droit, ventre et fesses serrés : tiens.", easy: "Sur les genoux." },
+  planche_cote: { n: "Planche de côté", met: 4, how: "Sur un avant-bras, de côté, hanches levées en ligne droite : tiens, puis change de côté à la moitié.", easy: "Genou du bas au sol." },
+  planche_epaules: { n: "Planche, touche d'épaules", met: 4.5, how: "En position de pompe, bras tendus : touche l'épaule opposée avec une main, puis l'autre, sans bouger les hanches.", easy: "Pieds plus écartés, ou sur les genoux." },
+  velo: { n: "Crunch vélo", met: 5, how: "Couché, mains derrière la tête : amène un coude vers le genou opposé en allongeant l'autre jambe, alterne lentement.", easy: "Pieds au sol, seulement la rotation du haut." },
+  hollow: { n: "Hollow hold (bateau creux)", met: 4, how: "Couché sur le dos, bas du dos collé au sol : lève les épaules et les jambes tendues, bras au-dessus de la tête. Tiens.", easy: "Genoux pliés, bras le long du corps." },
+  pike: { n: "Pompes en V (pike)", met: 5, how: "Fesses en l'air en V inversé, mains au sol : plie les coudes pour amener la tête vers le sol, puis pousse.", easy: "Pompes normales sur les genoux." },
+  bulgare: { n: "Fentes bulgares", met: 5, how: "Le dessus d'un pied posé sur une chaise derrière toi : descends en pliant la jambe d'en avant, puis remonte. Change de jambe à la moitié.", easy: "Fentes arrière avec appui." },
+  fente_avant: { n: "Fentes avant alternées", met: 5, how: "Un grand pas vers l'avant, descends les 2 genoux à 90°, reviens, puis l'autre jambe.", easy: "Fentes arrière avec appui." },
+  fente_laterale: { n: "Fentes latérales", met: 5, how: "Un grand pas sur le côté, plie ce genou en gardant l'autre jambe tendue, reviens, puis l'autre côté.", easy: "Petit pas, descends moins." },
+  pont1: { n: "Pont fessier sur une jambe", met: 3.5, how: "Couché sur le dos, une jambe tendue en l'air : lève les fesses avec l'autre jambe, redescends. Change à la moitié.", easy: "Pont sur 2 jambes." },
+  squat_pulse: { n: "Squats tenus et pulsés", met: 5.5, how: "Descends en squat et fais de petits mouvements de haut en bas sans remonter complètement.", easy: "Squats normaux." },
+  squat_saut: { n: "Squats sautés", met: 8, how: "Descends en squat, puis saute vers le haut ; atterris en douceur, genoux souples, et redescends.", easy: "Squats normaux, rapides." },
+  fente_sautee: { n: "Fentes sautées", met: 8, how: "En fente : saute et change de jambe dans les airs, atterris en douceur en fente.", easy: "Fentes avant alternées." },
+  burpee_doux: { n: "Burpees sans saut", met: 6, how: "Mains au sol, recule un pied puis l'autre en planche, ramène-les, relève-toi en levant les bras.", easy: "Mains sur une chaise." },
+  burpee: { n: "Burpees", met: 8, how: "Squat, mains au sol, saute les pieds en planche, une pompe, ramène les pieds en sautant, saute en levant les bras.", easy: "Burpees sans saut." },
+  grimpeur: { n: "Grimpeur (mountain climbers)", met: 8, how: "En position de pompe : amène un genou vers la poitrine, puis l'autre, à un bon rythme, hanches basses.", easy: "Plus lentement, mains sur une chaise." },
+  patineur: { n: "Pas du patineur", met: 7, how: "Saute (ou fais un grand pas) sur le côté sur une jambe, l'autre passe derrière, puis de l'autre côté.", easy: "Pas sur le côté sans sauter." },
+  jacks_vrai: { n: "Jumping jacks", met: 7, how: "Saute en écartant les pieds et en levant les bras, puis reviens pieds joints, bras le long du corps.", easy: "Sans saut, un pied à la fois." },
+  genoux_course: { n: "Genoux hauts (course)", met: 8, how: "Cours sur place en montant les genoux à la hauteur des hanches, sur la pointe des pieds.", easy: "Genoux hauts en marchant." },
+  talons_course: { n: "Talons-fesses (course)", met: 7, how: "Cours sur place en amenant les talons aux fesses.", easy: "En marchant." },
+  planche_jacks: { n: "Planche jumping jacks", met: 6, how: "En planche bras tendus : saute les pieds écartés, puis ensemble, hanches stables.", easy: "Un pied sur le côté à la fois." },
+  e_hanches: { n: "Étirement des hanches (fente basse)", met: 2.3, how: "Un genou au sol, l'autre pied devant : avance doucement les hanches. 30 s chaque côté.", easy: "Moins avancé, mains sur le genou d'en avant." },
   e_mollets: { n: "Étirement des mollets", met: 2.3, how: "Mains au mur, une jambe reculée, talon au sol. 30 s chaque côté.", easy: "Moins reculé." },
   e_cuisses: { n: "Étirement des cuisses", met: 2.3, how: "Debout, une main sur une chaise : prends ton pied derrière toi. 30 s chaque côté.", easy: "Pose le pied sur une chaise derrière toi." },
   e_dos: { n: "Chat-vache", met: 2.3, how: "À quatre pattes (ou assis) : arrondis le dos, puis creuse-le, lentement avec la respiration.", easy: "Assis sur une chaise, mains sur les genoux." },
@@ -3981,7 +4006,7 @@ const EXO = {
   e_epaules: { n: "Étirement des épaules et du cou", met: 2.3, how: "Un bras devant toi tiré par l'autre, puis l'oreille vers l'épaule. Doucement.", easy: "Plus doucement." },
 };
 // one theme per day of the week (Monday first); weeks 3-4 of the month use a little harder moves
-const EXO_DAYS = [
+const EXO_DEB = [
   { t: "Cardio doux", a: ["marche", "jacks", "boxe", "genoux", "marche"], b: ["genoux", "jacks", "boxe", "talons", "genoux"] },
   { t: "Jambes", a: ["marche", "chaise", "mollets", "fente", "pont"], b: ["genoux", "squat", "chaisemur", "fente", "marche_esc"] },
   { t: "Haut du corps et dos", a: ["marche", "mur", "bras", "planchemur", "rotation"], b: ["boxe", "comptoir", "superman", "planche", "bras"] },
@@ -3990,13 +4015,38 @@ const EXO_DAYS = [
   { t: "Ventre et dos", a: ["marche", "crunch", "planchemur", "pont", "chienoiseau"], b: ["genoux", "deadbug", "planche", "pont", "chienoiseau"] },
   { t: "Étirements (repos actif)", a: ["e_mollets", "e_cuisses", "e_dos", "e_ischio", "e_epaules"], b: ["e_mollets", "e_cuisses", "e_dos", "e_ischio", "e_epaules"], stretch: true },
 ];
-const EXO_WEEK = [[30, 30], [35, 25], [40, 20], [45, 15]]; // seconds of effort / rest in each minute, week 1 to 4 of the month
+const EXO_INT = [
+  { t: "Cardio", a: ["jacks_vrai", "genoux_course", "boxe", "patineur", "talons_course"], b: ["jacks_vrai", "genoux_course", "grimpeur", "patineur", "burpee_doux"] },
+  { t: "Jambes et fessiers", a: ["squat", "fente_avant", "pont1", "mollets", "chaisemur"], b: ["squat_pulse", "fente_laterale", "pont1", "bulgare", "chaisemur"] },
+  { t: "Haut du corps et dos", a: ["pompe_genoux", "dips", "planche_full", "superman", "bras"], b: ["pompe_genoux", "dips", "planche_epaules", "superman", "pike"] },
+  { t: "Cardio et équilibre", a: ["genoux_course", "equilibre", "patineur", "crunch", "grimpeur"], b: ["genoux_course", "equilibre", "patineur", "burpee_doux", "grimpeur"] },
+  { t: "Tout le corps", a: ["burpee_doux", "squat", "pompe_genoux", "grimpeur", "pont"], b: ["burpee_doux", "fente_avant", "pompe_genoux", "grimpeur", "planche_full"] },
+  { t: "Ventre et dos", a: ["deadbug", "planche_full", "planche_cote", "velo", "superman"], b: ["deadbug", "planche_epaules", "planche_cote", "velo", "hollow"] },
+  { t: "Étirements (repos actif)", a: ["e_mollets", "e_cuisses", "e_hanches", "e_ischio", "e_epaules"], b: ["e_mollets", "e_cuisses", "e_hanches", "e_dos", "e_epaules"], stretch: true },
+];
+const EXO_PRO = [
+  { t: "Cardio intense", a: ["jacks_vrai", "genoux_course", "burpee", "patineur", "grimpeur"], b: ["planche_jacks", "genoux_course", "burpee", "patineur", "squat_saut"] },
+  { t: "Jambes puissance", a: ["squat_saut", "fente_sautee", "bulgare", "pont1", "chaisemur"], b: ["squat_saut", "fente_sautee", "bulgare", "squat_pulse", "pont1"] },
+  { t: "Haut du corps", a: ["pompe", "dips", "pike", "planche_epaules", "superman"], b: ["pompe", "dips", "pike", "planche_epaules", "hollow"] },
+  { t: "Cardio et gainage", a: ["grimpeur", "planche_jacks", "patineur", "planche_cote", "genoux_course"], b: ["burpee", "planche_jacks", "patineur", "planche_cote", "grimpeur"] },
+  { t: "Tout le corps (HIIT)", a: ["burpee", "squat_saut", "pompe", "grimpeur", "fente_sautee"], b: ["burpee", "squat_saut", "pompe", "planche_jacks", "fente_sautee"] },
+  { t: "Ventre et dos", a: ["hollow", "velo", "planche_cote", "planche_epaules", "superman"], b: ["hollow", "velo", "planche_cote", "grimpeur", "superman"] },
+  { t: "Étirements (repos actif)", a: ["e_mollets", "e_cuisses", "e_hanches", "e_ischio", "e_epaules"], b: ["e_mollets", "e_cuisses", "e_hanches", "e_dos", "e_epaules"], stretch: true },
+];
+// three levels: each person picks theirs (kept in their profile)
+const EXO_NIV = {
+  deb: { t: "Débutant", days: EXO_DEB, week: [[30, 30], [35, 25], [40, 20], [45, 15]], mins: [5, 10, 15], about: "Pour commencer quand on bouge peu : sans saut, avec appui, à ton rythme." },
+  int: { t: "Intermédiaire", days: EXO_INT, week: [[40, 20], [40, 20], [45, 15], [45, 15]], mins: [10, 20, 30], about: "Tu bouges déjà un peu : pompes sur les genoux, fentes, gainage, un peu de cardio qui saute." },
+  pro: { t: "Avancé", days: EXO_PRO, week: [[45, 15], [50, 10], [50, 10], [50, 10]], mins: [10, 20, 30], about: "En forme : style HIIT, sauts, burpees, pompes complètes, peu de repos." },
+};
+const exoNiv = () => (EXO_NIV[(S.exo || {}).niv] ? S.exo.niv : "deb");
+const EXO_DAYS = EXO_DEB; // (kept for older code)
 const exoWeek = (d) => Math.min(3, Math.floor((Number(d.slice(8, 10)) - 1) / 7)); // days 29-31 repeat week 4
 const exoDow = (d) => (new Date(d + "T12:00").getDay() + 6) % 7; // 0 = Monday
 const exoKg = () => lastKg() || 80;
 const EXO_DOW = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 function exoPlan(d, min) {
-  const day = EXO_DAYS[exoDow(d)], w = exoWeek(d), list = w >= 2 ? day.b : day.a, [on, off] = day.stretch ? [60, 0] : EXO_WEEK[w], rounds = Math.max(1, Math.round((min || 10) / 5));
+  const N = EXO_NIV[exoNiv()], day = N.days[exoDow(d)], w = exoWeek(d), list = w >= 2 ? day.b : day.a, [on, off] = day.stretch ? [60, 0] : N.week[w], rounds = Math.max(1, Math.round((min || 10) / 5));
   const steps = [];
   for (let r = 0; r < rounds; r++) list.forEach((id, i) => { steps.push({ id, sec: on, r }); if (off && !(r === rounds - 1 && i === list.length - 1)) steps.push({ rest: true, sec: off, next: list[(i + 1) % list.length] }); });
   return { d, day, w, list, on, off, rounds, min: rounds * 5, steps, kcal: exoKcal(steps) };
@@ -4006,7 +4056,7 @@ function exoKcal(steps, upto) { // MET x 3.5 x kg / 200 per minute; rest counts 
   for (const st of steps) { const sec = upto == null ? st.sec : Math.max(0, Math.min(st.sec, upto - s)); s += st.sec; k += ((st.rest ? 2 : EXO[st.id].met) * 3.5 * kg / 200) * (sec / 60); if (upto != null && s >= upto) break; }
   return Math.round(k);
 }
-const exoLvl = () => (S.exo && S.exo.min) || 10;
+const exoLvl = () => { const m = EXO_NIV[exoNiv()].mins, v = S.exo && S.exo.min; return m.includes(v) ? v : m[1]; };
 // a real video chosen on YouTube for each move (played muted, in a loop, inside the timer); else the one made on the computer
 // what to type on YouTube to find a clear demo of each move (the usual English names give many more videos)
 const EXO_Q = { marche: "march in place exercise beginners", genoux: "high knees march low impact", jacks: "low impact jumping jacks no jumping", boxe: "standing punches cardio beginner",
@@ -4015,7 +4065,12 @@ const EXO_Q = { marche: "march in place exercise beginners", genoux: "high knees
   pont: "glute bridge beginner", crunch: "standing knee to elbow crunch", marche_esc: "step ups on stairs exercise", talons: "butt kicks low impact march",
   equilibre: "single leg balance exercise beginner", rotation: "standing torso rotation exercise", chienoiseau: "bird dog exercise", deadbug: "dead bug exercise beginner",
   superman: "superman exercise beginner", chaisemur: "wall sit exercise beginner", e_mollets: "wall calf stretch", e_cuisses: "standing quad stretch with chair",
-  e_dos: "cat cow stretch", e_ischio: "seated hamstring stretch chair", e_epaules: "cross body shoulder stretch and neck side stretch" };
+  e_dos: "cat cow stretch", e_ischio: "seated hamstring stretch chair", e_epaules: "cross body shoulder stretch and neck side stretch",
+  pompe_genoux: "knee push ups proper form", pompe: "push up proper form", dips: "chair dips triceps", planche_full: "forearm plank proper form", planche_cote: "side plank forearm",
+  planche_epaules: "plank shoulder taps", velo: "bicycle crunch proper form", hollow: "hollow body hold", pike: "pike push up", bulgare: "bulgarian split squat chair",
+  fente_avant: "alternating forward lunges", fente_laterale: "lateral lunge bodyweight", pont1: "single leg glute bridge", squat_pulse: "squat pulses", squat_saut: "jump squats proper form",
+  fente_sautee: "jumping lunges", burpee_doux: "step back burpee no jump", burpee: "burpee proper form", grimpeur: "mountain climbers proper form", patineur: "skater hops exercise",
+  jacks_vrai: "jumping jacks", genoux_course: "high knees running in place", talons_course: "butt kicks running in place", planche_jacks: "plank jacks", e_hanches: "low lunge hip flexor stretch" };
 const exoYT = (id) => ((S.exo && S.exo.yt) || {})[id] || "";
 const ytId = (s) => { const m = String(s || "").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || String(s || "").trim().match(/^([\w-]{11})$/); return m ? m[1] : ""; };
 const ytEmbed = (v, style) => `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&loop=1&playlist=${v}&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" style="border:0;${style}"></iframe>`;
@@ -4035,7 +4090,9 @@ function exoCard(d) {
   let mMiss = 0; for (let x = mPre + "-01"; x < today() && x.startsWith(mPre); x = addDays(x, 1)) if (exoMissed(x)) mMiss += exoPlan(x, exoLvl()).kcal;
   return `<div class="card" style="margin-bottom:12px;border:3px solid #f26a21;padding:12px">
     <div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:18px">🏃 Bouger</b>
-      <div class="seg" role="group" aria-label="Durée" style="margin:0">${[5, 10, 15].map((m) => `<button data-exomin="${m}" aria-pressed="${exoLvl() === m}">${m} min</button>`).join("")}</div></div>
+      <div class="seg" role="group" aria-label="Durée" style="margin:0">${EXO_NIV[exoNiv()].mins.map((m) => `<button data-exomin="${m}" aria-pressed="${exoLvl() === m}">${m} min</button>`).join("")}</div></div>
+    <div class="seg" role="group" aria-label="Niveau" style="margin:10px 0 0;display:flex">${Object.entries(EXO_NIV).map(([k, v]) => `<button data-exoniv="${k}" aria-pressed="${exoNiv() === k}" style="flex:1">${v.t}</button>`).join("")}</div>
+    <p class="small mute" style="margin:4px 0 0">${EXO_NIV[exoNiv()].about}</p>
 
     <div style="margin-top:10px"><b>👣 Mes pas ${d === today() ? "aujourd'hui" : "du " + suDate(d)}</b>
       <form id="pasForm" class="row" style="margin-top:6px;align-items:center;flex-wrap:nowrap"><input type="number" id="pasVal" inputmode="numeric" min="0" max="80000" step="1" value="${steps || ""}" placeholder="ex. 6500" style="max-width:120px"><span class="small">pas</span><button class="btn sm">OK</button>
@@ -4058,7 +4115,7 @@ function exoCard(d) {
       <div class="small" style="font-weight:700">${EXO_DOW[exoDow(o.x)].slice(0, 3)}</div><div style="font-size:18px">${o.dn ? "✓" : exoMissed(o.x) ? "✗" : "·"}</div><div class="small">${o.dn ? o.dn.k : o.pl.kcal}</div></button>`).join("")}</div>
     <p class="small" style="margin:6px 0 0">${wDone.length}/7 faits · <b>${wDone.reduce((t, o) => t + o.dn.k, 0)} cal</b> brûlées${wMiss.length ? ` · <span style="color:var(--red)">manqués : tu aurais brûlé ${wMiss.reduce((t, o) => t + o.pl.kcal, 0)} cal de plus</span>` : ""}.</p>
     <p class="small mute" style="margin:2px 0 0">Ce mois-ci : ${mDays.length} jour${mDays.length > 1 ? "s" : ""}, ${mDays.reduce((t, [, v]) => t + v.k, 0)} cal${mMiss ? ` (${mMiss} cal manquées)` : ""}. Le programme recommence chaque mois : semaines 1-2 plus douces, semaines 3-4 un peu plus fortes.</p>
-    <p class="small mute" style="margin:2px 0 0">Ce sont les exercices de base conseillés pour commencer quand on bouge peu : marche, assis-debout, pompes au mur puis au comptoir, pont fessier, planche, chien-oiseau, insecte mort (calisthénie au poids du corps, sans équipement). Repère santé : au moins 150 minutes d'activité modérée par semaine, avec du renforcement musculaire 2 jours ou plus (OMS).</p>
+    <p class="small mute" style="margin:2px 0 0">${exoNiv() === "deb" ? "Ce sont les exercices de base conseillés pour commencer quand on bouge peu : marche, assis-debout, pompes au mur puis au comptoir, pont fessier, planche, chien-oiseau, insecte mort (calisthénie au poids du corps, sans équipement)." : "Calisthénie au poids du corps, sans équipement. Change de niveau quand les semaines 3-4 deviennent faciles."} Repère santé : au moins 150 minutes d'activité modérée par semaine, avec du renforcement musculaire 2 jours ou plus (OMS).</p>
     <p class="small mute" style="margin:6px 0 0">Va à ton rythme : tu dois pouvoir parler en le faisant. Arrête si tu as mal à la poitrine, des étourdissements ou une douleur aux articulations. Si tu as un problème de santé, parles-en à ton médecin avant de commencer.</p>
   </div>`;
 }
@@ -6786,6 +6843,7 @@ document.addEventListener("click", (e) => {
   if (d.sudel) { const x = (S.repas || []).find((m) => m.id === d.sudel); if (!x || !confirm(`Enlever « ${x.n || "ce repas"} » (${L.FR(Number(x.k) || 0, 0)} cal) ?`)) return; S.repas = S.repas.filter((m) => m.id !== d.sudel); if (x.ph) MealPh.del(x.id); save(); return rSuivi(); }
   if (d.super) { suPer = Number(d.super); return rSuivi(); }
   if (d.suall) { suAll = !suAll; return rSuivi(); }
+  if (d.exoniv) { S.exo = S.exo || {}; S.exo.niv = d.exoniv; save(); toast("Niveau : " + EXO_NIV[d.exoniv].t); return rSuivi(); }
   if (d.exomin) { S.exo = S.exo || {}; S.exo.min = Number(d.exomin); save(); return rSuivi(); }
   if (d.exogo) return exoStart(d.exogo);
   if (d.exotick) { const p = exoPlan(d.exotick, exoLvl()); S.exo = S.exo || {}; S.exo.done = S.exo.done || {}; S.exo.done[d.exotick] = { s: p.min * 60, k: p.kcal, min: p.min }; save(); toast(`✓ Coché : ≈ ${p.kcal} cal`); return rSuivi(); }

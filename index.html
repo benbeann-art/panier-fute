@@ -6792,7 +6792,7 @@ document.addEventListener("click", (e) => {
   if (d.exoundo) { if (S.exo && S.exo.done) delete S.exo.done[d.exoundo]; save(); return rSuivi(); }
   if (d.exostop) return exoEnd(false);
   if (d.exopause && exoRun) { if (exoRun.paused) { exoRun.paused = false; exoRun.t0 = Date.now(); } else { exoRun.acc = exoElapsed(); exoRun.paused = true; } const v = document.querySelector("#exo video"); if (v) exoRun.paused ? v.pause() : v.play(); const b = document.querySelector("[data-exopause]"); if (b) b.textContent = exoRun.paused ? "▶ Continuer" : "⏸ Pause"; return; }
-  if (d.exoskip && exoRun) { let s = 0; for (let i = 0; i <= exoRun.i; i++) s += exoRun.p.steps[i].sec; exoRun.acc = s; exoRun.t0 = Date.now(); exoRun.left = null; return exoTick(); }
+  if (d.exoskip && exoRun) { let s = 0; if (exoElapsed() >= 0) for (let i = 0; i <= exoRun.i; i++) s += exoRun.p.steps[i].sec; exoRun.acc = s; /* during the 5 s to get ready: start now */ exoRun.t0 = Date.now(); exoRun.left = null; return exoTick(); }
   if (d.pedo) return pedoToggle();
   if (d.exoyt) {
     const id = d.exoyt, cur = exoYT(id);

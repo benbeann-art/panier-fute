@@ -4067,7 +4067,7 @@ let exoRun = null;
 function exoStart(d) {
   const p = exoPlan(d, exoLvl());
   try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {}
-  exoRun = { d, p, i: 0, t0: Date.now(), acc: 0, paused: false, timer: setInterval(exoTick, 250) };
+  exoRun = { d, p, i: 0, t0: Date.now(), acc: -5, paused: false, timer: setInterval(exoTick, 250) }; // 5 s to get ready while the video starts
   keepAwake(true); exoDraw(); history.pushState({ exo: 1 }, "");
 }
 function exoElapsed(r = exoRun) { return r.acc + (r.paused ? 0 : (Date.now() - r.t0) / 1000); }
@@ -4075,6 +4075,8 @@ function exoBlip(hi) { try { const o = audioCtx.createOscillator(), g = audioCtx
 function exoTick() {
   const r = exoRun; if (!r) return;
   const el = exoElapsed(); let s = 0, i = 0;
+  if (el < 0) { const left = Math.ceil(-el); if (left !== r.left) { r.left = left; exoBlip(false); exoDraw(); } return; }
+  if (r.pre) { r.pre = false; const l = $("#exoLbl"); if (l) l.textContent = "C'est parti !"; exoBlip(true); } // go: the first move starts now (the video keeps playing)
   while (i < r.p.steps.length && s + r.p.steps[i].sec <= el) { s += r.p.steps[i].sec; i++; }
   if (i >= r.p.steps.length) return exoEnd(true);
   if (i !== r.i) { r.i = i; exoBlip(!r.p.steps[i].rest); }
@@ -4085,17 +4087,18 @@ function exoDraw(force) {
   const elp0 = exoElapsed(), st0 = r.p.steps[r.i];
   if (!force && r.drawn === r.i && $("#exo")) { // same move: only the numbers change, so the video keeps playing
     $("#exoLeft").textContent = r.left != null ? r.left : st0.sec;
-    $("#exoClock").textContent = `${Math.floor(elp0 / 60)}:${String(Math.floor(elp0 % 60)).padStart(2, "0")}`;
-    $("#exoBar").style.width = Math.min(100, (elp0 / r.p.steps.reduce((t, x) => t + x.sec, 0)) * 100) + "%";
+    const e0 = Math.max(0, elp0);
+    $("#exoClock").textContent = `${Math.floor(e0 / 60)}:${String(Math.floor(e0 % 60)).padStart(2, "0")}`;
+    $("#exoBar").style.width = Math.min(100, (e0 / r.p.steps.reduce((t, x) => t + x.sec, 0)) * 100) + "%";
     return;
   }
-  r.drawn = r.i;
+  r.drawn = r.i; if (elp0 < 0) r.pre = true;
   let el = $("#exo"); if (!el) { el = document.createElement("div"); el.id = "exo"; document.body.appendChild(el); document.body.style.overflow = "hidden"; }
-  const st = r.p.steps[r.i], nx = r.p.steps.slice(r.i + 1).find((x) => !x.rest), ex = EXO[st.rest ? st.next : st.id], total = r.p.steps.reduce((t, x) => t + x.sec, 0), elp = exoElapsed();
+  const st = r.p.steps[r.i], nx = r.p.steps.slice(r.i + 1).find((x) => !x.rest), ex = EXO[st.rest ? st.next : st.id], total = r.p.steps.reduce((t, x) => t + x.sec, 0), elp = Math.max(0, exoElapsed());
   el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px"><b>${r.p.day.t} · <span id="exoClock">${Math.floor(elp / 60)}:${String(Math.floor(elp % 60)).padStart(2, "0")}</span> / ${r.p.min}:00</b><button class="btn sm" data-exostop="1">Arrêter</button></div>
     <div style="height:8px;background:#ffffff33;margin:0 14px;border-radius:4px;overflow:hidden"><div id="exoBar" style="height:100%;width:${Math.min(100, (elp / total) * 100)}%;background:#fff"></div></div>
     <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px">
-      <div style="font-size:20px;font-weight:800;opacity:.9">${st.rest ? "Repos · ensuite :" : "C'est parti !"}</div>
+      <div id="exoLbl" style="font-size:20px;font-weight:800;opacity:.9">${r.pre ? "Prépare-toi · ça commence dans" : st.rest ? "Repos · ensuite :" : "C'est parti !"}</div>
       <div style="font-size:30px;font-weight:900;margin:6px 0">${ex.n}</div>
       ${exoMedia(st.rest ? st.next : st.id, `width:min(100%,560px);aspect-ratio:${exoYT(st.rest ? st.next : st.id) ? "16/9" : "auto"};max-height:38vh;border-radius:14px;margin:8px 0;background:#000${st.rest ? ";opacity:.75" : ""}`)}
       <div style="font-size:${exoMedia(st.rest ? st.next : st.id, "") ? 72 : 110}px;font-weight:900;line-height:1" id="exoLeft">${r.left != null ? r.left : st.sec}</div>
@@ -4108,7 +4111,7 @@ function exoEnd(finished) {
   const r = exoRun; if (!r) return;
   clearInterval(r.timer); exoRun = null; keepAwake(false);
   const el = $("#exo"); if (el) el.remove(); document.body.style.overflow = "";
-  const secs = finished ? r.p.steps.reduce((t, x) => t + x.sec, 0) : Math.round(exoElapsed(r)), k = exoKcal(r.p.steps, secs);
+  const secs = finished ? r.p.steps.reduce((t, x) => t + x.sec, 0) : Math.max(0, Math.round(exoElapsed(r))), k = exoKcal(r.p.steps, secs);
   if (secs >= 60) { S.exo = S.exo || {}; S.exo.done = S.exo.done || {}; const old = S.exo.done[r.d]; S.exo.done[r.d] = { s: secs + (old && !finished ? old.s : 0), k: k + (old && !finished ? old.k : 0), min: r.p.min }; save(); }
   toast(finished ? `Bravo ! ${r.p.min} min, ≈ ${k} cal brûlées 💪` : secs >= 60 ? `Arrêté : ${Math.round(secs / 60)} min comptées, ≈ ${k} cal` : "Arrêté");
   if (history.state && history.state.exo) history.back();
@@ -6745,7 +6748,7 @@ Réponds UNIQUEMENT en JSON : {"q":{"id":quantité,...},"conseils":["...","..."]
 
 // ---------- events ----------
 document.addEventListener("click", (e) => {
-  if (e.target.closest("#zp")) return closeZoom(true);
+  if (e.target.closest("#zp")) { const go = e.target.closest("[data-exogo]"); if (!go) return closeZoom(true); closeZoom(); return exoStart(go.dataset.exogo); } // touching the video starts the workout
   const t = e.target.closest("button, [data-go], [data-vf], [data-zoom]");
   if (!t) { if (e.target.id === "sheet") closeRec(); return; }
   const d = t.dataset;
@@ -6800,7 +6803,7 @@ document.addEventListener("click", (e) => {
     if (!yid) { window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(EXO_Q[id] || EXO[id].n + " exercice"), "_blank"); return; }
     S.exo = S.exo || {}; S.exo.yt = S.exo.yt || {}; S.exo.yt[id] = yid; save(); toast("Vidéo gardée : elle jouera pendant cet exercice"); return rSuivi();
   }
-  if (d.exovid) { closeZoom(); const el = document.createElement("div"); el.id = "zp"; el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button>${exoMedia(d.exovid, "width:100%;aspect-ratio:" + (exoYT(d.exovid) ? "16/9" : "auto") + ";max-height:80vh")}<div class="zpn">${esc(EXO[d.exovid].n)}<div style="font-weight:400;font-size:15px;margin-top:6px">${esc(EXO[d.exovid].how)}</div></div>`; document.body.appendChild(el); document.body.style.overflow = "hidden"; history.pushState({ zp: 1 }, ""); return; }
+  if (d.exovid) { closeZoom(); const el = document.createElement("div"); el.id = "zp"; el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button><div style="position:relative;width:100%">${exoMedia(d.exovid, "display:block;width:100%;aspect-ratio:" + (exoYT(d.exovid) ? "16/9" : "auto") + ";max-height:70vh")}${!exoDone(today()) ? `<button data-exogo="${today()}" aria-label="Commencer la séance" style="position:absolute;inset:0;background:transparent;border:0"></button>` : ""}</div>${!exoDone(today()) ? `<button class="btn red" data-exogo="${today()}" style="margin-top:12px">▶ Commencer la séance (${exoPlan(today(), exoLvl()).min} min)</button>` : ""}<div class="zpn">${esc(EXO[d.exovid].n)}<div style="font-weight:400;font-size:15px;margin-top:6px">${esc(EXO[d.exovid].how)}</div></div>`; document.body.appendChild(el); document.body.style.overflow = "hidden"; history.pushState({ zp: 1 }, ""); return; }
   if (d.sudepart) { const W = suWeights(); if (!W.length) return; const w = W[W.length - 1]; S.poidsDepart = { d: w.d, v: w.v }; save(); toast("Nouveau départ : " + suFmt(w.v) + " " + (S.poidsU || "lb")); return rSuivi(); }
   if (d.suzoom) { const x = (S.repas || []).find((m) => m.id === d.suzoom); MealPh.url(d.suzoom).then((u) => u && zoomSrc(u, x ? `${x.n} · ${L.FR(Number(x.k) || 0, 0)} cal` : "")); return; }
   if (d.poidsdel) { const W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d)); W.pop(); S.poids = W; save(); return rMince(); }

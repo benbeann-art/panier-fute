@@ -4030,7 +4030,7 @@ function exoCard(d) {
 
     <hr style="border:0;border-top:1px solid var(--line,#ddd);margin:12px 0">
     <b>${EXO_DOW[exoDow(d)]} · ${p.day.t}</b> <span class="small mute">· semaine ${p.w + 1} du mois${p.day.stretch ? "" : ` (${p.on} s d'effort, ${p.off} s de repos)`}</span>
-    <ol class="small" style="margin:6px 0 0;padding-left:20px">${p.list.map((id) => `<li style="margin:3px 0"><b>${EXO[id].n}</b> — ${EXO[id].how} <span class="mute">Plus facile : ${EXO[id].easy}</span></li>`).join("")}</ol>
+    <ol class="small" style="margin:6px 0 0;padding-left:20px">${p.list.map((id) => `<li style="margin:3px 0"><b>${EXO[id].n}</b>${EXO_VID.has(id) ? ` <button class="btn sm" data-exovid="${id}" style="padding:2px 8px;min-height:0">▶ Vidéo</button>` : ""} — ${EXO[id].how} <span class="mute">Plus facile : ${EXO[id].easy}</span></li>`).join("")}</ol>
     <p class="small" style="margin:6px 0 0">${p.rounds > 1 ? `${p.rounds} tours de ces 5 exercices · ` : ""}${p.min} min · ≈ <b>${p.kcal} cal</b></p>
     ${done ? `<p style="margin:8px 0 0"><b style="color:var(--green)">✓ Fait : ${Math.round(done.s / 60)} min, ≈ ${done.k} cal brûlées</b> <button class="btn sm" data-exoundo="${d}">Annuler</button></p>`
       : `<div class="row" style="gap:8px;margin-top:8px">${d === today() ? `<button class="btn red" data-exogo="${d}">▶ Commencer (${p.min} min)</button>` : ""}<button class="btn sm" data-exotick="${d}">☐ Je l'ai fait</button></div>
@@ -4063,16 +4063,25 @@ function exoTick() {
   if (i !== r.i) { r.i = i; exoBlip(!r.p.steps[i].rest); }
   const left = Math.ceil(s + r.p.steps[i].sec - el); if (left !== r.left) { r.left = left; if (left <= 3 && left > 0) exoBlip(false); exoDraw(); }
 }
-function exoDraw() {
+function exoDraw(force) {
   const r = exoRun; if (!r) return;
+  const elp0 = exoElapsed(), st0 = r.p.steps[r.i];
+  if (!force && r.drawn === r.i && $("#exo")) { // same move: only the numbers change, so the video keeps playing
+    $("#exoLeft").textContent = r.left != null ? r.left : st0.sec;
+    $("#exoClock").textContent = `${Math.floor(elp0 / 60)}:${String(Math.floor(elp0 % 60)).padStart(2, "0")}`;
+    $("#exoBar").style.width = Math.min(100, (elp0 / r.p.steps.reduce((t, x) => t + x.sec, 0)) * 100) + "%";
+    return;
+  }
+  r.drawn = r.i;
   let el = $("#exo"); if (!el) { el = document.createElement("div"); el.id = "exo"; document.body.appendChild(el); document.body.style.overflow = "hidden"; }
   const st = r.p.steps[r.i], nx = r.p.steps.slice(r.i + 1).find((x) => !x.rest), ex = EXO[st.rest ? st.next : st.id], total = r.p.steps.reduce((t, x) => t + x.sec, 0), elp = exoElapsed();
-  el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px"><b>${r.p.day.t} · ${Math.floor(elp / 60)}:${String(Math.floor(elp % 60)).padStart(2, "0")} / ${r.p.min}:00</b><button class="btn sm" data-exostop="1">Arrêter</button></div>
-    <div style="height:8px;background:#ffffff33;margin:0 14px;border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.min(100, (elp / total) * 100)}%;background:#fff"></div></div>
+  el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px"><b>${r.p.day.t} · <span id="exoClock">${Math.floor(elp / 60)}:${String(Math.floor(elp % 60)).padStart(2, "0")}</span> / ${r.p.min}:00</b><button class="btn sm" data-exostop="1">Arrêter</button></div>
+    <div style="height:8px;background:#ffffff33;margin:0 14px;border-radius:4px;overflow:hidden"><div id="exoBar" style="height:100%;width:${Math.min(100, (elp / total) * 100)}%;background:#fff"></div></div>
     <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px">
       <div style="font-size:20px;font-weight:800;opacity:.9">${st.rest ? "Repos · ensuite :" : "C'est parti !"}</div>
       <div style="font-size:30px;font-weight:900;margin:6px 0">${ex.n}</div>
-      <div style="font-size:110px;font-weight:900;line-height:1">${r.left != null ? r.left : st.sec}</div>
+      ${EXO_VID.has(st.rest ? st.next : st.id) ? `<video src="videos/${st.rest ? st.next : st.id}.mp4" autoplay loop muted playsinline style="max-width:100%;max-height:38vh;border-radius:14px;margin:8px 0;background:#000${st.rest ? ";opacity:.75" : ""}"></video>` : ""}
+      <div style="font-size:${EXO_VID.has(st.rest ? st.next : st.id) ? 72 : 110}px;font-weight:900;line-height:1" id="exoLeft">${r.left != null ? r.left : st.sec}</div>
       <p style="font-size:17px;max-width:520px;margin:12px 0 0">${ex.how}</p><p style="font-size:15px;opacity:.85;margin:6px 0 0">Plus facile : ${ex.easy}</p>
       ${!st.rest && nx ? `<p style="font-size:15px;opacity:.85;margin:14px 0 0">Ensuite : ${EXO[nx.id].n}</p>` : ""}</div>
     <div class="row" style="justify-content:center;gap:10px;padding:14px 14px calc(18px + env(safe-area-inset-bottom))"><button class="btn" data-exopause="1" style="min-width:130px">${r.paused ? "▶ Continuer" : "⏸ Pause"}</button><button class="btn" data-exoskip="1">Passer ⏭</button></div>`;
@@ -4828,6 +4837,7 @@ function ingPic(id) {
   return `<div class="ph ph-empty" data-ph="ing:${id}"><span>${esc((ING[id] || {}).n || "")}</span></div>`;
 }
 // ---------- Pictures: my photo / AI photo made here, else the app's AI photo (photos/), else web photo, else drawing ----------
+let EXO_VID = new Set(); // exercise videos made on the computer (videos/<id>.mp4)
 let REPO_PH = new Set(); // recipes with a photo made by Gemini, kept in the app's photos/ folder
 function pic(r) {
   const u = Photos.url(r.id), w = WEB[r.id];
@@ -6761,9 +6771,10 @@ document.addEventListener("click", (e) => {
   if (d.exotick) { const p = exoPlan(d.exotick, exoLvl()); S.exo = S.exo || {}; S.exo.done = S.exo.done || {}; S.exo.done[d.exotick] = { s: p.min * 60, k: p.kcal, min: p.min }; save(); toast(`✓ Coché : ≈ ${p.kcal} cal`); return rSuivi(); }
   if (d.exoundo) { if (S.exo && S.exo.done) delete S.exo.done[d.exoundo]; save(); return rSuivi(); }
   if (d.exostop) return exoEnd(false);
-  if (d.exopause && exoRun) { if (exoRun.paused) { exoRun.paused = false; exoRun.t0 = Date.now(); } else { exoRun.acc = exoElapsed(); exoRun.paused = true; } return exoDraw(); }
+  if (d.exopause && exoRun) { if (exoRun.paused) { exoRun.paused = false; exoRun.t0 = Date.now(); } else { exoRun.acc = exoElapsed(); exoRun.paused = true; } const v = document.querySelector("#exo video"); if (v) exoRun.paused ? v.pause() : v.play(); const b = document.querySelector("[data-exopause]"); if (b) b.textContent = exoRun.paused ? "▶ Continuer" : "⏸ Pause"; return; }
   if (d.exoskip && exoRun) { let s = 0; for (let i = 0; i <= exoRun.i; i++) s += exoRun.p.steps[i].sec; exoRun.acc = s; exoRun.t0 = Date.now(); exoRun.left = null; return exoTick(); }
   if (d.pedo) return pedoToggle();
+  if (d.exovid) { closeZoom(); const el = document.createElement("div"); el.id = "zp"; el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button><video src="videos/${d.exovid}.mp4" autoplay loop muted playsinline style="width:100%;max-height:80vh"></video><div class="zpn">${esc(EXO[d.exovid].n)}<div style="font-weight:400;font-size:15px;margin-top:6px">${esc(EXO[d.exovid].how)}</div></div>`; document.body.appendChild(el); document.body.style.overflow = "hidden"; history.pushState({ zp: 1 }, ""); return; }
   if (d.sudepart) { const W = suWeights(); if (!W.length) return; const w = W[W.length - 1]; S.poidsDepart = { d: w.d, v: w.v }; save(); toast("Nouveau départ : " + suFmt(w.v) + " " + (S.poidsU || "lb")); return rSuivi(); }
   if (d.suzoom) { const x = (S.repas || []).find((m) => m.id === d.suzoom); MealPh.url(d.suzoom).then((u) => u && zoomSrc(u, x ? `${x.n} · ${L.FR(Number(x.k) || 0, 0)} cal` : "")); return; }
   if (d.poidsdel) { const W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d)); W.pop(); S.poids = W; save(); return rMince(); }
@@ -7117,6 +7128,7 @@ Promise.all([getJSON("recettes.json", window.DATA_RECETTES), getJSON("speciaux.j
     S.menu = S.menu.filter((id) => BYID[id] && !isCol(id)); S.mes = S.mes.filter((id) => BYID[id]); S.col = (S.col || []).filter((id) => BYID[id]);
     start();
     Photos.loadAll().then((n) => { if (n) { render(S.view); if (S.open) openRec(S.open); } setTimeout(() => dropPhotosShare().then(dropPhotosFetch), 4000); });
+    fetch("videos/index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).then((l) => { if (Array.isArray(l)) { EXO_VID = new Set(l); if (S.view === "suivi") rSuivi(); } }).catch(() => {});
     fetch("photos/index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).then((l) => { if (Array.isArray(l) && l.length) { REPO_PH = new Set(l); render(S.view); if (S.open) openRec(S.open); } }).catch(() => {});
     setTimeout(async () => { loadCostco(); await syncNow(); try { if (!S.costcoOff && !S.reg.stores.includes("Costco")) { S.reg.stores.push("Costco"); save(); render(S.view); } } catch (e) {}
       // v3.13.70: the flyers now also hold snacks, coffee, nuts and drinks: read this week's flyers again once

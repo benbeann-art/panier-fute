@@ -11,7 +11,7 @@ const PORT = Number(process.env.PF_PORT) || 8080;
 const LOG = path.join(ROOT, "robot.log");
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon",
-  ".webmanifest": "application/manifest+json", ".txt": "text/plain; charset=utf-8", ".pdf": "application/pdf" };
+  ".webmanifest": "application/manifest+json", ".txt": "text/plain; charset=utf-8", ".pdf": "application/pdf", ".mp4": "video/mp4" };
 
 const log = (...a) => {
   const line = `[${new Date().toLocaleString("fr-CA", { timeZone: "America/Toronto" })}] ${a.join(" ")}\n`;
@@ -28,11 +28,20 @@ const server = http.createServer((req, res) => {
   if (!rel || rel.endsWith("/")) rel += "index.html";
   const file = path.normalize(path.join(ROOT, rel));
   // only the app and its data: never the program files around it
-  if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])(node|node_modules|robot|local)([\\/]|$)/.test(path.relative(ROOT, file)) || /\.(log|vbs|bat|mjs)$/.test(file) && !/^sw\.js$/.test(rel)) { res.writeHead(404); res.end(); return; }
+  if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])(node|node_modules|robot|local|hf|venv|python)([\\/]|$)/.test(path.relative(ROOT, file)) || /\.(log|vbs|bat|mjs)$/.test(file) && !/^sw\.js$/.test(rel)) { res.writeHead(404); res.end(); return; }
   fs.stat(file, (e, st) => {
     if (e || !st.isFile()) { res.writeHead(404); res.end("not found"); return; }
     const ext = path.extname(file).toLowerCase();
-    res.writeHead(200, { "content-type": MIME[ext] || "application/octet-stream", "cache-control": /\.(jpg|jpeg|png|webp)$/.test(ext) ? "max-age=86400" : "no-cache", "content-length": st.size });
+    const head = { "content-type": MIME[ext] || "application/octet-stream", "cache-control": /\.(jpg|jpeg|png|webp)$/.test(ext) ? "max-age=86400" : "no-cache", "accept-ranges": "bytes" };
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || ""); // videos are read in pieces by the phone
+    if (m && (m[1] || m[2])) {
+      const a = m[1] ? Number(m[1]) : Math.max(0, st.size - Number(m[2])), b = m[1] && m[2] ? Math.min(Number(m[2]), st.size - 1) : st.size - 1;
+      if (a > b || a >= st.size) { res.writeHead(416, { "content-range": `bytes */${st.size}` }); res.end(); return; }
+      res.writeHead(206, { ...head, "content-range": `bytes ${a}-${b}/${st.size}`, "content-length": b - a + 1 });
+      if (req.method === "HEAD") return res.end();
+      fs.createReadStream(file, { start: a, end: b }).pipe(res); return;
+    }
+    res.writeHead(200, { ...head, "content-length": st.size });
     if (req.method === "HEAD") return res.end();
     fs.createReadStream(file).pipe(res);
   });

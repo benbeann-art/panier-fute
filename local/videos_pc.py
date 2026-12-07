@@ -14,7 +14,7 @@ def log(*a):
 
 # what the person does, in English (the video model reads English); floor moves are filmed from the side, in landscape
 EX = {
-    "marche": ("marching in place: with every step one knee lifts up to hip height and the foot clearly leaves the floor, alternating left and right in a steady rhythm, arms swinging naturally, upright posture", "stand"),
+    "marche": ("walking in place slowly at a calm pace, not running, not jogging, staying exactly on the same spot: one foot is placed fully flat on the floor before the other foot lifts, smooth alternating legs, relaxed arms", "stand"),
     "genoux": ("high knees march in place: lifting each knee high above hip height, alternating left and right, feet clearly off the floor, slow controlled pace", "stand"),
     "jacks": ("low-impact jumping jacks without jumping: stepping one foot out to the side while raising both arms overhead, then back, alternating sides", "stand"),
     "boxe": ("shadow boxing, throwing slow alternating straight punches forward, knees soft", "stand"),
@@ -74,8 +74,8 @@ NEG = ("cartoon, anime, illustration, 3d render, blurry, low quality, deformed b
 t0 = time.time()
 for i, eid in enumerate(todo):
     desc, pose = EX[eid]
-    prompt = (f"Realistic home workout video. A slim, fit, smiling young woman in her twenties with long blonde hair in a ponytail, wearing a short black sports crop top that shows her bare midriff, "
-              f"low-rise grey full-length leggings and white sneakers, demonstrating an exercise: {desc}. She is in a real, lived-in, bright living room with a sofa, a rug, plants and a window behind her, "
+    prompt = (f"Realistic home workout video. A slim, athletic, smiling young woman in her twenties with long blonde hair in a ponytail, with a toned stomach, wearing a short black sports crop top that shows her bare midriff, "
+              f"low-rise grey athletic shorts and white sneakers, demonstrating an exercise: {desc}. She is in a real, lived-in, bright living room with a sofa, a rug, plants and a window behind her, "
               + ("filmed from the side, her whole body visible on the mat, " if pose == "floor" else "her whole body visible from head to feet, front view, ")
               + "filmed on location with a phone camera on a tripod, natural soft shadows on the floor, consistent daylight on her and the room, smooth steady repeated movement, photorealistic, sharp, real person")
     h, w = (480, 832) if pose == "floor" else (832, 480)

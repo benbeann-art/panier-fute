@@ -22,6 +22,13 @@ const log = (...a) => {
 const server = http.createServer((req, res) => {
   const u = new URL(req.url, "http://x");
   if (u.pathname === "/api/quit" && /^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$/.test(req.socket.remoteAddress || "")) { res.end("bye"); setTimeout(() => process.exit(0), 200); return; }
+  if (u.pathname === "/api/manifest") { // every file the phone keeps for when this computer is off: [path, size, mtime]
+    const out = [];
+    const walk = (rel) => { let ents = []; try { ents = fs.readdirSync(path.join(ROOT, rel), { withFileTypes: true }); } catch { return; }
+      for (const e of ents) { const r = rel + "/" + e.name; if (e.isDirectory()) walk(r); else if (/\.(json|txt|jpg|jpeg|png|webp|mp4)$/i.test(e.name)) { try { const st = fs.statSync(path.join(ROOT, r)); out.push([r, st.size, Math.round(st.mtimeMs)]); } catch {} } } };
+    for (const d of ["data", "photos", "videos"]) walk(d);
+    res.writeHead(200, { "content-type": MIME[".json"], "cache-control": "no-store" }); res.end(JSON.stringify(out)); return;
+  }
   if (u.pathname === "/api/robot") { res.writeHead(200, { "content-type": MIME[".json"] }); res.end(JSON.stringify(state)); return; }
   if (u.pathname === "/api/robot/run") { const ok = !state.running; if (ok) runWeek(true); res.writeHead(200, { "content-type": MIME[".json"] }); res.end(JSON.stringify({ started: ok, state })); return; }
   let rel = decodeURIComponent(u.pathname).replace(/^\/+/, "");

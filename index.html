@@ -7225,6 +7225,28 @@ Promise.all([getJSON("recettes.json", window.DATA_RECETTES), getJSON("speciaux.j
 
 // Standalone start: offline cache when served from a web address, then weekly background update
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+// Everything the app reads from the computer (specials, history, photos, videos) is copied on the phone, so the app works
+// at 100 % when the computer is off; each time the computer answers, only the new or changed files are fetched again.
+let OFFSYNC = null;
+async function offSync() {
+  if (/github\.io$/.test(location.hostname) || !("caches" in window) || OFFSYNC && OFFSYNC.busy) return;
+  let man;
+  try { const ac = new AbortController(); setTimeout(() => ac.abort(), 4000); const r = await fetch("api/manifest", { cache: "no-store", signal: ac.signal }); if (!r.ok) return; man = await r.json(); } catch (e) { return; } // computer off: keep what we have
+  const rd = robotDir(), want = man.filter(([p]) => !p.startsWith("data/flyers/") || p.split("/").length === 3 || (rd && p.startsWith(rd)));
+  let have = {}; try { have = JSON.parse(localStorage.getItem("panierfute.offline") || "{}"); } catch (e) {}
+  const c = await caches.open("panierfute-files"), base = new URL(".", location.href).href, live = new Set(want.map(([p]) => p));
+  for (const p of Object.keys(have)) if (!live.has(p)) { delete have[p]; c.delete(base + p); } // gone from the computer
+  const todo = want.filter(([p, , m]) => have[p] !== m);
+  OFFSYNC = { busy: true, total: want.length, left: todo.length };
+  const keep = () => { try { localStorage.setItem("panierfute.offline", JSON.stringify(have)); } catch (e) {} };
+  let i = 0, n = 0;
+  const worker = async () => { while (i < todo.length) { const [p, , m] = todo[i++]; try { const u = base + p.split("/").map(encodeURIComponent).join("/"); const r = await fetch(u, { cache: "no-store" }); if (r.ok) { await c.put(base + p, r); have[p] = m; } } catch (e) {} OFFSYNC.left--; if (++n % 40 === 0) keep(); } };
+  await Promise.all([0, 1, 2, 3].map(worker)); keep();
+  OFFSYNC = { busy: false, total: want.length, ok: want.filter(([p, , m]) => have[p] === m).length, at: Date.now() };
+  if (todo.length > 40) toast(`Prêt sans l'ordi : ${OFFSYNC.ok} fichiers gardés sur ton cell`);
+}
+setTimeout(offSync, 6000); // after the start, without slowing it
+document.addEventListener("visibilitychange", () => { if (!document.hidden) offSync(); });
 updateAIBadge();
 renderTimers();
 }

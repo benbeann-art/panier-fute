@@ -70,12 +70,12 @@ else: pipe.enable_model_cpu_offload() # smaller cards: parts go to the card one 
 pipe.set_progress_bar_config(disable=True)
 NEG = ("cartoon, anime, illustration, 3d render, blurry, low quality, deformed body, bad anatomy, extra limbs, extra legs, extra arms, missing limbs, "
        "fused fingers, distorted face, text, subtitles, watermark, logo, still image, frozen, jittery, feet stuck to the floor, standing still, "
-       "green screen, chroma key, composited, cutout, halo around the person, outline, plain empty wall, studio backdrop, revealing clothing, cleavage, nudity")
+       "green screen, chroma key, composited, cutout, halo around the person, outline, plain empty wall, studio backdrop, lingerie, bikini, cleavage, nudity")
 t0 = time.time()
 for i, eid in enumerate(todo):
     desc, pose = EX[eid]
-    prompt = (f"Realistic home workout video. A slim, fit, smiling young woman in her twenties with long blonde hair in a ponytail, wearing a fitted black athletic tank top, "
-              f"grey full-length leggings and white sneakers, demonstrating an exercise: {desc}. She is in a real, lived-in, bright living room with a sofa, a rug, plants and a window behind her, "
+    prompt = (f"Realistic home workout video. A slim, fit, smiling young woman in her twenties with long blonde hair in a ponytail, wearing a short black sports crop top that shows her bare midriff, "
+              f"low-rise grey full-length leggings and white sneakers, demonstrating an exercise: {desc}. She is in a real, lived-in, bright living room with a sofa, a rug, plants and a window behind her, "
               + ("filmed from the side, her whole body visible on the mat, " if pose == "floor" else "her whole body visible from head to feet, front view, ")
               + "filmed on location with a phone camera on a tripod, natural soft shadows on the floor, consistent daylight on her and the room, smooth steady repeated movement, photorealistic, sharp, real person")
     h, w = (480, 832) if pose == "floor" else (832, 480)

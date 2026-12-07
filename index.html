@@ -4008,6 +4008,14 @@ function exoKcal(steps, upto) { // MET x 3.5 x kg / 200 per minute; rest counts 
 }
 const exoLvl = () => (S.exo && S.exo.min) || 10;
 // a real video chosen on YouTube for each move (played muted, in a loop, inside the timer); else the one made on the computer
+// what to type on YouTube to find a clear demo of each move (the usual English names give many more videos)
+const EXO_Q = { marche: "march in place exercise beginners", genoux: "high knees march low impact", jacks: "low impact jumping jacks no jumping", boxe: "standing punches cardio beginner",
+  chaise: "sit to stand chair exercise", squat: "bodyweight squat beginner form", fente: "reverse lunge with chair support", mollets: "standing calf raises beginner",
+  mur: "wall push ups beginner", comptoir: "incline push up counter", bras: "arm circles exercise", planchemur: "wall plank exercise", planche: "kneeling plank beginner",
+  pont: "glute bridge beginner", crunch: "standing knee to elbow crunch", marche_esc: "step ups on stairs exercise", talons: "butt kicks low impact march",
+  equilibre: "single leg balance exercise beginner", rotation: "standing torso rotation exercise", chienoiseau: "bird dog exercise", deadbug: "dead bug exercise beginner",
+  superman: "superman exercise beginner", chaisemur: "wall sit exercise beginner", e_mollets: "wall calf stretch", e_cuisses: "standing quad stretch with chair",
+  e_dos: "cat cow stretch", e_ischio: "seated hamstring stretch chair", e_epaules: "cross body shoulder stretch and neck side stretch" };
 const exoYT = (id) => ((S.exo && S.exo.yt) || {})[id] || "";
 const ytId = (s) => { const m = String(s || "").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || String(s || "").trim().match(/^([\w-]{11})$/); return m ? m[1] : ""; };
 const ytEmbed = (v, style) => `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&loop=1&playlist=${v}&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" style="border:0;${style}"></iframe>`;
@@ -6789,7 +6797,7 @@ document.addEventListener("click", (e) => {
     if (v == null) return;
     if (/^enlever$/i.test(v.trim())) { delete S.exo.yt[id]; save(); return rSuivi(); }
     const yid = ytId(v);
-    if (!yid) { window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(EXO[id].n + " exercice comment faire"), "_blank"); return; }
+    if (!yid) { window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(EXO_Q[id] || EXO[id].n + " exercice"), "_blank"); return; }
     S.exo = S.exo || {}; S.exo.yt = S.exo.yt || {}; S.exo.yt[id] = yid; save(); toast("Vidéo gardée : elle jouera pendant cet exercice"); return rSuivi();
   }
   if (d.exovid) { closeZoom(); const el = document.createElement("div"); el.id = "zp"; el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button>${exoMedia(d.exovid, "width:100%;aspect-ratio:" + (exoYT(d.exovid) ? "16/9" : "auto") + ";max-height:80vh")}<div class="zpn">${esc(EXO[d.exovid].n)}<div style="font-weight:400;font-size:15px;margin-top:6px">${esc(EXO[d.exovid].how)}</div></div>`; document.body.appendChild(el); document.body.style.overflow = "hidden"; history.pushState({ zp: 1 }, ""); return; }

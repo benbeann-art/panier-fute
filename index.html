@@ -1882,7 +1882,7 @@ if (!S.costcoAdded) { if (!S.reg.stores.includes("Costco")) S.reg.stores.push("C
 if (!S.bonanzaAdded) { if (!S.reg.stores.includes("Bonanza")) S.reg.stores.push("Bonanza"); S.bonanzaAdded = 1; } // v3.7: Marché Bonanza Lalumière added
 
 // ---------- save (local + account sync) ----------
-let dbRef = null, writing = false, pending = false, saveTimer = null; // (no account sync in the standalone app)
+let dbRef = null, writing = false, pending = false, saveTimer = null, journalTimer = null; // (no account sync in the standalone app)
 let dbAPI = null, prefsRef = null, isOwner = false, iaShared = false, pendingIA = null, prefTimer = null;
 // Tastes go to a private owner-only document that the weekly background task reads to invent new recipes
 function savePrefs() {
@@ -1906,7 +1906,20 @@ function save(sync = true) {
   if (sync) S.t = Date.now(); // only real changes count for the phone <-> computer sync
   lsSet(KEY, JSON.stringify(S));
   if (sync && Sync.on()) { clearTimeout(saveTimer); saveTimer = setTimeout(() => syncNow(), 2500); }
+  if (sync) { clearTimeout(journalTimer); journalTimer = setTimeout(journalPush, 3000); }
 }
+// a copy of the follow-up (meals, weight, exercise, steps, goals) on the computer, for every profile: kept safe
+// if the phone is lost, and readable on the computer (journal/journal.json). Meal photos stay on the phone.
+async function journalPush() {
+  if (/github\.io$/.test(location.hostname)) return;
+  try {
+    keepProfile();
+    const body = JSON.stringify({ t: Date.now(), cur: S.profIdx || 0, profils: S.profils.map((o, i) => (i === (S.profIdx || 0) ? Object.fromEntries(PROF_KEYS.filter((k) => S[k] !== undefined).map((k) => [k, S[k]])) : o)) });
+    const ac = new AbortController(); setTimeout(() => ac.abort(), 5000);
+    await fetch("api/journal", { method: "POST", headers: { "content-type": "application/json" }, body, signal: ac.signal });
+  } catch (e) {} // computer off: sent next time
+}
+setTimeout(journalPush, 8000);
 // ---------- phone <-> computer sync (private GitHub Gist) ----------
 const LOCAL_ONLY = ["view", "scroll", "open", "rf", "q", "cat", "cuis", "tag", "store", "invTab", "colF", "base", "cuitUndo"];
 const shared = () => { const o = JSON.parse(JSON.stringify(S)); for (const k of LOCAL_ONLY) delete o[k]; return o; };

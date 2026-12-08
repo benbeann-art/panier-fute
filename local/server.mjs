@@ -22,6 +22,13 @@ const log = (...a) => {
 const server = http.createServer((req, res) => {
   const u = new URL(req.url, "http://x");
   if (u.pathname === "/api/quit" && /^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$/.test(req.socket.remoteAddress || "")) { res.end("bye"); setTimeout(() => process.exit(0), 200); return; }
+  if (u.pathname === "/api/journal" && req.method === "POST") { // the phone's follow-up (meals, weight, exercise), saved here
+    let body = ""; req.on("data", (c) => { body += c; if (body.length > 5e6) req.destroy(); });
+    req.on("end", () => { try { const j = JSON.parse(body); fs.mkdirSync(path.join(ROOT, "journal"), { recursive: true });
+      const f = path.join(ROOT, "journal", "journal.json"); fs.writeFileSync(f + ".tmp", JSON.stringify(j, null, 1)); fs.renameSync(f + ".tmp", f);
+      res.writeHead(200, { "content-type": MIME[".json"] }); res.end('{"ok":true}'); } catch (e) { res.writeHead(400); res.end(); } });
+    return;
+  }
   if (u.pathname === "/api/manifest") { // every file the phone keeps for when this computer is off: [path, size, mtime]
     const out = [];
     const walk = (rel) => { let ents = []; try { ents = fs.readdirSync(path.join(ROOT, rel), { withFileTypes: true }); } catch { return; }
@@ -35,7 +42,7 @@ const server = http.createServer((req, res) => {
   if (!rel || rel.endsWith("/")) rel += "index.html";
   const file = path.normalize(path.join(ROOT, rel));
   // only the app and its data: never the program files around it
-  if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])(node|node_modules|robot|local|hf|venv|python)([\\/]|$)/.test(path.relative(ROOT, file)) || /\.(log|vbs|bat|mjs)$/.test(file) && !/^sw\.js$/.test(rel)) { res.writeHead(404); res.end(); return; }
+  if (!file.startsWith(ROOT + path.sep) || /(^|[\\/])(node|node_modules|robot|local|hf|venv|python|journal)([\\/]|$)/.test(path.relative(ROOT, file)) || /\.(log|vbs|bat|mjs)$/.test(file) && !/^sw\.js$/.test(rel)) { res.writeHead(404); res.end(); return; }
   fs.stat(file, (e, st) => {
     if (e || !st.isFile()) { res.writeHead(404); res.end("not found"); return; }
     const ext = path.extname(file).toLowerCase();

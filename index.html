@@ -4397,12 +4397,15 @@ function suWeekCard() {
     <p class="small mute" style="margin:4px 0 0">Le poids moyen de la semaine compte plus que celui d'un matin : il efface l'eau et le sel.</p></div>`;
 }
 function suTools() {
-  const R = S.rappels || { pesee: "07:00", pas: "20:30", exo: "18:00" };
-  return `<div class="card" style="margin-bottom:12px"><b>🔔 Rappels</b>
-    <p class="small mute" style="margin:4px 0 6px">Ils vont dans le calendrier de ton cell (ça marche même l'app fermée et l'ordi éteint). Choisis les heures, puis ouvre le fichier et accepte.</p>
-    <div class="grid2"><label class="small">Pesée le matin<input type="time" id="rpPesee" value="${R.pesee}"></label><label class="small">Exercice<input type="time" id="rpExo" value="${R.exo}"></label>
-      <label class="small">Entrer mes pas<input type="time" id="rpPas" value="${R.pas}"></label><label class="small">Tour de taille (le dimanche)<input type="time" id="rpTaille" value="${R.taille || "07:15"}"></label></div>
-    <button class="btn sm red" data-surappels="1" style="margin-top:8px">Ajouter les rappels à mon calendrier</button></div>
+  const R = S.rappels || { pesee: "07:00", pas: "20:30", exo: "18:00" }, on = rpOn(), any = Object.values(on).some(Boolean);
+  const one = (k, id, t, v) => `<div><label class="small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" data-rpon="${k}" ${on[k] ? "checked" : ""} style="width:auto"> ${t}</label>
+    <input type="time" id="${id}" value="${v}" ${on[k] ? "" : "disabled"} style="${on[k] ? "" : "opacity:.4"}"></div>`;
+  return `<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between;align-items:center"><b>🔔 Rappels</b>
+      <button class="btn sm" data-rpall="${any ? 0 : 1}">${any ? "Tout à off" : "Tout à on"}</button></div>
+    <p class="small mute" style="margin:4px 0 6px">Coche ceux que tu veux. Ils vont dans le calendrier de ton cell (ça marche même l'app fermée et l'ordi éteint) : choisis les heures, puis ouvre le fichier et accepte.</p>
+    <div class="grid2">${one("pesee", "rpPesee", "Pesée le matin", R.pesee)}${one("exo", "rpExo", "Exercice", R.exo)}${one("pas", "rpPas", "Entrer mes pas", R.pas)}${one("taille", "rpTaille", "Tour de taille (le dimanche)", R.taille || "07:15")}</div>
+    ${any ? `<button class="btn sm red" data-surappels="1" style="margin-top:8px">Ajouter ces rappels à mon calendrier</button>` : `<p class="small" style="margin:8px 0 0"><b>Tous les rappels sont à off.</b></p>`}
+    <p class="small mute" style="margin:6px 0 0">Pour enlever un rappel déjà mis dans ton calendrier : ouvre-le dans le calendrier → Supprimer → « Tous les événements ».</p></div>
   <div class="card" style="margin-bottom:12px"><b>📤 Exporter mon suivi</b>
     <p class="small mute" style="margin:4px 0 6px">Pour ton médecin ou pour toi : un tableau (Excel, Google Sheets) ou une page à imprimer en PDF.</p>
     <div class="row" style="gap:8px"><button class="btn sm" data-suexport="csv">📊 Tableau (CSV)</button><button class="btn sm" data-suexport="pdf">🖨️ Page PDF</button></div></div>`;
@@ -4433,17 +4436,22 @@ function suExport(kind) {
     </tbody></table><p style="color:#666">* Estimation : métabolisme (Mifflin-St Jeor) selon les pas du jour, plus l'exercice. Unités : poids ${u}, taille ${wu}.</p></body></html>`;
   const w = window.open("", "_blank"); if (w) { w.document.write(html); w.document.close(); } else toast("Autorise les fenêtres pour l'app");
 }
+const rpOn = () => Object.assign({ pesee: true, exo: true, pas: true, taille: true }, (S.rappels || {}).on || {});
+function rpKeep() { // keep the hours typed before a re-render
+  const R = S.rappels = S.rappels || {}; [["pesee", "#rpPesee"], ["exo", "#rpExo"], ["pas", "#rpPas"], ["taille", "#rpTaille"]].forEach(([k, sel]) => { const el = $(sel); if (el && el.value) R[k] = el.value; });
+  R.pesee = R.pesee || "07:00"; R.exo = R.exo || "18:00"; R.pas = R.pas || "20:30"; R.taille = R.taille || "07:15"; return R;
+}
 function suReminders() {
-  const R = { pesee: $("#rpPesee").value || "07:00", exo: $("#rpExo").value || "18:00", pas: $("#rpPas").value || "20:30", taille: $("#rpTaille").value || "07:15" };
-  S.rappels = R; save();
+  const R = rpKeep(), on = rpOn(); save();
+  if (!Object.values(on).some(Boolean)) return toast("Tous les rappels sont à off");
   const ymd = today().replace(/-/g, ""), stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const ev = (uid, hm, title, rule, desc) => ["BEGIN:VEVENT", `UID:panierfute-${uid}@local`, "DTSTAMP:" + stamp, `DTSTART:${ymd}T${hm.replace(":", "")}00`, "DURATION:PT5M", `RRULE:${rule}`, `SUMMARY:${title}`, `DESCRIPTION:${desc}`,
     "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT0M", `DESCRIPTION:${title}`, "END:VALARM", "END:VEVENT"];
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Panier fute//FR",
-    ...ev("pesee", R.pesee, "Panier futé : pèse-toi", "FREQ=DAILY", "Avant de manger, après la toilette. Entre-le dans l'onglet Suivi."),
-    ...ev("exo", R.exo, "Panier futé : ta séance d'exercice", "FREQ=DAILY", "Onglet Suivi, Bouger : 5, 10 ou 15 minutes."),
-    ...ev("pas", R.pas, "Panier futé : entre tes pas", "FREQ=DAILY", "Regarde Samsung Health et écris le nombre dans Mes pas."),
-    ...ev("taille", R.taille, "Panier futé : tour de taille", "FREQ=WEEKLY;BYDAY=SU", "Ruban au nombril, ventre détendu."),
+    ...(on.pesee ? ev("pesee", R.pesee, "Panier futé : pèse-toi", "FREQ=DAILY", "Avant de manger, après la toilette. Entre-le dans l'onglet Suivi.") : []),
+    ...(on.exo ? ev("exo", R.exo, "Panier futé : ta séance d'exercice", "FREQ=DAILY", "Onglet Suivi, Bouger : 5, 10 ou 15 minutes.") : []),
+    ...(on.pas ? ev("pas", R.pas, "Panier futé : entre tes pas", "FREQ=DAILY", "Regarde Samsung Health et écris le nombre dans Mes pas.") : []),
+    ...(on.taille ? ev("taille", R.taille, "Panier futé : tour de taille", "FREQ=WEEKLY;BYDAY=SU", "Ruban au nombril, ventre détendu.") : []),
     "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "rappels-suivi-panier-fute.ics"; document.body.appendChild(a); a.click(); a.remove();
   toast("Ouvre le fichier et accepte : les rappels vont dans ton calendrier");
@@ -7076,7 +7084,7 @@ Réponds UNIQUEMENT en JSON : {"q":{"id":quantité,...},"conseils":["...","..."]
 // ---------- events ----------
 document.addEventListener("click", (e) => {
   if (e.target.closest("#zp")) { const go = e.target.closest("[data-exogo]"); if (!go) return closeZoom(true); closeZoom(); return exoStart(go.dataset.exogo); } // touching the video starts the workout
-  const t = e.target.closest("button, [data-go], [data-vf], [data-zoom]");
+  const t = e.target.closest("button, [data-go], [data-vf], [data-zoom], [data-rpon]");
   if (!t) { if (e.target.id === "sheet") closeRec(); return; }
   const d = t.dataset;
   if (d.zoom) return zoomPic(d.zoom);
@@ -7115,6 +7123,8 @@ document.addEventListener("click", (e) => {
   if (d.suall) { suAll = !suAll; return rSuivi(); }
   if (d.exoniv) { S.exo = S.exo || {}; S.exo.niv = d.exoniv; save(); toast("Niveau : " + EXO_NIV[d.exoniv].t); return rSuivi(); }
   if (d.exomin) { S.exo = S.exo || {}; S.exo.min = Number(d.exomin); save(); return rSuivi(); }
+  if (d.rpon) { const R = rpKeep(); R.on = rpOn(); R.on[d.rpon] = !R.on[d.rpon]; save(); return rSuivi(); }
+  if (d.rpall) { const R = rpKeep(), v = d.rpall === "1"; R.on = { pesee: v, exo: v, pas: v, taille: v }; save(); toast(v ? "Rappels à on" : "Tous les rappels à off"); return rSuivi(); }
   if (d.exogo) return exoStart(d.exogo);
   if (d.exophysio) return exoStart(d.exophysio, exoPhysioPlan(d.exophysio));
   if (d.exoep) { S.exo = S.exo || {}; S.exo.epaule = d.exoep === "0" ? "" : d.exoep; save(); toast(S.exo.epaule ? `Épaule ${exoEpName()} : programme adapté` : "Programme normal"); return rSuivi(); }

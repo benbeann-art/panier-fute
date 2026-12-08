@@ -1221,6 +1221,22 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
   // used by the shared store list (public gist owned by the app's owner)
   const api = (path, opt) => gh(path, opt);
   root.Sync = { api, hasToken: () => !!cfg.token, connect, pull, push, disconnect, pullPhotos, pushPhotos, on: () => !!(cfg.token && cfg.gist), last: () => cfg.last };
+  // Installed on my computer: the phone and the computer share one copy kept by the computer's server (no GitHub needed).
+  // Same merge rules as before; when the computer is off, each device keeps working and they catch up when it answers.
+  if (typeof location !== "undefined" && /^https?:/.test(location.protocol) && !/github\.io$/.test(location.hostname)) {
+    const srv = async (path, opt = {}) => {
+      const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 5000);
+      let res; try { res = await fetch(path, Object.assign({ cache: "no-store", signal: ac.signal }, opt)); } catch (e) { throw new Error("ordinateur éteint"); } finally { clearTimeout(tm); }
+      if (!res.ok) throw new Error("ordinateur : erreur " + res.status);
+      return res.status === 204 ? null : res.json();
+    };
+    const post = (path, data) => srv(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+    Object.assign(root.Sync, {
+      local: true, on: () => true,
+      pull: () => srv("api/state"), push: async (data) => { await post("api/state", data); cfg.last = new Date().toISOString(); saveCfg(); },
+      pullPhotos: async () => (await srv("api/state?f=photos")) || {}, pushPhotos: (obj) => post("api/state?f=photos", obj),
+    });
+  }
 })(typeof window !== "undefined" ? window : globalThis);
 
 </script>
@@ -1949,6 +1965,11 @@ async function syncNow(manual) {
         for (const e of mine.extras || []) if (newHere(e) && !S.extras.some((x) => x.k === e.k)) S.extras.push(e);
         const dk = (x) => [x.date, x.total, x.src, x.mag || ""].join("|");
         for (const d of mine.depenses || []) if (newHere(d) && !(S.depenses || []).some((x) => dk(x) === dk(d))) (S.depenses = S.depenses || []).push(d);
+        // follow-up noted here meanwhile: meals (by id), weighings, steps and workouts (by day) are added, never lost
+        const ids2 = new Set((S.repas || []).map((x) => x.id)); for (const x of mine.repas || []) if (x.id && !ids2.has(x.id)) (S.repas = S.repas || []).push(x);
+        const days = new Set((S.poids || []).map((x) => x.d)); for (const x of mine.poids || []) if (!days.has(x.d)) (S.poids = S.poids || []).push(x);
+        S.pas = Object.assign({}, mine.pas || {}, S.pas || {});
+        if (mine.exo && mine.exo.done) { S.exo = S.exo || {}; S.exo.done = Object.assign({}, mine.exo.done, S.exo.done || {}); }
         for (const z of ["frigo", "congel", "garde"]) for (const it of ((mine.inv || {})[z] || [])) {
           if (!newHere(it)) continue;
           const L2 = ((S.inv = S.inv || {})[z] = S.inv[z] || []), same = L2.find((x) => (it.id && x.id === it.id) || norm(x.n) === norm(it.n));
@@ -1983,7 +2004,7 @@ async function syncNow(manual) {
 let lastPoll = 0;
 setInterval(() => { // every 10 s on the grocery list (shopping together), otherwise every minute
   if (document.visibilityState !== "visible" || !Sync.on()) return;
-  const gap = S.view === "epicerie" ? 10000 : 60000;
+  const gap = S.view === "epicerie" ? 10000 : Sync.local ? 15000 : 60000; // with my computer: every 15 s
   if (Date.now() - lastPoll >= gap) { lastPoll = Date.now(); syncNow(); }
 }, 5000);
 const pendingCk = {};
@@ -2642,9 +2663,9 @@ function rReg() {
       ${aisleOrder().map((al, i) => `<div class="xrow"><span>${i + 1}. ${esc(al)}</span>${i ? `<button class="btn sm" data-aisle-up="${i}" aria-label="Monter">↑ Monter</button>` : ""}</div>`).join("")}</div>
     <h2>Synchro cell ↔ ordi (gratuit)</h2>
     <div class="card">
-      ${Sync.on() ? `<p style="margin-top:0"><b>✓ Synchro active.</b> Le menu, la liste cochée, les goûts, les recettes de l'IA et les réglages se partagent tout seuls entre tes appareils.</p>
+      ${Sync.on() ? `<p style="margin-top:0"><b>✓ Synchro active${Sync.local ? " par ton ordi" : ""}.</b> Le menu, la liste cochée, les goûts, les recettes de l'IA, ton suivi (repas, poids, exercices, pas) et les réglages se partagent tout seuls entre tes appareils${Sync.local ? ", toutes les 15 secondes quand l'ordi est allumé. Ordi éteint : chaque appareil continue, et ils se remettent à jour quand l'ordi revient" : ""}.</p>
         <p class="small mute" id="syncState">${esc(syncState || (Sync.last() ? "Dernier envoi : " + new Date(Sync.last()).toLocaleString("fr-CA") : ""))}</p>
-        <div class="row"><button class="btn sm red" id="syncGo">Synchroniser maintenant</button><button class="btn sm" id="syncOff">Arrêter sur cet appareil</button></div>`
+        <div class="row"><button class="btn sm red" id="syncGo">Synchroniser maintenant</button>${Sync.local ? "" : `<button class="btn sm" id="syncOff">Arrêter sur cet appareil</button>`}</div>`
       : `<p class="small" style="margin-top:0">Tes données sont gardées dans ton compte GitHub (gratuit, privé). Les clés d'IA et les photos ne sont jamais envoyées.</p>
         <ol class="small" style="padding-left:18px;margin:0 0 8px">
           <li>Connecte-toi à GitHub, puis ouvre <a href="https://github.com/settings/tokens/new?scopes=gist&description=Panier%20fute" target="_blank" rel="noopener">ce lien pour créer la clé</a>.</li>

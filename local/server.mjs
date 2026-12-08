@@ -22,6 +22,14 @@ const log = (...a) => {
 const server = http.createServer((req, res) => {
   const u = new URL(req.url, "http://x");
   if (u.pathname === "/api/quit" && /^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$/.test(req.socket.remoteAddress || "")) { res.end("bye"); setTimeout(() => process.exit(0), 200); return; }
+  if (u.pathname === "/api/state") { // the shared copy of the app (phone <-> computer): GET to read, POST to replace
+    fs.mkdirSync(path.join(ROOT, "journal"), { recursive: true });
+    const f = path.join(ROOT, "journal", u.searchParams.get("f") === "photos" ? "state-photos.json" : "state.json");
+    if (req.method === "GET") { if (!fs.existsSync(f)) { res.writeHead(204); res.end(); return; } res.writeHead(200, { "content-type": MIME[".json"], "cache-control": "no-store" }); fs.createReadStream(f).pipe(res); return; }
+    if (req.method === "POST") { let body = ""; req.on("data", (c) => { body += c; if (body.length > 30e6) req.destroy(); });
+      req.on("end", () => { try { JSON.parse(body); fs.writeFileSync(f + ".tmp", body); fs.renameSync(f + ".tmp", f); res.writeHead(200, { "content-type": MIME[".json"] }); res.end('{"ok":true}'); } catch (e) { res.writeHead(400); res.end(); } });
+      return; }
+  }
   if (u.pathname === "/api/journal" && req.method === "POST") { // the phone's follow-up (meals, weight, exercise), saved here
     let body = ""; req.on("data", (c) => { body += c; if (body.length > 5e6) req.destroy(); });
     req.on("end", () => { try { const j = JSON.parse(body); fs.mkdirSync(path.join(ROOT, "journal"), { recursive: true });

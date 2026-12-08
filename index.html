@@ -2203,6 +2203,7 @@ function rSpec() {
     ${[3, 4].includes(new Date().getDay()) && S.bannerWk !== weekKey() + new Date().getDay() && (new Date().getDay() === 3 || flyerState().ok) ? `<div class="warn">${new Date().getDay() === 3 ? "Les nouvelles circulaires arrivent demain : c'est le bon moment pour vider le frigo." : "Les nouvelles circulaires sont là : fais ton menu de la semaine !"} <button class="btn sm" id="bannerOk" style="margin-left:6px">OK</button></div>` : ""}
     ${S.reg.postalSet ? "" : `<div class="warn">Pour voir les circulaires et les épiceries de <b>ton coin</b> : <button class="btn sm red" id="geoGo">📍 Utiliser ma position</button> ou mets ton code postal dans Réglages.</div>`}
     <h1>Les spéciaux de la semaine</h1>
+    ${(() => { try { return dealsMinceCard(); } catch (e) { return ""; } })()}
     <div class="week"><b>${SPEC ? "Du " + frDate(SPEC.debut) + " au " + frDate(SPEC.fin) : "Aucune circulaire chargée"}</b><span class="mute small">${esc(SPEC ? SPEC.source : "")}</span>${dropMags().length ? `<span class="small">✋ Déposées à la main cette semaine : ${dropWeekTxt()}</span>` : ""}</div>
     ${exp && flyerState().ok ? `<div class="warn">Ces spéciaux sont terminés. Touche « Mettre à jour les circulaires » pour voir ceux de la semaine.</div>` : ""}
     <p class="lead">Deux notes de 1 à 10 :<br><b>sem</b> : 10 = le moins cher de toutes les circulaires de la semaine, seulement dans tes épiceries cochées. −1 point par 5 % plus cher.<br><b>an</b> : 10 = le plus bas prix vu cette année dans tes épiceries cochées. S'il a déjà été moins cher, la note baisse de 1 point par 5 % plus cher (ex. 10 % plus cher = 8). Historique : ${S.histWeeks.length} semaine${S.histWeeks.length > 1 ? "s" : ""}.<br>${COTE_LEG}</p>
@@ -3273,6 +3274,7 @@ function autoMenu(opts) {
   let menu = S.menu.slice();
   let pool = ranked().filter((x) => S.aime[x.r.id] !== -1 && (!opts.mince || isMince(x.r)));
   if (opts.mince && myNumbers()) pool = pool.map((x) => Object.assign({}, x, { rank: x.rank + fitScore(x.r) * 1.5 })).sort((a, b) => b.rank - a.rank); // best for me first
+  if (opts.mince) { const D = dealsMince(); pool = pool.map((x) => Object.assign({}, x, { rank: x.rank + dealBonus(x.r, D) })).sort((a, b) => b.rank - a.rank); } // the week's lean-protein deals first
   const budget = Number(S.reg.budget) || 0;
   if (budget > 0) { // stay under budget: recipes that fit their share of the budget, best value first
     const per = budget / 5;
@@ -3849,7 +3851,7 @@ function rMince() {
   const by = S.msort || (myNumbers() ? "toi" : "spec");
   pool.sort(by === "toi" ? (a, b) => fitScore(b) + scoreOf(b.id).save / 5 - fitScore(a) - scoreOf(a.id).save / 5 : by === "kcal" ? (a, b) => kcalOf(a).k - kcalOf(b).k : by === "gros" ? (a, b) => kcalOf(b).w / kcalOf(b).k - kcalOf(a).w / kcalOf(a).k : by === "prot" ? (a, b) => protPer100(b) - protPer100(a)
     : (a, b) => scoreOf(b.id).save - scoreOf(a.id).save || kcalOf(a).k - kcalOf(b).k);
-  $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}
+  $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}${dealsMinceCard()}
     <p class="lead">${pool.length} recettes à <b>350 calories ou moins</b> par portion, avec une <b>grosse assiette</b> (400 g et plus) : beaucoup de légumes, des protéines maigres, peu de gras. Elles s'ajoutent au menu et à la liste d'épicerie comme les autres.</p>
     <div class="seg" role="group" aria-label="Ordre">${(myNumbers() ? [["toi", "Pour toi"]] : []).concat([["spec", "Avec les spéciaux"], ["kcal", "Moins de calories"], ["prot", "Plus de protéines"], ["gros", "Plus grosse assiette"]]).map(([k, t]) => `<button data-msort="${k}" aria-pressed="${by === k}">${t}</button>`).join("")}</div>
     <div class="seg" role="group" aria-label="Sorte de plat" style="margin-top:8px">${[["", "Toutes"]].concat(cats.map((c) => [c, c])).map(([k, t]) => `<button data-mcat="${esc(k)}" aria-pressed="${(S.mcat || "") === k}">${esc(t)}</button>`).join("")}</div>
@@ -3867,14 +3869,129 @@ function myNumbers() {
   const bmr = 10 * kg + 6.25 * pr.cm - 5 * pr.age + (pr.sexe === "F" ? -161 : 5);
   // activity from the steps of a work day and of a day off, plus sport (hours per week, ~5 MET above rest)
   const jt = pr.jours != null ? pr.jours : 5, fSem = stepsFactor(pr.pasSem != null ? pr.pasSem : oldSteps(pr.sem, true)), fWe = stepsFactor(pr.pasWe != null ? pr.pasWe : oldSteps(pr.we, false));
-  const maint = Math.round((bmr * (jt * fSem + (7 - jt) * fWe) / 7 + (5 * kg * (pr.sport || 0)) / 7) / 10) * 10;
+  const maintF = Math.round((bmr * (jt * fSem + (7 - jt) * fWe) / 7 + (5 * kg * (pr.sport || 0)) / 7) / 10) * 10;
+  const rb = realBurn(maintF), maint = rb ? rb.burn : maintF; // once my own data is good enough, it wins over the formula
   const floor = pr.sexe === "F" ? 1200 : 1500;
   const advice = Math.max(floor, Math.round((maint - 700) / 50) * 50);
   const goal = Number(S.kcalJour) || advice;
   const lbWeek = Math.max(0, ((maint - goal) * 7) / 3500);
   const prot = Math.round(Math.min(170, Math.max(90, kg * 1.2)) / 5) * 5;
   const meal = Math.max(300, Math.round((goal - 450 - 200) / 2 / 25) * 25); // breakfast ~450, snacks ~200, the rest split between lunch and supper
-  return { maint, advice, goal, lbWeek, prot, meal, floor };
+  return { maint, maintF, rb, advice, goal, lbWeek, prot, meal, floor };
+}
+// ---------- What I really burn: from my weighings and what I ate (last 4 weeks, today left out) ----------
+// burn = average eaten − change of the weight trend × 3 500 cal per lb (7 700 per kg). Mixed with the formula until 28 days.
+let rbCache = null;
+function realBurn(formula) {
+  const key = [today(), (S.repas || []).length, (S.poids || []).length, S.poidsU, formula, (S.poids || []).slice(-1).map((x) => x.v)].join("|");
+  if (rbCache && rbCache.key === key) return rbCache.v;
+  const st = realBurnData(); let v = null;
+  if (st.ok) { const w = Math.min(1, st.days / 28); v = { ...st, formula, w, burn: Math.round((formula * (1 - w) + st.raw * w) / 10) * 10 }; }
+  rbCache = { key, v }; return v;
+}
+function realBurnData() { // {ok, days (complete days), need, raw, avgK, pace (per week, in my unit), weighs}
+  const to = addDays(today(), -1), from = addDays(to, -27), all = suRows(addDays(from, -6), to), tr = suTrend(all), rows = all.slice(6), trend = tr.slice(6);
+  const days = rows.filter((r) => r.k >= 800).length, weighs = rows.filter((r) => r.w != null).length; // under 800 cal: a day not fully noted
+  const pts = trend.map((v, i) => [i, v]).filter(([, v]) => v != null), a = pts[0], b = pts[pts.length - 1];
+  const span = a && b ? b[0] - a[0] : 0, out = { ok: false, days, weighs, need: Math.max(0, 14 - days) };
+  if (days < 14 || weighs < 8 || span < 14) return out;
+  const perDay = (b[1] - a[1]) / span, lbDay = (S.poidsU || "lb") === "kg" ? perDay * 2.20462 : perDay;
+  const avgK = rows.filter((r) => r.k >= 800).reduce((t, r) => t + r.k, 0) / days, raw = Math.round(avgK - lbDay * 3500);
+  if (raw < 1200 || raw > 6000) return out;
+  return { ok: true, days, weighs, need: 0, raw, avgK: Math.round(avgK), pace: perDay * 7 };
+}
+// weekly self-adjusting calorie goal: my real burn minus the deficit of the pace I chose
+const AUTO_PACES = { lb: [0.5, 1, 1.5, 2], kg: [0.25, 0.5, 0.75, 1] };
+function autoGoalTarget() {
+  const n = myNumbers(), a = S.autoKcal || {}; if (!n || !n.rb) return 0;
+  const u = S.poidsU || "lb", pace = autoPace(n), perDay = u === "kg" ? pace * 1100 : pace * 500;
+  return Math.max(n.floor, Math.round((n.rb.burn - perDay) / 50) * 50);
+}
+function autoPace(n) { // the pace I chose, or the one closest to my present goal
+  const a = S.autoKcal || {}, u = S.poidsU || "lb", ch = AUTO_PACES[u === "kg" ? "kg" : "lb"]; if (Number(a.pace)) return Number(a.pace);
+  const goal = Number(S.kcalJour) || 0; if (!goal || !n || !n.rb) return ch[1];
+  const cur = (n.rb.burn - goal) / (u === "kg" ? 1100 : 500); return ch.reduce((b, v) => (Math.abs(v - cur) < Math.abs(b - cur) ? v : b), ch[0]);
+}
+function autoGoalRun() { // once a week, by at most 150 cal at a time
+  const a = S.autoKcal; if (!a || !a.on) return;
+  if (a.last && addDays(a.last, 7) > today()) return;
+  const t = autoGoalTarget(); if (!t) return;
+  const cur = Number(S.kcalJour) || t, next = Math.round(Math.max(cur - 150, Math.min(cur + 150, t)) / 50) * 50;
+  a.last = today();
+  if (Math.abs(next - cur) >= 50) { a.log = (a.log || []).concat({ d: today(), from: cur, to: next }).slice(-20); S.kcalJour = next; setTimeout(() => toast(`Objectif ajusté avec tes vraies données : ${L.FR(cur, 0)} → ${L.FR(next, 0)} cal`), 400); }
+  save();
+}
+function realBurnCard() {
+  const n = myNumbers(); if (!n) return "";
+  const u = S.poidsU || "lb", a = S.autoKcal || {}, st = n.rb || realBurnData();
+  if (!n.rb) return `<div class="card" style="margin-bottom:12px"><b>🔥 Ma vraie dépense</b>
+    <p class="small" style="margin:4px 0 0">La formule dit que tu brûles environ <b>${L.FR(n.maintF, 0)} cal</b> par jour. L'app va calculer ta <b>vraie</b> dépense avec tes pesées et ce que tu manges, puis ajuster ton objectif toute seule.</p>
+    <p class="small mute" style="margin:4px 0 0">Il faut 14 journées notées au complet (800 cal et plus) et 8 pesées dans les 4 dernières semaines : tu as ${st.days} journée${st.days > 1 ? "s" : ""} et ${st.weighs} pesée${st.weighs > 1 ? "s" : ""}${st.need ? ` (encore ${st.need} jour${st.need > 1 ? "s" : ""})` : ""}.</p></div>`;
+  const rb = n.rb, t = autoGoalTarget(), pace = autoPace(n), goal = Number(S.kcalJour) || 0, lastLog = (a.log || []).slice(-1)[0];
+  return `<div class="card" style="margin-bottom:12px"><b>🔥 Ma vraie dépense : ≈ ${L.FR(rb.burn, 0)} cal par jour</b>
+    <p class="small" style="margin:4px 0 0">Sur tes ${rb.days} derniers jours notés, tu as mangé en moyenne <b>${L.FR(rb.avgK, 0)} cal</b> et ta tendance de poids a ${rb.pace <= 0 ? "baissé" : "monté"} de <b>${suFmt(Math.abs(rb.pace))} ${u} par semaine</b>. Donc tu brûles vraiment environ ${L.FR(rb.raw, 0)} cal${rb.w < 1 ? ` (mélangé avec la formule, ${L.FR(rb.formula, 0)}, jusqu'à 28 jours de données)` : ""}.
+      ${Math.abs(rb.raw - rb.formula) >= 100 ? `<b>${rb.raw > rb.formula ? "C'est plus" : "C'est moins"} que la formule de ${L.FR(Math.abs(rb.raw - rb.formula), 0)} cal.</b>` : "C'est proche de la formule."}</p>
+    <div class="small" style="margin-top:8px"><b>Je veux perdre</b> :</div>
+    <div class="seg" role="group" aria-label="Rythme" style="margin:4px 0">${AUTO_PACES[u === "kg" ? "kg" : "lb"].map((v) => `<button data-autopace="${v}" aria-pressed="${pace === v}">${suFmt(v)} ${u}/sem.</button>`).join("")}</div>
+    <p class="small" style="margin:4px 0 0">Pour ce rythme : <b>${L.FR(t, 0)} cal par jour</b>${goal ? ` (ton objectif est ${L.FR(goal, 0)})` : ""}.${t <= n.floor ? ` <span class="mute">C'est le minimum conseillé (${L.FR(n.floor, 0)}) : l'app ne descend pas plus bas.</span>` : ""}</p>
+    <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" data-autokcal="1" ${a.on ? "checked" : ""} style="width:auto"> <b>Ajuster mon objectif tout seul chaque semaine</b></label>
+    <p class="small mute" style="margin:2px 0 0">${a.on ? `Une fois par semaine, l'objectif bouge vers ${L.FR(t, 0)} (150 cal au plus à la fois).${lastLog ? ` Dernier changement le ${suDate(lastLog.d)} : ${L.FR(lastLog.from, 0)} → ${L.FR(lastLog.to, 0)}.` : ""}` : `Ou touche : <button class="btn sm" data-autouse="${t}">Mettre ${L.FR(t, 0)} comme objectif</button>`}</p>
+    <p class="small mute" style="margin:4px 0 0">Plus tu notes tout (même les petites choses) et te pèses chaque matin, plus c'est juste. Les premières semaines d'un régime, l'eau qui part fait paraître la dépense un peu plus haute.</p></div>`;
+}
+// ---------- Supper coach: how many grams of tonight's menu to reach my goal ----------
+function tonightRecipe() {
+  if (!(S.menu || []).length) return null;
+  const plan = L.planWeek(S.menu, BYID, mealsOf), wd = (new Date().getDay() + 6) % 7, di = (((wd - (S.reg.debut || 0)) % 7) + 7) % 7;
+  const r = BYID[plan.slots[di * 2 + 1]]; return r && !r.col && kcalOf(r).ok && kcalOf(r).w ? r : null;
+}
+function coachPlan(r, left) { // {g, sg, f, x: plate, rest}: the plate that uses what is left (0,4 to 2 portions)
+  const kc = kcalOf(r), sa = sauceOf(r), nP = r.lotN || 12;
+  const gp = sa ? sa.m.w / nP : kc.w, sp = sa ? sa.s.w / nP : 0, kp = sa ? (sa.m.k + sa.s.k) / nP : kc.k;
+  const f = Math.max(0.4, Math.min(2, left / kp)), g = Math.round((gp * f) / 10) * 10, sg = sa ? Math.max(30, Math.round((sp * f) / 10) * 10) : 0;
+  const x = recPlate(r, g, sg); return { g, sg, f, x, rest: left - x.k, sa };
+}
+function suCoach(d) {
+  if (d !== today()) return "";
+  const goal = suGoal(), r = tonightRecipe(); if (!goal || !r) return "";
+  const meals = suMeals(d); if (meals.some((x) => x.rec === r.id)) return "";
+  const box = (inner) => `<div style="margin-top:10px;padding:10px;border-radius:12px;background:#eef6ff;border:1px solid #1f6fb2">${inner}</div>`;
+  if (new Date().getHours() < 15) return box(`<p class="small" style="margin:0">🍽️ <b>Ce soir : ${esc(r.n)}</b>. À partir de 15 h, le coach te dira combien de grammes te servir pour finir la journée pile sur ton objectif.</p>`);
+  const left = goal - suTot(d);
+  if (left < 150) return box(`<p class="small" style="margin:0">🍽️ <b>Ce soir : ${esc(r.n)}</b><br>Il te reste ${left > 0 ? `seulement ${L.FR(left, 0)} cal` : "0 cal"}. Si tu as faim : une très petite portion avec une grosse salade verte ou des légumes (presque pas de calories), et un grand verre d'eau.</p>`);
+  const c = coachPlan(r, left), nm = c.sa ? c.sa.name.toLowerCase() : "";
+  return box(`<b>🍽️ Coach du souper</b>
+    <p style="margin:4px 0 0">Ce soir : <b>${esc(r.n)}</b>. Il te reste <b>${L.FR(left, 0)} cal</b>.</p>
+    <p style="margin:4px 0 0;font-size:18px">Sers-toi <b>${L.FR(c.g, 0)} g</b>${c.sg ? ` + <b>${L.FR(c.sg, 0)} g</b> de ${esc(nm)}` : ""}</p>
+    <p class="small" style="margin:2px 0 0">≈ ${c.x.k} cal · ${c.x.p} g prot. · ${c.x.c} g gluc. · ${c.x.l} g lip. · ${c.x.fb} g fibres${c.f >= 2 && c.rest > 100 ? `<br>C'est 2 portions (le maximum conseillé) : il te restera environ ${L.FR(c.rest, 0)} cal pour une collation.` : c.f <= 0.4 ? `<br>Petite portion : complète avec une grosse salade ou des légumes.` : ""}</p>
+    <p class="small mute" style="margin:2px 0 0">Pèse sur la balance de cuisine (mets l'assiette, fais zéro, puis sers).</p>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm red" data-coachok="${r.id}">✓ J'ai mangé ça</button><button class="btn sm" data-coachedit="${r.id}">Autre poids</button></div>`);
+}
+// ---------- Deals for losing weight: this week's real specials ranked by lean protein per dollar and filling vegetables per dollar ----------
+function dealsMince() {
+  const ix = rankCache ? rankCache.ix : idx(), prot = [], veg = [];
+  for (const id in ix) {
+    const sp = ix[id][0], n = NUT[id], ing = ING[id]; if (!n || !ing || !sp || !(sp.pu > 0)) continue;
+    const kcal = n[0], p = n[1] || 0, gr = ingGrams(id, 1);
+    if (p > 0 && p * 4 >= kcal * 0.45) prot.push({ id, sp, v: p / sp.pu, reg: ing.p ? p / ing.p : 0 });
+    else if ((ing.r === "Fruits et légumes" || ing.r === "Surgelés") && gr > 0 && kcal / gr <= 0.6) veg.push({ id, sp, v: gr / sp.pu, reg: ing.p ? gr / ing.p : 0 });
+  }
+  prot.sort((a, b) => b.v - a.v); veg.sort((a, b) => b.v - a.v);
+  return { prot: prot.slice(0, 5), veg: veg.slice(0, 5) };
+}
+function dealsMinceCard() {
+  const D = dealsMince(); if (!D.prot.length && !D.veg.length) return "";
+  const nm = (id) => esc(ING[id].n.split(" (")[0]);
+  const row = (x, txt) => `<li style="margin:4px 0"><button class="nm" data-ing="${x.id}" style="font-weight:700">${nm(x.id)}</button> — ${esc(x.sp.mag)}, ${L.fmtSpecial(x.sp)}<br><span class="small"><b>${txt(x.v)}</b>${x.reg ? ` <span class="mute">(au prix normal : ${txt(x.reg)})</span>` : ""}</span></li>`;
+  return `<div class="card" style="margin-bottom:12px;border:2px solid #2e8b47"><b>🏷️ Les meilleurs deals minceur de la semaine</b>
+    <p class="small mute" style="margin:4px 0 0">Avec les vrais prix des circulaires, dans tes épiceries cochées. Le menu Minceur choisit d'abord les recettes qui utilisent ces deals.</p>
+    ${D.prot.length ? `<div class="small" style="font-weight:700;margin-top:8px">💪 Protéines maigres (ce qui coupe la faim) :</div><ol style="margin:2px 0 0;padding-left:20px">${D.prot.map((x) => row(x, (v) => `${L.FR(v, 0)} g de protéines pour 1 $`)).join("")}</ol>` : ""}
+    ${D.veg.length ? `<div class="small" style="font-weight:700;margin-top:8px">🥦 Légumes et fruits qui remplissent (presque pas de calories) :</div><ol style="margin:2px 0 0;padding-left:20px">${D.veg.map((x) => row(x, (v) => `${L.FR(v, 0)} g pour 1 $`)).join("")}</ol>` : ""}
+    <p class="small mute" style="margin:6px 0 0">Touche un aliment pour voir les recettes qui l'utilisent.</p></div>`;
+}
+function dealBonus(r, D) { // Minceur menu: the recipe's main protein is a top lean-protein deal, and it uses filling vegetables on special
+  const ids = new Set((r.i || []).map(([id]) => id)); let b = 0;
+  D.prot.forEach((x, i) => { if (r.p === x.id) b = Math.max(b, 3 - i * 0.4); else if (ids.has(x.id)) b = Math.max(b, 1); });
+  return b + Math.min(1, D.veg.filter((x) => ids.has(x.id)).length * 0.5);
 }
 // steps per day -> activity factor: 2 000 steps ≈ 1.26 (sedentary), 7 000 ≈ 1.41, 10 000 ≈ 1.5, 15 000+ ≈ 1.65 (sport is counted apart)
 function stepsFactor(p) { return 1.2 + (Math.max(0, Math.min(15000, Number(p) || 0)) / 15000) * 0.45; }
@@ -3961,7 +4078,7 @@ const suDayName = (d) => d === today() ? "Aujourd'hui" : d === addDays(today(), 
 function suIds() { let ch = false; (S.repas || []).forEach((x, i) => { if (!x.id) { x.id = x.d + "-" + i + "-" + Math.random().toString(36).slice(2, 6); ch = true; } }); if (ch) save(false); }
 
 function rSuivi() {
-  suIds();
+  suIds(); autoGoalRun();
   const d = suDay || today(), goal = suGoal(), meals = suMeals(d), tot = suTot(d), prot = meals.reduce((t, x) => t + (Number(x.p) || 0), 0), mac = suMac(meals);
   const u = S.poidsU || "lb", W = suWeights(), wDay = W.find((x) => x.d === d), n = myNumbers();
   const pct = goal ? Math.min(100, Math.round((tot / goal) * 100)) : 0, over = goal && tot > goal;
@@ -3979,6 +4096,7 @@ function rSuivi() {
         <p class="small" style="margin:0;text-align:center">${over ? `<b style="color:var(--red)">${L.FR(tot - goal, 0)} cal de trop</b>` : `<b style="color:var(--green)">Il reste ${L.FR(goal - tot, 0)} cal</b>`} · ${L.FR(prot, 0)} g de protéines${n ? ` (vise ≈ ${n.prot} g)` : ""}</p>`
         : `<p class="small mute" style="margin:4px 0 0;text-align:center">Mets ton objectif de calories dans l'onglet Minceur pour voir ce qui reste.</p>`}
       ${mac.n ? `<p class="small" style="margin:4px 0 0;text-align:center">Glucides <b>${L.FR(mac.c, 0)} g</b> · lipides <b>${L.FR(mac.l, 0)} g</b> · fibres <b>${L.FR(mac.fb, 0)} g</b> <span class="mute">(vise ≈ 30 g)</span>${mac.n < meals.length ? `<span class="mute"> · ${meals.length - mac.n} repas sans détail</span>` : ""}</p>` : ""}
+      ${suCoach(d)}
       ${suNet(d)}${suWater(d)}
       ${aiOn() ? `<div class="row" style="gap:8px;margin-top:12px;justify-content:center"><label class="btn red" for="suShot">${suBusy ? "L'IA regarde…" : "📷 Photo de ce que je mange"}</label><input type="file" id="suShot" accept="image/*" capture="environment" hidden ${suBusy ? "disabled" : ""}>
         <label class="btn sm" for="suPick">🖼️ Choisir une photo</label><input type="file" id="suPick" accept="image/*" hidden ${suBusy ? "disabled" : ""}></div>`
@@ -4021,6 +4139,7 @@ function rSuivi() {
       ${suGoalBox()}${suWaist(d)}${suProgress()}
     </div>
     ${exoCard(d)}
+    ${realBurnCard()}
     ${suWeekCard()}
     ${suCharts()}
     ${suTable()}
@@ -4324,7 +4443,7 @@ const suEau = (d) => ((S.eau || {})[d]) || 0;
 function suMac(meals) { const m = meals.filter((x) => x.c != null); return { n: m.length, c: m.reduce((t, x) => t + (Number(x.c) || 0), 0), l: m.reduce((t, x) => t + (Number(x.l) || 0), 0), fb: m.reduce((t, x) => t + (Number(x.fb) || 0), 0) }; }
 const suMacKeep = (x) => ({ ...(x.c != null ? { c: x.c, l: x.l, fb: x.fb } : {}), ...(x.g ? { g: x.g } : {}) });
 const waistU = () => ((S.poidsU || "lb") === "lb" ? "po" : "cm");
-let suRecQ = "", suRecId = "";
+let suRecQ = "", suRecId = "", suRecPre = null;
 // the sauce of a recipe (a step that starts with "Sauce :", "Raïta :", "Vinaigrette :"…), to weigh it apart from the rest
 const SAUCE_RE = /^((?:Sauce|Vinaigrette|Raïta|Tzatziki|Hummus rapide|Gremolata|Préparer la sauce)[^:.{]{0,40}?)\s?:/i;
 const sauceCache = new Map();
@@ -4384,8 +4503,8 @@ function suRecipePicker(d) {
       <p class="small mute" style="margin:4px 0">${q ? "Résultats :" : menuIds.length ? "Ton menu de la semaine :" : "Écris le nom d'une recette."}</p>
       <div class="chips">${list.map((x) => `<button class="chip" data-surec="${x.id}" aria-pressed="${x.id === suRecId}">${esc(x.n.length > 40 ? x.n.slice(0, 38) + "…" : x.n)}</button>`).join("")}</div>
       ${r && kc && kc.k ? `<form id="suRecForm" class="row" style="gap:8px;margin-top:8px;align-items:end;flex-wrap:nowrap">
-          <label class="small" style="flex:1">Poids dans l'assiette (g)${sauceOf(r) ? ` <span class="mute">sans la ${esc(sauceOf(r).name.toLowerCase())}</span>` : ""}<input type="number" id="suRecG" inputmode="numeric" min="0" max="3000" value="${kc.w || ""}" placeholder="${kc.w}"></label>
-          ${sauceOf(r) ? `<label class="small" style="flex:1">${esc(sauceOf(r).name)} (g)<input type="number" id="suRecS" inputmode="numeric" min="0" max="1000" placeholder="0"></label>` : ""}
+          <label class="small" style="flex:1">Poids dans l'assiette (g)${sauceOf(r) ? ` <span class="mute">sans la ${esc(sauceOf(r).name.toLowerCase())}</span>` : ""}<input type="number" id="suRecG" inputmode="numeric" min="0" max="3000" value="${suRecPre && suRecPre.id === r.id ? suRecPre.g : kc.w || ""}" placeholder="${kc.w}"></label>
+          ${sauceOf(r) ? `<label class="small" style="flex:1">${esc(sauceOf(r).name)} (g)<input type="number" id="suRecS" inputmode="numeric" min="0" max="1000" placeholder="0" value="${suRecPre && suRecPre.id === r.id && suRecPre.sg ? suRecPre.sg : ""}"></label>` : ""}
           <button class="btn sm red">Ajouter</button></form>
         ${sauceOf(r) ? `<p class="small mute" style="margin:4px 0 0">Pèse la ${esc(sauceOf(r).name.toLowerCase())} à part et écris son poids. Si elle est mélangée au plat, laisse 0 : le plat est compté avec sa sauce.</p>` : ""}
         <p class="small" style="margin:6px 0 0" id="suRecInfo">1 portion = ${kc.w} g ≈ ${kc.k} cal, ${protOf(r)} g prot., ${macroOf(r).c} g gluc., ${macroOf(r).l} g lip., ${macroOf(r).fb} g fibres. Pèse ton assiette (sans l'assiette) pour le chiffre exact.</p>` : r ? `<p class="small mute">Calories inconnues pour cette recette : écris le repas à la main.</p>` : ""}</div></details>`;
@@ -4695,7 +4814,7 @@ function minceTop() {
   </div>`;
 }
 let profOpen = false;
-const PROF_KEYS = ["nomProfil", "prof", "poids", "poidsU", "kcalJour", "repas", "poidsCible", "poidsDepart", "exo", "pas", "eau", "taille", "progPh", "rappels"];
+const PROF_KEYS = ["nomProfil", "prof", "poids", "poidsU", "kcalJour", "repas", "poidsCible", "poidsDepart", "exo", "pas", "eau", "taille", "progPh", "rappels", "autoKcal"];
 function ensureProfiles() { if (!Array.isArray(S.profils) || !S.profils.length) { S.profils = [{}]; S.profIdx = 0; } if (!S.nomProfil) S.nomProfil = "Moi"; }
 function keepProfile() { ensureProfiles(); const o = {}; for (const k of PROF_KEYS) if (S[k] !== undefined) o[k] = JSON.parse(JSON.stringify(S[k])); S.profils[S.profIdx || 0] = o; }
 function loadProfile(i) { keepProfile(); const o = S.profils[i] || {}; for (const k of PROF_KEYS) { if (o[k] !== undefined) S[k] = JSON.parse(JSON.stringify(o[k])); else delete S[k]; } S.profIdx = i; ensureProfiles(); save(); rMince(); }
@@ -7135,7 +7254,7 @@ Réponds UNIQUEMENT en JSON : {"q":{"id":quantité,...},"conseils":["...","..."]
 // ---------- events ----------
 document.addEventListener("click", (e) => {
   if (e.target.closest("#zp")) { const go = e.target.closest("[data-exogo]"); if (!go) return closeZoom(true); closeZoom(); return exoStart(go.dataset.exogo); } // touching the video starts the workout
-  const t = e.target.closest("button, [data-go], [data-vf], [data-zoom], [data-rpon]");
+  const t = e.target.closest("button, [data-go], [data-vf], [data-zoom], [data-rpon], [data-autokcal]");
   if (!t) { if (e.target.id === "sheet") closeRec(); return; }
   const d = t.dataset;
   if (d.zoom) return zoomPic(d.zoom);
@@ -7185,7 +7304,14 @@ document.addEventListener("click", (e) => {
   if (d.exopause && exoRun) { if (exoRun.paused) { exoRun.paused = false; exoRun.t0 = Date.now(); } else { exoRun.acc = exoElapsed(); exoRun.paused = true; } const v = document.querySelector("#exo video"); if (v) exoRun.paused ? v.pause() : v.play(); const b = document.querySelector("[data-exopause]"); if (b) b.textContent = exoRun.paused ? "▶ Continuer" : "⏸ Pause"; return; }
   if (d.exoskip && exoRun) { let s = 0; if (exoElapsed() >= 0) for (let i = 0; i <= exoRun.i; i++) s += exoRun.p.steps[i].sec; exoRun.acc = s; /* during the 5 s to get ready: start now */ exoRun.t0 = Date.now(); exoRun.left = null; return exoTick(); }
   if (d.pedo) return pedoToggle();
-  if (d.surec) { suRecId = suRecId === d.surec ? "" : d.surec; return rSuivi(); }
+  if (d.surec) { suRecId = suRecId === d.surec ? "" : d.surec; suRecPre = null; return rSuivi(); }
+  if (d.coachok || d.coachedit) { const r = BYID[d.coachok || d.coachedit], left = suGoal() - suTot(today()); if (!r) return; const c = coachPlan(r, left);
+    if (d.coachedit) { suRecId = r.id; suRecPre = { id: r.id, g: c.g, sg: c.sg }; rSuivi(); const f = $("#suRecForm"); if (f) f.scrollIntoView({ block: "center" }); return; }
+    const dd = today(); S.repas = (S.repas || []).concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: new Date().toTimeString().slice(0, 5), n: `${r.n} (${c.g} g${c.sg ? ` + ${c.sa.name.toLowerCase()} ${c.sg} g` : ""})`, k: c.x.k, p: c.x.p, c: c.x.c, l: c.x.l, fb: c.x.fb, g: c.g + c.sg, rec: r.id });
+    save(); toast(`Souper noté : ${c.x.k} cal`); return rSuivi(); }
+  if (d.autopace) { S.autoKcal = Object.assign({}, S.autoKcal, { pace: Number(d.autopace) }); if (S.autoKcal.on) S.autoKcal.last = ""; save(); return rSuivi(); }
+  if (d.autouse) { S.kcalJour = Number(d.autouse); save(); toast(`Objectif : ${L.FR(S.kcalJour, 0)} cal par jour`); return rSuivi(); }
+  if (d.autokcal) { const a = S.autoKcal = Object.assign({}, S.autoKcal); a.on = !a.on; a.last = ""; save(); toast(a.on ? "L'objectif s'ajustera tout seul chaque semaine" : "Ajustement automatique arrêté"); return rSuivi(); }
   if (d.sueau) { const v = Number(d.sueau), dd = suDay || today(); S.eau = S.eau || {}; S.eau[dd] = suEau(dd) === v ? v - 1 : v; if (!S.eau[dd]) delete S.eau[dd]; save(); return rSuivi(); }
   if (d.sucopy) { const dd = suDay || today(), src = suMeals(d.sucopy); S.repas = (S.repas || []).concat(src.map((x, i) => ({ id: dd + "-" + Date.now().toString(36) + i, d: dd, t: x.t || "", n: x.n, k: x.k, p: x.p, ...suMacKeep(x), ph: x.ph ? 1 : 0, phid: x.ph ? (x.phid || x.id) : undefined }))); save(); toast(`${src.length} repas ajoutés`); return rSuivi(); }
   if (d.sufreq) { const x = (S.repas || []).find((m) => m.id === d.sufreq); if (!x) return; const dd = suDay || today(); S.repas = S.repas.concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: dd === today() ? new Date().toTimeString().slice(0, 5) : "", n: x.n, k: x.k, p: x.p, ...suMacKeep(x), ph: x.ph ? 1 : 0, phid: x.ph ? (x.phid || x.id) : undefined }); save(); toast(`Ajouté : ${x.n}`); return rSuivi(); }
@@ -7516,7 +7642,7 @@ document.addEventListener("submit", (e) => {
   if (e.target.id === "pasForm") { e.preventDefault(); const v = Math.round(Number($("#pasVal").value) || 0), d = suDay || today(); S.pas = S.pas || {}; if (v > 0) S.pas[d] = v; else delete S.pas[d]; save(); toast(v ? `${L.FR(v, 0)} pas : ≈ ${L.FR(stepKcal(v), 0)} cal` : "Pas effacés"); return rSuivi(); }
   if (e.target.id === "suRecForm") { e.preventDefault(); const r = BYID[suRecId], kc = r && kcalOf(r), g = Math.round(Number($("#suRecG").value) || 0), sa = r && sauceOf(r), sg = sa ? Math.round(Number(($("#suRecS") || {}).value) || 0) : 0; if (!r || !kc || !kc.w || (!g && !sg)) return;
     const dd = suDay || today(), x = recPlate(r, g, sg), k = x.k, p = x.p;
-    S.repas = (S.repas || []).concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: dd === today() ? new Date().toTimeString().slice(0, 5) : "", n: `${r.n} (${g} g${sg ? ` + ${sa.name.toLowerCase()} ${sg} g` : ""})`, k, p, c: x.c, l: x.l, fb: x.fb, g: g + sg, rec: r.id }); suRecId = ""; suRecQ = ""; save(); toast(`Ajouté : ${k} cal, ${p} g prot.`); return rSuivi(); }
+    S.repas = (S.repas || []).concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: dd === today() ? new Date().toTimeString().slice(0, 5) : "", n: `${r.n} (${g} g${sg ? ` + ${sa.name.toLowerCase()} ${sg} g` : ""})`, k, p, c: x.c, l: x.l, fb: x.fb, g: g + sg, rec: r.id }); suRecId = ""; suRecQ = ""; suRecPre = null; save(); toast(`Ajouté : ${k} cal, ${p} g prot.`); return rSuivi(); }
   if (e.target.id === "suTaille") { e.preventDefault(); const v = Number(String($("#suTv").value).replace(",", ".")); if (!(v > 10 && v < 400)) return toast("Écris ton tour de taille");
     S.taille = (S.taille || []).filter((x) => x.d !== today()).concat({ d: today(), v: Math.round(v * 4) / 4 }); save(); toast("Tour de taille enregistré"); return rSuivi(); }
   if (e.target.id === "suCible") { e.preventDefault(); const raw = String($("#suCv").value).trim(); if (!raw) { delete S.poidsCible; save(); return rSuivi(); } const v = Number(raw.replace(",", ".")); if (!(v > 20 && v < 1000)) return toast("Écris le poids visé, par exemple 190");

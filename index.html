@@ -4325,6 +4325,55 @@ function suMac(meals) { const m = meals.filter((x) => x.c != null); return { n: 
 const suMacKeep = (x) => ({ ...(x.c != null ? { c: x.c, l: x.l, fb: x.fb } : {}), ...(x.g ? { g: x.g } : {}) });
 const waistU = () => ((S.poidsU || "lb") === "lb" ? "po" : "cm");
 let suRecQ = "", suRecId = "";
+// the sauce of a recipe (a step that starts with "Sauce :", "Raïta :", "Vinaigrette :"…), to weigh it apart from the rest
+const SAUCE_RE = /^((?:Sauce|Vinaigrette|Raïta|Tzatziki|Hummus rapide|Gremolata|Préparer la sauce)[^:.{]{0,40}?)\s?:/i;
+const sauceCache = new Map();
+function ingGrams(id, q) { const g = ING[id]; if (!g) return 0; let gr = g.u === "g" || g.u === "ml" ? q : g.u === "u" ? q * (UNIT_G[id] || 0) : q * (g.u === "cs" ? 15 : 5);
+  if (KC_DRY.has(id)) gr *= 2.5; if (/^bouillon/.test(id)) gr *= 0.6; return gr; }
+function partTot(items) { // batch totals of a list of [id, qty]: grams, kcal, protein, carbs, fat, fiber
+  const t = { w: 0, k: 0, p: 0, c: 0, l: 0, fb: 0 };
+  for (const [id, q] of items) { const n = NUT[id], m = MAC[id]; t.w += ingGrams(id, q); if (n) { t.k += n[0] * q; t.p += (n[1] || 0) * q; } if (m) { t.c += m[0] * q; t.l += m[1] * q; t.fb += m[2] * q; } }
+  return t;
+}
+function sauceOf(r) {
+  if (sauceCache.has(r.id)) return sauceCache.get(r.id);
+  const steps = r.s || [], tokRe = /\{[=+]([a-z_]+)(?:@([\d.]+))?\}/g, isS = steps.map((t) => SAUCE_RE.test(t)), names = [];
+  const qty = Object.fromEntries((r.i || []).map(([id, q]) => [id, q])), part = {};
+  steps.forEach((t, i) => { if (!isS[i]) return; names.push(t.match(SAUCE_RE)[1].replace(/^Préparer la /i, "").trim());
+    for (const m of t.matchAll(tokRe)) { const id = m[1]; if (!qty[id]) continue;
+      let f;
+      if (m[2]) f = Number(m[2]);
+      else { // what the other steps don't take, shared with the other steps that name it without a share
+        let used = 0, open = 1;
+        steps.forEach((u, j) => { if (j === i) return; for (const x of u.matchAll(tokRe)) if (x[1] === id) { if (x[2]) used += Number(x[2]); else open++; } });
+        f = Math.max(0, 1 - used) / open;
+      }
+      part[id] = Math.min(qty[id], (part[id] || 0) + qty[id] * f); }
+    // "le reste du yogourt": an ingredient another step took only a share of, named here in words
+    const nt = norm(t);
+    for (const [id, q] of r.i || []) { if (part[id] || !ING[id]) continue; let used = 0, open = 0;
+      steps.forEach((u) => { for (const x of u.matchAll(tokRe)) if (x[1] === id) { if (x[2]) used += Number(x[2]); else open++; } });
+      const w = norm(ING[id].n || "").split(/[^a-z]+/).find((y) => y.length > 3);
+      if (!open && used > 0 && used < 1 && w && nt.includes(w)) part[id] = q * (1 - used); } });
+  const items = Object.entries(part).filter(([, q]) => q > 0), t = partTot(items), all = partTot(r.i || []);
+  // only a sauce served on the side or poured at the table can be weighed apart (not one baked inside the dish)
+  const served = steps.some((u, i) => !isS[i] && /servir|napper|arroser|accompagn|a cote|au moment de manger/.test(norm(u)) && names.some((nm) => norm(u).includes(norm(nm).split(/[^a-z]+/)[0])));
+  const x = served && names.length && t.w >= 20 && (t.k / t.w) * 100 <= 450 && t.k > 0 && all.w - t.w > 50 ? { name: [...new Set(names)].join(" et "), s: t, m: { w: all.w - t.w, k: all.k - t.k, p: all.p - t.p, c: all.c - t.c, l: all.l - t.l, fb: all.fb - t.fb } } : null;
+  sauceCache.set(r.id, x); return x;
+}
+// a plate of a recipe: g grams of the dish (with its sauce mixed in, or without it when the sauce is weighed apart: sg grams)
+function recPlate(r, g, sg) {
+  const kc = kcalOf(r), sa = sauceOf(r), out = { k: 0, p: 0, c: 0, l: 0, fb: 0 };
+  if (sa && sg > 0) { for (const key in out) out[key] = (sa.m[key] * g) / sa.m.w + (sa.s[key] * sg) / sa.s.w; }
+  else { const m = macroOf(r), per = { k: kc.k, p: protOf(r), c: m.c, l: m.l, fb: m.fb }; for (const key in out) out[key] = (per[key] * g) / kc.w; }
+  for (const key in out) out[key] = Math.round(out[key]); return out;
+}
+const recPlateTxt = (x) => `≈ ${x.k} cal, ${x.p} g prot., ${x.c} g gluc., ${x.l} g lip., ${x.fb} g fibres`;
+function suRecInfoTxt(r) {
+  const kc = kcalOf(r), sa = sauceOf(r), g = Number(($("#suRecG") || {}).value) || 0, sg = Number(($("#suRecS") || {}).value) || 0;
+  if (!g && !sg) return "";
+  return `${g} g${sa && sg > 0 ? ` + ${sg} g de ${sa.name.toLowerCase()}` : ""} ${recPlateTxt(recPlate(r, g, sg))}`;
+}
 function suRecipePicker(d) {
   const menuIds = (S.menu || []).filter((id) => BYID[id]);
   const q = norm(suRecQ || "");
@@ -4335,13 +4384,15 @@ function suRecipePicker(d) {
       <p class="small mute" style="margin:4px 0">${q ? "Résultats :" : menuIds.length ? "Ton menu de la semaine :" : "Écris le nom d'une recette."}</p>
       <div class="chips">${list.map((x) => `<button class="chip" data-surec="${x.id}" aria-pressed="${x.id === suRecId}">${esc(x.n.length > 40 ? x.n.slice(0, 38) + "…" : x.n)}</button>`).join("")}</div>
       ${r && kc && kc.k ? `<form id="suRecForm" class="row" style="gap:8px;margin-top:8px;align-items:end;flex-wrap:nowrap">
-          <label class="small" style="flex:1">Poids dans l'assiette (g)<input type="number" id="suRecG" inputmode="numeric" min="10" max="3000" value="${kc.w || ""}" placeholder="${kc.w}"></label>
+          <label class="small" style="flex:1">Poids dans l'assiette (g)${sauceOf(r) ? ` <span class="mute">sans la ${esc(sauceOf(r).name.toLowerCase())}</span>` : ""}<input type="number" id="suRecG" inputmode="numeric" min="0" max="3000" value="${kc.w || ""}" placeholder="${kc.w}"></label>
+          ${sauceOf(r) ? `<label class="small" style="flex:1">${esc(sauceOf(r).name)} (g)<input type="number" id="suRecS" inputmode="numeric" min="0" max="1000" placeholder="0"></label>` : ""}
           <button class="btn sm red">Ajouter</button></form>
+        ${sauceOf(r) ? `<p class="small mute" style="margin:4px 0 0">Pèse la ${esc(sauceOf(r).name.toLowerCase())} à part et écris son poids. Si elle est mélangée au plat, laisse 0 : le plat est compté avec sa sauce.</p>` : ""}
         <p class="small" style="margin:6px 0 0" id="suRecInfo">1 portion = ${kc.w} g ≈ ${kc.k} cal, ${protOf(r)} g prot., ${macroOf(r).c} g gluc., ${macroOf(r).l} g lip., ${macroOf(r).fb} g fibres. Pèse ton assiette (sans l'assiette) pour le chiffre exact.</p>` : r ? `<p class="small mute">Calories inconnues pour cette recette : écris le repas à la main.</p>` : ""}</div></details>`;
 }
 function suFrequent(d) {
   const since = addDays(today(), -60), seen = {}, all = (S.repas || []).filter((x) => x.d >= since && x.n);
-  for (const x of all) { const k = norm(x.n.replace(/\s*\(\d+ g\)$/, "")); const o = (seen[k] = seen[k] || { x, c: 0 }); o.c++; if (x.d >= o.x.d) o.x = x; } // same food: the latest calories
+  for (const x of all) { const k = norm(x.n.replace(/\s*\(\d+ g[^)]*\)$/, "")); const o = (seen[k] = seen[k] || { x, c: 0 }); o.c++; if (x.d >= o.x.d) o.x = x; } // same food: the latest calories
   const top = Object.values(seen).filter((o) => o.c >= 2).sort((a, b) => b.c - a.c).slice(0, 8);
   const y = suMeals(addDays(d, -1));
   if (!top.length && !y.length) return "";
@@ -7431,7 +7482,7 @@ document.addEventListener("input", (e) => {
   if (e.target.id === "suG" && suRes && suRes.g) { const g = Number(e.target.value) || 0; if (g <= 0) return; const r = suRes; r.f = g / r.g;
     [["#suK", r.kcal], ["#suP", r.prot], ["#suC", r.c], ["#suL", r.l], ["#suFb", r.fb]].forEach(([sel, v]) => { const el = $(sel); if (el) el.value = Math.round((v || 0) * r.f); });
     document.querySelectorAll("[data-suport]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.suport) === r.f))); return; }
-  if (e.target.id === "suRecG") { const r = BYID[suRecId], kc = r && kcalOf(r), g = Number(e.target.value) || 0, el = $("#suRecInfo"); if (el && kc && kc.w && g) { const m = macroOf(r), sc = (v) => Math.round((v * g) / kc.w); el.textContent = `${g} g ≈ ${sc(kc.k)} cal, ${sc(protOf(r))} g prot., ${sc(m.c)} g gluc., ${sc(m.l)} g lip., ${sc(m.fb)} g fibres (1 portion = ${kc.w} g)`; } return; }
+  if (e.target.id === "suRecG" || e.target.id === "suRecS") { const r = BYID[suRecId], kc = r && kcalOf(r), el = $("#suRecInfo"); if (el && kc && kc.w) { const t = suRecInfoTxt(r); if (t) el.textContent = `${t} (1 portion = ${kc.w} g)`; } return; }
   if (e.target.id === "colQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.colQ = e.target.value; save(false); keepTyping("v-collations", rCol); }, 250); return; }
   if (e.target.id !== "q") return;
   clearTimeout(qTimer);
@@ -7463,9 +7514,9 @@ document.addEventListener("submit", (e) => {
     const mc = ["#suMc", "#suMl", "#suMf"].map((x) => $(x).value), hasM = mc.some((v) => v !== ""), [c, l, fb] = mc.map((v) => Math.max(0, Math.round(Number(v) || 0)));
     S.repas = (S.repas || []).concat({ id: d + "-" + Date.now().toString(36), d, t: d === today() ? new Date().toTimeString().slice(0, 5) : "", n, k, p, ...(hasM ? { c, l, fb } : {}) }); save(); toast(`Ajouté : ${L.FR(k, 0)} cal`); return rSuivi(); }
   if (e.target.id === "pasForm") { e.preventDefault(); const v = Math.round(Number($("#pasVal").value) || 0), d = suDay || today(); S.pas = S.pas || {}; if (v > 0) S.pas[d] = v; else delete S.pas[d]; save(); toast(v ? `${L.FR(v, 0)} pas : ≈ ${L.FR(stepKcal(v), 0)} cal` : "Pas effacés"); return rSuivi(); }
-  if (e.target.id === "suRecForm") { e.preventDefault(); const r = BYID[suRecId], kc = r && kcalOf(r), g = Math.round(Number($("#suRecG").value) || 0); if (!r || !kc || !kc.w || !g) return;
-    const dd = suDay || today(), k = Math.round((kc.k * g) / kc.w), p = Math.round((protOf(r) * g) / kc.w), m = macroOf(r), sc = (v) => Math.round((v * g) / kc.w);
-    S.repas = (S.repas || []).concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: dd === today() ? new Date().toTimeString().slice(0, 5) : "", n: `${r.n} (${g} g)`, k, p, c: sc(m.c), l: sc(m.l), fb: sc(m.fb), g, rec: r.id }); suRecId = ""; suRecQ = ""; save(); toast(`Ajouté : ${k} cal, ${p} g prot.`); return rSuivi(); }
+  if (e.target.id === "suRecForm") { e.preventDefault(); const r = BYID[suRecId], kc = r && kcalOf(r), g = Math.round(Number($("#suRecG").value) || 0), sa = r && sauceOf(r), sg = sa ? Math.round(Number(($("#suRecS") || {}).value) || 0) : 0; if (!r || !kc || !kc.w || (!g && !sg)) return;
+    const dd = suDay || today(), x = recPlate(r, g, sg), k = x.k, p = x.p;
+    S.repas = (S.repas || []).concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: dd === today() ? new Date().toTimeString().slice(0, 5) : "", n: `${r.n} (${g} g${sg ? ` + ${sa.name.toLowerCase()} ${sg} g` : ""})`, k, p, c: x.c, l: x.l, fb: x.fb, g: g + sg, rec: r.id }); suRecId = ""; suRecQ = ""; save(); toast(`Ajouté : ${k} cal, ${p} g prot.`); return rSuivi(); }
   if (e.target.id === "suTaille") { e.preventDefault(); const v = Number(String($("#suTv").value).replace(",", ".")); if (!(v > 10 && v < 400)) return toast("Écris ton tour de taille");
     S.taille = (S.taille || []).filter((x) => x.d !== today()).concat({ d: today(), v: Math.round(v * 4) / 4 }); save(); toast("Tour de taille enregistré"); return rSuivi(); }
   if (e.target.id === "suCible") { e.preventDefault(); const raw = String($("#suCv").value).trim(); if (!raw) { delete S.poidsCible; save(); return rSuivi(); } const v = Number(raw.replace(",", ".")); if (!(v > 20 && v < 1000)) return toast("Écris le poids visé, par exemple 190");

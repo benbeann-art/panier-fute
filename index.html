@@ -1921,8 +1921,7 @@ function save(sync = true) {
   spGen++;
   if (sync) S.t = Date.now(); // only real changes count for the phone <-> computer sync
   lsSet(KEY, JSON.stringify(S));
-  if (sync && Sync.on()) { clearTimeout(saveTimer); saveTimer = setTimeout(() => syncNow(), 2500); }
-  if (sync) { clearTimeout(journalTimer); journalTimer = setTimeout(journalPush, 3000); }
+  if (sync && Sync.on() && !Sync.local) { clearTimeout(saveTimer); saveTimer = setTimeout(() => syncNow(), 2500); } // with my computer: only when the app opens and closes
 }
 // a copy of the follow-up (meals, weight, exercise, steps, goals) on the computer, for every profile: kept safe
 // if the phone is lost, and readable on the computer (journal/journal.json). Meal photos stay on the phone.
@@ -1936,6 +1935,7 @@ async function journalPush() {
   } catch (e) {} // computer off: sent next time
 }
 setTimeout(journalPush, 8000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") journalPush(); });
 // ---------- phone <-> computer sync (private GitHub Gist) ----------
 const LOCAL_ONLY = ["view", "scroll", "open", "rf", "q", "cat", "cuis", "tag", "store", "invTab", "colF", "base", "cuitUndo"];
 const shared = () => { const o = JSON.parse(JSON.stringify(S)); for (const k of LOCAL_ONLY) delete o[k]; return o; };
@@ -2003,12 +2003,12 @@ async function syncNow(manual) {
 }
 let lastPoll = 0;
 setInterval(() => { // every 10 s on the grocery list (shopping together), otherwise every minute
-  if (document.visibilityState !== "visible" || !Sync.on()) return;
+  if (document.visibilityState !== "visible" || !Sync.on() || Sync.local) return;
   const gap = S.view === "epicerie" ? 10000 : Sync.local ? 15000 : 60000; // with my computer: every 15 s
   if (Date.now() - lastPoll >= gap) { lastPoll = Date.now(); syncNow(); }
 }, 5000);
 const pendingCk = {};
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" || Sync.local) syncNow(); }); // opening the app, and (with my computer) leaving it
 async function push() {
   if (!dbRef) return;
   if (writing) { pending = true; return; }
@@ -2663,7 +2663,7 @@ function rReg() {
       ${aisleOrder().map((al, i) => `<div class="xrow"><span>${i + 1}. ${esc(al)}</span>${i ? `<button class="btn sm" data-aisle-up="${i}" aria-label="Monter">↑ Monter</button>` : ""}</div>`).join("")}</div>
     <h2>Synchro cell ↔ ordi (gratuit)</h2>
     <div class="card">
-      ${Sync.on() ? `<p style="margin-top:0"><b>✓ Synchro active${Sync.local ? " par ton ordi" : ""}.</b> Le menu, la liste cochée, les goûts, les recettes de l'IA, ton suivi (repas, poids, exercices, pas) et les réglages se partagent tout seuls entre tes appareils${Sync.local ? ", toutes les 15 secondes quand l'ordi est allumé. Ordi éteint : chaque appareil continue, et ils se remettent à jour quand l'ordi revient" : ""}.</p>
+      ${Sync.on() ? `<p style="margin-top:0"><b>✓ Synchro active${Sync.local ? " par ton ordi" : ""}.</b> Le menu, la liste cochée, les goûts, les recettes de l'IA, ton suivi (repas, poids, exercices, pas) et les réglages se partagent tout seuls entre tes appareils${Sync.local ? ", quand tu ouvres l'app et quand tu la quittes (ordi allumé). Ordi éteint : chaque appareil continue, et ils se remettent à jour quand l'ordi revient" : ""}.</p>
         <p class="small mute" id="syncState">${esc(syncState || (Sync.last() ? "Dernier envoi : " + new Date(Sync.last()).toLocaleString("fr-CA") : ""))}</p>
         <div class="row"><button class="btn sm red" id="syncGo">Synchroniser maintenant</button>${Sync.local ? "" : `<button class="btn sm" id="syncOff">Arrêter sur cet appareil</button>`}</div>`
       : `<p class="small" style="margin-top:0">Tes données sont gardées dans ton compte GitHub (gratuit, privé). Les clés d'IA et les photos ne sont jamais envoyées.</p>
@@ -6857,8 +6857,8 @@ document.addEventListener("click", (e) => {
   if (d.colshow) { S.colHide = S.colHide.filter((x) => x !== d.colshow); save(); return rCol(); }
   if (d.colf !== undefined) { S.colF = d.colf; return rCol(); }
   if (t.id === "colClear") { S.col = []; save(); updateBadge(); return rCol(); }
-  if (d.ck && shop) { S.coches[d.ck] = !S.coches[d.ck]; if (!S.coches[d.ck]) delete S.coches[d.ck]; pendingCk[d.ck] = 1; save(); if (Sync.on()) { clearTimeout(saveTimer); saveTimer = setTimeout(() => syncNow(), 600); } return renderShop(); }
-  if (d.ck) { S.coches[d.ck] = !S.coches[d.ck]; if (!S.coches[d.ck]) delete S.coches[d.ck]; pendingCk[d.ck] = 1; save(); if (Sync.on()) { clearTimeout(saveTimer); saveTimer = setTimeout(() => syncNow(), 600); } return rList(), updateBadge(); }
+  if (d.ck && shop) { S.coches[d.ck] = !S.coches[d.ck]; if (!S.coches[d.ck]) delete S.coches[d.ck]; pendingCk[d.ck] = 1; save(); if (Sync.on() && !Sync.local) { clearTimeout(saveTimer); saveTimer = setTimeout(() => syncNow(), 600); } return renderShop(); }
+  if (d.ck) { S.coches[d.ck] = !S.coches[d.ck]; if (!S.coches[d.ck]) delete S.coches[d.ck]; pendingCk[d.ck] = 1; save(); if (Sync.on() && !Sync.local) { clearTimeout(saveTimer); saveTimer = setTimeout(() => syncNow(), 600); } return rList(), updateBadge(); }
   if (d.rm) { S.menu = S.menu.filter((x) => x !== d.rm); save(); return rMenu(); }
   if (d.rf) { S.rf = d.rf; recLimit = 40; save(); return rRec(); }
   if (d.msort) { S.msort = d.msort; minLimit = 40; save(); return rMince(); }

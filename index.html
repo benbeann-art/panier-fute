@@ -1973,6 +1973,7 @@ async function syncNow(manual) {
         const td = new Set((S.taille || []).map((x) => x.d)); for (const x of mine.taille || []) if (!td.has(x.d)) (S.taille = S.taille || []).push(x);
         const pd = new Set((S.progPh || []).map((x) => x.id)); for (const x of mine.progPh || []) if (!pd.has(x.id)) (S.progPh = S.progPh || []).push(x);
         if (mine.exo && mine.exo.done) { S.exo = S.exo || {}; S.exo.done = Object.assign({}, mine.exo.done, S.exo.done || {}); }
+        if (mine.exo && mine.exo.phy) { S.exo = S.exo || {}; S.exo.phy = Object.assign({}, mine.exo.phy, S.exo.phy || {}); }
         for (const z of ["frigo", "congel", "garde"]) for (const it of ((mine.inv || {})[z] || [])) {
           if (!newHere(it)) continue;
           const L2 = ((S.inv = S.inv || {})[z] = S.inv[z] || []), same = L2.find((x) => (it.id && x.id === it.id) || norm(x.n) === norm(it.n));
@@ -3736,6 +3737,36 @@ const NUT = { poulet_poitrine: [1.2, .225], poulet_cuisse: [1.21, .2], poulet_pi
   semoule_mais: [3.7, .08], pain_burger: [150, 5], pain_hotdog: [120, 4], wieners: [3.0, .11], kd: [740, 26], courge: [.45, .01], haricots_blancs: [420, 28], haricots_verts: [.31, .018], kale: [.49, .043], poivre: [6, .2], paprika: [6, .3],
   cumin: [8, .4], chili_poudre: [8, .3], cari: [6, .3], garam: [6, .3], origan: [3, .1], thym: [3, .1], basilic: [2, .1], herbes_it: [3, .1], gingembre_moulu: [6, .2], piment: [6, .2],
   ail_poudre: [10, .5], oignon_poudre: [8, .3], curcuma: [8, .2], herbes_prov: [3, .1], romarin: [3, .1], sarriette: [3, .1], muscade: [12, .1], girofle: [7, .1], poudre_pate: [2, 0] };
+// carbs, fat, fiber: per 100 g [kcal, carbs, fat, fiber] (USDA-type averages). Only the proportions are used: they are
+// scaled to the calories of each NUT unit, so the units always match NUT.
+const MAC100 = { poulet_poitrine:[120,0,2.6,0],poulet_cuisse:[121,0,4.5,0],poulet_pilon:[120,0,4,0],poulet_entier:[150,0,9,0],boeuf_hache:[250,0,20,0],boeuf_cubes:[160,0,7,0],
+  boeuf_bifteck:[170,0,8,0],boeuf_roti:[160,0,7,0],porc_filet:[120,0,3.5,0],porc_epaule:[240,0,19,0],porc_cotelettes:[160,0,9,0],cotes_levees:[190,0,16,0],porc_hache:[260,0,21,0],
+  saucisses:[300,2,26,0],dinde_hachee:[150,0,8,0],jambon:[120,2,5,0],bacon:[300,1,26,0],dinde_tranchee:[100,3,2,0],saumon:[200,0,13,0],truite:[140,0,6,0],tilapia:[96,0,1.7,0],sole:[86,0,1.2,0],crevettes:[85,0.2,0.5,0],
+  thon:[116,0,1,0],oeufs:[143,0.7,9.5,0],pois_chiches:[139,22.5,2.6,6.2],lentilles:[116,20,0.4,7.9],haricots_noirs:[132,24,0.5,8.7],haricots_rouges:[127,22.8,0.5,6.4],tofu:[144,3,8.7,2.3],oignon:[40,9.3,0.1,1.7],ail:[149,33,0.5,2.1],
+  carotte:[41,9.6,0.2,2.8],celeri:[16,3,0.2,1.6],patate:[77,17.5,0.1,2.2],patate_douce:[86,20,0.1,3],poivron:[26,6,0.3,2.1],brocoli:[34,6.6,0.4,2.6],chou_fleur:[25,5,0.3,2],courgette:[17,3.1,0.3,1],
+  champignons:[22,3.3,0.3,1],epinards:[23,3.6,0.4,2.2],laitue:[15,2.9,0.2,1.3],tomate:[18,3.9,0.2,1.2],tomate_cerise:[18,3.9,0.2,1.2],concombre:[15,3.6,0.1,0.5],poireau:[61,14,0.3,1.8],chou:[25,5.8,0.1,2.5],
+  citron:[29,9.3,0.3,2.8],lime:[30,10.5,0.2,2.8],coriandre:[23,3.7,0.5,2.8],persil:[36,6.3,0.8,3.3],oignon_vert:[32,7.3,0.2,2.6],gingembre:[80,18,0.8,2],avocat:[160,8.5,14.7,6.7],feves_germees:[30,6,0.2,1.8],
+  pois_mange_tout:[42,7.6,0.2,2.6],navet:[28,6.4,0.1,1.8],mais:[86,19,1.2,2.7],petits_pois:[81,14.5,0.4,5.7],legumes_mel:[65,13,0.5,4],lait:[50,4.8,2,0],creme:[160,4,15,0],beurre:[717,0.1,81,0],
+  mozzarella:[280,3,17,0],cheddar:[403,1.3,33,0],parmesan:[431,4,29,0],fromage_creme:[342,5.5,34,0],creme_sure:[200,4.6,19,0],fromage_tranche:[330,6,25,0],yogourt:[61,4.7,3.3,0],yogourt_grec:[59,3.6,0.4,0],feta:[264,4,21,0],
+  pain_tranche:[250,43,3.5,6],pain_blanc:[266,49,3.3,2.7],kaiser:[290,52,4.3,2.3],baguette:[274,52,1.6,2.4],tortilla:[312,52,8,3],pita:[275,56,1.2,2.2],croissant:[406,46,21,2.6],ciabatta:[270,50,3.5,2],bagel:[257,50,1.5,2.2],pain_sousmarin:[270,50,4,2.5],
+  pate_pizza:[260,48,4,2],riz:[360,79,0.6,1.3],riz_basmati:[350,77,0.9,1.5],pates:[371,75,1.5,3.2],spaghetti:[371,75,1.5,3.2],macaroni:[371,75,1.5,3.2],lasagne:[371,75,1.5,3.2],nouilles_oeufs:[384,71,4.4,3.3],
+  nouilles_riz:[364,80,0.6,1.6],nouilles_lomein:[370,72,3,3],couscous:[376,77,0.6,5],quinoa:[368,64,6,7],orge:[352,78,1.2,15.6],tomates_des:[20,4,0.1,1],sauce_tomate:[30,5.5,0.3,1.5],pate_tomate:[82,19,0.5,4],
+  bouillon_poulet:[5,0.3,0.2,0],bouillon_legumes:[5,0.9,0.1,0],bouillon_boeuf:[5,0.1,0.2,0],lait_coco:[197,2.8,21,0],chapelure:[395,72,5.3,4.5],farine:[364,76,1,2.7],salsa:[30,6,0.2,1.5],pesto:[450,8,45,1],sauce_bbq:[170,40,0.6,0.6],
+  sauce_teriyaki:[100,19,0,0.1],sauce_hoisin:[220,44,3.4,2.8],vinaigrette_cesar:[450,3,47,0],ananas:[50,13,0.1,1.4],olives:[115,6,10.7,3.2],mais_conserve:[67,15,1,1.7],huile:[884,0,100,0],huile_olive:[884,0,100,0],
+  sauce_soya:[53,4.9,0.6,0.8],tamari:[60,5.6,0.1,0.8],pates_sg:[360,79,1.5,2],tortilla_mais:[218,45,2.9,6.3],miel:[304,82,0,0.2],cassonade:[380,98,0,0],sucre:[387,100,0,0],mayo:[680,0.6,75,0],ketchup:[101,27,0.1,0.3],fecule:[381,91,0.1,0.9],moutarde:[66,5.8,4,3.3],sriracha:[93,19,0.9,2.2],worcestershire:[78,19,0,0],huile_sesame:[884,0,100,0],
+  pomme:[52,14,0.2,2.4],poire:[57,15,0.1,3.1],clementine:[47,12,0.2,1.7],orange:[47,12,0.1,2.4],banane:[89,23,0.3,2.6],raisins:[69,18,0.2,0.9],bleuets:[57,14.5,0.3,2.4],fraises:[32,7.7,0.3,2],avoine:[389,66,6.9,10.6],
+  dattes:[282,75,0.4,8],raisins_secs:[299,79,0.5,3.7],graines_tournesol:[584,20,51,8.6],graines_citrouille:[559,11,49,6],citrouille_puree:[34,8,0.3,2.9],graines_citrouille_fraiches:[446,54,19,18],mais_eclater:[387,78,4.5,14.5],beurre_tournesol:[617,23,55,6],edamame:[121,9,5.2,5.2],
+  vanille:[288,13,0.1,0],graines_lin:[534,29,42,27],farine_ble:[340,72,2.5,10.7],sirop_erable:[260,67,0.1,0],cannelle:[247,81,1.2,53],
+  vinaigre:[18,0.5,0,0],vin_rouge:[85,2.6,0,0],vin_blanc:[82,2.6,0,0],biere:[43,3.6,0,0],panais:[75,18,0.3,4.9],pate_tarte:[527,54,32,1.7],pois_jaunes:[341,60,1.2,25],feves_seches:[337,61,1.5,15],
+  lard_sale:[748,0,81,0],melasse:[290,75,0.1,0],fromage_grains:[360,2,29,0],aubergine:[25,6,0.2,3],ricotta:[150,5,10,0],gnocchi:[150,32,0.6,1.5],riz_arborio:[355,79,0.6,1.5],gruyere:[413,0.4,32,0],
+  semoule_mais:[370,79,1.8,7],pain_burger:[279,50,4,2.5],pain_hotdog:[279,50,4,2.5],wieners:[300,3,27,0],kd:[370,70,3.5,2.5],courge:[45,12,0.1,2],haricots_blancs:[120,22,0.4,6],haricots_verts:[31,7,0.2,2.7],kale:[49,9,0.9,3.6],poivre:[251,64,3.3,25],paprika:[282,54,13,35],
+  cumin:[375,44,22,10.5],chili_poudre:[282,50,14,35],cari:[325,58,14,53],garam:[379,45,15,22],origan:[265,69,4.3,42],thym:[276,64,7.4,37],basilic:[233,48,4,37],herbes_it:[270,62,6,40],gingembre_moulu:[335,72,4.2,14],piment:[318,57,17,27],
+  ail_poudre:[331,73,0.7,9],oignon_poudre:[341,79,1,15],curcuma:[312,67,3.3,22.7],herbes_prov:[270,62,6,40],romarin:[331,64,15,43],sarriette:[272,69,6,46],muscade:[525,49,36,21],girofle:[274,66,13,34],poudre_pate:[53,28,0,0.2] };
+const MAC = Object.fromEntries(Object.entries(NUT).map(([id, n]) => { const m = MAC100[id]; return [id, m && m[0] ? [1, 2, 3].map((j) => (n[0] * m[j]) / m[0]) : [0, 0, 0]]; }));
+function macroOf(r) { // grams of carbs (c), fat (l), fiber (fb) per portion
+  let c = 0, l = 0, fb = 0; for (const [id, q] of r.i || []) { const m = MAC[id]; if (m) { c += m[0] * q; l += m[1] * q; fb += m[2] * q; } }
+  const n = r.lotN || 12; return { c: Math.round(c / n), l: Math.round(l / n), fb: Math.round(fb / n) };
+}
 function nutrition(r) {
   let kcal = 0, prot = 0;
   for (const [id, q] of r.i) { const n = NUT[id]; if (n) { kcal += n[0] * q; prot += n[1] * q; } }
@@ -3931,7 +3962,7 @@ function suIds() { let ch = false; (S.repas || []).forEach((x, i) => { if (!x.id
 
 function rSuivi() {
   suIds();
-  const d = suDay || today(), goal = suGoal(), meals = suMeals(d), tot = suTot(d), prot = meals.reduce((t, x) => t + (Number(x.p) || 0), 0);
+  const d = suDay || today(), goal = suGoal(), meals = suMeals(d), tot = suTot(d), prot = meals.reduce((t, x) => t + (Number(x.p) || 0), 0), mac = suMac(meals);
   const u = S.poidsU || "lb", W = suWeights(), wDay = W.find((x) => x.d === d), n = myNumbers();
   const pct = goal ? Math.min(100, Math.round((tot / goal) * 100)) : 0, over = goal && tot > goal;
   const r = suRes;
@@ -3947,6 +3978,7 @@ function rSuivi() {
       ${goal ? `<div style="height:12px;border-radius:6px;background:#e4e0d8;overflow:hidden;margin:6px 0"><div style="height:100%;width:${pct}%;background:${over ? "var(--red)" : "#2e8b47"}"></div></div>
         <p class="small" style="margin:0;text-align:center">${over ? `<b style="color:var(--red)">${L.FR(tot - goal, 0)} cal de trop</b>` : `<b style="color:var(--green)">Il reste ${L.FR(goal - tot, 0)} cal</b>`} · ${L.FR(prot, 0)} g de protéines${n ? ` (vise ≈ ${n.prot} g)` : ""}</p>`
         : `<p class="small mute" style="margin:4px 0 0;text-align:center">Mets ton objectif de calories dans l'onglet Minceur pour voir ce qui reste.</p>`}
+      ${mac.n ? `<p class="small" style="margin:4px 0 0;text-align:center">Glucides <b>${L.FR(mac.c, 0)} g</b> · lipides <b>${L.FR(mac.l, 0)} g</b> · fibres <b>${L.FR(mac.fb, 0)} g</b> <span class="mute">(vise ≈ 30 g)</span>${mac.n < meals.length ? `<span class="mute"> · ${meals.length - mac.n} repas sans détail</span>` : ""}</p>` : ""}
       ${suNet(d)}${suWater(d)}
       ${aiOn() ? `<div class="row" style="gap:8px;margin-top:12px;justify-content:center"><label class="btn red" for="suShot">${suBusy ? "L'IA regarde…" : "📷 Photo de ce que je mange"}</label><input type="file" id="suShot" accept="image/*" capture="environment" hidden ${suBusy ? "disabled" : ""}>
         <label class="btn sm" for="suPick">🖼️ Choisir une photo</label><input type="file" id="suPick" accept="image/*" hidden ${suBusy ? "disabled" : ""}></div>`
@@ -3955,22 +3987,29 @@ function rSuivi() {
       ${r ? `<div style="margin-top:10px;padding:10px;border-radius:12px;background:var(--bg2,#f4f1ea)">
         ${suPhoto ? `<img src="${suPhoto}" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:8px">` : ""}
         <label class="small">Ce que c'est<input id="suN" maxlength="80" value="${esc(r.plat)}"></label>
-        <div class="small mute" style="margin:4px 0">Environ ${L.FR(r.g, 0)} g. J'en ai mangé :</div>
+        <div class="small mute" style="margin:4px 0">L'IA voit environ ${L.FR(r.g, 0)} g. J'en ai mangé :</div>
         <div class="chips">${[[1, "Tout"], [0.75, "¾"], [0.5, "La moitié"], [0.25, "¼"]].map(([f, t]) => `<button class="chip" data-suport="${f}" aria-pressed="${(r.f || 1) === f}">${t}</button>`).join("")}</div>
+        ${r.g ? `<label class="small" style="display:block;margin-top:8px">⚖️ Poids pesé (g) <span class="mute">— pèse ton assiette (sans l'assiette) : les chiffres suivent</span><input type="number" id="suG" inputmode="numeric" min="1" max="5000" value="${Math.round(r.g * (r.f || 1))}" style="max-width:130px"></label>` : ""}
         <div class="row" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><label class="small">Calories<input type="number" id="suK" inputmode="numeric" min="0" max="5000" value="${Math.round(r.kcal * (r.f || 1))}"></label>
           <label class="small">Protéines (g)<input type="number" id="suP" inputmode="numeric" min="0" max="300" value="${Math.round(r.prot * (r.f || 1))}"></label></div>
+        <div class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><label class="small">Glucides (g)<input type="number" id="suC" inputmode="numeric" min="0" max="900" value="${Math.round((r.c || 0) * (r.f || 1))}"></label>
+          <label class="small">Lipides (g)<input type="number" id="suL" inputmode="numeric" min="0" max="500" value="${Math.round((r.l || 0) * (r.f || 1))}"></label>
+          <label class="small">Fibres (g)<input type="number" id="suFb" inputmode="numeric" min="0" max="150" value="${Math.round((r.fb || 0) * (r.f || 1))}"></label></div>
         ${(r.conseils || []).length ? `<ul class="small" style="margin:6px 0 0;padding-left:18px">${r.conseils.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
         <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm red" data-suadd="1">Ajouter à ${d === today() ? "ma journée" : "cette journée"}</button><button class="btn sm" data-suclear="1">Annuler</button></div>
         <p class="small mute" style="margin:6px 0 0">Estimation de l'IA (± 20 %) : corrige les chiffres si tu sais mieux.</p></div>` : ""}
       ${meals.length ? `<div style="margin-top:12px">${meals.map((x) => `<div class="row" style="align-items:center;gap:8px;flex-wrap:nowrap;padding:6px 0;border-top:1px solid var(--line,#ddd)">
           ${x.ph ? `<button class="suth" data-suzoom="${x.id}" aria-label="Voir la photo" style="border:0;padding:0;background:none;flex:none"><img data-mph="${x.id}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;background:#ddd"></button>` : `<span style="width:56px;height:56px;border-radius:8px;background:#eee;display:flex;align-items:center;justify-content:center;flex:none">🍽️</span>`}
-          <div style="flex:1;min-width:0"><b>${esc(x.n || "Repas")}</b><div class="small mute">${x.t ? x.t + " · " : ""}${L.FR(Number(x.k) || 0, 0)} cal · ${L.FR(Number(x.p) || 0, 0)} g prot.</div></div>
+          <div style="flex:1;min-width:0"><b>${esc(x.n || "Repas")}</b><div class="small mute">${x.t ? x.t + " · " : ""}${x.g ? L.FR(x.g, 0) + " g · " : ""}${L.FR(Number(x.k) || 0, 0)} cal · ${L.FR(Number(x.p) || 0, 0)} g prot.</div>${x.c != null ? `<div class="small mute">${L.FR(x.c, 0)} g gluc. · ${L.FR(x.l || 0, 0)} g lip. · ${L.FR(x.fb || 0, 0)} g fibres</div>` : ""}</div>
           <button class="btn sm" data-sudel="${x.id}" aria-label="Enlever">✕</button></div>`).join("")}</div>` : `<p class="small mute" style="margin:10px 0 0;text-align:center">Rien de noté ${d === today() ? "aujourd'hui" : "cette journée-là"}.</p>`}
       ${suFrequent(d)}${suRecipePicker(d)}
       <details style="margin-top:10px"><summary class="btn sm" style="display:inline-block">✏️ Écrire un repas sans photo</summary>
         <form id="suManual" class="row" style="gap:8px;margin-top:8px;align-items:end"><label class="small" style="flex:2;min-width:140px">Ce que j'ai mangé<input id="suMn" maxlength="80" placeholder="ex. 2 toasts au beurre d'arachide" required></label>
           <label class="small" style="flex:1;min-width:80px">Calories<input type="number" id="suMk" inputmode="numeric" min="0" max="5000" required></label>
           <label class="small" style="flex:1;min-width:80px">Protéines (g)<input type="number" id="suMp" inputmode="numeric" min="0" max="300"></label>
+          <label class="small" style="flex:1;min-width:70px">Glucides (g)<input type="number" id="suMc" inputmode="numeric" min="0" max="900" placeholder="option"></label>
+          <label class="small" style="flex:1;min-width:70px">Lipides (g)<input type="number" id="suMl" inputmode="numeric" min="0" max="500" placeholder="option"></label>
+          <label class="small" style="flex:1;min-width:70px">Fibres (g)<input type="number" id="suMf" inputmode="numeric" min="0" max="150" placeholder="option"></label>
           <button class="btn sm red">Ajouter</button></form></details>
     </div>
 
@@ -4045,7 +4084,29 @@ const EXO = {
   e_dos: { n: "Chat-vache", met: 2.3, how: "À quatre pattes (ou assis) : arrondis le dos, puis creuse-le, lentement avec la respiration.", easy: "Assis sur une chaise, mains sur les genoux." },
   e_ischio: { n: "Étirement de l'arrière des jambes", met: 2.3, how: "Assis au bord d'une chaise, une jambe tendue : penche-toi vers l'avant, dos droit. 30 s chaque côté.", easy: "Moins penché." },
   e_epaules: { n: "Étirement des épaules et du cou", met: 2.3, how: "Un bras devant toi tiré par l'autre, puis l'oreille vers l'épaule. Doucement.", easy: "Plus doucement." },
+  // gentle shoulder physio (painful arc / catching shoulder): always below shoulder height, never into the pain
+  p_pendule: { n: "Pendule (épaule)", met: 2, phy: 1, how: "Penché vers l'avant, la bonne main appuyée sur une table : laisse pendre le bras douloureux, tout mou. Bouge le corps pour qu'il fasse de petits cercles, puis d'avant en arrière.", easy: "Plus petits mouvements." },
+  p_omoplates: { n: "Omoplates serrées", met: 2.3, phy: 1, how: "Dos droit, bras le long du corps : tire les épaules vers l'arrière et vers le bas comme pour serrer un crayon entre les omoplates. Tiens 5 s, relâche.", easy: "Serre moins fort." },
+  p_rot_ext: { n: "Rotation externe, coude au corps", met: 2.3, phy: 1, how: "Coude collé au corps (une serviette roulée sous le bras), plié à 90°, pouce en haut : ouvre l'avant-bras vers l'extérieur lentement, puis reviens. Les 2 bras.", easy: "Plus petit mouvement." },
+  p_iso_ext: { n: "Poussée contre la porte (sans bouger)", met: 2, phy: 1, how: "De côté dans un cadre de porte, coude plié à 90° collé au corps : pousse doucement le dos de la main contre le cadre 5 s (environ le tiers de ta force), relâche. Puis la paume vers l'intérieur de l'autre côté du cadre.", easy: "Pousse plus doucement." },
+  p_rangee: { n: "Rameur sans poids", met: 2.5, phy: 1, how: "Bras devant toi à la hauteur du ventre : tire les coudes vers l'arrière, près du corps, en serrant les omoplates. Tiens 2 s, reviens.", easy: "Plus lentement, moins loin." },
+  p_glisse: { n: "Glissement sur la table", met: 2, phy: 1, how: "Assis à côté d'une table, la main du bras douloureux sur une serviette : glisse-la vers l'avant en penchant le corps, sans forcer, puis reviens. Arrête avant que ça accroche.", easy: "Glisse moins loin." },
+  p_menton: { n: "Menton rentré (posture)", met: 1.8, phy: 1, how: "Assis ou debout, dos droit : recule le menton (double menton) en gardant les yeux droit devant. Tiens 5 s. Ça replace la tête et les épaules.", easy: "Plus doucement." },
 };
+// a sore shoulder: the moves that load it or go above it are swapped for gentle ones; the upper-body day becomes shoulder physio
+const EXO_EP_SWAP = { jacks: "genoux", jacks_vrai: "genoux_course", boxe: "talons", bras: "p_pendule", mur: "p_omoplates", comptoir: "p_rangee", planche: "pont", superman: "p_omoplates",
+  deadbug: "crunch", chienoiseau: "equilibre", planche_full: "chaisemur", planche_cote: "pont1", planche_epaules: "squat_pulse", velo: "crunch", hollow: "pont1", pike: "p_rot_ext",
+  pompe_genoux: "p_omoplates", pompe: "p_rangee", dips: "p_iso_ext", burpee_doux: "squat", burpee: "squat_saut", grimpeur: "genoux_course", planche_jacks: "patineur", e_epaules: "p_pendule" };
+const EXO_EP_POOL = ["squat", "pont", "marche", "talons", "mollets", "chaise", "equilibre", "genoux", "chaisemur"];
+const EXO_EP_DAY = { t: "Épaule (physio) et posture", a: ["p_pendule", "p_omoplates", "p_rot_ext", "p_iso_ext", "p_rangee"], b: ["p_pendule", "p_menton", "p_rot_ext", "p_rangee", "p_glisse"], phy: true };
+const EXO_PHYSIO = ["p_pendule", "p_menton", "p_omoplates", "p_rot_ext", "p_iso_ext", "p_rangee", "p_glisse"];
+const exoEp = () => ((S.exo || {}).epaule || "");
+const exoEpName = () => (exoEp() === "G" ? "gauche" : "droite");
+function exoEpList(list) { const out = []; for (const id of list) { let x = EXO_EP_SWAP[id] || id; if (out.includes(x)) x = EXO_EP_POOL.find((y) => !out.includes(y) && !list.includes(y)) || x; out.push(x); } return out; }
+function exoPhysioPlan(d) { // the shoulder routine alone: about 7 minutes, every day
+  const steps = []; EXO_PHYSIO.forEach((id, i) => { steps.push({ id, sec: 45, r: 0 }); if (i < EXO_PHYSIO.length - 1) steps.push({ rest: true, sec: 15, next: EXO_PHYSIO[i + 1] }); });
+  return { d, day: { t: "Routine épaule (physio)" }, w: 0, list: EXO_PHYSIO, on: 45, off: 15, rounds: 1, min: Math.round(steps.reduce((t, x) => t + x.sec, 0) / 60), steps, kcal: exoKcal(steps), physio: true };
+}
 // one theme per day of the week (Monday first); weeks 3-4 of the month use a little harder moves
 const EXO_DEB = [
   { t: "Cardio doux", a: ["marche", "jacks", "boxe", "genoux", "marche"], b: ["genoux", "jacks", "boxe", "talons", "genoux"] },
@@ -4087,7 +4148,8 @@ const exoDow = (d) => (new Date(d + "T12:00").getDay() + 6) % 7; // 0 = Monday
 const exoKg = () => lastKg() || 80;
 const EXO_DOW = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 function exoPlan(d, min) {
-  const N = EXO_NIV[exoNiv()], day = N.days[exoDow(d)], w = exoWeek(d), list = w >= 2 ? day.b : day.a, [on, off] = day.stretch ? [60, 0] : N.week[w], rounds = Math.max(1, Math.round((min || 10) / 5));
+  const N = EXO_NIV[exoNiv()], ep = exoEp(), day0 = N.days[exoDow(d)], day = ep && /^Haut du corps/.test(day0.t) ? EXO_EP_DAY : day0, w = exoWeek(d), list0 = w >= 2 ? day.b : day.a, list = ep ? exoEpList(list0) : list0;
+  const [on, off] = day.stretch ? [60, 0] : day.phy ? [45, 15] : N.week[w], rounds = Math.max(1, Math.round((min || 10) / 5));
   const steps = [];
   for (let r = 0; r < rounds; r++) list.forEach((id, i) => { steps.push({ id, sec: on, r }); if (off && !(r === rounds - 1 && i === list.length - 1)) steps.push({ rest: true, sec: off, next: list[(i + 1) % list.length] }); });
   return { d, day, w, list, on, off, rounds, min: rounds * 5, steps, kcal: exoKcal(steps) };
@@ -4100,7 +4162,8 @@ function exoKcal(steps, upto) { // MET x 3.5 x kg / 200 per minute; rest counts 
 const exoLvl = () => { const m = EXO_NIV[exoNiv()].mins, v = S.exo && S.exo.min; return m.includes(v) ? v : m[1]; };
 // a real video chosen on YouTube for each move (played muted, in a loop, inside the timer); else the one made on the computer
 // what to type on YouTube to find a clear demo of each move (the usual English names give many more videos)
-const EXO_Q = { marche: "march in place exercise beginners", genoux: "high knees march low impact", jacks: "low impact jumping jacks no jumping", boxe: "standing punches cardio beginner",
+const EXO_Q = { p_pendule: "pendulum exercise shoulder codman", p_omoplates: "scapular retraction exercise", p_rot_ext: "shoulder external rotation towel elbow at side",
+  p_iso_ext: "isometric shoulder external rotation doorway", p_rangee: "standing scapular squeeze row no weights", p_glisse: "shoulder table slide flexion exercise", p_menton: "chin tuck exercise", marche: "march in place exercise beginners", genoux: "high knees march low impact", jacks: "low impact jumping jacks no jumping", boxe: "standing punches cardio beginner",
   chaise: "sit to stand chair exercise", squat: "bodyweight squat beginner form", fente: "reverse lunge with chair support", mollets: "standing calf raises beginner",
   mur: "wall push ups beginner", comptoir: "incline push up counter", bras: "arm circles exercise", planchemur: "wall plank exercise", planche: "kneeling plank beginner",
   pont: "glute bridge beginner", crunch: "standing knee to elbow crunch", marche_esc: "step ups on stairs exercise", talons: "butt kicks low impact march",
@@ -4134,6 +4197,12 @@ function exoCard(d) {
       <div class="seg" role="group" aria-label="Durée" style="margin:0">${EXO_NIV[exoNiv()].mins.map((m) => `<button data-exomin="${m}" aria-pressed="${exoLvl() === m}">${m} min</button>`).join("")}</div></div>
     <div class="seg" role="group" aria-label="Niveau" style="margin:10px 0 0;display:flex">${Object.entries(EXO_NIV).map(([k, v]) => `<button data-exoniv="${k}" aria-pressed="${exoNiv() === k}" style="flex:1">${v.t}</button>`).join("")}</div>
     <p class="small mute" style="margin:4px 0 0">${EXO_NIV[exoNiv()].about}</p>
+    <div class="row" style="align-items:center;gap:6px;margin-top:8px;flex-wrap:nowrap"><span class="small" style="white-space:nowrap"><b>🩹 Épaule qui fait mal</b></span>
+      <div class="seg" role="group" aria-label="Épaule qui fait mal" style="margin:0;flex:1;display:flex">${[["", "Non"], ["D", "Droite"], ["G", "Gauche"]].map(([k, t]) => `<button data-exoep="${k || "0"}" aria-pressed="${exoEp() === k}" style="flex:1">${t}</button>`).join("")}</div></div>
+    ${exoEp() ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff3e8">
+      <p class="small" style="margin:0">Épaule ${exoEpName()} : les mouvements de bras qui la chargent ou montent au-dessus de l'épaule sont remplacés, et le jour « haut du corps » devient de la physio douce. Fais aussi la routine épaule chaque jour.</p>
+      <div class="row" style="gap:8px;margin-top:6px;align-items:center">${d === today() ? `<button class="btn sm red" data-exophysio="${d}">▶ Routine épaule (${exoPhysioPlan(d).min} min)</button>` : ""}${(S.exo.phy || {})[d] ? `<b class="small" style="color:var(--green)">✓ Faite ${d === today() ? "aujourd'hui" : "ce jour-là"}</b>` : ""}</div>
+      <p class="small mute" style="margin:6px 0 0">Bouge seulement dans la zone sans douleur, sous la hauteur de l'épaule. Une petite gêne (2 sur 10) qui part vite, ça va ; si ça accroche ou fait mal, arrête ce mouvement. Ça ne remplace pas un physiothérapeute : si la douleur dure plus de 2-3 semaines, te réveille la nuit, ou si le bras devient faible, consulte (médecin ou physio).</p></div>` : ""}
 
     <div style="margin-top:10px"><b>👣 Mes pas ${d === today() ? "aujourd'hui" : "du " + suDate(d)}</b>
       <form id="pasForm" class="row" style="margin-top:6px;align-items:center;flex-wrap:nowrap"><input type="number" id="pasVal" inputmode="numeric" min="0" max="80000" step="1" value="${steps || ""}" placeholder="ex. 6500" style="max-width:120px"><span class="small">pas</span><button class="btn sm">OK</button>
@@ -4162,8 +4231,8 @@ function exoCard(d) {
 }
 // the guided workout: big countdown, next move, a beep and a buzz at each change
 let exoRun = null;
-function exoStart(d) {
-  const p = exoPlan(d, exoLvl());
+function exoStart(d, plan) {
+  const p = plan || exoPlan(d, exoLvl());
   try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {}
   exoRun = { d, p, i: 0, t0: Date.now(), acc: -5, paused: false, timer: setInterval(exoTick, 250) }; // 5 s to get ready while the video starts
   keepAwake(true); exoDraw(); history.pushState({ exo: 1 }, "");
@@ -4210,8 +4279,9 @@ function exoEnd(finished) {
   clearInterval(r.timer); exoRun = null; keepAwake(false);
   const el = $("#exo"); if (el) el.remove(); document.body.style.overflow = "";
   const secs = finished ? r.p.steps.reduce((t, x) => t + x.sec, 0) : Math.max(0, Math.round(exoElapsed(r))), k = exoKcal(r.p.steps, secs);
-  if (secs >= 60) { S.exo = S.exo || {}; S.exo.done = S.exo.done || {}; const old = S.exo.done[r.d]; S.exo.done[r.d] = { s: secs + (old && !finished ? old.s : 0), k: k + (old && !finished ? old.k : 0), min: r.p.min }; save(); }
-  toast(finished ? `Bravo ! ${r.p.min} min, ≈ ${k} cal brûlées 💪` : secs >= 60 ? `Arrêté : ${Math.round(secs / 60)} min comptées, ≈ ${k} cal` : "Arrêté");
+  if (r.p.physio) { if (secs >= 60) { S.exo = S.exo || {}; S.exo.phy = S.exo.phy || {}; S.exo.phy[r.d] = Math.max(secs, S.exo.phy[r.d] || 0); save(); } }
+  else if (secs >= 60) { S.exo = S.exo || {}; S.exo.done = S.exo.done || {}; const old = S.exo.done[r.d]; S.exo.done[r.d] = { s: secs + (old && !finished ? old.s : 0), k: k + (old && !finished ? old.k : 0), min: r.p.min }; save(); }
+  toast(r.p.physio ? (finished ? "Routine épaule faite 👍 Refais-la demain" : "Arrêté") : finished ? `Bravo ! ${r.p.min} min, ≈ ${k} cal brûlées 💪` : secs >= 60 ? `Arrêté : ${Math.round(secs / 60)} min comptées, ≈ ${k} cal` : "Arrêté");
   if (history.state && history.state.exo) history.back();
   if (S.view === "suivi") rSuivi();
 }
@@ -4250,6 +4320,9 @@ function dayBurn(d) {
   return Math.round(b * stepsFactor(st) + (ex ? ex.k : 0));
 }
 const suEau = (d) => ((S.eau || {})[d]) || 0;
+// carbs/fat/fiber of a list of meals (only the meals that have them)
+function suMac(meals) { const m = meals.filter((x) => x.c != null); return { n: m.length, c: m.reduce((t, x) => t + (Number(x.c) || 0), 0), l: m.reduce((t, x) => t + (Number(x.l) || 0), 0), fb: m.reduce((t, x) => t + (Number(x.fb) || 0), 0) }; }
+const suMacKeep = (x) => ({ ...(x.c != null ? { c: x.c, l: x.l, fb: x.fb } : {}), ...(x.g ? { g: x.g } : {}) });
 const waistU = () => ((S.poidsU || "lb") === "lb" ? "po" : "cm");
 let suRecQ = "", suRecId = "";
 function suRecipePicker(d) {
@@ -4264,7 +4337,7 @@ function suRecipePicker(d) {
       ${r && kc && kc.k ? `<form id="suRecForm" class="row" style="gap:8px;margin-top:8px;align-items:end;flex-wrap:nowrap">
           <label class="small" style="flex:1">Poids dans l'assiette (g)<input type="number" id="suRecG" inputmode="numeric" min="10" max="3000" value="${kc.w || ""}" placeholder="${kc.w}"></label>
           <button class="btn sm red">Ajouter</button></form>
-        <p class="small" style="margin:6px 0 0" id="suRecInfo">1 portion = ${kc.w} g ≈ ${kc.k} cal, ${protOf(r)} g prot. Pèse ton assiette (sans l'assiette) pour le chiffre exact.</p>` : r ? `<p class="small mute">Calories inconnues pour cette recette : écris le repas à la main.</p>` : ""}</div></details>`;
+        <p class="small" style="margin:6px 0 0" id="suRecInfo">1 portion = ${kc.w} g ≈ ${kc.k} cal, ${protOf(r)} g prot., ${macroOf(r).c} g gluc., ${macroOf(r).l} g lip., ${macroOf(r).fb} g fibres. Pèse ton assiette (sans l'assiette) pour le chiffre exact.</p>` : r ? `<p class="small mute">Calories inconnues pour cette recette : écris le repas à la main.</p>` : ""}</div></details>`;
 }
 function suFrequent(d) {
   const since = addDays(today(), -60), seen = {}, all = (S.repas || []).filter((x) => x.d >= since && x.n);
@@ -4313,11 +4386,13 @@ function suWeekCard() {
   const deficit = logged.reduce((t, x) => t + (dayBurn(x) - suTot(x)), 0), exo = days.filter((x) => exoDone(x));
   const n = myNumbers(), planned = n ? ((n.maint - n.goal) * days.length) / 3500 : null;
   const water = days.length ? days.reduce((t, x) => t + suEau(x), 0) / days.length : 0;
+  const macDays = logged.map((x) => ({ p: suMeals(x).reduce((t, m) => t + (Number(m.p) || 0), 0), ...suMac(suMeals(x)) })), mdn = macDays.filter((x) => x.n).length, avgOf = (key, arr) => arr.reduce((t, x) => t + x[key], 0) / Math.max(1, arr.length);
   return `<div class="card" style="margin-bottom:12px"><b>📅 Ma semaine</b> <span class="small mute">(depuis lundi ${frDate(mon)})</span>
     <ul class="small" style="margin:6px 0 0;padding-left:18px">
       <li>Poids moyen : ${a != null ? `<b>${suFmt(a)} ${u}</b>${b != null ? ` (semaine passée ${suFmt(b)} → <b style="color:${a <= b ? "var(--green)" : "var(--red)"}">${suSign(a - b)} ${u}</b>)` : ""}` : "pèse-toi pour le voir"}</li>
       <li>Perte prévue jusqu'ici : ${planned != null ? `${L.FR(planned, 1)} lb` : "–"} · selon tes repas notés : ${logged.length ? `<b>${L.FR(deficit / 3500, 1)} lb</b> (déficit ${L.FR(deficit, 0)} cal)` : "–"}</li>
       <li>Jours dans l'objectif : <b>${inGoal}/${logged.length}</b> jours notés${goal ? ` (≤ ${L.FR(goal, 0)} cal)` : ""}</li>
+      ${logged.length ? `<li>Par jour en moyenne : <b>${L.FR(avgOf("p", macDays), 0)} g</b> prot.${mdn ? ` · ${L.FR(avgOf("c", macDays.filter((x) => x.n)), 0)} g gluc. · ${L.FR(avgOf("l", macDays.filter((x) => x.n)), 0)} g lip. · ${L.FR(avgOf("fb", macDays.filter((x) => x.n)), 0)} g fibres` : ""}</li>` : ""}
       <li>Exercice : <b>${exo.length}</b> séance${exo.length > 1 ? "s" : ""}, ${exo.reduce((t, x) => t + exoDone(x).k, 0)} cal · eau : ${L.FR(water, 1)} verres par jour</li></ul>
     <p class="small mute" style="margin:4px 0 0">Le poids moyen de la semaine compte plus que celui d'un matin : il efface l'eau et le sel.</p></div>`;
 }
@@ -4334,7 +4409,7 @@ function suTools() {
 }
 function suRows2(from, to) { // one line per day for the export
   const rows = suRows(from, to), T = Object.fromEntries((S.taille || []).map((x) => [x.d, x.v]));
-  return rows.map((r) => { const m = suMeals(r.d), ex = exoDone(r.d); return { d: r.d, w: r.w, waist: T[r.d], k: r.k, p: m.reduce((t, x) => t + (Number(x.p) || 0), 0), eau: suEau(r.d), pas: (S.pas || {})[r.d] || "", exm: ex ? Math.round(ex.s / 60) : "", exk: ex ? ex.k : "", burn: dayBurn(r.d), meals: m.map((x) => `${x.n} (${x.k})`).join(" ; ") }; });
+  return rows.map((r) => { const m = suMeals(r.d), ex = exoDone(r.d); return { d: r.d, w: r.w, waist: T[r.d], k: r.k, p: m.reduce((t, x) => t + (Number(x.p) || 0), 0), ...(() => { const a = suMac(m); return a.n ? { c: a.c, l: a.l, fb: a.fb } : { c: "", l: "", fb: "" }; })(), eau: suEau(r.d), pas: (S.pas || {})[r.d] || "", exm: ex ? Math.round(ex.s / 60) : "", exk: ex ? ex.k : "", burn: dayBurn(r.d), meals: m.map((x) => `${x.n} (${x.k})`).join(" ; ") }; });
 }
 function suExport(kind) {
   const days = [(S.repas || []).map((x) => x.d).sort()[0], suWeights().map((x) => x.d)[0]].filter(Boolean).sort();
@@ -4343,8 +4418,8 @@ function suExport(kind) {
   const name = (S.nomProfil || "Moi").replace(/[^\w-]+/g, "_");
   if (kind === "csv") {
     const q = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
-    const head = ["Date", `Poids (${u})`, `Tour de taille (${wu})`, "Calories mangées", "Protéines (g)", "Calories brûlées (estimé)", "Eau (verres)", "Pas", "Exercice (min)", "Exercice (cal)", "Repas"];
-    const csv = "﻿" + [head.map(q).join(";")].concat(rows.map((r) => [r.d, r.w != null ? suFmt(r.w) : "", r.waist != null ? suFmt(r.waist) : "", r.k || "", r.p || "", r.burn || "", r.eau || "", r.pas, r.exm, r.exk, r.meals].map(q).join(";"))).join("\r\n");
+    const head = ["Date", `Poids (${u})`, `Tour de taille (${wu})`, "Calories mangées", "Protéines (g)", "Glucides (g)", "Lipides (g)", "Fibres (g)", "Calories brûlées (estimé)", "Eau (verres)", "Pas", "Exercice (min)", "Exercice (cal)", "Repas"];
+    const csv = "﻿" + [head.map(q).join(";")].concat(rows.map((r) => [r.d, r.w != null ? suFmt(r.w) : "", r.waist != null ? suFmt(r.waist) : "", r.k || "", r.p || "", r.c, r.l, r.fb, r.burn || "", r.eau || "", r.pas, r.exm, r.exk, r.meals].map(q).join(";"))).join("\r\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = `suivi-${name}-${today()}.csv`; document.body.appendChild(a); a.click(); a.remove();
     return toast("Tableau téléchargé");
   }
@@ -4353,8 +4428,8 @@ function suExport(kind) {
     <button onclick="print()" style="float:right;padding:8px 14px;font-size:14px">Imprimer / PDF</button>
     <h1>Suivi minceur — ${esc(S.nomProfil || "Moi")}</h1>
     <div>${first && last ? `Poids : ${suFmt(first.v)} → ${suFmt(last.v)} ${u} (${suSign(last.v - first.v)} ${u}) du ${first.d} au ${last.d}` : ""}${Number(S.poidsCible) ? ` · but : ${suFmt(Number(S.poidsCible))} ${u}` : ""}${goal ? ` · objectif : ${goal} cal/jour` : ""}</div>
-    <table><thead><tr><th>Date</th><th>Poids</th><th>Taille</th><th>Mangé</th><th>Prot.</th><th>Brûlé*</th><th>Eau</th><th>Pas</th><th>Exercice</th><th>Repas</th></tr></thead><tbody>
-    ${rows.reverse().filter((r) => r.w != null || r.k || r.exm || r.pas).map((r) => `<tr><td>${r.d}</td><td>${r.w != null ? suFmt(r.w) : ""}</td><td>${r.waist != null ? suFmt(r.waist) : ""}</td><td>${r.k || ""}</td><td>${r.p || ""}</td><td>${r.burn || ""}</td><td>${r.eau || ""}</td><td>${r.pas}</td><td>${r.exm ? r.exm + " min, " + r.exk + " cal" : ""}</td><td class="m">${esc(r.meals)}</td></tr>`).join("")}
+    <table><thead><tr><th>Date</th><th>Poids</th><th>Taille</th><th>Mangé</th><th>Prot.</th><th>Gluc.</th><th>Lip.</th><th>Fib.</th><th>Brûlé*</th><th>Eau</th><th>Pas</th><th>Exercice</th><th>Repas</th></tr></thead><tbody>
+    ${rows.reverse().filter((r) => r.w != null || r.k || r.exm || r.pas).map((r) => `<tr><td>${r.d}</td><td>${r.w != null ? suFmt(r.w) : ""}</td><td>${r.waist != null ? suFmt(r.waist) : ""}</td><td>${r.k || ""}</td><td>${r.p || ""}</td><td>${r.c}</td><td>${r.l}</td><td>${r.fb}</td><td>${r.burn || ""}</td><td>${r.eau || ""}</td><td>${r.pas}</td><td>${r.exm ? r.exm + " min, " + r.exk + " cal" : ""}</td><td class="m">${esc(r.meals)}</td></tr>`).join("")}
     </tbody></table><p style="color:#666">* Estimation : métabolisme (Mifflin-St Jeor) selon les pas du jour, plus l'exercice. Unités : poids ${u}, taille ${wu}.</p></body></html>`;
   const w = window.open("", "_blank"); if (w) { w.document.write(html); w.document.close(); } else toast("Autorise les fenêtres pour l'app");
 }
@@ -4439,7 +4514,20 @@ function suCharts() {
       <text x="34" y="${H - 4}" font-size="9" fill="currentColor">${suDate(from)}</text><text x="${Wd - 6}" y="${H - 4}" font-size="9" fill="currentColor" text-anchor="end">${suDate(to)}</text></svg>
       <p class="small" style="margin:2px 0 0">Moyenne des jours notés : <b>${L.FR(ks.reduce((t, r) => t + r.k, 0) / ks.length, 0)} cal</b> par jour${goal ? ` · ${ks.filter((r) => r.k <= goal).length} jour${ks.filter((r) => r.k <= goal).length > 1 ? "s" : ""} sur ${ks.length} dans l'objectif (ligne pointillée)` : ""}.</p>`;
   }
+  const T = (S.taille || []).filter((x) => x.d >= from && x.d <= to).sort((a, b) => a.d.localeCompare(b.d)), wu = waistU();
+  let tsvg = "";
+  if (T.length >= 2) {
+    const ix = (d) => Math.round((new Date(d) - new Date(from)) / 864e5), vals = T.map((x) => x.v), lo = Math.floor(Math.min(...vals) - 1), hi = Math.ceil(Math.max(...vals) + 1), Y = (v) => 10 + ((hi - v) / (hi - lo)) * (H - 30);
+    const pts = T.map((x) => `${X(ix(x.d)).toFixed(1)},${Y(x.v).toFixed(1)}`).join(" "), dv = T[T.length - 1].v - T[0].v;
+    tsvg = `<svg viewBox="0 0 ${Wd} ${H}" style="width:100%;height:auto" role="img" aria-label="Courbe du tour de taille">
+      ${[hi, (hi + lo) / 2, lo].map((v) => `<line x1="34" x2="${Wd - 6}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ddd"/><text x="2" y="${Y(v) + 3}" font-size="9" fill="currentColor">${suFmt(v)}</text>`).join("")}
+      <polyline points="${pts}" fill="none" stroke="#1f6fb2" stroke-width="3" stroke-linejoin="round"/>
+      ${T.map((x) => `<circle cx="${X(ix(x.d)).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="3" fill="#1f6fb2"/>`).join("")}
+      <text x="34" y="${H - 4}" font-size="9" fill="currentColor">${suDate(from)}</text><text x="${Wd - 6}" y="${H - 4}" font-size="9" fill="currentColor" text-anchor="end">${suDate(to)}</text></svg>
+      <p class="small" style="margin:2px 0 0">${T.length} mesures · sur la période : <b style="color:${dv <= 0 ? "var(--green)" : "var(--red)"}">${suSign(dv)} ${wu}</b></p>`;
+  } else if ((S.taille || []).length) tsvg = `<p class="small mute">Mesure ton tour de taille au moins 2 fois dans la période pour voir la courbe.</p>`;
   return `<div class="card" style="margin-bottom:12px"><b>Mes courbes</b>${seg}<div class="small" style="font-weight:700;margin-top:4px">Poids (${u})</div>${wsvg}
+    ${tsvg ? `<div class="small" style="font-weight:700;margin-top:12px">Tour de taille (${wu})</div>${tsvg}` : ""}
     <div class="small" style="font-weight:700;margin-top:12px">Calories par jour</div>${ksvg}</div>`;
 }
 function suTable() {
@@ -4452,23 +4540,24 @@ function suTable() {
       <tbody>${rows.map((r) => `<tr style="border-bottom:1px solid var(--line,#eee)"><td style="padding:5px 4px;white-space:nowrap"><button class="linkish" data-sudgo="${r.d}" style="border:0;background:none;padding:0;font:inherit;text-decoration:underline;color:inherit">${suDate(r.d)}</button></td>
         <td>${r.w != null ? suFmt(r.w) + " " + u : "–"}</td>
         <td style="color:${r.dw == null ? "inherit" : r.dw <= 0 ? "var(--green)" : "var(--red)"}">${r.dw == null ? "" : suSign(r.dw)}</td>
-        <td>${r.k ? L.FR(r.k, 0) : "–"}</td>${goal ? `<td>${r.k ? (r.k <= goal ? `<span style="color:var(--green)">✓ −${L.FR(goal - r.k, 0)}</span>` : `<span style="color:var(--red)">+${L.FR(r.k - goal, 0)}</span>`) : ""}</td>` : ""}<td>${exoDone(r.d) ? `<span style="color:var(--green)">✓ ${exoDone(r.d).k}</span>` : exoMissed(r.d) ? `<span class="mute">✗</span>` : ""}${(S.pas || {})[r.d] ? `<div class="mute">${L.FR(S.pas[r.d], 0)} pas</div>` : ""}</td></tr>`).join("")}</tbody></table></div>
+        <td>${r.k ? L.FR(r.k, 0) : "–"}${(() => { const a = suMac(suMeals(r.d)); return a.n ? `<div class="mute" style="white-space:nowrap">P ${L.FR(suMeals(r.d).reduce((t, x) => t + (Number(x.p) || 0), 0), 0)} · G ${L.FR(a.c, 0)} · L ${L.FR(a.l, 0)} · F ${L.FR(a.fb, 0)}</div>` : ""; })()}</td>${goal ? `<td>${r.k ? (r.k <= goal ? `<span style="color:var(--green)">✓ −${L.FR(goal - r.k, 0)}</span>` : `<span style="color:var(--red)">+${L.FR(r.k - goal, 0)}</span>`) : ""}</td>` : ""}<td>${exoDone(r.d) ? `<span style="color:var(--green)">✓ ${exoDone(r.d).k}</span>` : exoMissed(r.d) ? `<span class="mute">✗</span>` : ""}${(S.pas || {})[r.d] ? `<div class="mute">${L.FR(S.pas[r.d], 0)} pas</div>` : ""}</td></tr>`).join("")}</tbody></table></div>
     ${first < addDays(to, -13) ? `<div class="row" style="justify-content:center;margin-top:8px"><button class="btn sm" data-suall="1">${suAll ? "Voir seulement les 14 derniers jours" : "Voir tous les jours"}</button></div>` : ""}
-    <p class="small mute" style="margin:6px 0 0">Touche une date pour voir ou corriger cette journée.</p></div>`;
+    <p class="small mute" style="margin:6px 0 0">Touche une date pour voir ou corriger cette journée. Sous les calories : P protéines, G glucides, L lipides, F fibres (en g).</p></div>`;
 }
 // the year: month by month, then the totals
 function suYearCard() {
-  const days = [...new Set((S.repas || []).map((x) => x.d).concat(suWeights().map((x) => x.d), Object.keys((S.exo && S.exo.done) || {})))];
+  const days = [...new Set((S.repas || []).map((x) => x.d).concat(suWeights().map((x) => x.d), Object.keys((S.exo && S.exo.done) || {}), (S.taille || []).map((x) => x.d)))];
   if (!days.length) return "";
   const years = [...new Set(days.map((d) => d.slice(0, 4)))].sort().reverse(), y = years.includes(suYear) ? suYear : years[0];
-  const W = suWeights().filter((x) => x.d.startsWith(y)), goal = suGoal(), u = S.poidsU || "lb";
+  const W = suWeights().filter((x) => x.d.startsWith(y)), goal = suGoal(), u = S.poidsU || "lb", wu = waistU();
+  const TY = (S.taille || []).filter((x) => x.d.startsWith(y)).sort((a, b) => a.d.localeCompare(b.d));
   const km = {}; for (const x of S.repas || []) if (x.d.startsWith(y)) km[x.d] = (km[x.d] || 0) + (Number(x.k) || 0);
   const MO = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
   const months = MO.map((name, i) => {
     const p = `${y}-${String(i + 1).padStart(2, "0")}`, mw = W.filter((x) => x.d.startsWith(p)), mk = Object.entries(km).filter(([d]) => d.startsWith(p)).map(([, k]) => k);
-    const ex = Object.entries((S.exo && S.exo.done) || {}).filter(([d]) => d.startsWith(p)).map(([, v]) => v);
-    if (!mw.length && !mk.length && !ex.length) return null;
-    return { name, a: mw[0] && mw[0].v, b: mw.length && mw[mw.length - 1].v, n: mw.length, avg: mk.length ? mk.reduce((t, k) => t + k, 0) / mk.length : 0, kd: mk.length, ok: goal ? mk.filter((k) => k <= goal).length : 0, ed: ex.length, ek: ex.reduce((t, v) => t + v.k, 0) };
+    const ex = Object.entries((S.exo && S.exo.done) || {}).filter(([d]) => d.startsWith(p)).map(([, v]) => v), mt = TY.filter((x) => x.d.startsWith(p));
+    if (!mw.length && !mk.length && !ex.length && !mt.length) return null;
+    return { name, ta: mt[0] && mt[0].v, tb: mt.length && mt[mt.length - 1].v, tn: mt.length, a: mw[0] && mw[0].v, b: mw.length && mw[mw.length - 1].v, n: mw.length, avg: mk.length ? mk.reduce((t, k) => t + k, 0) / mk.length : 0, kd: mk.length, ok: goal ? mk.filter((k) => k <= goal).length : 0, ed: ex.length, ek: ex.reduce((t, v) => t + v.k, 0) };
   }).filter(Boolean);
   const allK = Object.values(km), first = W[0], last = W[W.length - 1], diff = first && last ? last.v - first.v : 0;
   const weeks = first && last ? Math.max(1, (new Date(last.d) - new Date(first.d)) / 6048e5) : 1;
@@ -4477,15 +4566,17 @@ function suYearCard() {
     ${W.length >= 2 ? `<p style="margin:8px 0 0;font-size:17px">Du ${suDate(first.d)} au ${suDate(last.d)} : <b style="color:${diff <= 0 ? "var(--green)" : "var(--red)"}">${suSign(diff)} ${u}</b>
       <span class="small">(${suFmt(first.v)} → ${suFmt(last.v)} ${u}, ${suSign(diff / weeks)} ${u} par semaine en moyenne)</span></p>` : ""}
     ${Number(S.poidsCible) && last ? `<p class="small" style="margin:6px 0 0">🎯 But : ${suFmt(Number(S.poidsCible))} ${u} · ${Math.abs(last.v - Number(S.poidsCible)) < 0.05 || (first.v >= Number(S.poidsCible) ? last.v <= Number(S.poidsCible) : last.v >= Number(S.poidsCible)) ? "<b style=\"color:var(--green)\">atteint</b>" : `il restait ${suFmt(Math.abs(last.v - Number(S.poidsCible)))} ${u} à la dernière pesée de l'année`}</p>` : ""}
+    ${TY.length >= 2 ? `<p class="small" style="margin:6px 0 0">📏 Tour de taille : ${suFmt(TY[0].v)} → ${suFmt(TY[TY.length - 1].v)} ${wu} · <b style="color:${TY[TY.length - 1].v <= TY[0].v ? "var(--green)" : "var(--red)"}">${suSign(TY[TY.length - 1].v - TY[0].v)} ${wu}</b></p>` : TY.length ? `<p class="small" style="margin:6px 0 0">📏 Tour de taille : ${suFmt(TY[0].v)} ${wu}</p>` : ""}
     ${(() => { const ex = Object.entries((S.exo && S.exo.done) || {}).filter(([d]) => d.startsWith(y)).map(([, v]) => v); return ex.length ? `<p class="small" style="margin:6px 0 0">🏃 ${ex.length} jour${ex.length > 1 ? "s" : ""} d'exercice · ${Math.round(ex.reduce((t, v) => t + v.s, 0) / 60)} min · <b>${L.FR(ex.reduce((t, v) => t + v.k, 0), 0)} cal</b> brûlées</p>` : ""; })()}
     ${allK.length ? `<p class="small" style="margin:6px 0 0">${allK.length} jour${allK.length > 1 ? "s" : ""} de repas notés · moyenne <b>${L.FR(allK.reduce((t, k) => t + k, 0) / allK.length, 0)} cal</b> par jour${goal ? ` · ${allK.filter((k) => k <= goal).length} jours dans l'objectif` : ""}</p>` : ""}
     <div style="overflow-x:auto;margin-top:8px"><table class="small" style="width:100%;border-collapse:collapse">
-      <thead><tr style="text-align:left;border-bottom:2px solid var(--line,#ccc)"><th style="padding:4px">Mois</th><th>Poids</th><th>Écart</th><th>Cal/jour</th><th>Jours notés</th><th>Exercice</th></tr></thead>
+      <thead><tr style="text-align:left;border-bottom:2px solid var(--line,#ccc)"><th style="padding:4px">Mois</th><th>Poids</th><th>Écart</th><th>Taille</th><th>Cal/jour</th><th>Jours notés</th><th>Exercice</th></tr></thead>
       <tbody>${months.map((m) => { const dm = m.n ? m.b - m.a : null; return `<tr style="border-bottom:1px solid var(--line,#eee)"><td style="padding:5px 4px">${m.name}</td>
         <td style="white-space:nowrap">${m.n ? (m.n > 1 ? `${suFmt(m.a)} → ${suFmt(m.b)}` : suFmt(m.a)) : "–"}</td>
         <td style="color:${dm == null || !m.n ? "inherit" : dm <= 0 ? "var(--green)" : "var(--red)"}">${m.n > 1 ? suSign(dm) : ""}</td>
+        <td style="white-space:nowrap">${m.tn ? (m.tn > 1 ? `${suFmt(m.ta)} → ${suFmt(m.tb)}` : suFmt(m.ta)) : "–"}</td>
         <td>${m.kd ? L.FR(m.avg, 0) : "–"}</td><td>${m.kd}${goal && m.kd ? ` <span class="mute">(${m.ok} ✓)</span>` : ""}</td><td>${m.ed ? `${m.ed} j · ${m.ek} cal` : "–"}</td></tr>`; }).join("")}</tbody></table></div>
-    <p class="small mute" style="margin:6px 0 0">Écart du mois : de la première à la dernière pesée du mois. ✓ = jours sous ton objectif de calories.</p></div>`;
+    <p class="small mute" style="margin:6px 0 0">Écart du mois : de la première à la dernière pesée du mois. Taille en ${wu}. ✓ = jours sous ton objectif de calories.</p></div>`;
 }
 async function suRead(files) {
   const f = [...(files || [])].find((x) => /^image\//.test(x.type));
@@ -4494,15 +4585,15 @@ async function suRead(files) {
   const prompt = `Voici la photo de ce qu'une personne s'apprête à manger (repas, collation, boisson ou dessert, au Québec). Estime de façon réaliste :
 - le nom en français (court),
 - le poids total de nourriture en grammes (compare avec l'assiette, les ustensiles, l'emballage),
-- les calories et les protéines (g) de TOUT ce qui est sur la photo, sauces, gras et boissons compris,
+- les calories, les protéines, les glucides, les lipides (gras) et les fibres (en g) de TOUT ce qui est sur la photo, sauces, gras et boissons compris,
 - 0 à 2 conseils courts pour alléger la prochaine fois (sans être moralisateur ; rien si c'est déjà léger).
 Si c'est un produit emballé avec un tableau de valeur nutritive lisible, utilise-le.
-Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"kcal":620,"prot":35,"conseils":["…"]}`;
+Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"kcal":620,"prot":35,"gluc":60,"lip":25,"fib":6,"conseils":["…"]}`;
   try {
     const small = await shrinkImg(f, 1600);
     const j = AI.extractJSON(await askAI(prompt, { images: [small], maxTokens: 2000, json: true }), "object");
     if (!j || !(Number(j.kcal) >= 0) || !j.plat) throw new Error("je n'ai pas reconnu de nourriture");
-    suRes = { plat: String(j.plat).slice(0, 80), g: Math.round(Number(j.g) || 0), kcal: Math.round(Number(j.kcal)), prot: Math.round(Number(j.prot) || 0), f: 1, conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 2).map((c) => String(c).slice(0, 160)), blob: await shrinkImg(f, 480) };
+    suRes = { plat: String(j.plat).slice(0, 80), g: Math.round(Number(j.g) || 0), kcal: Math.round(Number(j.kcal)), prot: Math.round(Number(j.prot) || 0), c: Math.round(Number(j.gluc) || 0), l: Math.round(Number(j.lip) || 0), fb: Math.round(Number(j.fib) || 0), f: 1, conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 2).map((c) => String(c).slice(0, 160)), blob: await shrinkImg(f, 480) };
     suPhoto = URL.createObjectURL(suRes.blob); suMsg = "";
   } catch (e) { suMsg = "Ça n'a pas marché : " + (e.message || "erreur") + ". Réessaie, ou écris le repas à la main plus bas."; }
   suBusy = false; rSuivi();
@@ -4510,9 +4601,10 @@ Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"kcal":620,"prot":35,"co
 async function suAdd() {
   const r = suRes; if (!r) return;
   const d = suDay || today(), id = d + "-" + Date.now().toString(36), now = new Date();
-  const k = Math.max(0, Math.round(Number($("#suK").value) || 0)), p = Math.max(0, Math.round(Number($("#suP").value) || 0)), n = String($("#suN").value || r.plat).trim().slice(0, 80);
+  const num = (sel) => Math.max(0, Math.round(Number(($(sel) || {}).value) || 0));
+  const k = num("#suK"), p = num("#suP"), c = num("#suC"), l = num("#suL"), fb = num("#suFb"), g = $("#suG") ? num("#suG") : Math.round(r.g * (r.f || 1)), n = String($("#suN").value || r.plat).trim().slice(0, 80);
   if (r.blob) await MealPh.put(id, r.blob);
-  S.repas = (S.repas || []).concat({ id, d, t: d === today() ? now.toTimeString().slice(0, 5) : "", n, k, p, ph: r.blob ? 1 : 0 });
+  S.repas = (S.repas || []).concat({ id, d, t: d === today() ? now.toTimeString().slice(0, 5) : "", n, k, p, c, l, fb, ...(g ? { g } : {}), ph: r.blob ? 1 : 0 });
   suRes = null; suPhoto = null; save(); toast(`Ajouté : ${L.FR(k, 0)} cal`); rSuivi();
 }
 function zoomSrc(src, caption) {
@@ -7024,6 +7116,8 @@ document.addEventListener("click", (e) => {
   if (d.exoniv) { S.exo = S.exo || {}; S.exo.niv = d.exoniv; save(); toast("Niveau : " + EXO_NIV[d.exoniv].t); return rSuivi(); }
   if (d.exomin) { S.exo = S.exo || {}; S.exo.min = Number(d.exomin); save(); return rSuivi(); }
   if (d.exogo) return exoStart(d.exogo);
+  if (d.exophysio) return exoStart(d.exophysio, exoPhysioPlan(d.exophysio));
+  if (d.exoep) { S.exo = S.exo || {}; S.exo.epaule = d.exoep === "0" ? "" : d.exoep; save(); toast(S.exo.epaule ? `Épaule ${exoEpName()} : programme adapté` : "Programme normal"); return rSuivi(); }
   if (d.exotick) { const p = exoPlan(d.exotick, exoLvl()); S.exo = S.exo || {}; S.exo.done = S.exo.done || {}; S.exo.done[d.exotick] = { s: p.min * 60, k: p.kcal, min: p.min }; save(); toast(`✓ Coché : ≈ ${p.kcal} cal`); return rSuivi(); }
   if (d.exoundo) { if (S.exo && S.exo.done) delete S.exo.done[d.exoundo]; save(); return rSuivi(); }
   if (d.exostop) return exoEnd(false);
@@ -7032,8 +7126,8 @@ document.addEventListener("click", (e) => {
   if (d.pedo) return pedoToggle();
   if (d.surec) { suRecId = suRecId === d.surec ? "" : d.surec; return rSuivi(); }
   if (d.sueau) { const v = Number(d.sueau), dd = suDay || today(); S.eau = S.eau || {}; S.eau[dd] = suEau(dd) === v ? v - 1 : v; if (!S.eau[dd]) delete S.eau[dd]; save(); return rSuivi(); }
-  if (d.sucopy) { const dd = suDay || today(), src = suMeals(d.sucopy); S.repas = (S.repas || []).concat(src.map((x, i) => ({ id: dd + "-" + Date.now().toString(36) + i, d: dd, t: x.t || "", n: x.n, k: x.k, p: x.p, ph: x.ph ? 1 : 0, phid: x.ph ? (x.phid || x.id) : undefined }))); save(); toast(`${src.length} repas ajoutés`); return rSuivi(); }
-  if (d.sufreq) { const x = (S.repas || []).find((m) => m.id === d.sufreq); if (!x) return; const dd = suDay || today(); S.repas = S.repas.concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: dd === today() ? new Date().toTimeString().slice(0, 5) : "", n: x.n, k: x.k, p: x.p, ph: x.ph ? 1 : 0, phid: x.ph ? (x.phid || x.id) : undefined }); save(); toast(`Ajouté : ${x.n}`); return rSuivi(); }
+  if (d.sucopy) { const dd = suDay || today(), src = suMeals(d.sucopy); S.repas = (S.repas || []).concat(src.map((x, i) => ({ id: dd + "-" + Date.now().toString(36) + i, d: dd, t: x.t || "", n: x.n, k: x.k, p: x.p, ...suMacKeep(x), ph: x.ph ? 1 : 0, phid: x.ph ? (x.phid || x.id) : undefined }))); save(); toast(`${src.length} repas ajoutés`); return rSuivi(); }
+  if (d.sufreq) { const x = (S.repas || []).find((m) => m.id === d.sufreq); if (!x) return; const dd = suDay || today(); S.repas = S.repas.concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: dd === today() ? new Date().toTimeString().slice(0, 5) : "", n: x.n, k: x.k, p: x.p, ...suMacKeep(x), ph: x.ph ? 1 : 0, phid: x.ph ? (x.phid || x.id) : undefined }); save(); toast(`Ajouté : ${x.n}`); return rSuivi(); }
   if (d.surappels) return suReminders();
   if (d.suexport) return suExport(d.suexport);
   if (d.exoyt) {
@@ -7324,7 +7418,10 @@ let qTimer;
 document.addEventListener("input", (e) => {
   if (e.target.id === "addTxt") return renderSugg();
   if (e.target.id === "suRecQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { suRecQ = e.target.value; suRecId = ""; keepTyping("v-suivi", rSuivi); }, 250); return; }
-  if (e.target.id === "suRecG") { const r = BYID[suRecId], kc = r && kcalOf(r), g = Number(e.target.value) || 0, el = $("#suRecInfo"); if (el && kc && kc.w && g) el.textContent = `${g} g ≈ ${Math.round((kc.k * g) / kc.w)} cal, ${Math.round((protOf(r) * g) / kc.w)} g prot. (1 portion = ${kc.w} g)`; return; }
+  if (e.target.id === "suG" && suRes && suRes.g) { const g = Number(e.target.value) || 0; if (g <= 0) return; const r = suRes; r.f = g / r.g;
+    [["#suK", r.kcal], ["#suP", r.prot], ["#suC", r.c], ["#suL", r.l], ["#suFb", r.fb]].forEach(([sel, v]) => { const el = $(sel); if (el) el.value = Math.round((v || 0) * r.f); });
+    document.querySelectorAll("[data-suport]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.suport) === r.f))); return; }
+  if (e.target.id === "suRecG") { const r = BYID[suRecId], kc = r && kcalOf(r), g = Number(e.target.value) || 0, el = $("#suRecInfo"); if (el && kc && kc.w && g) { const m = macroOf(r), sc = (v) => Math.round((v * g) / kc.w); el.textContent = `${g} g ≈ ${sc(kc.k)} cal, ${sc(protOf(r))} g prot., ${sc(m.c)} g gluc., ${sc(m.l)} g lip., ${sc(m.fb)} g fibres (1 portion = ${kc.w} g)`; } return; }
   if (e.target.id === "colQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.colQ = e.target.value; save(false); keepTyping("v-collations", rCol); }, 250); return; }
   if (e.target.id !== "q") return;
   clearTimeout(qTimer);
@@ -7353,11 +7450,12 @@ document.addEventListener("submit", (e) => {
     const n = myNumbers(); toast(n ? `Maintien ≈ ${L.FR(n.maint, 0)} calories par jour` : "Profil enregistré : ajoute ton poids"); return rMince(); }
   if (e.target.id === "kcalForm") { e.preventDefault(); const v = Math.round(Number($("#kcalJour").value) || 0); S.kcalJour = v >= 800 && v <= 5000 ? v : 0; save(); toast(S.kcalJour ? `Objectif : ${S.kcalJour} calories par jour` : "Objectif enlevé"); return rMince(); }
   if (e.target.id === "suManual") { e.preventDefault(); const d = suDay || today(), n = $("#suMn").value.trim().slice(0, 80), k = Math.round(Number($("#suMk").value) || 0), p = Math.round(Number($("#suMp").value) || 0); if (!n) return;
-    S.repas = (S.repas || []).concat({ id: d + "-" + Date.now().toString(36), d, t: d === today() ? new Date().toTimeString().slice(0, 5) : "", n, k, p }); save(); toast(`Ajouté : ${L.FR(k, 0)} cal`); return rSuivi(); }
+    const mc = ["#suMc", "#suMl", "#suMf"].map((x) => $(x).value), hasM = mc.some((v) => v !== ""), [c, l, fb] = mc.map((v) => Math.max(0, Math.round(Number(v) || 0)));
+    S.repas = (S.repas || []).concat({ id: d + "-" + Date.now().toString(36), d, t: d === today() ? new Date().toTimeString().slice(0, 5) : "", n, k, p, ...(hasM ? { c, l, fb } : {}) }); save(); toast(`Ajouté : ${L.FR(k, 0)} cal`); return rSuivi(); }
   if (e.target.id === "pasForm") { e.preventDefault(); const v = Math.round(Number($("#pasVal").value) || 0), d = suDay || today(); S.pas = S.pas || {}; if (v > 0) S.pas[d] = v; else delete S.pas[d]; save(); toast(v ? `${L.FR(v, 0)} pas : ≈ ${L.FR(stepKcal(v), 0)} cal` : "Pas effacés"); return rSuivi(); }
   if (e.target.id === "suRecForm") { e.preventDefault(); const r = BYID[suRecId], kc = r && kcalOf(r), g = Math.round(Number($("#suRecG").value) || 0); if (!r || !kc || !kc.w || !g) return;
-    const dd = suDay || today(), k = Math.round((kc.k * g) / kc.w), p = Math.round((protOf(r) * g) / kc.w);
-    S.repas = (S.repas || []).concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: dd === today() ? new Date().toTimeString().slice(0, 5) : "", n: `${r.n} (${g} g)`, k, p, rec: r.id }); suRecId = ""; suRecQ = ""; save(); toast(`Ajouté : ${k} cal, ${p} g prot.`); return rSuivi(); }
+    const dd = suDay || today(), k = Math.round((kc.k * g) / kc.w), p = Math.round((protOf(r) * g) / kc.w), m = macroOf(r), sc = (v) => Math.round((v * g) / kc.w);
+    S.repas = (S.repas || []).concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: dd === today() ? new Date().toTimeString().slice(0, 5) : "", n: `${r.n} (${g} g)`, k, p, c: sc(m.c), l: sc(m.l), fb: sc(m.fb), g, rec: r.id }); suRecId = ""; suRecQ = ""; save(); toast(`Ajouté : ${k} cal, ${p} g prot.`); return rSuivi(); }
   if (e.target.id === "suTaille") { e.preventDefault(); const v = Number(String($("#suTv").value).replace(",", ".")); if (!(v > 10 && v < 400)) return toast("Écris ton tour de taille");
     S.taille = (S.taille || []).filter((x) => x.d !== today()).concat({ d: today(), v: Math.round(v * 4) / 4 }); save(); toast("Tour de taille enregistré"); return rSuivi(); }
   if (e.target.id === "suCible") { e.preventDefault(); const raw = String($("#suCv").value).trim(); if (!raw) { delete S.poidsCible; save(); return rSuivi(); } const v = Number(raw.replace(",", ".")); if (!(v > 20 && v < 1000)) return toast("Écris le poids visé, par exemple 190");

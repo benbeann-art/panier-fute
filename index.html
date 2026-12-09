@@ -4542,7 +4542,7 @@ function suRecipePicker(d) {
   return `<details style="margin-top:10px" ${suRecId || suRecQ ? "open" : ""}><summary class="btn sm" style="display:inline-block">🍲 Une recette de l'app (au poids)</summary>
     <div style="margin-top:8px"><input id="suRecQ" placeholder="Chercher une recette…" value="${esc(suRecQ)}" autocomplete="off">
       <p class="small mute" style="margin:4px 0">${q ? "Résultats :" : menuIds.length ? "Ton menu de la semaine :" : "Écris le nom d'une recette."}</p>
-      <div class="chips">${list.map((x) => `<button class="chip" data-surec="${x.id}" aria-pressed="${x.id === suRecId}">${esc(x.n.length > 40 ? x.n.slice(0, 38) + "…" : x.n)}</button>`).join("")}</div>
+      <div class="chips">${list.map((x) => `<button class="chip" data-surec="${x.id}" aria-pressed="${x.id === suRecId}" style="background:var(--redbg);color:#fff;border-color:var(--redbg);font-weight:700${x.id === suRecId ? ";box-shadow:0 0 0 3px #fff,0 0 0 5px var(--red)" : ""}">${esc(x.n.length > 40 ? x.n.slice(0, 38) + "…" : x.n)}</button>`).join("")}</div>
       ${r && kc && kc.k ? `<form id="suRecForm" class="row" style="gap:8px;margin-top:8px;align-items:end;flex-wrap:nowrap">
           <label class="small" style="flex:1">Poids dans l'assiette (g)${sidesOf(r) ? ` <span class="mute">sans ${esc(sidesOf(r).sides.map((x) => x.name.toLowerCase()).join(" ni "))}</span>` : ""}<input type="number" id="suRecG" inputmode="numeric" min="0" max="3000" value="${suRecPre && suRecPre.id === r.id ? suRecPre.g : kc.w || ""}" placeholder="${kc.w}"></label>
           <button class="btn sm red">Ajouter</button></form>

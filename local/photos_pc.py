@@ -64,7 +64,10 @@ FR += [(" minceur", ""), ("minceur ", ""), ("soupe-repas", "hearty soup"), ("en 
        ("sauce rosée", "creamy tomato sauce"), ("spaghetti", "spaghetti"), ("pain de viande", "meatloaf"), ("boulettes", "meatballs"), ("pommes", "apples"), ("dinde", "turkey"),
        ("lentilles", "lentils"), ("épicé", "spicy"), ("pois", "peas"), (" au four", " baked"), (" sur ", " over "), (" de ", " of "), (" d'", " of "),
        ("à la coréenne", "Korean-style"), ("coréenne", "Korean"), ("marocaine", "Moroccan"), ("à la marocaine", "Moroccan-style"), ("à la mexicaine", "Mexican-style"), ("thaï", "Thai"),
-       ("à la grecque", "Greek-style"), ("grecque", "Greek"), ("méditerranéen", "Mediterranean"), ("hawaïen", "Hawaiian"), ("croquante", "crunchy")]
+       ("à la grecque", "Greek-style"), ("grecque", "Greek"), ("méditerranéen", "Mediterranean"), ("hawaïen", "Hawaiian"), ("croquante", "crunchy"),
+       (" à la coréenne", " Korean-style"), (" à la marocaine", " Moroccan-style"), (" à la mexicaine", " Mexican-style"), (" à la grecque", " Greek-style"), (" à l'italienne", " Italian-style"),
+       (" à l'asiatique", " Asian-style"), (" à la toscane", " Tuscan-style"), (" à la provençale", " Provençal-style"), (" à la diable", " devilled mustard"), (" à la cajun", " Cajun-style"),
+       (" salade grecque", " Greek salad"), (" soupe marocaine", " Moroccan soup")]
 # longest first, so "pâté chinois" wins over "pâté" and "sous-marins au bœuf" over "sous-marin"
 FR.sort(key=lambda p: -len(p[0]))
 # food eaten by hand is shown on a board, not in a bowl

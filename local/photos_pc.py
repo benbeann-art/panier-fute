@@ -81,6 +81,14 @@ FR += [(" minceur", ""), ("minceur ", ""), ("soupe-repas", "hearty soup"), ("en 
        (" express", ""), (" minute", ""), (" de tous les jours", ""), ("coriandre", "cilantro"), ("thym", "thyme"), ("basilic", "basil"), (" en bol", " in a bowl"),
        (" à l'érable", " with maple"), (" à l'ail", " with garlic"), (" à l'", " with "), (" et à l'", " and with "), ("dinde rôtie entière", "a whole golden roast turkey on a platter"), ("poulet entier rôti", "a whole golden roast chicken"), ("légumes-racines", "roasted root vegetables"), (" et à la ", " and with "), ("noirci", "blackened"), ("lard salé", "salt pork"), ("sauce", "sauce")]
 # longest first, so "pâté chinois" wins over "pâté" and "sous-marins au bœuf" over "sous-marin"
+FR += [(" au poulet aux herbes de provence", " with sliced herb-roasted chicken"), (", poulet aux herbes de provence", ", sliced herb-roasted chicken"), ("wraps minceur en feuilles de laitue", "lettuce leaf wraps"), ("purée de pommes de terre", "mashed potatoes"), ("bols méditerranéens", "Mediterranean bowls"), ("soupe-repas minceur au poulet aux herbes de provence", "hearty chicken and vegetable soup with diced chicken"), ("aux herbes de provence", "golden roasted chicken breasts crusted with dried Provence herbs"), ("poulet aux herbes de provence", "golden roasted chicken breasts crusted with dried Provence herbs"),
+       ("ratatouille express", "ratatouille vegetable stew"), ("ratatouille légère", "ratatouille vegetable stew"), ("ratatouille", "ratatouille vegetable stew"),
+       ("courge musquée rôtie", "roasted butternut squash cubes"), ("courge musquée", "butternut squash"), ("tzatziki", "tzatziki sauce"), ("chou kale", "kale"),
+       ("salade césar", "Caesar salad"), ("croûtons maison", "croutons"), ("gnocchis poêlés", "pan-fried gnocchi"), ("gnocchis", "gnocchi"), ("pizza maison", "homemade pizza"),
+       ("légumes rôtis provençaux", "roasted Provençal vegetables"), ("champignons à la crème", "creamy mushrooms"), ("légumes grillés", "grilled vegetables"),
+       ("vinaigrette citron", "lemon dressing"), ("tomates cerises", "cherry tomatoes"), ("olives", "olives"), ("feta", "feta"), ("parmesan", "parmesan"), ("pesto", "pesto"),
+       ("sauce yogourt-ail", "garlic yogurt sauce"), ("laitue", "lettuce"), ("couscous", "couscous"), ("quinoa", "quinoa"), ("pommes de terre rôties", "roasted potato wedges"),
+       ("carottes rôties", "roasted carrot sticks"), ("chou-fleur rôti", "roasted cauliflower florets"), ("riz basmati", "basmati rice")]
 FR.sort(key=lambda p: -len(p[0]))
 # food eaten by hand is shown on a board, not in a bowl
 HAND = "sous-marin|sandwich|guédille|croque|panini|burger|wrap|burrito|quesadilla|tacos|chimichanga|tostada|calzone|pizza|sloppy|philly|pan bagnat|banh mi|pita"

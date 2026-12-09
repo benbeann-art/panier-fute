@@ -4669,10 +4669,45 @@ function suReminders() {
 }
 
 // the weight I am aiming for: how far, how much done, and when at this pace
-function suPace() { // lb (or kg) per week, from the trend of the last 4 weeks
+function suPace(withSpan) { // lb (or kg) per week, from the trend of the last 4 weeks
   const rows = suRows(addDays(today(), -34), today()), tr = suTrend(rows).map((v, i) => [i, v]).filter(([, v]) => v != null);
   const a = tr.find(([i]) => i >= 6), b = tr[tr.length - 1];
-  return a && b && b[0] - a[0] >= 10 ? ((b[1] - a[1]) / (b[0] - a[0])) * 7 : null;
+  const v = a && b && b[0] - a[0] >= 10 ? ((b[1] - a[1]) / (b[0] - a[0])) * 7 : null;
+  return withSpan ? { pace: v, span: a && b ? b[0] - a[0] : 0 } : v;
+}
+// When will I reach my goal weight? Redone at every weighing.
+// 1) From my calories: day by day, eaten (my goal) vs burned; the burn goes down as I lose weight, so the last pounds are slower.
+// 2) From my weighings: the real trend of the last weeks (from 10 days of weighings), worth more and more up to 4 weeks.
+function goalEta() {
+  const u = S.poidsU || "lb", tg = Number(S.poidsCible) || 0, W = suWeights(), cur = W.length ? W[W.length - 1].v : null;
+  if (!tg || cur == null) return null;
+  const down = cur >= tg, left = Math.abs(cur - tg); if (left < 0.05) return { done: true };
+  const toKg = (v) => (u === "lb" ? v * 0.45359237 : v), n = myNumbers(), pr = S.prof;
+  let calDays = null, calPace = null;
+  if (n && pr && pr.age && pr.cm && down) {
+    const kg0 = toKg(cur), kgT = toKg(tg), bmr0 = 10 * kg0 + 6.25 * pr.cm - 5 * pr.age + (pr.sexe === "F" ? -161 : 5), act = n.maint / bmr0;
+    let kg = kg0, d = 0;
+    while (kg > kgT && d < 3650) { const burn = n.maint + 10 * act * (kg - kg0), def = burn - n.goal; if (def < 50) break; kg -= def / 7700; d++; }
+    if (kg <= kgT) calDays = d;
+    calPace = -Math.max(0, n.maint - n.goal) * 7 / (u === "lb" ? 3500 : 7700);
+  }
+  const m = suPace(true), good = m.pace != null && (down ? m.pace < -0.05 : m.pace > 0.05);
+  const meDays = good ? Math.round((left / Math.abs(m.pace)) * 7) : null;
+  const w = m.pace == null ? 0 : Math.min(1, m.span / 28); // how much the weighings count
+  let days = null, src = "";
+  if (meDays != null && calDays != null) { days = Math.round(meDays * w + calDays * (1 - w)); src = w >= 1 ? "pesees" : "mix"; }
+  else if (meDays != null) { days = meDays; src = "pesees"; }
+  else if (calDays != null && (m.pace == null || w < 0.5)) { days = calDays; src = "cal"; }
+  return { done: false, left, down, days, eta: days != null ? addDays(today(), days) : null, src, pace: m.pace, calPace, w, bad: m.pace != null && !good };
+}
+function goalEtaTxt(g, u) {
+  if (!g || g.done) return "";
+  if (!g.eta) return g.bad ? "ces dernières semaines, la tendance ne va pas vers ton but" : "entre ton âge et ta taille dans Mes chiffres, et pèse-toi pour voir la date prévue";
+  const wk = Math.round(g.days / 7), dur = g.days < 60 ? `${wk} semaine${wk > 1 ? "s" : ""}` : `${Math.round(g.days / 30.4)} mois`;
+  const how = g.src === "cal" ? "d'après tes calories (s'ajustera avec tes pesées après 10 jours)"
+    : g.src === "mix" ? `d'après tes pesées (${suSign(g.pace)} ${u}/sem.) et tes calories`
+    : `d'après tes pesées des dernières semaines (${suSign(g.pace)} ${u}/sem.)`;
+  return `📅 Date prévue : <b>vers le ${suDate(g.eta)}</b> (dans ≈ ${dur}), ${how}`;
 }
 function suGoalBox() {
   const u = S.poidsU || "lb", W = suWeights(), cur = W.length ? W[W.length - 1].v : null, tg = Number(S.poidsCible) || 0;
@@ -4682,14 +4717,13 @@ function suGoalBox() {
   if (cur == null) return `<hr style="border:0;border-top:1px solid var(--line,#ddd);margin:12px 0"><b>🎯 Mon but : ${suFmt(tg)} ${u}</b>${form}<p class="small mute" style="margin:4px 0 0">Entre ton poids pour voir ce qui reste.</p>`;
   const start = S.poidsDepart && W.some((x) => x.d >= S.poidsDepart.d) ? S.poidsDepart.v : W[0].v, down = start >= tg;
   const left = down ? cur - tg : tg - cur, total = Math.abs(start - tg), done = total ? Math.max(0, Math.min(100, Math.round(((total - Math.max(0, left)) / total) * 100))) : 100;
-  const pace = suPace(), good = pace != null && (down ? pace < -0.05 : pace > 0.05);
-  const weeks = good && left > 0 ? left / Math.abs(pace) : null, eta = weeks ? addDays(today(), Math.round(weeks * 7)) : null;
+  const pace = suPace(), g = goalEta();
   const fast = down && pace != null && pace < -(u === "lb" ? 2.2 : 1); // more than about 1 kg a week
   return `<hr style="border:0;border-top:1px solid var(--line,#ddd);margin:12px 0"><b>🎯 Mon but : ${suFmt(tg)} ${u}</b>
     ${left <= 0 ? `<p style="margin:6px 0 0;font-size:18px"><b style="color:var(--green)">But atteint ! 🎉</b> Tu es à ${suFmt(cur)} ${u}.</p>`
     : `<p style="margin:6px 0 0">Il reste <b style="font-size:18px">${suFmt(left)} ${u}</b> à ${down ? "perdre" : "prendre"} (départ ${suFmt(start)} → maintenant ${suFmt(cur)}).</p>`}
     <div style="height:12px;border-radius:6px;background:#e4e0d8;overflow:hidden;margin:6px 0"><div style="height:100%;width:${done}%;background:#2e8b47"></div></div>
-    <p class="small" style="margin:0">${done} % du chemin fait${left > 0 ? (eta ? ` · à ton rythme (${suSign(pace)} ${u} par semaine), tu y seras vers le <b>${suDate(eta)}</b>` : pace == null ? " · pèse-toi pendant 2 semaines pour voir la date prévue" : ` · ces dernières semaines, la tendance ne va pas vers ton but`) : ""}.</p>
+    <p class="small" style="margin:0">${done} % du chemin fait.</p>${left > 0 ? `<p class="small" style="margin:4px 0 0">${goalEtaTxt(g, u)}.</p>` : ""}
     ${fast ? `<p class="small" style="margin:4px 0 0;color:var(--red)">Tu perds plus de 1 kg par semaine : c'est rapide. Assure-toi de manger assez de protéines, et parles-en à ton médecin si ça continue.</p>` : ""}
     <details style="margin-top:6px"><summary class="small" style="cursor:pointer">Changer le but ou le point de départ</summary>${form}
       <p class="small mute" style="margin:4px 0 0">Départ : ${S.poidsDepart ? `${suFmt(S.poidsDepart.v)} ${u} le ${suDate(S.poidsDepart.d)}` : `ta première pesée (${suFmt(W[0].v)} ${u}, ${suDate(W[0].d)})`}. <button class="btn sm" data-sudepart="1">Repartir d'aujourd'hui</button></p></details>`;
@@ -4784,7 +4818,7 @@ function suYearCard() {
       ${years.length > 1 ? `<select id="suYear" style="max-width:100px">${years.map((v) => `<option ${v === y ? "selected" : ""}>${v}</option>`).join("")}</select>` : `<b>${y}</b>`}</div>
     ${W.length >= 2 ? `<p style="margin:8px 0 0;font-size:17px">Du ${suDate(first.d)} au ${suDate(last.d)} : <b style="color:${diff <= 0 ? "var(--green)" : "var(--red)"}">${suSign(diff)} ${u}</b>
       <span class="small">(${suFmt(first.v)} → ${suFmt(last.v)} ${u}, ${suSign(diff / weeks)} ${u} par semaine en moyenne)</span></p>` : ""}
-    ${Number(S.poidsCible) && last ? `<p class="small" style="margin:6px 0 0">🎯 But : ${suFmt(Number(S.poidsCible))} ${u} · ${Math.abs(last.v - Number(S.poidsCible)) < 0.05 || (first.v >= Number(S.poidsCible) ? last.v <= Number(S.poidsCible) : last.v >= Number(S.poidsCible)) ? "<b style=\"color:var(--green)\">atteint</b>" : `il restait ${suFmt(Math.abs(last.v - Number(S.poidsCible)))} ${u} à la dernière pesée de l'année`}</p>` : ""}
+    ${Number(S.poidsCible) && last ? `<p class="small" style="margin:6px 0 0">🎯 But : ${suFmt(Number(S.poidsCible))} ${u} · ${Math.abs(last.v - Number(S.poidsCible)) < 0.05 || (first.v >= Number(S.poidsCible) ? last.v <= Number(S.poidsCible) : last.v >= Number(S.poidsCible)) ? "<b style=\"color:var(--green)\">atteint</b>" : `il restait ${suFmt(Math.abs(last.v - Number(S.poidsCible)))} ${u} à la dernière pesée de l'année`}</p>${y === today().slice(0, 4) && goalEta() && goalEta().eta ? `<p class="small" style="margin:6px 0 0">${goalEtaTxt(goalEta(), u)}.</p>` : ""}` : ""}
     ${TY.length >= 2 ? `<p class="small" style="margin:6px 0 0">📏 Tour de taille : ${suFmt(TY[0].v)} → ${suFmt(TY[TY.length - 1].v)} ${wu} · <b style="color:${TY[TY.length - 1].v <= TY[0].v ? "var(--green)" : "var(--red)"}">${suSign(TY[TY.length - 1].v - TY[0].v)} ${wu}</b></p>` : TY.length ? `<p class="small" style="margin:6px 0 0">📏 Tour de taille : ${suFmt(TY[0].v)} ${wu}</p>` : ""}
     ${(() => { const ex = Object.entries((S.exo && S.exo.done) || {}).filter(([d]) => d.startsWith(y)).map(([, v]) => v); return ex.length ? `<p class="small" style="margin:6px 0 0">🏃 ${ex.length} jour${ex.length > 1 ? "s" : ""} d'exercice · ${Math.round(ex.reduce((t, v) => t + v.s, 0) / 60)} min · <b>${L.FR(ex.reduce((t, v) => t + v.k, 0), 0)} cal</b> brûlées</p>` : ""; })()}
     ${allK.length ? `<p class="small" style="margin:6px 0 0">${allK.length} jour${allK.length > 1 ? "s" : ""} de repas notés · moyenne <b>${L.FR(allK.reduce((t, k) => t + k, 0) / allK.length, 0)} cal</b> par jour${goal ? ` · ${allK.filter((k) => k <= goal).length} jours dans l'objectif` : ""}</p>` : ""}

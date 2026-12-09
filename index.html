@@ -3289,6 +3289,11 @@ function autoMenu(opts) {
   setMenu(menu);
   toast(opts.mince ? "Menu Minceur fait avec les meilleurs spéciaux" : "Menu fait avec les meilleurs spéciaux");
 }
+function setMinceSnacks() { // one different snack per day (up to 3 that rotate), the ones that hold hunger best
+  const ids = pickMinceSnacks(Math.min(3, Math.max(1, colCfg().jours)));
+  S.cuit = S.cuit || {}; for (const id of menuCols()) delete S.cuit[id];
+  S.col = ids; save(); updateBadge();
+}
 function setMenu(m) {
   const old = new Set(S.menu); S.cuit = S.cuit || {};
   for (const id of Object.keys(S.cuit)) if (!m.includes(id) || !old.has(id)) delete S.cuit[id]; // added again = to cook again
@@ -3853,16 +3858,19 @@ function rMince() {
   const by = S.msort || (myNumbers() ? "toi" : "spec");
   pool.sort(by === "toi" ? (a, b) => fitScore(b) + scoreOf(b.id).save / 5 - fitScore(a) - scoreOf(a.id).save / 5 : by === "kcal" ? (a, b) => kcalOf(a).k - kcalOf(b).k : by === "gros" ? (a, b) => kcalOf(b).w / kcalOf(b).k - kcalOf(a).w / kcalOf(a).k : by === "prot" ? (a, b) => protPer100(b) - protPer100(a)
     : (a, b) => scoreOf(b.id).save - scoreOf(a.id).save || kcalOf(a).k - kcalOf(b).k);
-  $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}${dealsMinceCard()}
-    <p class="lead">${pool.length} recettes à <b>350 calories ou moins</b> par portion, avec une <b>grosse assiette</b> (400 g et plus) : beaucoup de légumes, des protéines maigres, peu de gras. Elles s'ajoutent au menu et à la liste d'épicerie comme les autres.</p>
+  const snacks = minceSnackList(), tab = S.mtab === "col" ? "col" : "repas";
+  const tabs = `<div class="seg" role="group" aria-label="Repas ou collations" style="margin:4px 0 12px;display:flex">
+    <button data-mtab="repas" aria-pressed="${tab === "repas"}" style="flex:1;font-weight:800">🍽️ Repas minceur</button><button data-mtab="col" aria-pressed="${tab === "col"}" style="flex:1;font-weight:800">🍎 Collations minceur (${snacks.length})</button></div>`;
+  if (tab === "col") { $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}${tabs}${minceSnacks(snacks)}`; return; }
+  $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}${tabs}${dealsMinceCard()}
+    <p class="lead">${pool.length} repas à <b>350 calories ou moins</b> par portion, avec une <b>grosse assiette</b> (400 g et plus) : beaucoup de légumes, des protéines maigres, peu de gras. Elles s'ajoutent au menu et à la liste d'épicerie comme les autres.</p>
     <div class="seg" role="group" aria-label="Ordre">${(myNumbers() ? [["toi", "Pour toi"]] : []).concat([["spec", "Avec les spéciaux"], ["kcal", "Moins de calories"], ["prot", "Plus de protéines"], ["gros", "Plus grosse assiette"]]).map(([k, t]) => `<button data-msort="${k}" aria-pressed="${by === k}">${t}</button>`).join("")}</div>
     <div style="margin-top:8px"><button class="btn sm ${S.mvite ? "red" : ""}" data-mvite="1" aria-pressed="${!!S.mvite}">⚡ Vite fait : 25 min et moins (${nVite})</button></div>
     <div class="seg" role="group" aria-label="Sorte de plat" style="margin-top:8px">${[["", "Toutes"]].concat(cats.map((c) => [c, c])).map(([k, t]) => `<button data-mcat="${esc(k)}" aria-pressed="${(S.mcat || "") === k}">${esc(t)}</button>`).join("")}</div>
     <p class="small mute" style="margin:8px 0 0">Calories calculées avec les ingrédients de la recette (environ). Pour maigrir, garde les mêmes portions et n'ajoute pas de gras, de fromage ou de sauce en plus. « Plus de protéines » : celles qui tiennent le plus longtemps sans avoir faim.</p>
     <div class="recs">${pool.slice(0, minLimit).map((r) => recCard(r, [], true)).join("")}</div>
     ${pool.length > minLimit ? `<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-mmore="1">Voir plus (${pool.length - minLimit})</button></div>` : ""}
-    ${!pool.length ? `<div class="empty" style="margin-top:12px">Aucune recette minceur avec ce choix.</div>` : ""}
-    ${minceSnacks()}`;
+    ${!pool.length ? `<div class="empty" style="margin-top:12px">Aucune recette minceur avec ce choix.</div>` : ""}`;
 }
 // ---- personal numbers (Mifflin-St Jeor) ----
 function lastKg() { const W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d)), w = W[W.length - 1]; return w ? ((S.poidsU || "lb") === "lb" ? w.v * 0.45359237 : w.v) : 0; }
@@ -4861,15 +4869,28 @@ function poidsChart(W, u) {
     <text x="2" y="9" font-size="9" fill="currentColor">${L.FR(hi, 1).replace(/,0$/, "")} ${u}</text><text x="2" y="79" font-size="9" fill="currentColor">${L.FR(lo, 1).replace(/,0$/, "")} ${u}</text></svg>`;
 }
 // Snacks of 150 calories or less, at the bottom of the Minceur page
-function minceSnacks() {
+function minceSnackList() {
   const bans = banIds();
-  const list = COL.filter((r) => !isBanned(r, bans) && (S.colHide || []).indexOf(r.id) < 0).map((r) => ({ r, x: kcalOf(r) })).filter((o) => o.x.ok && o.x.k <= 150).sort((a, b) => a.x.k - b.x.k);
-  if (!list.length) return "";
-  return `<h2 style="margin-top:22px">Collations minceur (150 calories ou moins)</h2>
+  return COL.filter((r) => !isBanned(r, bans) && (S.colHide || []).indexOf(r.id) < 0).map((r) => ({ r, x: kcalOf(r) })).filter((o) => o.x.ok && o.x.k <= 150).sort((a, b) => a.x.k - b.x.k);
+}
+// the best snacks for losing weight this week: protein per calorie, then this week's specials; different main food each
+function pickMinceSnacks(n) {
+  const list = minceSnackList().map((o) => ({ ...o, sc: ((nutrition(o.r).prot || 0) / Math.max(1, o.x.k)) * 40 + (scoreOf(o.r.id).save || 0) / 2 + (S.aime[o.r.id] === 1 ? 2 : 0) - (S.aime[o.r.id] === -1 ? 99 : 0) })).sort((a, b) => b.sc - a.sc);
+  const out = [], mains = new Set();
+  for (const o of list) { if (out.length >= n) break; if (mains.has(o.r.p)) continue; mains.add(o.r.p); out.push(o.r.id); }
+  return out;
+}
+function minceSnacks(list) {
+  list = list || minceSnackList();
+  if (!list.length) return `<div class="empty">Aucune collation minceur pour l'instant.</div>`;
+  const inMenu = menuCols().filter((id) => list.some((o) => o.r.id === id)).length;
+  return `<div class="card" style="margin-bottom:12px;border:2px solid #2e8b47"><b>🍎 Collations minceur : 150 calories ou moins</b>
+      <p class="small" style="margin:4px 0 0">À part des repas. Elles suivent ton menu minceur : « Faire mon menu Minceur » en choisit aussi pour chaque jour, et elles vont dans le menu de la semaine et la liste d'épicerie.</p>
+      <div class="row" style="gap:8px;margin-top:8px;align-items:center"><button class="btn sm red" data-go="col-mince">Choisir mes collations minceur de la semaine</button>${inMenu ? `<span class="small"><b>${inMenu}</b> dans ton menu</span>` : ""}</div></div>
     <div class="recs">${list.map(({ r, x }) => { const on = (S.col || []).includes(r.id);
       return `<article class="rec"><button class="pic" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="chips"><span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">≈ ${x.k} kcal par portion</span><span class="chip">${fmtTime(r.t)}</span></div>
-      <div class="foot"><span></span><button class="btn sm ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans la liste" : "+ Ajouter"}</button></div></article>`; }).join("")}</div>`;
+      <div class="foot"><span class="small">${Math.round(nutrition(r).prot)} g protéines</span><button class="btn sm ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans le menu" : "+ Ajouter"}</button></div></article>`; }).join("")}</div>`;
 }
 // recipe card, shared by Recettes and Minceur
 function recCard(r, mine, you) {
@@ -7280,6 +7301,7 @@ document.addEventListener("click", (e) => {
   if (d.rf) { S.rf = d.rf; recLimit = 40; save(); return rRec(); }
   if (d.msort) { S.msort = d.msort; minLimit = 40; save(); return rMince(); }
   if (d.mcat !== undefined) { S.mcat = d.mcat; minLimit = 40; save(); return rMince(); }
+  if (d.mtab) { S.mtab = d.mtab; save(); window.scrollTo(0, 0); return rMince(); }
   if (d.mvite) { S.mvite = !S.mvite; minLimit = 40; save(); return rMince(); }
   if (d.mmore) { minLimit += 40; return rMince(); }
   if (d.colqclear) { S.colQ = ""; save(false); rCol(); const el = $("#colQ"); if (el) el.focus(); return; }
@@ -7337,8 +7359,12 @@ document.addEventListener("click", (e) => {
   if (d.ing) { S.rf = "spec"; S.q = ING[d.ing].n.split(" (")[0]; S.cat = ""; S.cuis = ""; S.tag = ""; return show("recettes", false); }
   if (d.del) { S.extra = S.extra.filter((x) => x.perso !== d.del); rankCache = null; save(); return rSpec(); }
   if (d.go === "menu-mince") {
-    if (S.menu.length && !confirm("Remplacer ton menu par un menu Minceur (seulement des recettes de 350 calories ou moins) ?\nLes ingrédients de la liste d'épicerie suivront le nouveau menu.")) return;
-    setMenu([]); autoMenu({ mince: true }); return show("menu", false);
+    if ((S.menu.length || menuCols().length) && !confirm("Remplacer ton menu par un menu Minceur ?\nRepas de 350 calories ou moins, et collations de 150 calories ou moins.\nLes ingrédients de la liste d'épicerie suivront le nouveau menu.")) return;
+    setMenu([]); autoMenu({ mince: true }); setMinceSnacks(); return show("menu", false);
+  }
+  if (d.go === "col-mince") {
+    if (menuCols().length && !confirm("Remplacer les collations de ton menu par des collations minceur (150 calories ou moins) ?")) return;
+    setMinceSnacks(); toast("Collations minceur ajoutées au menu de la semaine"); return rMince();
   }
   if (d.go === "menu-auto") {
     if (S.menu.length && !confirm("Ajouter automatiquement des recettes pour remplir ton menu ?\nLeurs ingrédients s'ajouteront à ta liste d'épicerie.")) return;

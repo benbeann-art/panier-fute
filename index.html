@@ -7812,7 +7812,22 @@ Promise.all([getJSON("recettes.json", window.DATA_RECETTES), getJSON("speciaux.j
   .catch(() => { $("#loading").textContent = "Impossible de charger les recettes. Recharge la page."; });
 
 // Standalone start: offline cache when served from a web address, then weekly background update
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+// New version on the computer: check each time the app comes back on screen, and offer a one-tap reload (never reload by itself: a form may be half filled)
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  let swHad = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").then((reg) => {
+    const chk = () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); };
+    document.addEventListener("visibilitychange", chk); setInterval(chk, 30 * 60000);
+  }).catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!swHad) { swHad = true; return; }
+    if ($("#updBar")) return;
+    const b = document.createElement("button"); b.id = "updBar"; b.type = "button";
+    b.textContent = "🔄 Nouvelle version de l'app — toucher pour l'ouvrir";
+    b.style.cssText = "position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9999;padding:14px;border-radius:14px;border:0;background:#1d6b3a;color:#fff;font:inherit;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3)";
+    b.onclick = () => location.reload(); document.body.appendChild(b);
+  });
+}
 // Everything the app reads from the computer (specials, history, photos, videos) is copied on the phone, so the app works
 // at 100 % when the computer is off; each time the computer answers, only the new or changed files are fetched again.
 let OFFSYNC = null;

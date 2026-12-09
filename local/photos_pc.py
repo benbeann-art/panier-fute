@@ -148,8 +148,14 @@ if "--scan" in args:
         bad = (f @ B.T).float().max().item()
         return rank, own - bad, own
     done = set(load_idx()); flagged, missing, rep = [], [], []
+    liste = os.path.join(ROOT, "photos-ia", "a-refaire.txt")
+    if "--liste" in args: # make again only the photos listed in photos-ia/a-refaire.txt (one id per line), no scan
+        want = set(open(liste, encoding="utf-8").read().split()) if os.path.exists(liste) else set()
+        rep_only = [i for i, t in enumerate(items) if t[0] in want]
+        items_todo = rep_only
+    else: items_todo = None
     t0 = time.time()
-    for i, t in enumerate(items):
+    for i, t in enumerate(items if items_todo is None else []):
         pth = os.path.join(PHOTOS, t[0] + ".jpg")
         if t[0] not in done or not os.path.exists(pth): missing.append(i); continue
         if t[0] in keep: continue
@@ -161,8 +167,12 @@ if "--scan" in args:
         if (i + 1) % 200 == 0: print(f"  {i + 1}/{len(items)} photos regardées ({time.time() - t0:.0f} s)", flush=True)
     rep.sort(key=lambda r: (-r[0], r[1]))
     os.makedirs(os.path.join(ROOT, "photos-ia"), exist_ok=True)
-    with open(os.path.join(ROOT, "photos-ia", "scan.txt"), "w", encoding="utf-8") as f:
-        for r in rep: f.write(f"{r[0]}\t{r[1]:.3f}\t{r[2]}\t{r[3]}\n")
+    if items_todo is None:
+        with open(os.path.join(ROOT, "photos-ia", "scan.txt"), "w", encoding="utf-8") as f:
+            for r in rep: f.write(f"{r[0]}\t{r[1]:.3f}\t{r[2]}\t{r[3]}\n")
+    if "--verifier" in args:
+        print(f"Vérification finie : {len(flagged)} photos douteuses, {len(missing)} manquantes (liste dans photos-ia/scan.txt).", flush=True); sys.exit(0)
+    if items_todo is not None: flagged, missing = items_todo, []
     if len(flagged) > 300: # keep the worst ones
         worst = {r[2] for r in rep[:300]}; flagged = [i for i in flagged if items[i][0] in worst]
     todo = missing + flagged

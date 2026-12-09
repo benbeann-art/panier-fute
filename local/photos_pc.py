@@ -10,6 +10,18 @@ from diffusers import StableDiffusionXLPipeline
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHOTOS = os.path.join(ROOT, "photos")
 args = sys.argv[1:]
+class Tee: # everything shown is also written to photos-ia/journal-photos.txt (to see what happened after the window closes)
+    def __init__(self, *s): self.s = s
+    def write(self, x):
+        for o in self.s:
+            try: o.write(x); o.flush()
+            except Exception: pass
+    def flush(self): pass
+try:
+    _log = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "photos-ia", "journal-photos.txt"), "a", encoding="utf-8")
+    _log.write("\n==== " + time.strftime("%Y-%m-%d %H:%M") + " " + " ".join(args) + "\n")
+    sys.stdout = Tee(sys.__stdout__, _log); sys.stderr = Tee(sys.__stderr__, _log)
+except Exception: pass
 redo = args[args.index("--refaire") + 1] if "--refaire" in args else ""
 tries = int(args[args.index("--essais") + 1]) if "--essais" in args else 0 # several versions of one photo, to pick the best (photos-ia/essais)
 ids_re = args[args.index("--ids") + 1] if "--ids" in args else "" # only the recipes whose id matches (new recipes)
@@ -104,13 +116,13 @@ if "--scan" in args:
         out = []
         for i in range(0, len(texts), 64):
             x = proc(text=texts[i:i + 64], return_tensors="pt", padding=True, truncation=True, max_length=77).to(dev)
-            f = clip.get_text_features(**x); out.append(f / f.norm(dim=-1, keepdim=True))
+            f = clip.text_projection(clip.text_model(input_ids=x["input_ids"], attention_mask=x["attention_mask"]).pooler_output); out.append(f / f.norm(dim=-1, keepdim=True))
         return torch.cat(out)
     @torch.no_grad()
     def ifeat(imgs):
         x = proc(images=imgs, return_tensors="pt").to(dev)
         if gpu: x["pixel_values"] = x["pixel_values"].half()
-        f = clip.get_image_features(**x); return f / f.norm(dim=-1, keepdim=True)
+        f = clip.visual_projection(clip.vision_model(pixel_values=x["pixel_values"]).pooler_output); return f / f.norm(dim=-1, keepdim=True)
     T = tfeat([cap(t) for t in items]); B = tfeat(BAD)
     cats = [t[1] for t in items]
     def score(i, f): # (rank of its own dish among dishes of other kinds, own - best bad)

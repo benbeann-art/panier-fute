@@ -911,3 +911,203 @@ m142-boeuf-hache-et-chou-a-la-poele-creme-sure-et-paprika|00|Bœuf haché et cho
 m143-poulet-aux-champignons-et-vin-blanc-puree-de-chou-fleur|00|Poulet aux champignons et vin blanc, purée de chou-fleur|chou-fleur, poitrines de poulet désossées, champignons, haricots verts
 m144-sole-a-la-florentine-minceur-et-pommes-de-terre|00|Sole à la florentine minceur et pommes de terre|filets de sole, pommes de terre, épinards, tomates cerises
 m145-gumbo-minceur-au-poulet-et-aux-crevettes|00|Gumbo minceur au poulet et aux crevettes|poitrines de poulet désossées, tomates en dés en conserve, crevettes crues décortiquées, haricots verts
+m146-saute-minceur-au-poulet-sauce-lime-et-gingembre|00|Sauté minceur au poulet, sauce lime et gingembre|poitrines de poulet désossées, brocoli, courgettes, chou vert
+m147-saute-minceur-au-porc-sauce-lime-et-gingembre|00|Sauté minceur au porc, sauce lime et gingembre|filet de porc, brocoli, courgettes, chou vert
+m148-saute-minceur-au-boeuf-sauce-lime-et-gingembre|00|Sauté minceur au bœuf, sauce lime et gingembre|bifteck, brocoli, courgettes, chou vert
+m149-saute-minceur-au-tofu-sauce-lime-et-gingembre|00|Sauté minceur au tofu, sauce lime et gingembre|tofu ferme, brocoli, courgettes, chou vert
+m150-saute-minceur-aux-cuisses-de-poulet-sauce-lime-et-gingembre|00|Sauté minceur aux cuisses de poulet, sauce lime et gingembre|hauts de cuisse de poulet désossés, brocoli, courgettes, chou vert
+m151-bol-coreen-minceur-a-la-dinde-chou-et-concombre|00|Bol coréen minceur à la dinde, chou et concombre|chou vert, dinde hachée, chou-fleur, concombres
+m152-bol-coreen-minceur-au-boeuf-hache-chou-et-concombre|00|Bol coréen minceur au bœuf haché, chou et concombre|chou vert, chou-fleur, bœuf haché mi-maigre, concombres
+m153-bol-coreen-minceur-au-porc-chou-et-concombre|00|Bol coréen minceur au porc, chou et concombre|filet de porc, chou vert, chou-fleur, concombres
+m154-bol-coreen-minceur-au-poulet-chou-et-concombre|00|Bol coréen minceur au poulet, chou et concombre|poitrines de poulet désossées, chou vert, chou-fleur, concombres
+m155-bol-coreen-minceur-au-tofu-chou-et-concombre|00|Bol coréen minceur au tofu, chou et concombre|chou vert, tofu ferme, chou-fleur, concombres
+m156-cari-doux-minceur-au-poulet-haricots-verts-et-courgettes|00|Cari doux minceur au poulet, haricots verts et courgettes|poitrines de poulet désossées, haricots verts, courgettes, tomates en dés en conserve
+m157-cari-doux-minceur-aux-cuisses-de-poulet-haricots-verts-et-courgettes|00|Cari doux minceur aux cuisses de poulet, haricots verts et courgettes|hauts de cuisse de poulet désossés, haricots verts, courgettes, tomates en dés en conserve
+m158-cari-doux-minceur-a-la-dinde-haricots-verts-et-courgettes|00|Cari doux minceur à la dinde, haricots verts et courgettes|dinde hachée, haricots verts, courgettes, tomates en dés en conserve
+m159-cari-doux-minceur-aux-pois-chiches-haricots-verts-et-courgettes|00|Cari doux minceur aux pois chiches, haricots verts et courgettes|pois chiches en conserve, haricots verts, courgettes, tomates en dés en conserve
+m160-cari-doux-minceur-au-tofu-haricots-verts-et-courgettes|00|Cari doux minceur au tofu, haricots verts et courgettes|tofu ferme, haricots verts, courgettes, tomates en dés en conserve
+m161-chili-minceur-a-la-dinde-patates-douces-et-poivrons|00|Chili minceur à la dinde, patates douces et poivrons|tomates en dés en conserve, dinde hachée, patates douces, courgettes
+m162-chili-minceur-au-boeuf-hache-patates-douces-et-poivrons|00|Chili minceur au bœuf haché, patates douces et poivrons|tomates en dés en conserve, bœuf haché mi-maigre, patates douces, courgettes
+m163-chili-minceur-au-poulet-patates-douces-et-poivrons|00|Chili minceur au poulet, patates douces et poivrons|poitrines de poulet désossées, tomates en dés en conserve, patates douces, courgettes
+m164-chili-minceur-aux-lentilles-patates-douces-et-poivrons|00|Chili minceur aux lentilles, patates douces et poivrons|lentilles en conserve, tomates en dés en conserve, patates douces, courgettes
+m165-chili-minceur-au-porc-patates-douces-et-poivrons|00|Chili minceur au porc, patates douces et poivrons|filet de porc, tomates en dés en conserve, patates douces, courgettes
+m166-soupe-repas-minceur-au-poulet-chou-et-tomates-a-l-italienne|00|Soupe-repas minceur au poulet, chou et tomates à l'italienne|poitrines de poulet désossées, tomates en dés en conserve, chou vert, courgettes
+m167-soupe-repas-minceur-a-la-dinde-chou-et-tomates-a-l-italienne|00|Soupe-repas minceur à la dinde, chou et tomates à l'italienne|tomates en dés en conserve, dinde hachée, chou vert, courgettes
+m168-soupe-repas-minceur-au-boeuf-hache-chou-et-tomates-a-l-italienne|00|Soupe-repas minceur au bœuf haché, chou et tomates à l'italienne|tomates en dés en conserve, chou vert, bœuf haché mi-maigre, courgettes
+m169-soupe-repas-minceur-aux-lentilles-chou-et-tomates-a-l-italienne|00|Soupe-repas minceur aux lentilles, chou et tomates à l'italienne|lentilles en conserve, tomates en dés en conserve, chou vert, courgettes
+m170-soupe-repas-minceur-aux-pois-chiches-chou-et-tomates-a-l-italienne|00|Soupe-repas minceur aux pois chiches, chou et tomates à l'italienne|pois chiches en conserve, tomates en dés en conserve, chou vert, courgettes
+m171-soupe-style-pozole-minceur-au-porc-mais-et-chou|00|Soupe style pozole minceur au porc, maïs et chou|filet de porc, chou vert, tomates en dés en conserve, maïs en grains surgelé
+m172-soupe-style-pozole-minceur-au-poulet-mais-et-chou|00|Soupe style pozole minceur au poulet, maïs et chou|poitrines de poulet désossées, chou vert, tomates en dés en conserve, maïs en grains surgelé
+m173-soupe-style-pozole-minceur-aux-cuisses-de-poulet-mais-et-chou|00|Soupe style pozole minceur aux cuisses de poulet, maïs et chou|hauts de cuisse de poulet désossés, chou vert, tomates en dés en conserve, maïs en grains surgelé
+m174-soupe-style-pozole-minceur-a-la-dinde-mais-et-chou|00|Soupe style pozole minceur à la dinde, maïs et chou|dinde hachée, chou vert, tomates en dés en conserve, maïs en grains surgelé
+m175-soupe-style-pozole-minceur-au-boeuf-hache-mais-et-chou|00|Soupe style pozole minceur au bœuf haché, maïs et chou|chou vert, bœuf haché mi-maigre, tomates en dés en conserve, maïs en grains surgelé
+m176-poelee-minceur-au-porc-chou-pommes-et-moutarde|00|Poêlée minceur au porc, chou, pommes et moutarde|chou vert, filet de porc, pommes de terre, carottes
+m177-poelee-minceur-au-poulet-chou-pommes-et-moutarde|00|Poêlée minceur au poulet, chou, pommes et moutarde|chou vert, poitrines de poulet désossées, pommes de terre, carottes
+m178-poelee-minceur-aux-cuisses-de-poulet-chou-pommes-et-moutarde|00|Poêlée minceur aux cuisses de poulet, chou, pommes et moutarde|chou vert, hauts de cuisse de poulet désossés, pommes de terre, carottes
+m179-poelee-minceur-a-la-dinde-chou-pommes-et-moutarde|00|Poêlée minceur à la dinde, chou, pommes et moutarde|chou vert, dinde hachée, pommes de terre, carottes
+m180-poelee-minceur-au-jambon-chou-pommes-et-moutarde|00|Poêlée minceur au jambon, chou, pommes et moutarde|chou vert, jambon cuit, pommes de terre, carottes
+m181-poelee-provencale-minceur-au-poulet-aubergine-et-courgettes|00|Poêlée provençale minceur au poulet, aubergine et courgettes|poitrines de poulet désossées, courgettes, aubergines, tomates cerises
+m182-poelee-provencale-minceur-aux-cuisses-de-poulet-aubergine-et-courgette|00|Poêlée provençale minceur aux cuisses de poulet, aubergine et courgettes|hauts de cuisse de poulet désossés, courgettes, aubergines, tomates cerises
+m183-poelee-provencale-minceur-a-la-dinde-aubergine-et-courgettes|00|Poêlée provençale minceur à la dinde, aubergine et courgettes|dinde hachée, courgettes, aubergines, tomates cerises
+m184-poelee-provencale-minceur-aux-pois-chiches-aubergine-et-courgettes|00|Poêlée provençale minceur aux pois chiches, aubergine et courgettes|pois chiches en conserve, courgettes, aubergines, tomates cerises
+m185-poelee-provencale-minceur-au-porc-aubergine-et-courgettes|00|Poêlée provençale minceur au porc, aubergine et courgettes|filet de porc, courgettes, aubergines, tomates cerises
+m186-bol-de-fajitas-minceur-au-poulet-sur-chou-fleur|00|Bol de fajitas minceur au poulet sur chou-fleur|chou-fleur, poitrines de poulet désossées, laitue romaine, poivrons
+m187-bol-de-fajitas-minceur-au-boeuf-sur-chou-fleur|00|Bol de fajitas minceur au bœuf sur chou-fleur|chou-fleur, bifteck, laitue romaine, poivrons
+m188-bol-de-fajitas-minceur-au-porc-sur-chou-fleur|00|Bol de fajitas minceur au porc sur chou-fleur|chou-fleur, filet de porc, laitue romaine, poivrons
+m189-bol-de-fajitas-minceur-aux-cuisses-de-poulet-sur-chou-fleur|00|Bol de fajitas minceur aux cuisses de poulet sur chou-fleur|chou-fleur, hauts de cuisse de poulet désossés, laitue romaine, poivrons
+m190-bol-de-fajitas-minceur-au-tofu-sur-chou-fleur|00|Bol de fajitas minceur au tofu sur chou-fleur|chou-fleur, tofu ferme, laitue romaine, poivrons
+m191-saute-teriyaki-minceur-au-porc-brocoli-et-poivrons|00|Sauté teriyaki minceur au porc, brocoli et poivrons|filet de porc, brocoli, chou-fleur, poivrons
+m192-saute-teriyaki-minceur-au-boeuf-brocoli-et-poivrons|00|Sauté teriyaki minceur au bœuf, brocoli et poivrons|brocoli, bifteck, chou-fleur, poivrons
+m193-saute-teriyaki-minceur-a-la-dinde-brocoli-et-poivrons|00|Sauté teriyaki minceur à la dinde, brocoli et poivrons|brocoli, dinde hachée, chou-fleur, poivrons
+m194-saute-teriyaki-minceur-au-tofu-brocoli-et-poivrons|00|Sauté teriyaki minceur au tofu, brocoli et poivrons|brocoli, tofu ferme, chou-fleur, poivrons
+m195-saute-teriyaki-minceur-aux-cuisses-de-poulet-brocoli-et-poivrons|00|Sauté teriyaki minceur aux cuisses de poulet, brocoli et poivrons|brocoli, hauts de cuisse de poulet désossés, chou-fleur, poivrons
+m196-paprikash-minceur-au-poulet-chou-et-champignons|00|Paprikash minceur au poulet, chou et champignons|poitrines de poulet désossées, chou vert, tomates en dés en conserve, poivrons
+m197-paprikash-minceur-aux-cuisses-de-poulet-chou-et-champignons|00|Paprikash minceur aux cuisses de poulet, chou et champignons|hauts de cuisse de poulet désossés, chou vert, tomates en dés en conserve, poivrons
+m198-paprikash-minceur-au-porc-chou-et-champignons|00|Paprikash minceur au porc, chou et champignons|filet de porc, chou vert, tomates en dés en conserve, poivrons
+m199-paprikash-minceur-a-la-dinde-chou-et-champignons|00|Paprikash minceur à la dinde, chou et champignons|dinde hachée, chou vert, tomates en dés en conserve, poivrons
+m200-paprikash-minceur-au-boeuf-chou-et-champignons|00|Paprikash minceur au bœuf, chou et champignons|bifteck, chou vert, tomates en dés en conserve, poivrons
+m201-cari-thai-minceur-au-poulet-poivrons-et-brocoli|00|Cari thaï minceur au poulet, poivrons et brocoli|poitrines de poulet désossées, brocoli, courgettes, poivrons
+m202-cari-thai-minceur-au-porc-poivrons-et-brocoli|00|Cari thaï minceur au porc, poivrons et brocoli|filet de porc, brocoli, courgettes, poivrons
+m203-cari-thai-minceur-a-la-dinde-poivrons-et-brocoli|00|Cari thaï minceur à la dinde, poivrons et brocoli|dinde hachée, brocoli, courgettes, poivrons
+m204-cari-thai-minceur-au-tofu-poivrons-et-brocoli|00|Cari thaï minceur au tofu, poivrons et brocoli|tofu ferme, brocoli, courgettes, poivrons
+m205-cari-thai-minceur-aux-cuisses-de-poulet-poivrons-et-brocoli|00|Cari thaï minceur aux cuisses de poulet, poivrons et brocoli|hauts de cuisse de poulet désossés, brocoli, courgettes, poivrons
+m206-soupe-repas-pho-minceur-au-boeuf|00|Soupe-repas pho minceur au bœuf|bifteck, chou vert, fèves germées, champignons
+m207-soupe-repas-pho-minceur-au-porc|00|Soupe-repas pho minceur au porc|filet de porc, chou vert, fèves germées, champignons
+m208-soupe-repas-pho-minceur-au-tofu|00|Soupe-repas pho minceur au tofu|tofu ferme, chou vert, fèves germées, champignons
+m209-soupe-repas-pho-minceur-aux-cuisses-de-poulet|00|Soupe-repas pho minceur aux cuisses de poulet|hauts de cuisse de poulet désossés, chou vert, fèves germées, champignons
+m210-soupe-repas-pho-minceur-a-la-dinde|00|Soupe-repas pho minceur à la dinde|dinde hachée, chou vert, fèves germées, champignons
+m211-salade-repas-taboule-de-chou-fleur-au-poulet|00|Salade-repas taboulé de chou-fleur au poulet|chou-fleur, poitrines de poulet désossées, tomates, laitue romaine
+m212-salade-repas-taboule-de-chou-fleur-aux-pois-chiches|00|Salade-repas taboulé de chou-fleur aux pois chiches|pois chiches en conserve, chou-fleur, tomates, laitue romaine
+m213-salade-repas-taboule-de-chou-fleur-a-la-dinde|00|Salade-repas taboulé de chou-fleur à la dinde|chou-fleur, dinde hachée, tomates, laitue romaine
+m214-salade-repas-taboule-de-chou-fleur-aux-cuisses-de-poulet|00|Salade-repas taboulé de chou-fleur aux cuisses de poulet|chou-fleur, hauts de cuisse de poulet désossés, tomates, laitue romaine
+m215-salade-repas-taboule-de-chou-fleur-aux-lentilles|00|Salade-repas taboulé de chou-fleur aux lentilles|lentilles en conserve, chou-fleur, tomates, laitue romaine
+m216-salade-repas-thai-croquante-au-poulet|00|Salade-repas thaï croquante au poulet|poitrines de poulet désossées, chou vert, carottes, concombres
+m217-salade-repas-thai-croquante-au-boeuf|00|Salade-repas thaï croquante au bœuf|chou vert, bifteck, carottes, concombres
+m218-salade-repas-thai-croquante-au-porc|00|Salade-repas thaï croquante au porc|filet de porc, chou vert, carottes, concombres
+m219-salade-repas-thai-croquante-au-tofu|00|Salade-repas thaï croquante au tofu|chou vert, tofu ferme, carottes, concombres
+m220-salade-repas-thai-croquante-a-la-dinde|00|Salade-repas thaï croquante à la dinde|chou vert, dinde hachée, carottes, concombres
+m221-salade-repas-cobb-minceur-au-poulet|00|Salade-repas cobb minceur au poulet|laitue romaine, poitrines de poulet désossées, tomates, concombres
+m222-salade-repas-cobb-minceur-aux-cuisses-de-poulet|00|Salade-repas cobb minceur aux cuisses de poulet|laitue romaine, hauts de cuisse de poulet désossés, tomates, concombres
+m223-salade-repas-cobb-minceur-au-jambon|00|Salade-repas cobb minceur au jambon|laitue romaine, jambon cuit, tomates, concombres
+m224-salade-repas-cobb-minceur-a-la-dinde|00|Salade-repas cobb minceur à la dinde|laitue romaine, dinde tranchée, tomates, concombres
+m225-salade-repas-cobb-minceur-au-porc|00|Salade-repas cobb minceur au porc|laitue romaine, filet de porc, tomates, concombres
+m226-hachis-minceur-a-la-dinde-chou-et-carottes-a-la-poele|00|Hachis minceur à la dinde, chou et carottes à la poêle|chou vert, dinde hachée, tomates en dés en conserve, carottes
+m227-hachis-minceur-au-boeuf-hache-chou-et-carottes-a-la-poele|00|Hachis minceur au bœuf haché, chou et carottes à la poêle|chou vert, bœuf haché mi-maigre, tomates en dés en conserve, carottes
+m228-hachis-minceur-aux-lentilles-chou-et-carottes-a-la-poele|00|Hachis minceur aux lentilles, chou et carottes à la poêle|lentilles en conserve, chou vert, tomates en dés en conserve, carottes
+m229-hachis-minceur-au-poulet-chou-et-carottes-a-la-poele|00|Hachis minceur au poulet, chou et carottes à la poêle|chou vert, poitrines de poulet désossées, tomates en dés en conserve, carottes
+m230-hachis-minceur-au-porc-chou-et-carottes-a-la-poele|00|Hachis minceur au porc, chou et carottes à la poêle|chou vert, filet de porc, tomates en dés en conserve, carottes
+m231-courgettes-farcies-minceur-a-la-dinde|00|Courgettes farcies minceur à la dinde|courgettes, dinde hachée, laitue romaine, tomates en dés en conserve
+m232-courgettes-farcies-minceur-au-boeuf-hache|00|Courgettes farcies minceur au bœuf haché|courgettes, laitue romaine, bœuf haché mi-maigre, tomates en dés en conserve
+m233-courgettes-farcies-minceur-au-poulet|00|Courgettes farcies minceur au poulet|courgettes, poitrines de poulet désossées, laitue romaine, tomates en dés en conserve
+m234-courgettes-farcies-minceur-aux-lentilles|00|Courgettes farcies minceur aux lentilles|courgettes, lentilles en conserve, laitue romaine, tomates en dés en conserve
+m235-courgettes-farcies-minceur-au-porc|00|Courgettes farcies minceur au porc|courgettes, filet de porc, laitue romaine, tomates en dés en conserve
+m236-poelee-de-chou-fleur-au-cari-au-poulet-et-petits-pois|00|Poêlée de chou-fleur au cari au poulet et petits pois|chou-fleur, poitrines de poulet désossées, tomates en dés en conserve, petits pois surgelés
+m237-poelee-de-chou-fleur-au-cari-aux-pois-chiches-et-petits-pois|00|Poêlée de chou-fleur au cari aux pois chiches et petits pois|pois chiches en conserve, chou-fleur, tomates en dés en conserve, petits pois surgelés
+m238-poelee-de-chou-fleur-au-cari-a-la-dinde-et-petits-pois|00|Poêlée de chou-fleur au cari à la dinde et petits pois|chou-fleur, dinde hachée, tomates en dés en conserve, petits pois surgelés
+m239-poelee-de-chou-fleur-au-cari-aux-cuisses-de-poulet-et-petits-pois|00|Poêlée de chou-fleur au cari aux cuisses de poulet et petits pois|chou-fleur, hauts de cuisse de poulet désossés, tomates en dés en conserve, petits pois surgelés
+m240-poelee-de-chou-fleur-au-cari-aux-lentilles-et-petits-pois|00|Poêlée de chou-fleur au cari aux lentilles et petits pois|lentilles en conserve, chou-fleur, tomates en dés en conserve, petits pois surgelés
+m241-soupe-repas-aux-lentilles-et-legumes-au-poulet|00|Soupe-repas aux lentilles et légumes au poulet|poitrines de poulet désossées, lentilles en conserve, tomates en dés en conserve, carottes
+m242-soupe-repas-aux-lentilles-et-legumes-a-la-dinde|00|Soupe-repas aux lentilles et légumes à la dinde|dinde hachée, lentilles en conserve, tomates en dés en conserve, carottes
+m243-soupe-repas-aux-lentilles-et-legumes-au-jambon|00|Soupe-repas aux lentilles et légumes au jambon|lentilles en conserve, jambon cuit, tomates en dés en conserve, carottes
+m244-soupe-repas-aux-lentilles-et-legumes-aux-cuisses-de-poulet|00|Soupe-repas aux lentilles et légumes aux cuisses de poulet|hauts de cuisse de poulet désossés, lentilles en conserve, tomates en dés en conserve, carottes
+m245-soupe-repas-aux-lentilles-et-legumes-au-boeuf-hache|00|Soupe-repas aux lentilles et légumes au bœuf haché|lentilles en conserve, bœuf haché mi-maigre, tomates en dés en conserve, carottes
+m246-chaudree-minceur-au-poulet-et-mais-sans-creme|00|Chaudrée minceur au poulet et maïs (sans crème)|poitrines de poulet désossées, lait, pommes de terre, maïs en grains surgelé
+m247-chaudree-minceur-a-la-dinde-et-mais-sans-creme|00|Chaudrée minceur à la dinde et maïs (sans crème)|dinde hachée, lait, pommes de terre, maïs en grains surgelé
+m248-chaudree-minceur-au-jambon-et-mais-sans-creme|00|Chaudrée minceur au jambon et maïs (sans crème)|jambon cuit, lait, pommes de terre, maïs en grains surgelé
+m249-chaudree-minceur-aux-cuisses-de-poulet-et-mais-sans-creme|00|Chaudrée minceur aux cuisses de poulet et maïs (sans crème)|hauts de cuisse de poulet désossés, lait, pommes de terre, maïs en grains surgelé
+m250-chaudree-minceur-aux-pois-chiches-et-mais-sans-creme|00|Chaudrée minceur aux pois chiches et maïs (sans crème)|pois chiches en conserve, lait, pommes de terre, maïs en grains surgelé
+m251-mijote-minceur-au-boeuf-biere-et-legumes-racines|00|Mijoté minceur au bœuf, bière et légumes-racines|cubes de bœuf à ragoût, carottes, chou vert, navet
+m252-mijote-minceur-au-porc-biere-et-legumes-racines|00|Mijoté minceur au porc, bière et légumes-racines|filet de porc, carottes, chou vert, navet
+m253-mijote-minceur-aux-cuisses-de-poulet-biere-et-legumes-racines|00|Mijoté minceur aux cuisses de poulet, bière et légumes-racines|hauts de cuisse de poulet désossés, carottes, chou vert, navet
+m254-mijote-minceur-au-poulet-biere-et-legumes-racines|00|Mijoté minceur au poulet, bière et légumes-racines|poitrines de poulet désossées, carottes, chou vert, navet
+m255-mijote-minceur-a-la-dinde-biere-et-legumes-racines|00|Mijoté minceur à la dinde, bière et légumes-racines|dinde hachée, carottes, chou vert, navet
+m256-saute-sesame-et-ail-minceur-au-poulet-haricots-verts|00|Sauté sésame et ail minceur au poulet, haricots verts|poitrines de poulet désossées, haricots verts, chou vert, carottes
+m257-saute-sesame-et-ail-minceur-au-porc-haricots-verts|00|Sauté sésame et ail minceur au porc, haricots verts|filet de porc, haricots verts, chou vert, carottes
+m258-saute-sesame-et-ail-minceur-au-boeuf-haricots-verts|00|Sauté sésame et ail minceur au bœuf, haricots verts|haricots verts, bifteck, chou vert, carottes
+m259-saute-sesame-et-ail-minceur-a-la-dinde-haricots-verts|00|Sauté sésame et ail minceur à la dinde, haricots verts|haricots verts, dinde hachée, chou vert, carottes
+m260-saute-sesame-et-ail-minceur-au-tofu-haricots-verts|00|Sauté sésame et ail minceur au tofu, haricots verts|haricots verts, tofu ferme, chou vert, carottes
+m261-bol-mediterraneen-minceur-au-poulet-salade-et-tzatziki|00|Bol méditerranéen minceur au poulet, salade et tzatziki|poitrines de poulet désossées, laitue romaine, chou-fleur, concombres
+m262-bol-mediterraneen-minceur-aux-cuisses-de-poulet-salade-et-tzatziki|00|Bol méditerranéen minceur aux cuisses de poulet, salade et tzatziki|laitue romaine, hauts de cuisse de poulet désossés, chou-fleur, concombres
+m263-bol-mediterraneen-minceur-au-porc-salade-et-tzatziki|00|Bol méditerranéen minceur au porc, salade et tzatziki|filet de porc, laitue romaine, chou-fleur, concombres
+m264-bol-mediterraneen-minceur-aux-pois-chiches-salade-et-tzatziki|00|Bol méditerranéen minceur aux pois chiches, salade et tzatziki|pois chiches en conserve, laitue romaine, chou-fleur, concombres
+m265-bol-mediterraneen-minceur-a-la-dinde-salade-et-tzatziki|00|Bol méditerranéen minceur à la dinde, salade et tzatziki|laitue romaine, dinde hachée, chou-fleur, concombres
+m266-mijote-minceur-au-poulet-a-la-marocaine-courge-et-carottes|00|Mijoté minceur au poulet à la marocaine, courge et carottes|poitrines de poulet désossées, courge musquée, courgettes, tomates en dés en conserve
+m267-mijote-minceur-aux-cuisses-de-poulet-a-la-marocaine-courge-et-carottes|00|Mijoté minceur aux cuisses de poulet à la marocaine, courge et carottes|hauts de cuisse de poulet désossés, courge musquée, courgettes, tomates en dés en conserve
+m268-mijote-minceur-a-la-dinde-a-la-marocaine-courge-et-carottes|00|Mijoté minceur à la dinde à la marocaine, courge et carottes|dinde hachée, courge musquée, courgettes, tomates en dés en conserve
+m269-mijote-minceur-aux-lentilles-a-la-marocaine-courge-et-carottes|00|Mijoté minceur aux lentilles à la marocaine, courge et carottes|lentilles en conserve, courge musquée, courgettes, tomates en dés en conserve
+m270-mijote-minceur-au-porc-a-la-marocaine-courge-et-carottes|00|Mijoté minceur au porc à la marocaine, courge et carottes|filet de porc, courge musquée, courgettes, tomates en dés en conserve
+m271-poelee-cajun-minceur-au-poulet-chou-fleur-et-poivrons|00|Poêlée cajun minceur au poulet, chou-fleur et poivrons|chou-fleur, poitrines de poulet désossées, courgettes, tomates en dés en conserve
+m272-poelee-cajun-minceur-a-la-dinde-chou-fleur-et-poivrons|00|Poêlée cajun minceur à la dinde, chou-fleur et poivrons|chou-fleur, dinde hachée, courgettes, tomates en dés en conserve
+m273-poelee-cajun-minceur-au-porc-chou-fleur-et-poivrons|00|Poêlée cajun minceur au porc, chou-fleur et poivrons|chou-fleur, filet de porc, courgettes, tomates en dés en conserve
+m274-poelee-cajun-minceur-aux-cuisses-de-poulet-chou-fleur-et-poivrons|00|Poêlée cajun minceur aux cuisses de poulet, chou-fleur et poivrons|chou-fleur, hauts de cuisse de poulet désossés, courgettes, tomates en dés en conserve
+m275-poelee-cajun-minceur-au-boeuf-hache-chou-fleur-et-poivrons|00|Poêlée cajun minceur au bœuf haché, chou-fleur et poivrons|chou-fleur, bœuf haché mi-maigre, courgettes, tomates en dés en conserve
+m276-bol-hawaien-minceur-au-poulet-ananas-et-edamame|00|Bol hawaïen minceur au poulet, ananas et edamame|poitrines de poulet désossées, chou-fleur, chou vert, concombres
+m277-bol-hawaien-minceur-au-porc-ananas-et-edamame|00|Bol hawaïen minceur au porc, ananas et edamame|filet de porc, chou-fleur, chou vert, concombres
+m278-bol-hawaien-minceur-au-tofu-ananas-et-edamame|00|Bol hawaïen minceur au tofu, ananas et edamame|tofu ferme, chou-fleur, chou vert, concombres
+m279-bol-hawaien-minceur-aux-cuisses-de-poulet-ananas-et-edamame|00|Bol hawaïen minceur aux cuisses de poulet, ananas et edamame|hauts de cuisse de poulet désossés, chou-fleur, chou vert, concombres
+m280-bol-hawaien-minceur-a-la-dinde-ananas-et-edamame|00|Bol hawaïen minceur à la dinde, ananas et edamame|dinde hachée, chou-fleur, chou vert, concombres
+m281-soupe-repas-aigre-piquante-au-poulet|00|Soupe-repas aigre-piquante au poulet|poitrines de poulet désossées, champignons, chou vert, carottes
+m282-soupe-repas-aigre-piquante-au-porc|00|Soupe-repas aigre-piquante au porc|filet de porc, champignons, chou vert, carottes
+m283-soupe-repas-aigre-piquante-au-tofu|00|Soupe-repas aigre-piquante au tofu|tofu ferme, champignons, chou vert, carottes
+m284-soupe-repas-aigre-piquante-a-la-dinde|00|Soupe-repas aigre-piquante à la dinde|dinde hachée, champignons, chou vert, carottes
+m285-soupe-repas-aigre-piquante-aux-cuisses-de-poulet|00|Soupe-repas aigre-piquante aux cuisses de poulet|hauts de cuisse de poulet désossés, champignons, chou vert, carottes
+m286-mijote-minceur-au-boeuf-champignons-et-vin-rouge-puree-de-chou-fleur|00|Mijoté minceur au bœuf, champignons et vin rouge, purée de chou-fleur|cubes de bœuf à ragoût, champignons, chou-fleur, haricots verts
+m287-mijote-minceur-au-poulet-champignons-et-vin-rouge-puree-de-chou-fleur|00|Mijoté minceur au poulet, champignons et vin rouge, purée de chou-fleur|poitrines de poulet désossées, champignons, chou-fleur, haricots verts
+m288-mijote-minceur-aux-cuisses-de-poulet-champignons-et-vin-rouge-puree-de|00|Mijoté minceur aux cuisses de poulet, champignons et vin rouge, purée de chou-fleur|hauts de cuisse de poulet désossés, champignons, chou-fleur, haricots verts
+m289-mijote-minceur-au-porc-champignons-et-vin-rouge-puree-de-chou-fleur|00|Mijoté minceur au porc, champignons et vin rouge, purée de chou-fleur|filet de porc, champignons, chou-fleur, haricots verts
+m290-mijote-minceur-a-la-dinde-champignons-et-vin-rouge-puree-de-chou-fleur|00|Mijoté minceur à la dinde, champignons et vin rouge, purée de chou-fleur|dinde hachée, champignons, chou-fleur, haricots verts
+m291-mijote-minceur-au-poulet-a-la-diable-brocoli-et-pommes-de-terre|00|Mijoté minceur au poulet à la diable, brocoli et pommes de terre|poitrines de poulet désossées, brocoli, tomates en dés en conserve, pommes de terre
+m292-mijote-minceur-aux-cuisses-de-poulet-a-la-diable-brocoli-et-pommes-de|00|Mijoté minceur aux cuisses de poulet à la diable, brocoli et pommes de terre|hauts de cuisse de poulet désossés, brocoli, tomates en dés en conserve, pommes de terre
+m293-mijote-minceur-au-porc-a-la-diable-brocoli-et-pommes-de-terre|00|Mijoté minceur au porc à la diable, brocoli et pommes de terre|filet de porc, brocoli, tomates en dés en conserve, pommes de terre
+m294-mijote-minceur-a-la-dinde-a-la-diable-brocoli-et-pommes-de-terre|00|Mijoté minceur à la dinde à la diable, brocoli et pommes de terre|dinde hachée, brocoli, tomates en dés en conserve, pommes de terre
+m295-mijote-minceur-au-boeuf-a-la-diable-brocoli-et-pommes-de-terre|00|Mijoté minceur au bœuf à la diable, brocoli et pommes de terre|bifteck, brocoli, tomates en dés en conserve, pommes de terre
+m296-salade-repas-minceur-au-poulet-haricots-verts-pommes-de-terre-et-oeufs|00|Salade-repas minceur au poulet, haricots verts, pommes de terre et œufs|poitrines de poulet désossées, laitue romaine, haricots verts, pommes de terre
+m297-salade-repas-minceur-aux-cuisses-de-poulet-haricots-verts-pommes-de-te|00|Salade-repas minceur aux cuisses de poulet, haricots verts, pommes de terre et œufs|laitue romaine, hauts de cuisse de poulet désossés, haricots verts, pommes de terre
+m298-salade-repas-minceur-au-jambon-haricots-verts-pommes-de-terre-et-oeufs|00|Salade-repas minceur au jambon, haricots verts, pommes de terre et œufs|laitue romaine, haricots verts, jambon cuit, pommes de terre
+m299-salade-repas-minceur-a-la-dinde-haricots-verts-pommes-de-terre-et-oeuf|00|Salade-repas minceur à la dinde, haricots verts, pommes de terre et œufs|laitue romaine, haricots verts, dinde tranchée, pommes de terre
+m300-salade-repas-minceur-au-porc-haricots-verts-pommes-de-terre-et-oeufs|00|Salade-repas minceur au porc, haricots verts, pommes de terre et œufs|filet de porc, laitue romaine, haricots verts, pommes de terre
+m301-soupe-repas-mulligatawny-minceur-au-poulet|00|Soupe-repas mulligatawny minceur au poulet|poitrines de poulet désossées, tomates en dés en conserve, lentilles en conserve, carottes
+m302-soupe-repas-mulligatawny-minceur-aux-cuisses-de-poulet|00|Soupe-repas mulligatawny minceur aux cuisses de poulet|hauts de cuisse de poulet désossés, tomates en dés en conserve, lentilles en conserve, carottes
+m303-soupe-repas-mulligatawny-minceur-a-la-dinde|00|Soupe-repas mulligatawny minceur à la dinde|dinde hachée, tomates en dés en conserve, lentilles en conserve, carottes
+m304-soupe-repas-mulligatawny-minceur-au-tofu|00|Soupe-repas mulligatawny minceur au tofu|tofu ferme, tomates en dés en conserve, lentilles en conserve, carottes
+m305-soupe-repas-mulligatawny-minceur-aux-pois-chiches|00|Soupe-repas mulligatawny minceur aux pois chiches|pois chiches en conserve, tomates en dés en conserve, lentilles en conserve, carottes
+m306-gratin-minceur-au-poulet-et-brocoli-sauce-legere-au-cheddar|00|Gratin minceur au poulet et brocoli, sauce légère au cheddar|brocoli, poitrines de poulet désossées, chou-fleur, lait
+m307-gratin-minceur-au-jambon-et-brocoli-sauce-legere-au-cheddar|00|Gratin minceur au jambon et brocoli, sauce légère au cheddar|brocoli, chou-fleur, jambon cuit, lait
+m308-gratin-minceur-a-la-dinde-et-brocoli-sauce-legere-au-cheddar|00|Gratin minceur à la dinde et brocoli, sauce légère au cheddar|brocoli, dinde hachée, chou-fleur, lait
+m309-gratin-minceur-aux-cuisses-de-poulet-et-brocoli-sauce-legere-au-chedda|00|Gratin minceur aux cuisses de poulet et brocoli, sauce légère au cheddar|brocoli, hauts de cuisse de poulet désossés, chou-fleur, lait
+m310-gratin-minceur-au-porc-et-brocoli-sauce-legere-au-cheddar|00|Gratin minceur au porc et brocoli, sauce légère au cheddar|brocoli, filet de porc, chou-fleur, lait
+m311-mijote-basquaise-minceur-au-poulet-poivrons-et-tomates|00|Mijoté basquaise minceur au poulet, poivrons et tomates|poitrines de poulet désossées, tomates en dés en conserve, courgettes, poivrons
+m312-mijote-basquaise-minceur-aux-cuisses-de-poulet-poivrons-et-tomates|00|Mijoté basquaise minceur aux cuisses de poulet, poivrons et tomates|tomates en dés en conserve, hauts de cuisse de poulet désossés, courgettes, poivrons
+m313-mijote-basquaise-minceur-au-porc-poivrons-et-tomates|00|Mijoté basquaise minceur au porc, poivrons et tomates|filet de porc, tomates en dés en conserve, courgettes, poivrons
+m314-mijote-basquaise-minceur-a-la-dinde-poivrons-et-tomates|00|Mijoté basquaise minceur à la dinde, poivrons et tomates|tomates en dés en conserve, dinde hachée, courgettes, poivrons
+m315-mijote-basquaise-minceur-aux-pois-chiches-poivrons-et-tomates|00|Mijoté basquaise minceur aux pois chiches, poivrons et tomates|pois chiches en conserve, tomates en dés en conserve, courgettes, poivrons
+m316-bols-kebab-minceur-au-poulet-chou-et-sauce-a-l-ail|00|Bols kebab minceur au poulet, chou et sauce à l'ail|poitrines de poulet désossées, chou vert, laitue romaine, concombres
+m317-bols-kebab-minceur-au-boeuf-chou-et-sauce-a-l-ail|00|Bols kebab minceur au bœuf, chou et sauce à l'ail|chou vert, bifteck, laitue romaine, concombres
+m318-bols-kebab-minceur-a-la-dinde-chou-et-sauce-a-l-ail|00|Bols kebab minceur à la dinde, chou et sauce à l'ail|chou vert, dinde hachée, laitue romaine, concombres
+m319-bols-kebab-minceur-aux-cuisses-de-poulet-chou-et-sauce-a-l-ail|00|Bols kebab minceur aux cuisses de poulet, chou et sauce à l'ail|chou vert, hauts de cuisse de poulet désossés, laitue romaine, concombres
+m320-bols-kebab-minceur-au-porc-chou-et-sauce-a-l-ail|00|Bols kebab minceur au porc, chou et sauce à l'ail|filet de porc, chou vert, laitue romaine, concombres
+m321-saute-minceur-au-poulet-au-gingembre-et-pois-mange-tout|00|Sauté minceur au poulet au gingembre et pois mange-tout|poitrines de poulet désossées, pois mange-tout, champignons, chou vert
+m322-saute-minceur-au-porc-au-gingembre-et-pois-mange-tout|00|Sauté minceur au porc au gingembre et pois mange-tout|filet de porc, pois mange-tout, champignons, chou vert
+m323-saute-minceur-au-boeuf-au-gingembre-et-pois-mange-tout|00|Sauté minceur au bœuf au gingembre et pois mange-tout|bifteck, pois mange-tout, champignons, chou vert
+m324-saute-minceur-au-tofu-au-gingembre-et-pois-mange-tout|00|Sauté minceur au tofu au gingembre et pois mange-tout|tofu ferme, pois mange-tout, champignons, chou vert
+m325-saute-minceur-a-la-dinde-au-gingembre-et-pois-mange-tout|00|Sauté minceur à la dinde au gingembre et pois mange-tout|dinde hachée, pois mange-tout, champignons, chou vert
+m326-harira-minceur-au-poulet-soupe-marocaine|00|Harira minceur au poulet (soupe marocaine)|poitrines de poulet désossées, tomates en dés en conserve, pois chiches en conserve, lentilles en conserve
+m327-harira-minceur-a-la-dinde-soupe-marocaine|00|Harira minceur à la dinde (soupe marocaine)|tomates en dés en conserve, dinde hachée, pois chiches en conserve, lentilles en conserve
+m328-harira-minceur-au-boeuf-soupe-marocaine|00|Harira minceur au bœuf (soupe marocaine)|tomates en dés en conserve, cubes de bœuf à ragoût, pois chiches en conserve, lentilles en conserve
+m329-harira-minceur-aux-cuisses-de-poulet-soupe-marocaine|00|Harira minceur aux cuisses de poulet (soupe marocaine)|tomates en dés en conserve, hauts de cuisse de poulet désossés, pois chiches en conserve, lentilles en conserve
+m330-harira-minceur-au-porc-soupe-marocaine|00|Harira minceur au porc (soupe marocaine)|filet de porc, tomates en dés en conserve, pois chiches en conserve, lentilles en conserve
+m331-burger-en-bol-minceur-a-la-dinde|00|Burger en bol minceur à la dinde|laitue romaine, dinde hachée, tomates, pommes de terre
+m332-burger-en-bol-minceur-au-boeuf-hache|00|Burger en bol minceur au bœuf haché|laitue romaine, bœuf haché mi-maigre, tomates, pommes de terre
+m333-burger-en-bol-minceur-au-poulet|00|Burger en bol minceur au poulet|laitue romaine, poitrines de poulet désossées, tomates, pommes de terre
+m334-burger-en-bol-minceur-aux-lentilles|00|Burger en bol minceur aux lentilles|laitue romaine, lentilles en conserve, tomates, pommes de terre
+m335-burger-en-bol-minceur-au-tofu|00|Burger en bol minceur au tofu|laitue romaine, tofu ferme, tomates, pommes de terre
+m336-spaghetti-de-courgettes-minceur-au-poulet-sauce-rosee-legere|00|Spaghetti de courgettes minceur au poulet, sauce rosée légère|courgettes, poitrines de poulet désossées, tomates en dés en conserve, oignons
+m337-spaghetti-de-courgettes-minceur-a-la-dinde-sauce-rosee-legere|00|Spaghetti de courgettes minceur à la dinde, sauce rosée légère|courgettes, tomates en dés en conserve, dinde hachée, oignons
+m338-spaghetti-de-courgettes-minceur-au-boeuf-hache-sauce-rosee-legere|00|Spaghetti de courgettes minceur au bœuf haché, sauce rosée légère|courgettes, tomates en dés en conserve, bœuf haché mi-maigre, oignons
+m339-spaghetti-de-courgettes-minceur-au-porc-sauce-rosee-legere|00|Spaghetti de courgettes minceur au porc, sauce rosée légère|courgettes, filet de porc, tomates en dés en conserve, oignons
+m340-spaghetti-de-courgettes-minceur-aux-lentilles-sauce-rosee-legere|00|Spaghetti de courgettes minceur aux lentilles, sauce rosée légère|courgettes, lentilles en conserve, tomates en dés en conserve, oignons
+m341-saute-au-basilic-thai-minceur-a-la-dinde-style-krapow|00|Sauté au basilic thaï minceur à la dinde (style krapow)|chou-fleur, dinde hachée, haricots verts, poivrons
+m342-saute-au-basilic-thai-minceur-au-boeuf-hache-style-krapow|00|Sauté au basilic thaï minceur au bœuf haché (style krapow)|chou-fleur, haricots verts, bœuf haché mi-maigre, poivrons
+m343-saute-au-basilic-thai-minceur-au-poulet-style-krapow|00|Sauté au basilic thaï minceur au poulet (style krapow)|chou-fleur, poitrines de poulet désossées, haricots verts, poivrons
+m344-saute-au-basilic-thai-minceur-au-porc-style-krapow|00|Sauté au basilic thaï minceur au porc (style krapow)|chou-fleur, filet de porc, haricots verts, poivrons
+m345-saute-au-basilic-thai-minceur-au-tofu-style-krapow|00|Sauté au basilic thaï minceur au tofu (style krapow)|chou-fleur, tofu ferme, haricots verts, poivrons

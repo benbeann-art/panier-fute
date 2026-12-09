@@ -67,7 +67,19 @@ FR += [(" minceur", ""), ("minceur ", ""), ("soupe-repas", "hearty soup"), ("en 
        ("à la grecque", "Greek-style"), ("grecque", "Greek"), ("méditerranéen", "Mediterranean"), ("hawaïen", "Hawaiian"), ("croquante", "crunchy"),
        (" à la coréenne", " Korean-style"), (" à la marocaine", " Moroccan-style"), (" à la mexicaine", " Mexican-style"), (" à la grecque", " Greek-style"), (" à l'italienne", " Italian-style"),
        (" à l'asiatique", " Asian-style"), (" à la toscane", " Tuscan-style"), (" à la provençale", " Provençal-style"), (" à la diable", " devilled mustard"), (" à la cajun", " Cajun-style"),
-       (" salade grecque", " Greek salad"), (" soupe marocaine", " Moroccan soup")]
+       (" salade grecque", " Greek salad"), (" soupe marocaine", " Moroccan soup"),
+       ("côtelettes de porc", "thick bone-in pork chops"), ("côtelettes", "pork chops"), ("truite", "pan-seared trout fillets with the skin"), ("fèves au lard", "Quebec baked beans in a dark brown molasses sauce"),
+       ("cipaille", "cipaille, a Quebec deep-dish layered meat pie with a golden pastry crust"), ("bouilli", "Quebec boiled dinner: chunks of ham, cabbage wedges, carrots, turnip and potatoes in broth"),
+       ("ribollita", "ribollita, a thick Tuscan bread, bean and kale soup"), ("gibelotte", "gibelotte, a fish and vegetable stew in broth"), ("galvaude", "galvaude: french fries topped with chicken, green peas and brown gravy"),
+       ("chiard", "chiard, a Quebec beef and potato hash"), ("fricot", "fricot, an Acadian chicken stew with dumplings"),
+       ("burger en bol", "burger bowl: a bowl of chopped lettuce, tomatoes, cucumber, browned ground meat and cheddar, with no bun and no bread"),
+       ("pilons", "chicken drumsticks"), ("filet de porc", "pork tenderloin"), ("hachis", "hash"), ("glacés", "glazed"), ("glacé", "glazed"), ("crémeuses", "creamy"), ("crémeuse", "creamy"),
+       (" à la poêle", " pan-fried"), ("poêle", "pan"), ("miel", "honey"), ("beurre", "butter"), ("lait de coco", "coconut milk"), ("tomates cerises", "cherry tomatoes"), ("tomate", "tomato"),
+       ("sésame", "sesame"), ("herbes", "herbs"), ("blé entier", "whole wheat"), ("patates", "potatoes"), ("thon", "tuna"), ("sans gluten", ""), ("végé", "vegetarian"), ("noirs", "black"),
+       ("courge", "squash"), ("poireaux", "leeks"), ("gratinées", "au gratin"), ("gratinée", "au gratin"), ("gratiné", "au gratin"), ("croûte", "crust"), ("québécoise", "Quebec-style"),
+       ("façon", "style"), ("santé", "healthy"), ("croquants", "crunchy"), ("braisé", "braised"), ("farci", "stuffed"), ("potage", "smooth pureed vegetable soup"), ("plaque", "sheet pan"),
+       (" express", ""), (" minute", ""), (" de tous les jours", ""), ("coriandre", "cilantro"), ("thym", "thyme"), ("basilic", "basil"), (" en bol", " in a bowl"),
+       (" à l'érable", " with maple"), (" à l'ail", " with garlic"), (" à l'", " with "), (" et à l'", " and with "), (" et à la ", " and with "), ("noirci", "blackened"), ("lard salé", "salt pork"), ("sauce", "sauce")]
 # longest first, so "pâté chinois" wins over "pâté" and "sous-marins au bœuf" over "sous-marin"
 FR.sort(key=lambda p: -len(p[0]))
 # food eaten by hand is shown on a board, not in a bowl
@@ -101,9 +113,11 @@ def add_idx(pid):
     if pid not in idx: idx.append(pid); save_idx(idx)
 def prompt_of(name, ings):
     dish = re.sub(r"\s*\([^)]*\)", "", name) # "(se congèlent)", "(15 min)" are not food
-    hand = re.search(HAND, name, re.I) and not re.search("hot chicken|hot hamburger", name, re.I) # eaten with a fork, on a plate
+    hand = re.search(HAND, name, re.I) and not re.search("hot chicken|hot hamburger|en bol|\\bbols?\\b", name, re.I) # eaten with a fork, on a plate
+    starch = re.search("riz|pâte|pates|nouille|spaghetti|macaroni|lasagne|couscous|quinoa|orge|gnocchi|pain|tortilla|pita|polenta|ravioli|penne", name + " " + ings, re.I)
     return (f"professional food photography of {en(dish)}, made with {en(ings)}, "
             + ("served on a wooden cutting board" if hand else "served in a ceramic bowl or plate")
+            + ("" if starch else ", no rice, no pasta, no noodles, no bread")
             + " on a rustic wooden kitchen table, natural window light, appetizing, realistic, high detail, no text")
 keep_path = os.path.join(ROOT, "photos-ia", "garder.txt") # photos picked by hand: never made again
 keep = set(open(keep_path, encoding="utf-8").read().split()) if os.path.exists(keep_path) else set()

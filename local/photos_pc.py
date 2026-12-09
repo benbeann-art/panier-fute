@@ -134,6 +134,23 @@ if "--scan" in args:
     from PIL import Image
     from transformers import CLIPModel, CLIPProcessor
     items = [l.rstrip("\n").split("|") for l in open(os.path.join(ROOT, "revue", "photos-toutes.txt"), encoding="utf-8") if l.strip()]
+    # the recipes made in the app with the AI (saved in the phone's data, copied to journal/state.json): they get photos too
+    try:
+        ingn = json.load(open(os.path.join(ROOT, "revue", "ingredients.json"), encoding="utf-8"))
+        st = json.load(open(os.path.join(ROOT, "journal", "state.json"), encoding="utf-8")); found = {}
+        def walk(o):
+            if isinstance(o, dict):
+                if o.get("k") == "ia" and o.get("id") and o.get("n") and o.get("i"): found[o["id"]] = o
+                for v in o.values(): walk(v)
+            elif isinstance(o, list):
+                for v in o: walk(v)
+        walk(st); have = {t[0] for t in items}
+        for rid, o in found.items():
+            if rid in have: continue
+            ings = ", ".join(ingn.get(x[0], x[0].replace("_", " ")) for x in o["i"][:4] if isinstance(x, list) and x)
+            items.append([rid, str(o.get("c") or "IA").replace("|", " "), str(o["n"]).replace("|", " "), ings])
+        if found: print(f"+ {len(found)} recettes faites avec l'IA dans l'app", flush=True)
+    except Exception as ex: print("(recettes IA : " + str(ex) + ")", flush=True)
     print(f"{len(items)} recettes", flush=True)
     clip = CLIPModel.from_pretrained("openai/clip-vit-large-patch14").to(dev).eval()
     proc = CLIPProcessor.from_pretrained("openai/clip-vit-large-patch14")

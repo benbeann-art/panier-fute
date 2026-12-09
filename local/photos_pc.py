@@ -2,6 +2,7 @@
 # Each photo goes straight into the app (photos/<id>.jpg + photos/index.json): it shows on the phone right away.
 # usage: python robot/photos_pc.py [how many, default all]
 #        python robot/photos_pc.py --refaire "sous-marin|burger"   (makes again the photos of the recipes whose name matches)
+#        python robot/photos_pc.py --ids "^m1"   (only the recipes without a photo whose id matches)
 import json, os, re, sys, time
 import torch
 from diffusers import StableDiffusionXLPipeline
@@ -11,6 +12,7 @@ PHOTOS = os.path.join(ROOT, "photos")
 args = sys.argv[1:]
 redo = args[args.index("--refaire") + 1] if "--refaire" in args else ""
 tries = int(args[args.index("--essais") + 1]) if "--essais" in args else 0 # several versions of one photo, to pick the best (photos-ia/essais)
+ids_re = args[args.index("--ids") + 1] if "--ids" in args else "" # only the recipes whose id matches (new recipes)
 nums = [a for a in args if a.isdigit() and (not tries or a != str(tries))]
 n = int(nums[0]) if nums else 100000
 # the image model reads English: the French words of the dish names, translated
@@ -61,7 +63,7 @@ todo = [l.rstrip("\n").split("|") for l in open(os.path.join(ROOT, "revue", "pho
 keep_path = os.path.join(ROOT, "photos-ia", "garder.txt") # photos picked by hand: never made again
 keep = set(open(keep_path, encoding="utf-8").read().split()) if os.path.exists(keep_path) else set()
 if redo: todo = [t for t in todo if re.search(redo, t[2], re.I) and (t[0] not in keep or "--essais" in args)][:n]
-else: todo = [t for t in todo if t[0] not in done][:n]
+else: todo = [t for t in todo if t[0] not in done and (not ids_re or re.search(ids_re, t[0]))][:n]
 print(f"{len(todo)} recettes sans photo", flush=True)
 if not todo: sys.exit(0)
 gpu = torch.cuda.is_available()

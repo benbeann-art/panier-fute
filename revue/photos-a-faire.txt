@@ -831,3 +831,83 @@ q0786-shakshuka-oeufs-pochs-dans-la-sauce-tomate-pice|03|Shakshuka (œufs poché
 q0787-shakshuka-verte-aux-pinards-et-feta|01|Shakshuka verte aux épinards et feta|œufs, épinards, poireaux, chou kale
 q0788-strata-au-jambon-et-fromage-pain-dor-sal|03|Strata au jambon et fromage (pain doré salé)|œufs, lait, pain tranché de blé entier, jambon cuit
 q0789-oeufs-brouills-saucisses-et-patates-rissoles|03|Œufs brouillés, saucisses et patates rissolées|œufs, saucisses, pommes de terre, oignons
+m066-saute-minute-de-poulet-au-brocoli-ail-et-gingembre|00|Sauté minute de poulet au brocoli, ail et gingembre|brocoli, poitrines de poulet désossées, carottes, poivrons
+m067-crevettes-sautees-aux-pois-mange-tout-et-a-la-lime|00|Crevettes sautées aux pois mange-tout et à la lime|crevettes crues décortiquées, pois mange-tout, chou vert, poivrons
+m068-porc-saute-au-chou-et-a-la-sauce-hoisin-legere|00|Porc sauté au chou et à la sauce hoisin légère|filet de porc, chou vert, carottes, champignons
+m069-boeuf-minute-aux-poivrons-et-champignons|00|Bœuf minute aux poivrons et champignons|bifteck, champignons, poivrons, brocoli
+m070-dinde-hachee-sautee-aux-haricots-verts-style-szechuan|00|Dinde hachée sautée aux haricots verts, style Szechuan|haricots verts, dinde hachée, chou vert, poivrons
+m071-poulet-a-l-orange-minute-sur-chou-fleur|00|Poulet à l'orange minute sur chou-fleur|chou-fleur, poitrines de poulet désossées, brocoli, oranges
+m072-crevettes-a-l-ail-et-aux-courgettes-sauce-tomate-express|00|Crevettes à l'ail et aux courgettes, sauce tomate express|courgettes, crevettes crues décortiquées, tomates en dés en conserve, oignons
+m073-poulet-au-cari-jaune-express-et-legumes|00|Poulet au cari jaune express et légumes|poitrines de poulet désossées, chou-fleur, courgettes, poivrons
+m074-poulet-kung-pao-minceur|00|Poulet kung pao minceur|poitrines de poulet désossées, courgettes, poivrons, champignons
+m075-poelee-de-poulet-tex-mex-au-mais-et-aux-haricots-noirs|00|Poêlée de poulet tex-mex au maïs et aux haricots noirs|poitrines de poulet désossées, laitue romaine, tomates en dés en conserve, poivrons
+m076-taco-en-bol-a-la-dinde-et-au-chou-fleur-rape|00|Taco en bol à la dinde et au chou-fleur râpé|chou-fleur, dinde hachée, laitue romaine, tomates en dés en conserve
+m077-chili-express-a-la-dinde-en-20-minutes|00|Chili express à la dinde en 20 minutes|tomates en dés en conserve, dinde hachée, haricots rouges en conserve, courgettes
+m078-crevettes-cajun-express-sur-riz-de-chou-fleur|00|Crevettes cajun express sur riz de chou-fleur|chou-fleur, crevettes crues décortiquées, tomates en dés en conserve, poivrons
+m079-soupe-repas-express-au-poulet-et-aux-legumes|00|Soupe-repas express au poulet et aux légumes|poitrines de poulet désossées, courgettes, tomates en dés en conserve, carottes
+m080-soupe-tonkinoise-express-au-poulet|00|Soupe tonkinoise express au poulet|poitrines de poulet désossées, fèves germées, champignons, pois mange-tout
+m081-soupe-tortilla-minceur-a-la-dinde|00|Soupe tortilla minceur à la dinde|tomates en dés en conserve, dinde hachée, haricots noirs en conserve, poivrons
+m082-soupe-aux-oeufs-a-la-chinoise-poulet-et-legumes|00|Soupe aux œufs à la chinoise, poulet et légumes|poitrines de poulet désossées, chou vert, champignons, maïs en grains surgelé
+m083-soupe-minestrone-minute-au-poulet|00|Soupe minestrone minute au poulet|tomates en dés en conserve, poitrines de poulet désossées, courgettes, haricots blancs en conserve
+m084-soupe-hamburger-minute-au-chou|00|Soupe hamburger minute au chou|tomates en dés en conserve, chou vert, bœuf haché mi-maigre, pommes de terre
+m085-soupe-repas-brocoli-et-poulet-au-cheddar-sans-creme|00|Soupe-repas brocoli et poulet au cheddar (sans crème)|brocoli, poitrines de poulet désossées, pommes de terre, lait
+m086-salade-repas-cesar-legere-au-poulet|00|Salade-repas César légère au poulet|laitue romaine, poitrines de poulet désossées, tomates cerises, concombres
+m087-salade-repas-de-thon-haricots-blancs-et-legumes-croquants|00|Salade-repas de thon, haricots blancs et légumes croquants|thon en conserve, haricots blancs en conserve, tomates, laitue romaine
+m088-salade-grecque-repas-au-poulet|00|Salade grecque-repas au poulet|poitrines de poulet désossées, laitue romaine, concombres, tomates
+m089-salade-repas-tex-mex-a-la-dinde|00|Salade-repas tex-mex à la dinde|laitue romaine, dinde hachée, tomates, haricots noirs en conserve
+m090-salade-asiatique-repas-au-poulet-et-edamame|00|Salade asiatique-repas au poulet et edamame|chou vert, poitrines de poulet désossées, carottes, poivrons
+m091-salade-repas-de-crevettes-avocat-et-mais|00|Salade-repas de crevettes, avocat et maïs|laitue romaine, crevettes crues décortiquées, tomates cerises, concombres
+m092-salade-repas-jambon-oeufs-et-epinards|00|Salade-repas jambon, œufs et épinards|laitue romaine, jambon cuit, épinards, œufs
+m093-salade-repas-de-poulet-bbq-et-salade-de-chou|00|Salade-repas de poulet BBQ et salade de chou|chou vert, poitrines de poulet désossées, carottes, poivrons
+m094-salade-repas-de-lentilles-et-poulet-a-la-marocaine|00|Salade-repas de lentilles et poulet à la marocaine|poitrines de poulet désossées, lentilles en conserve, concombres, tomates
+m095-omelette-geante-a-la-poele-jambon-et-legumes-avec-salade|00|Omelette géante à la poêle, jambon et légumes, avec salade|laitue romaine, œufs, champignons, tomates
+m096-oeufs-brouilles-minceur-aux-epinards-champignons-et-dinde|00|Œufs brouillés minceur aux épinards, champignons et dinde|laitue romaine, œufs, champignons, tomates
+m097-oeufs-a-la-mexicaine-minceur-huevos-rancheros|00|Œufs à la mexicaine minceur (huevos rancheros)|tomates en dés en conserve, laitue romaine, œufs, haricots noirs en conserve
+m098-porc-en-lanieres-aux-pommes-et-au-chou|00|Porc en lanières aux pommes et au chou|chou vert, filet de porc, pommes, carottes
+m099-poulet-a-la-moutarde-a-la-poele-haricots-verts-et-pommes-de-terre|00|Poulet à la moutarde à la poêle, haricots verts et pommes de terre|haricots verts, poitrines de poulet désossées, pommes de terre, champignons
+m100-poulet-citron-origan-a-la-poele-courgettes-et-tomates|00|Poulet citron-origan à la poêle, courgettes et tomates|courgettes, poitrines de poulet désossées, tomates cerises, épinards
+m101-sole-poelee-au-citron-haricots-verts-et-pommes-de-terre|00|Sole poêlée au citron, haricots verts et pommes de terre|filets de sole, haricots verts, pommes de terre, tomates cerises
+m102-sole-cajun-epicee-a-la-poele-chou-fleur-et-mais|00|Sole cajun épicée à la poêle, chou-fleur et maïs|chou-fleur, filets de sole, haricots verts, maïs en grains surgelé
+m103-crevettes-a-la-creole-sur-riz-de-chou-fleur|00|Crevettes à la créole sur riz de chou-fleur|crevettes crues décortiquées, tomates en dés en conserve, chou-fleur, poivrons
+m104-poulet-au-beurre-minceur-express|00|Poulet au beurre minceur express|chou-fleur, poitrines de poulet désossées, tomates en dés en conserve, yogourt grec nature 0 %
+m105-sloppy-joe-minceur-en-bol-dinde-et-legumes|00|Sloppy joe minceur en bol, dinde et légumes|dinde hachée, chou vert, tomates en dés en conserve, champignons
+m106-pate-chinois-minceur-a-la-poele-puree-de-chou-fleur|00|Pâté chinois minceur à la poêle, purée de chou-fleur|chou-fleur, bœuf haché mi-maigre, haricots verts, maïs en grains surgelé
+m107-poulet-au-paprika-fume-poivrons-et-oignons-a-la-poele|00|Poulet au paprika fumé, poivrons et oignons à la poêle|poitrines de poulet désossées, chou vert, poivrons, tomates en dés en conserve
+m108-coupes-de-laitue-au-poulet-hoisin|00|Coupes de laitue au poulet hoisin|laitue romaine, poitrines de poulet désossées, champignons, concombres
+m109-nouilles-de-riz-sautees-minceur-aux-crevettes-pad-thai-leger|00|Nouilles de riz sautées minceur aux crevettes (pad thaï léger)|crevettes crues décortiquées, courgettes, chou vert, fèves germées
+m110-poelee-de-jambon-chou-et-pommes-de-terre|00|Poêlée de jambon, chou et pommes de terre|chou vert, pommes de terre, jambon cuit, champignons
+m111-crevettes-mais-et-pommes-de-terre-a-la-cajun-a-la-poele|00|Crevettes, maïs et pommes de terre à la cajun, à la poêle|crevettes crues décortiquées, courgettes, pommes de terre, maïs en grains surgelé
+m112-boeuf-hache-au-cari-et-petits-pois-keema-minceur|00|Bœuf haché au cari et petits pois (keema minceur)|chou-fleur, bœuf haché mi-maigre, tomates en dés en conserve, courgettes
+m113-poulet-toscan-minceur-epinards-et-tomates|00|Poulet toscan minceur, épinards et tomates|poitrines de poulet désossées, tomates cerises, épinards, courgettes
+m114-pitas-ouvertes-au-poulet-souvlaki-minceur|00|Pitas ouvertes au poulet souvlaki minceur|laitue romaine, poitrines de poulet désossées, concombres, tomates
+m115-dinde-hachee-a-la-grecque-courgettes-et-riz-de-chou-fleur|00|Dinde hachée à la grecque, courgettes et riz de chou-fleur|chou-fleur, dinde hachée, courgettes, tomates en dés en conserve
+m116-poulet-cacciatore-minceur-sur-courgettes|00|Poulet cacciatore minceur sur courgettes|poitrines de poulet désossées, tomates en dés en conserve, courgettes, champignons
+m117-goulash-minceur-au-boeuf-et-au-paprika|00|Goulash minceur au bœuf et au paprika|cubes de bœuf à ragoût, chou vert, tomates en dés en conserve, poivrons
+m118-boeuf-braise-a-l-asiatique-chou-et-brocoli|00|Bœuf braisé à l'asiatique, chou et brocoli|cubes de bœuf à ragoût, chou vert, brocoli, carottes
+m119-soupe-repas-au-poulet-et-a-l-orge|00|Soupe-repas au poulet et à l'orge|poitrines de poulet désossées, carottes, chou vert, champignons
+m120-mijote-de-poulet-aux-legumes-racines|00|Mijoté de poulet aux légumes-racines|hauts de cuisse de poulet désossés, carottes, navet, chou vert
+m121-chili-blanc-minceur-au-poulet|00|Chili blanc minceur au poulet|poitrines de poulet désossées, haricots blancs en conserve, courgettes, poivrons
+m122-poulet-tikka-masala-minceur-sur-chou-fleur|00|Poulet tikka masala minceur sur chou-fleur|chou-fleur, poitrines de poulet désossées, tomates en dés en conserve, yogourt grec nature 0 %
+m123-ratatouille-au-poulet|00|Ratatouille au poulet|tomates en dés en conserve, poitrines de poulet désossées, courgettes, aubergines
+m124-jambalaya-minceur-au-poulet-et-aux-crevettes|00|Jambalaya minceur au poulet et aux crevettes|tomates en dés en conserve, chou-fleur, poitrines de poulet désossées, crevettes crues décortiquées
+m125-soupe-repas-minceur-aux-boulettes-de-dinde-a-l-italienne|00|Soupe-repas minceur aux boulettes de dinde à l'italienne|dinde hachée, courgettes, tomates en dés en conserve, carottes
+m126-poivrons-farcis-minceur-a-la-dinde-et-au-chou-fleur|00|Poivrons farcis minceur à la dinde et au chou-fleur|poivrons, dinde hachée, chou-fleur, laitue romaine
+m127-pate-chinois-minceur-au-boeuf-et-a-la-dinde-puree-de-chou-fleur|00|Pâté chinois minceur au bœuf et à la dinde, purée de chou-fleur|chou-fleur, haricots verts, dinde hachée, bœuf haché mi-maigre
+m128-filet-de-porc-a-l-ail-et-au-romarin-legumes-racines|00|Filet de porc à l'ail et au romarin, légumes-racines|filet de porc, chou vert, carottes, pommes de terre
+m129-mijote-de-porc-a-la-mexicaine-et-salade-de-chou-a-la-lime|00|Mijoté de porc à la mexicaine et salade de chou à la lime|filet de porc, chou vert, tomates en dés en conserve, poivrons
+m130-soupe-aux-pois-minceur-au-jambon-et-legumes|00|Soupe aux pois minceur au jambon et légumes|carottes, chou vert, jambon cuit, pois jaunes cassés secs
+m131-boeuf-et-legumes-braises-bouilli-minceur|00|Bœuf et légumes braisés (bouilli minceur)|chou vert, rôti de bœuf, carottes, navet
+m132-poulet-saag-minceur-aux-epinards|00|Poulet saag minceur aux épinards|poitrines de poulet désossées, épinards, chou-fleur, tomates en dés en conserve
+m133-poulet-a-la-grecque-mijote-aux-haricots-verts-et-tomates|00|Poulet à la grecque mijoté aux haricots verts et tomates|haricots verts, tomates en dés en conserve, hauts de cuisse de poulet désossés, pommes de terre
+m134-soupe-repas-minceur-au-poulet-et-aux-nouilles|00|Soupe-repas minceur au poulet et aux nouilles|poitrines de poulet désossées, carottes, céleri, champignons
+m135-boulettes-de-dinde-a-l-asiatique-sauce-au-gingembre-et-legumes|00|Boulettes de dinde à l'asiatique, sauce au gingembre et légumes|dinde hachée, brocoli, chou vert, carottes
+m136-chili-con-carne-minceur-au-boeuf-et-aux-lentilles|00|Chili con carne minceur au bœuf et aux lentilles|tomates en dés en conserve, lentilles en conserve, courgettes, bœuf haché mi-maigre
+m137-porc-effiloche-minceur-a-la-mijoteuse-et-salade-de-chou|00|Porc effiloché minceur à la mijoteuse et salade de chou|filet de porc, chou vert, carottes, oignons
+m138-boeuf-stroganoff-minceur-sur-courgettes|00|Bœuf Stroganoff minceur sur courgettes|courgettes, bifteck, champignons, oignons
+m139-poulet-a-l-ananas-et-aux-poivrons-aigre-doux-minceur|00|Poulet à l'ananas et aux poivrons (aigre-doux minceur)|chou-fleur, poitrines de poulet désossées, poivrons, carottes
+m140-hauts-de-cuisse-au-citron-et-a-l-origan-pommes-de-terre-et-salade-grec|00|Hauts de cuisse au citron et à l'origan, pommes de terre et salade grecque|hauts de cuisse de poulet désossés, pommes de terre, concombres, tomates
+m141-mijote-de-dinde-a-la-toscane-haricots-blancs-et-kale|00|Mijoté de dinde à la toscane, haricots blancs et kale|dinde hachée, haricots blancs en conserve, tomates en dés en conserve, carottes
+m142-boeuf-hache-et-chou-a-la-poele-creme-sure-et-paprika|00|Bœuf haché et chou à la poêle, crème sure et paprika|chou vert, bœuf haché mi-maigre, tomates en dés en conserve, carottes
+m143-poulet-aux-champignons-et-vin-blanc-puree-de-chou-fleur|00|Poulet aux champignons et vin blanc, purée de chou-fleur|chou-fleur, poitrines de poulet désossées, champignons, haricots verts
+m144-sole-a-la-florentine-minceur-et-pommes-de-terre|00|Sole à la florentine minceur et pommes de terre|filets de sole, pommes de terre, épinards, tomates cerises
+m145-gumbo-minceur-au-poulet-et-aux-crevettes|00|Gumbo minceur au poulet et aux crevettes|poitrines de poulet désossées, tomates en dés en conserve, crevettes crues décortiquées, haricots verts

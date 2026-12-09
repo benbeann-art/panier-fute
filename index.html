@@ -4305,7 +4305,11 @@ const EXO_Q = { p_pendule: "pendulum exercise shoulder codman", p_omoplates: "sc
   fente_avant: "alternating forward lunges", fente_laterale: "lateral lunge bodyweight", pont1: "single leg glute bridge", squat_pulse: "squat pulses", squat_saut: "jump squats proper form",
   fente_sautee: "jumping lunges", burpee_doux: "step back burpee no jump", burpee: "burpee proper form", grimpeur: "mountain climbers proper form", patineur: "skater hops exercise",
   jacks_vrai: "jumping jacks", genoux_course: "high knees running in place", talons_course: "butt kicks running in place", planche_jacks: "plank jacks", e_hanches: "low lunge hip flexor stretch" };
-const exoYT = (id) => ((S.exo && S.exo.yt) || {})[id] || "";
+// demo videos found on YouTube for the shoulder physio moves (a video picked with 🔎 replaces them)
+const EXO_YT_DEF = { p_pendule: "PP3gTQ95L_Q", p_menton: "5-goSQHtBos", p_rot_ext: "CriPCg8smuo", p_iso_ext: "npIr82HHjXA" };
+const EP_ROUTINE_YT = "mV6DECFgO8E"; // a physiotherapist's full program for a shoulder that catches (pendulum first)
+const exoYT = (id) => ((S.exo && S.exo.yt) || {})[id] || EXO_YT_DEF[id] || "";
+const ytFull = (v) => `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="border:0;display:block;width:100%;aspect-ratio:16/9"></iframe>`;
 const ytId = (s) => { const m = String(s || "").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || String(s || "").trim().match(/^([\w-]{11})$/); return m ? m[1] : ""; };
 const ytEmbed = (v, style) => `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&loop=1&playlist=${v}&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" style="border:0;${style}"></iframe>`;
 const exoMedia = (id, style) => exoYT(id) ? ytEmbed(exoYT(id), style) : EXO_VID.has(id) ? `<video src="videos/${id}.mp4" autoplay loop muted playsinline style="${style}"></video>` : "";
@@ -4331,7 +4335,7 @@ function exoCard(d) {
       <div class="seg" role="group" aria-label="Épaule qui fait mal" style="margin:0;flex:1;display:flex">${[["", "Non"], ["D", "Droite"], ["G", "Gauche"]].map(([k, t]) => `<button data-exoep="${k || "0"}" aria-pressed="${exoEp() === k}" style="flex:1">${t}</button>`).join("")}</div></div>
     ${exoEp() ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff3e8">
       <p class="small" style="margin:0">Épaule ${exoEpName()} : les mouvements de bras qui la chargent ou montent au-dessus de l'épaule sont remplacés, et le jour « haut du corps » devient de la physio douce. Fais aussi la routine épaule chaque jour.</p>
-      <div class="row" style="gap:8px;margin-top:6px;align-items:center">${d === today() ? `<button class="btn sm red" data-exophysio="${d}">▶ Routine épaule (${exoPhysioPlan(d).min} min)</button>` : ""}${(S.exo.phy || {})[d] ? `<b class="small" style="color:var(--green)">✓ Faite ${d === today() ? "aujourd'hui" : "ce jour-là"}</b>` : ""}</div>
+      <div class="row" style="gap:8px;margin-top:6px;align-items:center">${d === today() ? `<button class="btn sm red" data-exophysio="${d}">▶ Routine épaule (${exoPhysioPlan(d).min} min)</button>` : ""}<button class="btn sm" data-epvid="1">🎬 Voir la vidéo de la routine</button>${(S.exo.phy || {})[d] ? `<b class="small" style="color:var(--green)">✓ Faite ${d === today() ? "aujourd'hui" : "ce jour-là"}</b>` : ""}</div>
       <p class="small mute" style="margin:6px 0 0">Bouge seulement dans la zone sans douleur, sous la hauteur de l'épaule. Une petite gêne (2 sur 10) qui part vite, ça va ; si ça accroche ou fait mal, arrête ce mouvement. Ça ne remplace pas un physiothérapeute : si la douleur dure plus de 2-3 semaines, te réveille la nuit, ou si le bras devient faible, consulte (médecin ou physio).</p></div>` : ""}
 
     <div style="margin-top:10px"><b>👣 Mes pas ${d === today() ? "aujourd'hui" : "du " + suDate(d)}</b>
@@ -7322,6 +7326,7 @@ document.addEventListener("click", (e) => {
   if (d.rpon) { const R = rpKeep(); R.on = rpOn(); R.on[d.rpon] = !R.on[d.rpon]; save(); return rSuivi(); }
   if (d.rpall) { const R = rpKeep(), v = d.rpall === "1"; R.on = { pesee: v, exo: v, pas: v, taille: v }; save(); toast(v ? "Rappels à on" : "Tous les rappels à off"); return rSuivi(); }
   if (d.exogo) return exoStart(d.exogo);
+  if (d.epvid) { closeZoom(); const el = document.createElement("div"); el.id = "zp"; el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button><div style="width:100%;max-width:900px;margin:auto">${ytFull(EP_ROUTINE_YT)}<p class="small" style="color:#fff;text-align:center;margin:8px">Programme d'un physiothérapeute pour l'épaule qui accroche (en anglais, mais on voit bien les mouvements). Va doucement, sans douleur.</p></div>`; document.body.appendChild(el); document.body.style.overflow = "hidden"; history.pushState({ zp: 1 }, ""); return; }
   if (d.exophysio) return exoStart(d.exophysio, exoPhysioPlan(d.exophysio));
   if (d.exoep) { S.exo = S.exo || {}; S.exo.epaule = d.exoep === "0" ? "" : d.exoep; save(); toast(S.exo.epaule ? `Épaule ${exoEpName()} : programme adapté` : "Programme normal"); return rSuivi(); }
   if (d.exotick) { const p = exoPlan(d.exotick, exoLvl()); S.exo = S.exo || {}; S.exo.done = S.exo.done || {}; S.exo.done[d.exotick] = { s: p.min * 60, k: p.kcal, min: p.min }; save(); toast(`✓ Coché : ≈ ${p.kcal} cal`); return rSuivi(); }

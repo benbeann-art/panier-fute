@@ -58,44 +58,125 @@ def load_idx():
     try:
         with open(idx_path, encoding="utf-8") as f: return json.load(f)
     except Exception: return []
-done = set(load_idx())
-todo = [l.rstrip("\n").split("|") for l in open(os.path.join(ROOT, "revue", "photos-a-faire.txt"), encoding="utf-8") if l.strip()]
+def save_idx(idx):
+    data = json.dumps(idx, ensure_ascii=False)
+    tmp = idx_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f: f.write(data)
+    for k in range(8): # the app server or the antivirus can hold the file for a moment
+        try: os.replace(tmp, idx_path); return
+        except PermissionError: time.sleep(0.25)
+    with open(idx_path, "w", encoding="utf-8") as f: f.write(data) # still held: write it in place
+    try: os.remove(tmp)
+    except Exception: pass
+def add_idx(pid):
+    idx = load_idx()
+    if pid not in idx: idx.append(pid); save_idx(idx)
+def prompt_of(name, ings):
+    dish = re.sub(r"\s*\([^)]*\)", "", name) # "(se congèlent)", "(15 min)" are not food
+    hand = re.search(HAND, name, re.I) and not re.search("hot chicken|hot hamburger", name, re.I) # eaten with a fork, on a plate
+    return (f"professional food photography of {en(dish)}, made with {en(ings)}, "
+            + ("served on a wooden cutting board" if hand else "served in a ceramic bowl or plate")
+            + " on a rustic wooden kitchen table, natural window light, appetizing, realistic, high detail, no text")
 keep_path = os.path.join(ROOT, "photos-ia", "garder.txt") # photos picked by hand: never made again
 keep = set(open(keep_path, encoding="utf-8").read().split()) if os.path.exists(keep_path) else set()
+gpu = torch.cuda.is_available()
+dev = "cuda" if gpu else "cpu"
+def load_pipe():
+    print("Carte graphique : " + (torch.cuda.get_device_name(0) if gpu else "aucune (processeur, plus lent)"), flush=True)
+    pp = StableDiffusionXLPipeline.from_pretrained("stabilityai/sdxl-turbo", torch_dtype=torch.float16 if gpu else torch.float32, variant="fp16" if gpu else None)
+    pp = pp.to(dev); pp.set_progress_bar_config(disable=True); return pp
+
+if "--scan" in args:
+    # Look at every recipe photo with CLIP (an AI that says how well a picture matches a text): the photos that do not
+    # look like their dish, or look broken, are made again, and the missing ones are made. Each new photo: 3 tries, the best kept.
+    from PIL import Image
+    from transformers import CLIPModel, CLIPProcessor
+    items = [l.rstrip("\n").split("|") for l in open(os.path.join(ROOT, "revue", "photos-toutes.txt"), encoding="utf-8") if l.strip()]
+    print(f"{len(items)} recettes", flush=True)
+    clip = CLIPModel.from_pretrained("openai/clip-vit-large-patch14").to(dev).eval()
+    proc = CLIPProcessor.from_pretrained("openai/clip-vit-large-patch14")
+    if gpu: clip = clip.half()
+    BAD = ["text, letters, words and a watermark", "a blurry, distorted, deformed image", "a person or a hand", "an empty plate or an empty bowl",
+           "a cartoon or a drawing", "raw uncooked meat", "a strange mix of melted shapes"]
+    def cap(t): return "a photo of " + en(re.sub(r"\s*\([^)]*\)", "", t[2]))
+    @torch.no_grad()
+    def tfeat(texts):
+        out = []
+        for i in range(0, len(texts), 64):
+            x = proc(text=texts[i:i + 64], return_tensors="pt", padding=True, truncation=True, max_length=77).to(dev)
+            f = clip.get_text_features(**x); out.append(f / f.norm(dim=-1, keepdim=True))
+        return torch.cat(out)
+    @torch.no_grad()
+    def ifeat(imgs):
+        x = proc(images=imgs, return_tensors="pt").to(dev)
+        if gpu: x["pixel_values"] = x["pixel_values"].half()
+        f = clip.get_image_features(**x); return f / f.norm(dim=-1, keepdim=True)
+    T = tfeat([cap(t) for t in items]); B = tfeat(BAD)
+    cats = [t[1] for t in items]
+    def score(i, f): # (rank of its own dish among dishes of other kinds, own - best bad)
+        sims = (f @ T.T).float().squeeze(0); own = sims[i].item()
+        other = torch.tensor([c != cats[i] for c in cats], device=sims.device)
+        rank = int((sims[other] > own).sum().item()) + 1
+        bad = (f @ B.T).float().max().item()
+        return rank, own - bad, own
+    done = set(load_idx()); flagged, missing, rep = [], [], []
+    t0 = time.time()
+    for i, t in enumerate(items):
+        pth = os.path.join(PHOTOS, t[0] + ".jpg")
+        if t[0] not in done or not os.path.exists(pth): missing.append(i); continue
+        if t[0] in keep: continue
+        try: f = ifeat([Image.open(pth).convert("RGB")])
+        except Exception: missing.append(i); continue
+        rank, margin, own = score(i, f)
+        rep.append((rank, margin, t[0], t[2]))
+        if rank > 25 or margin < 0.02: flagged.append(i)
+        if (i + 1) % 200 == 0: print(f"  {i + 1}/{len(items)} photos regardées ({time.time() - t0:.0f} s)", flush=True)
+    rep.sort(key=lambda r: (-r[0], r[1]))
+    os.makedirs(os.path.join(ROOT, "photos-ia"), exist_ok=True)
+    with open(os.path.join(ROOT, "photos-ia", "scan.txt"), "w", encoding="utf-8") as f:
+        for r in rep: f.write(f"{r[0]}\t{r[1]:.3f}\t{r[2]}\t{r[3]}\n")
+    if len(flagged) > 300: # keep the worst ones
+        worst = {r[2] for r in rep[:300]}; flagged = [i for i in flagged if items[i][0] in worst]
+    todo = missing + flagged
+    print(f"Scan fini : {len(flagged)} photos pas bonnes, {len(missing)} photos manquantes. On les refait (3 essais chacune, la meilleure gardée).", flush=True)
+    if not todo: sys.exit(0)
+    pipe = load_pipe(); t0 = time.time()
+    for k, i in enumerate(todo):
+        t = items[i]; pr = prompt_of(t[2], t[3] if len(t) > 3 else "")
+        best = None
+        for s in range(3):
+            g = torch.Generator(dev).manual_seed(5000 + 97 * k + s)
+            img = pipe(prompt=pr, num_inference_steps=4, guidance_scale=0.0, width=1024, height=576, generator=g).images[0]
+            rank, margin, own = score(i, ifeat([img]))
+            val = own + 0.5 * min(margin, 0.05) - 0.002 * min(rank, 50)
+            if best is None or val > best[0]: best = (val, img, rank)
+        best[1].save(os.path.join(PHOTOS, t[0] + ".jpg"), quality=86)
+        add_idx(t[0])
+        print(f"{k + 1}/{len(todo)} {t[2]} ({time.time() - t0:.0f} s)", flush=True)
+    print("Fini : photos vérifiées et refaites.", flush=True)
+    sys.exit(0)
+
+done = set(load_idx())
+todo = [l.rstrip("\n").split("|") for l in open(os.path.join(ROOT, "revue", "photos-a-faire.txt"), encoding="utf-8") if l.strip()]
 if redo: todo = [t for t in todo if re.search(redo, t[2], re.I) and (t[0] not in keep or "--essais" in args)][:n]
 else: todo = [t for t in todo if t[0] not in done and (not ids_re or re.search(ids_re, t[0]))][:n]
 print(f"{len(todo)} recettes sans photo", flush=True)
 if not todo: sys.exit(0)
-gpu = torch.cuda.is_available()
-print("Carte graphique : " + (torch.cuda.get_device_name(0) if gpu else "aucune (processeur, plus lent)"), flush=True)
-pipe = StableDiffusionXLPipeline.from_pretrained("stabilityai/sdxl-turbo", torch_dtype=torch.float16 if gpu else torch.float32, variant="fp16" if gpu else None)
-pipe = pipe.to("cuda" if gpu else "cpu")
-pipe.set_progress_bar_config(disable=True)
+pipe = load_pipe()
 t0 = time.time()
 for i, t in enumerate(todo):
     pid, name, ings = t[0], t[2], t[3] if len(t) > 3 else ""
-    dish = re.sub(r"\s*\([^)]*\)", "", name) # "(se congèlent)", "(15 min)" are not food
-    hand = re.search(HAND, name, re.I) and not re.search("hot chicken|hot hamburger", name, re.I) # eaten with a fork, on a plate
-    prompt = (f"professional food photography of {en(dish)}, made with {en(ings)}, "
-              + ("served on a wooden cutting board" if hand else "served in a ceramic bowl or plate")
-              + " on a rustic wooden kitchen table, natural window light, appetizing, realistic, high detail, no text")
+    prompt = prompt_of(name, ings)
     if tries:
         out = os.path.join(ROOT, "photos-ia", "essais"); os.makedirs(out, exist_ok=True)
         for k in range(tries):
-            g = torch.Generator("cuda" if gpu else "cpu").manual_seed(9100 + k)
+            g = torch.Generator(dev).manual_seed(9100 + k)
             pipe(prompt=prompt, num_inference_steps=4, guidance_scale=0.0, width=1024, height=576, generator=g).images[0].save(os.path.join(out, f"{pid}-{k}.jpg"), quality=86)
         print(f"{tries} essais : photos-ia/essais/{pid}-*.jpg", flush=True)
         continue
-    g = torch.Generator("cuda" if gpu else "cpu").manual_seed((7000 if redo else 1000) + i)
+    g = torch.Generator(dev).manual_seed((7000 if redo else 1000) + i)
     img = pipe(prompt=prompt, num_inference_steps=4, guidance_scale=0.0, width=1024, height=576, generator=g).images[0]
     img.save(os.path.join(PHOTOS, pid + ".jpg"), quality=86)
-    idx = load_idx()
-    if pid not in idx:
-        idx.append(pid)
-        tmp = idx_path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f: json.dump(idx, f, ensure_ascii=False)
-        for k in range(40): # the app server or the antivirus can hold the file for a moment
-            try: os.replace(tmp, idx_path); break
-            except PermissionError: time.sleep(0.25)
+    add_idx(pid)
     print(f"{i + 1}/{len(todo)} {name} ({time.time() - t0:.0f} s)", flush=True)
 print("Fini : toutes les recettes ont une photo.", flush=True)

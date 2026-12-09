@@ -3322,9 +3322,13 @@ let panOpen = false;
 document.addEventListener("toggle", (e) => { if (e.target && e.target.id === "panBox") panOpen = e.target.open; if (e.target && e.target.id === "impBox") impOpen = e.target.open; }, true);
 // what I bought (list marked done or receipt added) for the list as it was then: it no longer goes back in the cart
 const BOUGHT_DAYS = 10;
+// The home inventory (Maison) is the one truth for "I have it": a recent purchase counts only while the item is still
+// in Maison with no known amount left (eaten, cooked or removed from Maison = no longer at home)
 function boughtFor(id) {
   const a = (S.achat || {})[id];
-  return a && Date.now() - (a.t || 0) < BOUGHT_DAYS * 864e5 ? a : null;
+  if (!a || Date.now() - (a.t || 0) >= BOUGHT_DAYS * 864e5) return null;
+  const h = invHas(id);
+  return h && h.amt == null ? a : null;
 }
 function markBought(ids) {
   const need = {}; for (const it of fullList()) need[it.id] = it.buy;

@@ -3956,11 +3956,11 @@ function tonightRecipe() {
   const plan = L.planWeek(S.menu, BYID, mealsOf), wd = (new Date().getDay() + 6) % 7, di = (((wd - (S.reg.debut || 0)) % 7) + 7) % 7;
   const r = BYID[plan.slots[di * 2 + 1]]; return r && !r.col && kcalOf(r).ok && kcalOf(r).w ? r : null;
 }
-function coachPlan(r, left) { // {g, sg, f, x: plate, rest}: the plate that uses what is left (0,4 to 2 portions)
-  const kc = kcalOf(r), sa = sauceOf(r), nP = r.lotN || 12;
-  const gp = sa ? sa.m.w / nP : kc.w, sp = sa ? sa.s.w / nP : 0, kp = sa ? (sa.m.k + sa.s.k) / nP : kc.k;
-  const f = Math.max(0.4, Math.min(2, left / kp)), g = Math.round((gp * f) / 10) * 10, sg = sa ? Math.max(30, Math.round((sp * f) / 10) * 10) : 0;
-  const x = recPlate(r, g, sg); return { g, sg, f, x, rest: left - x.k, sa };
+function coachPlan(r, left) { // {g, sg[], f, x: plate, rest}: the plate that uses what is left (0,4 to 2 portions)
+  const kc = kcalOf(r), sd = sidesOf(r), nP = r.lotN || 12;
+  const gp = sd ? sd.m.w / nP : kc.w, kp = sd ? (sd.m.k + sd.sides.reduce((t, x) => t + x.s.k, 0)) / nP : kc.k;
+  const f = Math.max(0.4, Math.min(2, left / kp)), g = Math.round((gp * f) / 10) * 10, sg = sd ? sd.sides.map((x) => Math.max(10, Math.round((x.s.w / nP) * f / 10) * 10)) : [];
+  const x = recPlate(r, g, sg); return { g, sg, f, x, rest: left - x.k, sd };
 }
 function suCoach(d) {
   if (d !== today()) return "";
@@ -3970,10 +3970,10 @@ function suCoach(d) {
   if (new Date().getHours() < 15) return box(`<p class="small" style="margin:0">🍽️ <b>Ce soir : ${esc(r.n)}</b>. À partir de 15 h, le coach te dira combien de grammes te servir pour finir la journée pile sur ton objectif.</p>`);
   const left = goal - suTot(d);
   if (left < 150) return box(`<p class="small" style="margin:0">🍽️ <b>Ce soir : ${esc(r.n)}</b><br>Il te reste ${left > 0 ? `seulement ${L.FR(left, 0)} cal` : "0 cal"}. Si tu as faim : une très petite portion avec une grosse salade verte ou des légumes (presque pas de calories), et un grand verre d'eau.</p>`);
-  const c = coachPlan(r, left), nm = c.sa ? c.sa.name.toLowerCase() : "";
+  const c = coachPlan(r, left);
   return box(`<b>🍽️ Coach du souper</b>
     <p style="margin:4px 0 0">Ce soir : <b>${esc(r.n)}</b>. Il te reste <b>${L.FR(left, 0)} cal</b>.</p>
-    <p style="margin:4px 0 0;font-size:18px">Sers-toi <b>${L.FR(c.g, 0)} g</b>${c.sg ? ` + <b>${L.FR(c.sg, 0)} g</b> de ${esc(nm)}` : ""}</p>
+    <p style="margin:4px 0 0;font-size:18px">Sers-toi <b>${L.FR(c.g, 0)} g</b>${c.sd ? c.sd.sides.map((x, i) => ` + <b>${L.FR(c.sg[i], 0)} g</b> de ${esc(x.name.toLowerCase())}`).join("") : ""}</p>
     <p class="small" style="margin:2px 0 0">≈ ${c.x.k} cal · ${c.x.p} g prot. · ${c.x.c} g gluc. · ${c.x.l} g lip. · ${c.x.fb} g fibres${c.f >= 2 && c.rest > 100 ? `<br>C'est 2 portions (le maximum conseillé) : il te restera environ ${L.FR(c.rest, 0)} cal pour une collation.` : c.f <= 0.4 ? `<br>Petite portion : complète avec une grosse salade ou des légumes.` : ""}</p>
     <p class="small mute" style="margin:2px 0 0">Pèse sur la balance de cuisine (mets l'assiette, fais zéro, puis sers).</p>
     <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm red" data-coachok="${r.id}">✓ J'ai mangé ça</button><button class="btn sm" data-coachedit="${r.id}">Autre poids</button></div>`);
@@ -4493,21 +4493,42 @@ function sauceOf(r) {
   const items = Object.entries(part).filter(([, q]) => q > 0), t = partTot(items), all = partTot(r.i || []);
   // only a sauce served on the side or poured at the table can be weighed apart (not one baked inside the dish)
   const served = steps.some((u, i) => !isS[i] && /servir|napper|arroser|accompagn|a cote|au moment de manger/.test(norm(u)) && names.some((nm) => norm(u).includes(norm(nm).split(/[^a-z]+/)[0])));
-  const x = served && names.length && t.w >= 20 && (t.k / t.w) * 100 <= 450 && t.k > 0 && all.w - t.w > 50 ? { name: [...new Set(names)].join(" et "), s: t, m: { w: all.w - t.w, k: all.k - t.k, p: all.p - t.p, c: all.c - t.c, l: all.l - t.l, fb: all.fb - t.fb } } : null;
+  const x = served && names.length && t.w >= 20 && (t.k / t.w) * 100 <= 450 && t.k > 0 && all.w - t.w > 50 ? { name: [...new Set(names)].join(" et "), ids: items.map(([id]) => id), s: t, m: { w: all.w - t.w, k: all.k - t.k, p: all.p - t.p, c: all.c - t.c, l: all.l - t.l, fb: all.fb - t.fb } } : null;
   sauceCache.set(r.id, x); return x;
 }
-// a plate of a recipe: g grams of the dish (with its sauce mixed in, or without it when the sauce is weighed apart: sg grams)
+// what can be weighed apart from the dish: its sauce served on the side, and the toppings put on at the table (salsa, Greek yogurt…)
+const SIDE_ING = ["salsa", "yogourt_grec", "creme_sure", "mayo", "ketchup", "sauce_bbq", "vinaigrette_cesar"];
+const SERVE_RE = /servir|garni|accompagn|napp|cuiller|a cote|au moment de|dans les bols|dessus/;
+const sidesCache = new Map();
+function sidesOf(r) { // {sides: [{name, s}], m: totals of the dish without them} or null
+  if (sidesCache.has(r.id)) return sidesCache.get(r.id);
+  const sa = sauceOf(r), sides = sa ? [{ name: sa.name, s: sa.s }] : [], taken = new Set(sa ? sa.ids : []), steps = r.s || [];
+  for (const [id, q] of r.i || []) {
+    if (!SIDE_ING.includes(id) || taken.has(id)) continue;
+    const st = steps.filter((t) => new RegExp("\\{[=+]" + id + "[@}]").test(t));
+    if (!st.length || !st.every((t) => SERVE_RE.test(norm(t)))) continue; // cooked into the dish: not apart
+    const t = partTot([[id, q]]); if (t.w < 20) continue;
+    sides.push({ name: ING[id].n.split(" (")[0], s: t });
+  }
+  let x = null;
+  if (sides.length) { const all = partTot(r.i || []), m = { ...all }; for (const sd of sides) for (const k in m) m[k] -= sd.s[k];
+    if (m.w > 50) x = { sides, m }; }
+  sidesCache.set(r.id, x); return x;
+}
+// a plate of a recipe: g grams of the dish; sg = grams of each side weighed apart (all empty: the dish counted with its sides mixed in)
 function recPlate(r, g, sg) {
-  const kc = kcalOf(r), sa = sauceOf(r), out = { k: 0, p: 0, c: 0, l: 0, fb: 0 };
-  if (sa && sg > 0) { for (const key in out) out[key] = (sa.m[key] * g) / sa.m.w + (sa.s[key] * sg) / sa.s.w; }
+  const kc = kcalOf(r), sd = sidesOf(r), out = { k: 0, p: 0, c: 0, l: 0, fb: 0 }, arr = Array.isArray(sg) ? sg : [sg];
+  if (sd && arr.some((v) => v > 0)) { for (const key in out) { out[key] = (sd.m[key] * g) / sd.m.w; sd.sides.forEach((x, i) => { out[key] += ((x.s[key] || 0) * (arr[i] || 0)) / x.s.w; }); } }
   else { const m = macroOf(r), per = { k: kc.k, p: protOf(r), c: m.c, l: m.l, fb: m.fb }; for (const key in out) out[key] = (per[key] * g) / kc.w; }
   for (const key in out) out[key] = Math.round(out[key]); return out;
 }
+const sideVals = (r) => { const sd = sidesOf(r); return sd ? sd.sides.map((_, i) => Math.round(Number(($("#suRecS" + i) || {}).value) || 0)) : []; };
+const sideTxt = (r, sg) => { const sd = sidesOf(r); return sd ? sd.sides.map((x, i) => (sg[i] > 0 ? ` + ${x.name.toLowerCase()} ${sg[i]} g` : "")).join("") : ""; };
 const recPlateTxt = (x) => `≈ ${x.k} cal, ${x.p} g prot., ${x.c} g gluc., ${x.l} g lip., ${x.fb} g fibres`;
 function suRecInfoTxt(r) {
-  const kc = kcalOf(r), sa = sauceOf(r), g = Number(($("#suRecG") || {}).value) || 0, sg = Number(($("#suRecS") || {}).value) || 0;
-  if (!g && !sg) return "";
-  return `${g} g${sa && sg > 0 ? ` + ${sg} g de ${sa.name.toLowerCase()}` : ""} ${recPlateTxt(recPlate(r, g, sg))}`;
+  const g = Number(($("#suRecG") || {}).value) || 0, sg = sideVals(r);
+  if (!g && !sg.some((v) => v > 0)) return "";
+  return `${g} g${sideTxt(r, sg)} ${recPlateTxt(recPlate(r, g, sg))}`;
 }
 function suRecipePicker(d) {
   const menuIds = (S.menu || []).filter((id) => BYID[id]);
@@ -4519,10 +4540,10 @@ function suRecipePicker(d) {
       <p class="small mute" style="margin:4px 0">${q ? "Résultats :" : menuIds.length ? "Ton menu de la semaine :" : "Écris le nom d'une recette."}</p>
       <div class="chips">${list.map((x) => `<button class="chip" data-surec="${x.id}" aria-pressed="${x.id === suRecId}">${esc(x.n.length > 40 ? x.n.slice(0, 38) + "…" : x.n)}</button>`).join("")}</div>
       ${r && kc && kc.k ? `<form id="suRecForm" class="row" style="gap:8px;margin-top:8px;align-items:end;flex-wrap:nowrap">
-          <label class="small" style="flex:1">Poids dans l'assiette (g)${sauceOf(r) ? ` <span class="mute">sans la ${esc(sauceOf(r).name.toLowerCase())}</span>` : ""}<input type="number" id="suRecG" inputmode="numeric" min="0" max="3000" value="${suRecPre && suRecPre.id === r.id ? suRecPre.g : kc.w || ""}" placeholder="${kc.w}"></label>
-          ${sauceOf(r) ? `<label class="small" style="flex:1">${esc(sauceOf(r).name)} (g)<input type="number" id="suRecS" inputmode="numeric" min="0" max="1000" placeholder="0" value="${suRecPre && suRecPre.id === r.id && suRecPre.sg ? suRecPre.sg : ""}"></label>` : ""}
+          <label class="small" style="flex:1">Poids dans l'assiette (g)${sidesOf(r) ? ` <span class="mute">sans ${esc(sidesOf(r).sides.map((x) => x.name.toLowerCase()).join(" ni "))}</span>` : ""}<input type="number" id="suRecG" inputmode="numeric" min="0" max="3000" value="${suRecPre && suRecPre.id === r.id ? suRecPre.g : kc.w || ""}" placeholder="${kc.w}"></label>
           <button class="btn sm red">Ajouter</button></form>
-        ${sauceOf(r) ? `<p class="small mute" style="margin:4px 0 0">Pèse la ${esc(sauceOf(r).name.toLowerCase())} à part et écris son poids. Si elle est mélangée au plat, laisse 0 : le plat est compté avec sa sauce.</p>` : ""}
+        ${sidesOf(r) ? `<div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap">${sidesOf(r).sides.map((x, i) => `<label class="small" style="flex:1;min-width:110px">${esc(x.name)} (g)<input type="number" id="suRecS${i}" form="suRecForm" inputmode="numeric" min="0" max="1000" placeholder="0" value="${suRecPre && suRecPre.id === r.id && (suRecPre.sg || [])[i] ? suRecPre.sg[i] : ""}"></label>`).join("")}</div>
+          <p class="small mute" style="margin:4px 0 0">Pèse à part ce que tu ajoutes sur ton assiette et écris chaque poids (0 si tu n'en prends pas). Si tout est déjà mélangé au plat, laisse ces cases vides : le plat est compté avec tout.</p>` : ""}
         <p class="small" style="margin:6px 0 0" id="suRecInfo">1 portion = ${kc.w} g ≈ ${kc.k} cal, ${protOf(r)} g prot., ${macroOf(r).c} g gluc., ${macroOf(r).l} g lip., ${macroOf(r).fb} g fibres. Pèse ton assiette (sans l'assiette) pour le chiffre exact.</p>` : r ? `<p class="small mute">Calories inconnues pour cette recette : écris le repas à la main.</p>` : ""}</div></details>`;
 }
 function suFrequent(d) {
@@ -7389,7 +7410,7 @@ document.addEventListener("click", (e) => {
   if (d.surec) { suRecId = suRecId === d.surec ? "" : d.surec; suRecPre = null; return rSuivi(); }
   if (d.coachok || d.coachedit) { const r = BYID[d.coachok || d.coachedit], left = suGoal() - suTot(today()); if (!r) return; const c = coachPlan(r, left);
     if (d.coachedit) { suRecId = r.id; suRecPre = { id: r.id, g: c.g, sg: c.sg }; rSuivi(); const f = $("#suRecForm"); if (f) f.scrollIntoView({ block: "center" }); return; }
-    const dd = today(); S.repas = (S.repas || []).concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: new Date().toTimeString().slice(0, 5), n: `${r.n} (${c.g} g${c.sg ? ` + ${c.sa.name.toLowerCase()} ${c.sg} g` : ""})`, k: c.x.k, p: c.x.p, c: c.x.c, l: c.x.l, fb: c.x.fb, g: c.g + c.sg, rec: r.id });
+    const dd = today(); S.repas = (S.repas || []).concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: new Date().toTimeString().slice(0, 5), n: `${r.n} (${c.g} g${sideTxt(r, c.sg)})`, k: c.x.k, p: c.x.p, c: c.x.c, l: c.x.l, fb: c.x.fb, g: c.g + c.sg.reduce((t, v) => t + v, 0), rec: r.id });
     save(); toast(`Souper noté : ${c.x.k} cal`); return rSuivi(); }
   if (d.autopace) { S.autoKcal = Object.assign({}, S.autoKcal, { pace: Number(d.autopace) }); if (S.autoKcal.on) S.autoKcal.last = ""; save(); return rSuivi(); }
   if (d.autouse) { S.kcalJour = Number(d.autouse); save(); toast(`Objectif : ${L.FR(S.kcalJour, 0)} cal par jour`); return rSuivi(); }
@@ -7697,7 +7718,7 @@ document.addEventListener("input", (e) => {
   if (e.target.id === "suG" && suRes && suRes.g) { const g = Number(e.target.value) || 0; if (g <= 0) return; const r = suRes; r.f = g / r.g;
     [["#suK", r.kcal], ["#suP", r.prot], ["#suC", r.c], ["#suL", r.l], ["#suFb", r.fb]].forEach(([sel, v]) => { const el = $(sel); if (el) el.value = Math.round((v || 0) * r.f); });
     document.querySelectorAll("[data-suport]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.suport) === r.f))); return; }
-  if (e.target.id === "suRecG" || e.target.id === "suRecS") { const r = BYID[suRecId], kc = r && kcalOf(r), el = $("#suRecInfo"); if (el && kc && kc.w) { const t = suRecInfoTxt(r); if (t) el.textContent = `${t} (1 portion = ${kc.w} g)`; } return; }
+  if (e.target.id === "suRecG" || /^suRecS\d$/.test(e.target.id)) { const r = BYID[suRecId], kc = r && kcalOf(r), el = $("#suRecInfo"); if (el && kc && kc.w) { const t = suRecInfoTxt(r); if (t) el.textContent = `${t} (1 portion = ${kc.w} g)`; } return; }
   if (e.target.id === "colQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.colQ = e.target.value; save(false); keepTyping("v-collations", rCol); }, 250); return; }
   if (e.target.id !== "q") return;
   clearTimeout(qTimer);
@@ -7729,9 +7750,9 @@ document.addEventListener("submit", (e) => {
     const mc = ["#suMc", "#suMl", "#suMf"].map((x) => $(x).value), hasM = mc.some((v) => v !== ""), [c, l, fb] = mc.map((v) => Math.max(0, Math.round(Number(v) || 0)));
     S.repas = (S.repas || []).concat({ id: d + "-" + Date.now().toString(36), d, t: d === today() ? new Date().toTimeString().slice(0, 5) : "", n, k, p, ...(hasM ? { c, l, fb } : {}) }); save(); toast(`Ajouté : ${L.FR(k, 0)} cal`); return rSuivi(); }
   if (e.target.id === "pasForm") { e.preventDefault(); const v = Math.round(Number($("#pasVal").value) || 0), d = suDay || today(); S.pas = S.pas || {}; if (v > 0) S.pas[d] = v; else delete S.pas[d]; save(); toast(v ? `${L.FR(v, 0)} pas : ≈ ${L.FR(stepKcal(v), 0)} cal` : "Pas effacés"); return rSuivi(); }
-  if (e.target.id === "suRecForm") { e.preventDefault(); const r = BYID[suRecId], kc = r && kcalOf(r), g = Math.round(Number($("#suRecG").value) || 0), sa = r && sauceOf(r), sg = sa ? Math.round(Number(($("#suRecS") || {}).value) || 0) : 0; if (!r || !kc || !kc.w || (!g && !sg)) return;
+  if (e.target.id === "suRecForm") { e.preventDefault(); const r = BYID[suRecId], kc = r && kcalOf(r), g = Math.round(Number($("#suRecG").value) || 0), sg = r ? sideVals(r) : [], sgt = sg.reduce((t, v) => t + v, 0); if (!r || !kc || !kc.w || (!g && !sgt)) return;
     const dd = suDay || today(), x = recPlate(r, g, sg), k = x.k, p = x.p;
-    S.repas = (S.repas || []).concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: dd === today() ? new Date().toTimeString().slice(0, 5) : "", n: `${r.n} (${g} g${sg ? ` + ${sa.name.toLowerCase()} ${sg} g` : ""})`, k, p, c: x.c, l: x.l, fb: x.fb, g: g + sg, rec: r.id }); suRecId = ""; suRecQ = ""; suRecPre = null; save(); toast(`Ajouté : ${k} cal, ${p} g prot.`); return rSuivi(); }
+    S.repas = (S.repas || []).concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: dd === today() ? new Date().toTimeString().slice(0, 5) : "", n: `${r.n} (${g} g${sideTxt(r, sg)})`, k, p, c: x.c, l: x.l, fb: x.fb, g: g + sgt, rec: r.id }); suRecId = ""; suRecQ = ""; suRecPre = null; save(); toast(`Ajouté : ${k} cal, ${p} g prot.`); return rSuivi(); }
   if (e.target.id === "suTaille") { e.preventDefault(); const v = Number(String($("#suTv").value).replace(",", ".")); if (!(v > 10 && v < 400)) return toast("Écris ton tour de taille");
     S.taille = (S.taille || []).filter((x) => x.d !== today()).concat({ d: today(), v: Math.round(v * 4) / 4 }); save(); toast("Tour de taille enregistré"); return rSuivi(); }
   if (e.target.id === "suCible") { e.preventDefault(); const raw = String($("#suCv").value).trim(); if (!raw) { delete S.poidsCible; save(); return rSuivi(); } const v = Number(raw.replace(",", ".")); if (!(v > 20 && v < 1000)) return toast("Écris le poids visé, par exemple 190");

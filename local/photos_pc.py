@@ -94,6 +94,8 @@ for i, t in enumerate(todo):
         idx.append(pid)
         tmp = idx_path + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f: json.dump(idx, f, ensure_ascii=False)
-        os.replace(tmp, idx_path)
+        for k in range(40): # the app server or the antivirus can hold the file for a moment
+            try: os.replace(tmp, idx_path); break
+            except PermissionError: time.sleep(0.25)
     print(f"{i + 1}/{len(todo)} {name} ({time.time() - t0:.0f} s)", flush=True)
 print("Fini : toutes les recettes ont une photo.", flush=True)

@@ -79,7 +79,7 @@ FR += [(" minceur", ""), ("minceur ", ""), ("soupe-repas", "hearty soup"), ("en 
        ("courge", "squash"), ("poireaux", "leeks"), ("gratinées", "au gratin"), ("gratinée", "au gratin"), ("gratiné", "au gratin"), ("croûte", "crust"), ("québécoise", "Quebec-style"),
        ("façon", "style"), ("santé", "healthy"), ("croquants", "crunchy"), ("braisé", "braised"), ("farci", "stuffed"), ("potage", "smooth pureed vegetable soup"), ("plaque", "sheet pan"),
        (" express", ""), (" minute", ""), (" de tous les jours", ""), ("coriandre", "cilantro"), ("thym", "thyme"), ("basilic", "basil"), (" en bol", " in a bowl"),
-       (" à l'érable", " with maple"), (" à l'ail", " with garlic"), (" à l'", " with "), (" et à l'", " and with "), (" et à la ", " and with "), ("noirci", "blackened"), ("lard salé", "salt pork"), ("sauce", "sauce")]
+       (" à l'érable", " with maple"), (" à l'ail", " with garlic"), (" à l'", " with "), (" et à l'", " and with "), ("dinde rôtie entière", "a whole golden roast turkey on a platter"), ("poulet entier rôti", "a whole golden roast chicken"), ("légumes-racines", "roasted root vegetables"), (" et à la ", " and with "), ("noirci", "blackened"), ("lard salé", "salt pork"), ("sauce", "sauce")]
 # longest first, so "pâté chinois" wins over "pâté" and "sous-marins au bœuf" over "sous-marin"
 FR.sort(key=lambda p: -len(p[0]))
 # food eaten by hand is shown on a board, not in a bowl

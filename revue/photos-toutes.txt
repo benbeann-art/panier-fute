@@ -1636,3 +1636,5 @@ sg197-pommes-de-terre-au-four-garnies-au-poulet-et-salsa|Au four|Pommes de terre
 sg198-omelette-roulee-au-four-jambon-et-fromage-sans-gluten|Œufs|Omelette roulée au four, jambon et fromage (sans gluten)|œufs, jambon cuit, lait, cheddar
 sg199-pain-de-viande-au-b-uf-lie-au-riz-puree-et-carottes|Au four|Pain de viande au bœuf lié au riz, purée et carottes|pommes de terre, bœuf haché mi-maigre, carottes, riz blanc à grains longs
 sg200-pain-de-viande-a-la-dinde-lie-au-riz-puree-et-carottes|Au four|Pain de viande à la dinde lié au riz, purée et carottes|dinde hachée, pommes de terre, carottes, riz blanc à grains longs
+r001-dinde-rotie-entiere-legumes-racines-et-sauce|Au four|Dinde rôtie entière, légumes-racines et sauce|dinde entière, pommes de terre, carottes, panais
+r002-poulet-entier-roti-carottes-et-pommes-de-terre|Au four|Poulet entier rôti, carottes et pommes de terre|poulet entier, pommes de terre, carottes, oignons

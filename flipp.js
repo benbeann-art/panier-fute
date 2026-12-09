@@ -46,6 +46,7 @@
     porc_hache: ["porc haché", ["porc", "hache"], ["burger", "galette", "boulette"]],
     saucisses: ["saucisses", ["saucisse"], ["hot dog", "wiener", "cocktail", "pain", "seche", "pepperoni", "hors", "vegetal", "vegan"]],
     dinde_hachee: ["dinde hachée", ["dinde", "hache"], ["burger", "galette"]],
+    dinde_entiere: ["dinde entière", ["dinde|dindon"], ["hache", "tranch", "charcut", "fume", "poitrine", "cuisse", "pilon", "aile", "burger", "galette", "saucisse", "bacon", "cuit", "roti de dinde", "medaillon", "escalope", "bouillon", "soupe", "pate", "tourtiere", "sandwich"]],
     jambon: ["jambon", ["jambon"], ["pizza", "sandwich", "pois", "soupe", "croquette", "prosciutto", "salami", "flocon", "iberique", "serrano", "plateau", "avec os", "portion", "toupie"]],
     bacon: ["bacon", ["bacon"], ["bits", "miettes", "morceaux", "croustil", "burger", "saveur", "dinde", "poulet", "tortellini", "genre", "vegetal", "vegan", "roti", "enrobe", "longe"]],
     dinde_tranchee: ["dinde tranchée", ["dinde", "tranch|charcut|fume|roti de dinde|poitrine de dinde"], ["hache", "entiere", "burger", "galette", "sans peau", "desoss", "butterball"]],

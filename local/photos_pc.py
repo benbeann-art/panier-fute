@@ -52,6 +52,19 @@ FR = [("pains à sous-marin", "sub rolls"), ("pain à sous-marin", "sub roll"), 
       ("à l'italienne", "Italian-style"), ("à la provençale", "Provençal"), ("à l'irlandaise", "Irish"), ("gratin", "gratin"), ("pâtes", "pasta"), ("riz", "rice"), ("soupe", "soup"),
       ("sauté", "stir-fry"), ("tacos", "tacos"), ("pâté chinois", "shepherd's pie"), ("tourtière", "meat pie"), ("lasagne", "lasagna"), ("brocoli", "broccoli"), ("chou", "cabbage"),
       ("oignons", "onions"), ("ail", "garlic"), ("farine tout usage", "flour"), ("cubes de", ""), ("à ragoût", ""), ("hauts de cuisse de poulet désossés", "boneless chicken thighs"), ("épaule de", "")]
+FR += [(" minceur", ""), ("minceur ", ""), ("soupe-repas", "hearty soup"), ("en feuilles de laitue", "served in lettuce leaf cups"), ("feuilles de laitue", "lettuce leaves"),
+       ("riz de chou-fleur", "cauliflower rice"), ("purée de chou-fleur", "mashed cauliflower"), ("spaghetti de courgettes", "zucchini noodles"), ("courgettes", "zucchini"), ("courgette", "zucchini"),
+       ("chou-fleur", "cauliflower"), ("haricots verts", "green beans"), ("petits pois", "green peas"), ("pois chiches", "chickpeas"), ("pois mange-tout", "snow peas"),
+       ("harira", "harira, a Moroccan tomato, lentil and chickpea soup in a bowl"), ("paprikash", "Hungarian paprikash stew"), ("chaudrée", "chowder soup"), ("poêlée", "skillet"),
+       ("mijoté", "stew"), ("bols", "bowls"), ("bol", "bowl"), ("salade-repas", "big meal salad"), ("salade", "salad"), ("cari", "curry"), ("légumes", "vegetables"),
+       ("cuisses de poulet", "chicken thighs"), ("hauts de cuisse", "chicken thighs"), ("tomates", "tomatoes"), ("concombre", "cucumber"), ("aubergine", "eggplant"), ("maïs", "corn"),
+       ("sans crème", "without cream"), ("taboulé", "tabbouleh"), ("raïta", "raita yogurt sauce"), ("pozole", "Mexican pozole soup"), ("basquaise", "Basque-style with bell peppers"),
+       ("aigre-douce", "sweet and sour"), ("aigre-doux", "sweet and sour"), ("aigre-piquante", "hot and sour"), ("citron", "lemon"), ("gingembre", "ginger"), ("farcies", "stuffed"), ("farcis", "stuffed"),
+       ("nouilles", "noodles"), ("légère", "light"), ("léger", "light"), ("au four", "baked"), ("grillé", "grilled"), ("rôtis", "roasted"), ("rôti", "roasted"), ("crème", "cream"),
+       ("sauce rosée", "creamy tomato sauce"), ("spaghetti", "spaghetti"), ("pain de viande", "meatloaf"), ("boulettes", "meatballs"), ("pommes", "apples"), ("dinde", "turkey"),
+       ("lentilles", "lentils"), ("épicé", "spicy"), ("pois", "peas"), (" au four", " baked"), (" sur ", " over "), (" de ", " of "), (" d'", " of "),
+       ("à la coréenne", "Korean-style"), ("coréenne", "Korean"), ("marocaine", "Moroccan"), ("à la marocaine", "Moroccan-style"), ("à la mexicaine", "Mexican-style"), ("thaï", "Thai"),
+       ("à la grecque", "Greek-style"), ("grecque", "Greek"), ("méditerranéen", "Mediterranean"), ("hawaïen", "Hawaiian"), ("croquante", "crunchy")]
 # longest first, so "pâté chinois" wins over "pâté" and "sous-marins au bœuf" over "sous-marin"
 FR.sort(key=lambda p: -len(p[0]))
 # food eaten by hand is shown on a board, not in a bowl

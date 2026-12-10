@@ -4520,6 +4520,22 @@ function sidesOf(r) { // {sides: [{name, s}], m: totals of the dish without them
     if (m.w > 50) x = { sides, m }; }
   sidesCache.set(r.id, x); return x;
 }
+// How many calories per gram: the dish alone (per 100 g) and each sauce or dip (per 30 g, about 2 tablespoons), to judge "a bit more sauce"
+const DIP_G = 30;
+function per(t, g) { return t && t.w > 0 ? Math.round((t.k / t.w) * g) : null; }
+function densityTxt(r) {
+  const kc = kcalOf(r); if (!kc || !kc.w) return "";
+  const sd = sidesOf(r), dish = sd ? per(sd.m, 100) : Math.round((kc.k / kc.w) * 100);
+  const sides = sd ? sd.sides.map((x) => `${esc(x.name)} : <b>${per(x.s, DIP_G)} cal</b> pour ${DIP_G} g`) : [];
+  return `📏 ${sd ? "Le plat seul" : "Le plat"} : <b>${dish} cal</b> pour 100 g${sides.length ? " · " + sides.join(" · ") : ""}${sides.length ? ` <span class="mute">(${DIP_G} g ≈ 2 c. à soupe)</span>` : ""}`;
+}
+// common sauces and dips, per 30 g
+const DIPS = ["salsa", "yogourt_grec", "creme_sure", "fromage_creme", "ketchup", "moutarde", "sauce_bbq", "mayo", "vinaigrette_cesar", "pesto", "sauce_teriyaki", "sauce_hoisin", "sauce_soya", "sriracha"];
+function dipsTable() {
+  const rows = DIPS.filter((id) => ING[id] && NUT[id]).map((id) => { const t = partTot([[id, 1]]); return [ING[id].n.split(" (")[0], per(t, DIP_G)]; }).filter((x) => x[1] != null).sort((a, b) => a[1] - b[1]);
+  return `<details style="margin-top:8px"><summary class="small" style="cursor:pointer">🥫 Calories des sauces et trempettes (pour ${DIP_G} g ≈ 2 c. à soupe)</summary>
+    <div class="small" style="margin-top:6px;columns:2;column-gap:14px">${rows.map(([n, k]) => `<div style="break-inside:avoid;padding:2px 0">${esc(n)} : <b>${k} cal</b></div>`).join("")}</div></details>`;
+}
 // a plate of a recipe: g grams of the dish; sg = grams of each side weighed apart (all empty: the dish counted with its sides mixed in)
 function recPlate(r, g, sg) {
   const kc = kcalOf(r), sd = sidesOf(r), out = { k: 0, p: 0, c: 0, l: 0, fb: 0 }, arr = Array.isArray(sg) ? sg : [sg];
@@ -4549,7 +4565,7 @@ function suRecipePicker(d) {
           <button class="btn sm red">Ajouter</button></form>
         ${sidesOf(r) ? `<div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap">${sidesOf(r).sides.map((x, i) => `<label class="small" style="flex:1;min-width:110px">${esc(x.name)} (g)<input type="number" id="suRecS${i}" form="suRecForm" inputmode="numeric" min="0" max="1000" placeholder="0" value="${suRecPre && suRecPre.id === r.id && (suRecPre.sg || [])[i] ? suRecPre.sg[i] : ""}"></label>`).join("")}</div>
           <p class="small mute" style="margin:4px 0 0">Pèse à part ce que tu ajoutes sur ton assiette et écris chaque poids (0 si tu n'en prends pas). Si tout est déjà mélangé au plat, laisse ces cases vides : le plat est compté avec tout.</p>` : ""}
-        <p class="small" style="margin:6px 0 0" id="suRecInfo">1 portion = ${kc.w} g ≈ ${kc.k} cal, ${protOf(r)} g prot., ${macroOf(r).c} g gluc., ${macroOf(r).l} g lip., ${macroOf(r).fb} g fibres. Pèse ton assiette (sans l'assiette) pour le chiffre exact.</p>` : r ? `<p class="small mute">Calories inconnues pour cette recette : écris le repas à la main.</p>` : ""}</div></details>`;
+        <p class="small" style="margin:6px 0 0" id="suRecInfo">1 portion = ${kc.w} g ≈ ${kc.k} cal, ${protOf(r)} g prot., ${macroOf(r).c} g gluc., ${macroOf(r).l} g lip., ${macroOf(r).fb} g fibres. Pèse ton assiette (sans l'assiette) pour le chiffre exact.</p><p class="small" style="margin:4px 0 0">${densityTxt(r)}</p>${dipsTable()}` : r ? `<p class="small mute">Calories inconnues pour cette recette : écris le repas à la main.</p>` : ""}</div></details>`;
 }
 function suFrequent(d) {
   const since = addDays(today(), -60), seen = {}, all = (S.repas || []).filter((x) => x.d >= since && x.n);
@@ -5236,7 +5252,7 @@ function openRec(id) {
       <button class="btn sm" data-like="1" aria-pressed="${like === 1}" style="${like === 1 ? "background:var(--green);border-color:var(--green);color:#fff" : ""}">J'aime</button>
       <button class="btn sm" data-like="-1" aria-pressed="${like === -1}" style="${like === -1 ? "background:var(--ink);color:var(--bg)" : ""}">Pas pour nous</button></div>
     <p class="small mute" style="margin:8px 0 0">${r.col ? esc(r.keep || "") + " Sans noix ni arachides." : LUNCH[r.l][1] + " Se garde 3 jours au frigo ; au-delà, congeler."}</p>
-    ${(() => { const n = nutrition(r), x = kcalOf(r); return `<p class="small" style="margin:10px 0 0"><b>Par portion (environ) :</b> ${Math.round(n.kcal / 10) * 10} calories · ${Math.round(n.prot)} g de protéines${x.w && !r.col ? ` · une assiette d'environ ${x.w} g` : ""}${isMince(r) ? ` <span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">Minceur</span>` : ""}</p>`; })()}
+    ${(() => { const n = nutrition(r), x = kcalOf(r); return `<p class="small" style="margin:10px 0 0"><b>Par portion (environ) :</b> ${Math.round(n.kcal / 10) * 10} calories · ${Math.round(n.prot)} g de protéines${x.w && !r.col ? ` · une assiette d'environ ${x.w} g` : ""}${isMince(r) ? ` <span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">Minceur</span>` : ""}</p>${x.w && !r.col && densityTxt(r) ? `<p class="small" style="margin:4px 0 0">${densityTxt(r)}</p>` : ""}`; })()}
     ${rotiCalc(r)}
     <button class="btn red" id="cookGo" style="margin-top:12px;width:100%">Mode cuisine pas à pas</button>
     <h3 style="margin:22px 0 4px;font-weight:900">Ingrédients</h3>

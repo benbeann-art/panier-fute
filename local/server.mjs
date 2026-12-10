@@ -18,13 +18,36 @@ const log = (...a) => {
   try { fs.appendFileSync(LOG, line); const st = fs.statSync(LOG); if (st.size > 2e6) fs.writeFileSync(LOG, fs.readFileSync(LOG, "utf8").slice(-1e6)); } catch {}
 };
 
+// ---------- who is asking: me, or a friend I shared the computer with in Tailscale ----------
+// Tailscale Serve (https://ben.tail18a98f.ts.net) proxies from this computer and adds the visitor's Tailscale login.
+// Me (or this computer, or my phone at home on the Wi-Fi): my own copy in journal/. A friend: their own copy in journal/invites/<login>/,
+// so nobody sees or changes the data of someone else. A shared device reaching port 8080 directly (no login header) gets no data.
+// The owner's Tailscale login is kept in journal/proprietaire.txt: the first login seen (my phone, before I share with anyone).
+const OWNER_FILE = path.join(ROOT, "journal", "proprietaire.txt");
+let OWNER = ""; try { OWNER = fs.readFileSync(OWNER_FILE, "utf8").trim().toLowerCase(); } catch {}
+const OWNER_IPS = new Set((process.env.PF_OWNER_IPS || "100.75.144.105,100.90.193.16").split(","));
+function who(req) {
+  const ip = String(req.socket.remoteAddress || "").replace(/^::ffff:/, ""), login = String(req.headers["tailscale-user-login"] || "").toLowerCase().trim();
+  const local = ip === "127.0.0.1" || ip === "::1";
+  if (local && login && !OWNER) { OWNER = login; try { fs.mkdirSync(path.dirname(OWNER_FILE), { recursive: true }); fs.writeFileSync(OWNER_FILE, login + "\n"); log("Propriétaire Tailscale noté"); } catch {} }
+  if (local) return login && login !== OWNER ? { guest: login.replace(/[^a-z0-9@._-]/g, "_").slice(0, 80) } : { owner: true };
+  const m = /^100\.(\d+)\./.exec(ip);
+  if (m && Number(m[1]) >= 64 && Number(m[1]) <= 127 && !OWNER_IPS.has(ip)) return { denied: true }; // another Tailscale device, without Serve
+  return { owner: true }; // my home network
+}
+const dataDir = (w) => (w.guest ? path.join(ROOT, "journal", "invites", w.guest) : path.join(ROOT, "journal"));
+
 // ---------- the app ----------
 const server = http.createServer((req, res) => {
   const u = new URL(req.url, "http://x");
   if (u.pathname === "/api/quit" && /^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$/.test(req.socket.remoteAddress || "")) { res.end("bye"); setTimeout(() => process.exit(0), 200); return; }
+  const W = /^\/api\//.test(u.pathname) ? who(req) : null;
+  if (W && W.denied && u.pathname !== "/api/manifest") { res.writeHead(403); res.end(); return; }
+  if (W && W.guest && /^\/api\/robot/.test(u.pathname)) { res.writeHead(403); res.end(); return; } // the robot is mine
   if (u.pathname === "/api/state") { // the shared copy of the app (phone <-> computer): GET to read, POST to replace
-    fs.mkdirSync(path.join(ROOT, "journal"), { recursive: true });
-    const f = path.join(ROOT, "journal", u.searchParams.get("f") === "photos" ? "state-photos.json" : "state.json");
+    const dir = dataDir(W); fs.mkdirSync(dir, { recursive: true });
+    if (W.guest && !fs.existsSync(path.join(dir, "qui.txt"))) { try { fs.writeFileSync(path.join(dir, "qui.txt"), String(req.headers["tailscale-user-name"] || W.guest) + "\n"); log("Nouvel invité : " + W.guest); } catch {} }
+    const f = path.join(dir, u.searchParams.get("f") === "photos" ? "state-photos.json" : "state.json");
     if (req.method === "GET") { if (!fs.existsSync(f)) { res.writeHead(204); res.end(); return; } res.writeHead(200, { "content-type": MIME[".json"], "cache-control": "no-store" }); fs.createReadStream(f).pipe(res); return; }
     if (req.method === "POST") { let body = ""; req.on("data", (c) => { body += c; if (body.length > 30e6) req.destroy(); });
       req.on("end", () => { try { JSON.parse(body); fs.writeFileSync(f + ".tmp", body); fs.renameSync(f + ".tmp", f); res.writeHead(200, { "content-type": MIME[".json"] }); res.end('{"ok":true}'); } catch (e) { res.writeHead(400); res.end(); } });
@@ -32,8 +55,8 @@ const server = http.createServer((req, res) => {
   }
   if (u.pathname === "/api/journal" && req.method === "POST") { // the phone's follow-up (meals, weight, exercise), saved here
     let body = ""; req.on("data", (c) => { body += c; if (body.length > 5e6) req.destroy(); });
-    req.on("end", () => { try { const j = JSON.parse(body); fs.mkdirSync(path.join(ROOT, "journal"), { recursive: true });
-      const f = path.join(ROOT, "journal", "journal.json"); fs.writeFileSync(f + ".tmp", JSON.stringify(j, null, 1)); fs.renameSync(f + ".tmp", f);
+    req.on("end", () => { try { const j = JSON.parse(body), dir = dataDir(W); fs.mkdirSync(dir, { recursive: true });
+      const f = path.join(dir, "journal.json"); fs.writeFileSync(f + ".tmp", JSON.stringify(j, null, 1)); fs.renameSync(f + ".tmp", f);
       res.writeHead(200, { "content-type": MIME[".json"] }); res.end('{"ok":true}'); } catch (e) { res.writeHead(400); res.end(); } });
     return;
   }

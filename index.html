@@ -4312,7 +4312,9 @@ const EXO_Q = { p_pendule: "pendulum exercise shoulder codman", p_omoplates: "sc
   fente_sautee: "jumping lunges", burpee_doux: "step back burpee no jump", burpee: "burpee proper form", grimpeur: "mountain climbers proper form", patineur: "skater hops exercise",
   jacks_vrai: "jumping jacks", genoux_course: "high knees running in place", talons_course: "butt kicks running in place", planche_jacks: "plank jacks", e_hanches: "low lunge hip flexor stretch" };
 // demo videos found on YouTube for the shoulder physio moves (a video picked with 🔎 replaces them)
-const EXO_YT_DEF = { p_pendule: "PP3gTQ95L_Q", p_menton: "5-goSQHtBos", p_rot_ext: "CriPCg8smuo", p_iso_ext: "npIr82HHjXA", p_omoplates: "UHlhyti-RBQ", p_rangee: "c8IVTsmPkQg", p_glisse: "pgsPQ1_5e0w" };
+// Each one was watched; only the part where the move is shown plays, in a loop: [start, end] in seconds.
+const EXO_YT_DEF = { p_pendule: "PP3gTQ95L_Q", p_menton: "ekJzJTnd43s", p_rot_ext: "CriPCg8smuo", p_iso_ext: "xZKlQlkAeZA", p_omoplates: "UHlhyti-RBQ", p_rangee: "c8IVTsmPkQg", p_glisse: "pgsPQ1_5e0w" };
+const YT_CUT = { PP3gTQ95L_Q: [0, 6], ekJzJTnd43s: [14, 42], CriPCg8smuo: [24, 40], xZKlQlkAeZA: [1, 27], "UHlhyti-RBQ": [24, 52], c8IVTsmPkQg: [28, 62], pgsPQ1_5e0w: [6, 25], mV6DECFgO8E: [22, 200] };
 // A YouTube page opened in the web browser, not in the YouTube app: on Android, the link is handed to Chrome directly
 // (an ordinary youtube.com link is taken over by the YouTube app). Elsewhere, an ordinary new tab.
 function openWeb(url) {
@@ -4325,9 +4327,14 @@ function openWeb(url) {
 }
 const EP_ROUTINE_YT = "mV6DECFgO8E"; // a physiotherapist's full program for a shoulder that catches (pendulum first)
 const exoYT = (id) => ((S.exo && S.exo.yt) || {})[id] || EXO_YT_DEF[id] || "";
-const ytFull = (v) => `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="border:0;display:block;width:100%;aspect-ratio:16/9"></iframe>`;
+const ytCut = (v) => (YT_CUT[v] ? `&start=${YT_CUT[v][0]}&end=${YT_CUT[v][1]}` : "");
+const ytFull = (v) => `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0&modestbranding=1${ytCut(v)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="border:0;display:block;width:100%;aspect-ratio:16/9"></iframe>`;
 const ytId = (s) => { const m = String(s || "").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/) || String(s || "").trim().match(/^([\w-]{11})$/); return m ? m[1] : ""; };
-const ytEmbed = (v, style) => `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&loop=1&playlist=${v}&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" style="border:0;${style}"></iframe>`;
+// a cut demo loops by itself: YouTube's own loop would go back to the very start of the video, so the clip is reloaded at its end
+const ytEmbed = (v, style) => YT_CUT[v]
+  ? `<iframe data-ytloop="${YT_CUT[v][1] - YT_CUT[v][0]}" data-t0="${Date.now()}" src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1${ytCut(v)}" allow="autoplay; encrypted-media" style="border:0;${style}"></iframe>`
+  : `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&loop=1&playlist=${v}&controls=0&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media" style="border:0;${style}"></iframe>`;
+setInterval(() => { for (const f of document.querySelectorAll("iframe[data-ytloop]")) if (Date.now() - Number(f.dataset.t0) > (Number(f.dataset.ytloop) + 3) * 1000) { f.dataset.t0 = Date.now(); f.src = f.src; } }, 1000);
 const exoMedia = (id, style) => exoYT(id) ? ytEmbed(exoYT(id), style) : EXO_VID.has(id) ? `<video src="videos/${id}.mp4" autoplay loop muted playsinline style="${style}"></video>` : "";
 const exoDone = (d) => ((S.exo && S.exo.done) || {})[d];
 // steps: about 0.57 cal per lb of weight per mile, 2000 steps a mile
@@ -7426,7 +7433,7 @@ Réponds UNIQUEMENT en JSON : {"q":{"id":quantité,...},"conseils":["...","..."]
 
 // ---------- events ----------
 document.addEventListener("click", (e) => {
-  if (e.target.closest("#zp")) { const yw = e.target.closest("[data-ytweb]"); if (yw) return openWeb("https://www.youtube.com/watch?v=" + yw.dataset.ytweb); const go = e.target.closest("[data-exogo]"); if (!go) return closeZoom(true); closeZoom(); return exoStart(go.dataset.exogo); } // touching the video starts the workout
+  if (e.target.closest("#zp")) { const yw = e.target.closest("[data-ytweb]"); if (yw) return openWeb("https://www.youtube.com/watch?v=" + yw.dataset.ytweb + (YT_CUT[yw.dataset.ytweb] ? "&t=" + YT_CUT[yw.dataset.ytweb][0] + "s" : "")); const go = e.target.closest("[data-exogo]"); if (!go) return closeZoom(true); closeZoom(); return exoStart(go.dataset.exogo); } // touching the video starts the workout
   const t = e.target.closest("button, [data-go], [data-vf], [data-zoom], [data-rpon], [data-autokcal]");
   if (!t) { if (e.target.id === "sheet") closeRec(); return; }
   const d = t.dataset;

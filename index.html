@@ -4123,6 +4123,7 @@ function rSuivi() {
         <label class="small">Ce que c'est<input id="suN" maxlength="80" value="${esc(r.plat)}"></label>
         <div class="small mute" style="margin:4px 0">L'IA voit environ ${L.FR(r.g, 0)} g. J'en ai mangé :</div>
         <div class="chips">${[[1, "Tout"], [0.75, "¾"], [0.5, "La moitié"], [0.25, "¼"]].map(([f, t]) => `<button class="chip" data-suport="${f}" aria-pressed="${(r.f || 1) === f}">${t}</button>`).join("")}</div>
+        ${r.kcalIA != null ? `<p class="small" style="margin:8px 0 0;color:#b7791f">⚠️ L'IA disait ${L.FR(r.kcalIA, 0)} cal, mais ses protéines, glucides et lipides font ≈ ${L.FR(r.kcal, 0)} cal : j'ai mis ${L.FR(r.kcal, 0)}.</p>` : ""}
         ${r.g ? `<label class="small" style="display:block;margin-top:8px">⚖️ Poids pesé (g) <span class="mute">— pèse ton assiette (sans l'assiette) : les chiffres suivent</span><input type="number" id="suG" inputmode="numeric" min="1" max="5000" value="${Math.round(r.g * (r.f || 1))}" style="max-width:130px"></label>` : ""}
         <div class="row" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><label class="small">Calories<input type="number" id="suK" inputmode="numeric" min="0" max="5000" value="${Math.round(r.kcal * (r.f || 1))}"></label>
           <label class="small">Protéines (g)<input type="number" id="suP" inputmode="numeric" min="0" max="300" value="${Math.round(r.prot * (r.f || 1))}"></label></div>
@@ -4134,7 +4135,7 @@ function rSuivi() {
         <p class="small mute" style="margin:6px 0 0">Estimation de l'IA (± 20 %) : corrige les chiffres si tu sais mieux.</p></div>` : ""}
       ${meals.length ? `<div style="margin-top:12px">${meals.map((x) => `<div class="row" style="align-items:center;gap:8px;flex-wrap:nowrap;padding:6px 0;border-top:1px solid var(--line,#ddd)">
           ${x.ph ? `<button class="suth" data-suzoom="${x.id}" aria-label="Voir la photo" style="border:0;padding:0;background:none;flex:none"><img data-mph="${x.id}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;background:#ddd"></button>` : `<span style="width:56px;height:56px;border-radius:8px;background:#eee;display:flex;align-items:center;justify-content:center;flex:none">🍽️</span>`}
-          <div style="flex:1;min-width:0"><b>${esc(x.n || "Repas")}</b><div class="small mute">${x.t ? x.t + " · " : ""}${x.g ? L.FR(x.g, 0) + " g · " : ""}${L.FR(Number(x.k) || 0, 0)} cal · ${L.FR(Number(x.p) || 0, 0)} g prot.</div>${x.c != null ? `<div class="small mute">${L.FR(x.c, 0)} g gluc. · ${L.FR(x.l || 0, 0)} g lip. · ${L.FR(x.fb || 0, 0)} g fibres</div>` : ""}</div>
+          <div style="flex:1;min-width:0"><b>${esc(x.n || "Repas")}</b><div class="small mute">${x.t ? x.t + " · " : ""}${x.g ? L.FR(x.g, 0) + " g · " : ""}${L.FR(Number(x.k) || 0, 0)} cal · ${L.FR(Number(x.p) || 0, 0)} g prot.</div>${x.c != null ? `<div class="small mute">${L.FR(x.c, 0)} g gluc. · ${L.FR(x.l || 0, 0)} g lip. · ${L.FR(x.fb || 0, 0)} g fibres</div>` : ""}${x.c != null && kcalOff(Number(x.k) || 0, macroKcal(x)) ? `<div class="small" style="color:#b7791f;margin-top:2px">⚠️ Ces protéines, glucides et lipides font ≈ ${L.FR(macroKcal(x), 0)} cal, pas ${L.FR(Number(x.k) || 0, 0)}. <button class="btn sm" data-sufixk="${x.id}" style="min-height:30px;padding:2px 10px">Mettre ${L.FR(macroKcal(x), 0)} cal</button></div>` : ""}</div>
           <button class="btn sm" data-sudel="${x.id}" aria-label="Enlever">✕</button></div>`).join("")}</div>` : `<p class="small mute" style="margin:10px 0 0;text-align:center">Rien de noté ${d === today() ? "aujourd'hui" : "cette journée-là"}.</p>`}
       ${suFrequent(d)}${suRecipePicker(d)}
       <details style="margin-top:10px"><summary class="btn sm" style="display:inline-block">✏️ Écrire un repas sans photo</summary>
@@ -4847,10 +4848,18 @@ Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"kcal":620,"prot":35,"gl
     const j = AI.extractJSON(await askAI(prompt, { images: [small], maxTokens: 2000, json: true }), "object");
     if (!j || !(Number(j.kcal) >= 0) || !j.plat) throw new Error("je n'ai pas reconnu de nourriture");
     suRes = { plat: String(j.plat).slice(0, 80), g: Math.round(Number(j.g) || 0), kcal: Math.round(Number(j.kcal)), prot: Math.round(Number(j.prot) || 0), c: Math.round(Number(j.gluc) || 0), l: Math.round(Number(j.lip) || 0), fb: Math.round(Number(j.fib) || 0), f: 1, conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 2).map((c) => String(c).slice(0, 160)), blob: await shrinkImg(f, 480) };
+    { const mk = macroKcal(suRes); if (kcalOff(suRes.kcal, mk)) { suRes.kcalIA = suRes.kcal; suRes.kcal = mk; } }
     suPhoto = URL.createObjectURL(suRes.blob); suMsg = "";
   } catch (e) { suMsg = "Ça n'a pas marché : " + (e.message || "erreur") + ". Réessaie, ou écris le repas à la main plus bas."; }
   suBusy = false; rSuivi();
 }
+// Calories that agree with the macros: 4 cal per g of protein and of digestible carbs, 2 per g of fiber, 9 per g of fat.
+// The photo AI sometimes gives calories far from its own macros (e.g. 150 cal with 27 g protein and 15 g fat = ~300 cal).
+function macroKcal(x) {
+  const p = Number(x.p != null ? x.p : x.prot) || 0, c = Number(x.c) || 0, l = Number(x.l) || 0, fb = Math.min(Number(x.fb) || 0, c);
+  return p + c + l > 0 ? Math.round(4 * p + 4 * (c - fb) + 2 * fb + 9 * l) : null;
+}
+const kcalOff = (k, mk) => mk != null && Math.abs(k - mk) > Math.max(40, 0.2 * Math.max(k, mk));
 async function suAdd() {
   const r = suRes; if (!r) return;
   const d = suDay || today(), id = d + "-" + Date.now().toString(36), now = new Date();
@@ -7428,6 +7437,7 @@ document.addEventListener("click", (e) => {
   if (d.suport && suRes) { suRes.f = Number(d.suport); return rSuivi(); }
   if (d.suadd) return suAdd();
   if (d.suclear) { suRes = null; suPhoto = null; suMsg = ""; return rSuivi(); }
+  if (d.sufixk) { const x = (S.repas || []).find((m) => m.id === d.sufixk), mk = x && macroKcal(x); if (x && mk != null) { x.k = mk; save(); toast(`Corrigé : ${L.FR(mk, 0)} cal`); rSuivi(); } return; }
   if (d.sudel) { const x = (S.repas || []).find((m) => m.id === d.sudel); if (!x || !confirm(`Enlever « ${x.n || "ce repas"} » (${L.FR(Number(x.k) || 0, 0)} cal) ?`)) return; S.repas = S.repas.filter((m) => m.id !== d.sudel); if (x.ph && !x.phid && !S.repas.some((m) => m.phid === x.id)) MealPh.del(x.id); save(); return rSuivi(); }
   if (d.super) { suPer = Number(d.super); return rSuivi(); }
   if (d.suall) { suAll = !suAll; return rSuivi(); }

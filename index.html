@@ -4312,7 +4312,17 @@ const EXO_Q = { p_pendule: "pendulum exercise shoulder codman", p_omoplates: "sc
   fente_sautee: "jumping lunges", burpee_doux: "step back burpee no jump", burpee: "burpee proper form", grimpeur: "mountain climbers proper form", patineur: "skater hops exercise",
   jacks_vrai: "jumping jacks", genoux_course: "high knees running in place", talons_course: "butt kicks running in place", planche_jacks: "plank jacks", e_hanches: "low lunge hip flexor stretch" };
 // demo videos found on YouTube for the shoulder physio moves (a video picked with 🔎 replaces them)
-const EXO_YT_DEF = { p_pendule: "PP3gTQ95L_Q", p_menton: "5-goSQHtBos", p_rot_ext: "CriPCg8smuo", p_iso_ext: "npIr82HHjXA" };
+const EXO_YT_DEF = { p_pendule: "PP3gTQ95L_Q", p_menton: "5-goSQHtBos", p_rot_ext: "CriPCg8smuo", p_iso_ext: "npIr82HHjXA", p_omoplates: "UHlhyti-RBQ", p_rangee: "c8IVTsmPkQg", p_glisse: "pgsPQ1_5e0w" };
+// A YouTube page opened in the web browser, not in the YouTube app: on Android, the link is handed to Chrome directly
+// (an ordinary youtube.com link is taken over by the YouTube app). Elsewhere, an ordinary new tab.
+function openWeb(url) {
+  if (/Android/i.test(navigator.userAgent)) {
+    const u = new URL(url);
+    location.href = `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end`;
+    return;
+  }
+  window.open(url, "_blank");
+}
 const EP_ROUTINE_YT = "mV6DECFgO8E"; // a physiotherapist's full program for a shoulder that catches (pendulum first)
 const exoYT = (id) => ((S.exo && S.exo.yt) || {})[id] || EXO_YT_DEF[id] || "";
 const ytFull = (v) => `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="border:0;display:block;width:100%;aspect-ratio:16/9"></iframe>`;
@@ -7416,7 +7426,7 @@ Réponds UNIQUEMENT en JSON : {"q":{"id":quantité,...},"conseils":["...","..."]
 
 // ---------- events ----------
 document.addEventListener("click", (e) => {
-  if (e.target.closest("#zp")) { const go = e.target.closest("[data-exogo]"); if (!go) return closeZoom(true); closeZoom(); return exoStart(go.dataset.exogo); } // touching the video starts the workout
+  if (e.target.closest("#zp")) { const yw = e.target.closest("[data-ytweb]"); if (yw) return openWeb("https://www.youtube.com/watch?v=" + yw.dataset.ytweb); const go = e.target.closest("[data-exogo]"); if (!go) return closeZoom(true); closeZoom(); return exoStart(go.dataset.exogo); } // touching the video starts the workout
   const t = e.target.closest("button, [data-go], [data-vf], [data-zoom], [data-rpon], [data-autokcal]");
   if (!t) { if (e.target.id === "sheet") closeRec(); return; }
   const d = t.dataset;
@@ -7462,7 +7472,7 @@ document.addEventListener("click", (e) => {
   if (d.rpon) { const R = rpKeep(); R.on = rpOn(); R.on[d.rpon] = !R.on[d.rpon]; save(); return rSuivi(); }
   if (d.rpall) { const R = rpKeep(), v = d.rpall === "1"; R.on = { pesee: v, exo: v, pas: v, taille: v }; save(); toast(v ? "Rappels à on" : "Tous les rappels à off"); return rSuivi(); }
   if (d.exogo) return exoStart(d.exogo);
-  if (d.epvid) { closeZoom(); const el = document.createElement("div"); el.id = "zp"; el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button><div style="width:100%;max-width:900px;margin:auto">${ytFull(EP_ROUTINE_YT)}<p class="small" style="color:#fff;text-align:center;margin:8px">Programme d'un physiothérapeute pour l'épaule qui accroche (en anglais, mais on voit bien les mouvements). Va doucement, sans douleur.</p></div>`; document.body.appendChild(el); document.body.style.overflow = "hidden"; history.pushState({ zp: 1 }, ""); return; }
+  if (d.epvid) { closeZoom(); const el = document.createElement("div"); el.id = "zp"; el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button><div style="width:100%;max-width:900px;margin:auto">${ytFull(EP_ROUTINE_YT)}<p class="small" style="color:#fff;text-align:center;margin:8px">Programme d'un physiothérapeute pour l'épaule qui accroche (en anglais, mais on voit bien les mouvements). Va doucement, sans douleur.</p><div style="text-align:center"><button class="btn sm" data-ytweb="${EP_ROUTINE_YT}">La vidéo ne joue pas ? L'ouvrir dans le navigateur</button></div></div>`; document.body.appendChild(el); document.body.style.overflow = "hidden"; history.pushState({ zp: 1 }, ""); return; }
   if (d.exophysio) return exoStart(d.exophysio, exoPhysioPlan(d.exophysio));
   if (d.exoep) { S.exo = S.exo || {}; S.exo.epaule = d.exoep === "0" ? "" : d.exoep; save(); toast(S.exo.epaule ? `Épaule ${exoEpName()} : programme adapté` : "Programme normal"); return rSuivi(); }
   if (d.exotick) { const p = exoPlan(d.exotick, exoLvl()); S.exo = S.exo || {}; S.exo.done = S.exo.done || {}; S.exo.done[d.exotick] = { s: p.min * 60, k: p.kcal, min: p.min }; save(); toast(`✓ Coché : ≈ ${p.kcal} cal`); return rSuivi(); }
@@ -7490,10 +7500,10 @@ document.addEventListener("click", (e) => {
     if (v == null) return;
     if (/^enlever$/i.test(v.trim())) { delete S.exo.yt[id]; save(); return rSuivi(); }
     const yid = ytId(v);
-    if (!yid) { window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(EXO_Q[id] || EXO[id].n + " exercice"), "_blank"); return; }
+    if (!yid) return openWeb("https://www.youtube.com/results?search_query=" + encodeURIComponent(EXO_Q[id] || EXO[id].n + " exercice"));
     S.exo = S.exo || {}; S.exo.yt = S.exo.yt || {}; S.exo.yt[id] = yid; save(); toast("Vidéo gardée : elle jouera pendant cet exercice"); return rSuivi();
   }
-  if (d.exovid) { closeZoom(); const el = document.createElement("div"); el.id = "zp"; el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button><div style="position:relative;width:100%">${exoMedia(d.exovid, "display:block;width:100%;aspect-ratio:" + (exoYT(d.exovid) ? "16/9" : "auto") + ";max-height:70vh")}${!exoDone(today()) ? `<button data-exogo="${today()}" aria-label="Commencer la séance" style="position:absolute;inset:0;background:transparent;border:0"></button>` : ""}</div>${!exoDone(today()) ? `<button class="btn red" data-exogo="${today()}" style="margin-top:12px">▶ Commencer la séance (${exoPlan(today(), exoLvl()).min} min)</button>` : ""}<div class="zpn">${esc(EXO[d.exovid].n)}<div style="font-weight:400;font-size:15px;margin-top:6px">${esc(EXO[d.exovid].how)}</div></div>`; document.body.appendChild(el); document.body.style.overflow = "hidden"; history.pushState({ zp: 1 }, ""); return; }
+  if (d.exovid) { closeZoom(); const el = document.createElement("div"); el.id = "zp"; el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button><div style="position:relative;width:100%">${exoMedia(d.exovid, "display:block;width:100%;aspect-ratio:" + (exoYT(d.exovid) ? "16/9" : "auto") + ";max-height:70vh")}${!exoDone(today()) ? `<button data-exogo="${today()}" aria-label="Commencer la séance" style="position:absolute;inset:0;background:transparent;border:0"></button>` : ""}</div>${!exoDone(today()) ? `<button class="btn red" data-exogo="${today()}" style="margin-top:12px">▶ Commencer la séance (${exoPlan(today(), exoLvl()).min} min)</button>` : ""}<div class="zpn">${esc(EXO[d.exovid].n)}<div style="font-weight:400;font-size:15px;margin-top:6px">${esc(EXO[d.exovid].how)}</div></div>${exoYT(d.exovid) ? `<button class="btn sm" data-ytweb="${exoYT(d.exovid)}" style="margin-top:10px">La vidéo ne joue pas ? L'ouvrir dans le navigateur</button>` : ""}`; document.body.appendChild(el); document.body.style.overflow = "hidden"; history.pushState({ zp: 1 }, ""); return; }
   if (d.sudepart) { const W = suWeights(); if (!W.length) return; const w = W[W.length - 1]; S.poidsDepart = { d: w.d, v: w.v }; save(); toast("Nouveau départ : " + suFmt(w.v) + " " + (S.poidsU || "lb")); return rSuivi(); }
   if (d.suzoom) { const x = (S.repas || []).find((m) => m.id === d.suzoom), pg = (S.progPh || []).find((m) => m.id === d.suzoom); MealPh.url((x && x.phid) || d.suzoom).then((u) => u && zoomSrc(u, x ? `${x.n} · ${L.FR(Number(x.k) || 0, 0)} cal` : pg ? "Photo de progrès · " + suDate(pg.d) : "")); return; }
   if (d.poidsdel) { const W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d)); W.pop(); S.poids = W; save(); return rMince(); }

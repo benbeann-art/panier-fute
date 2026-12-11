@@ -2,7 +2,7 @@
 // The app is served by Benoit's computer: when it is off or asleep, the phone gets no answer at all, so a request that takes
 // more than a few seconds falls back to the saved copy instead of leaving the app hanging.
 // Two caches: the app itself (renewed with each version) and the files it reads (specials, photos, videos: kept between versions).
-const CACHE = "panierfute-v3.25.07", FILES_CACHE = "panierfute-files";
+const CACHE = "panierfute-v3.25.08", FILES_CACHE = "panierfute-files";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 const WAIT_MS = 3000;
 let downAt = 0; // last time the computer did not answer: for a while, answer from the copy right away (the network still updates it)
@@ -27,10 +27,16 @@ async function rangeFromCache(req) {
   const a = m && m[1] ? Number(m[1]) : 0, b = m && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
   return new Response(buf.slice(a, b + 1), { status: 206, headers: { "content-type": r.headers.get("content-type") || "video/mp4", "content-range": `bytes ${a}-${b}/${size}`, "content-length": String(b - a + 1), "accept-ranges": "bytes" } });
 }
+// A slow answer (5G, Tailscale relay, a big file) is not a computer that is off: when there is no saved copy of the file
+// (this week's new flyers), keep waiting for the computer instead of answering "no copy".
 function race(req, net, fallback) {
   return new Promise((resolve) => {
     let done = false;
-    const fb = () => { if (!done) { done = true; downAt = Date.now(); resolve(fallback()); } };
+    const fb = () => { if (done) return; saved(req).then((c) => {
+      if (done) return;
+      if (c || req.mode === "navigate") { done = true; downAt = Date.now(); resolve(fallback()); return; }
+      net.then((r) => { if (!done) { done = true; resolve(r); } }).catch(() => { if (!done) { done = true; downAt = Date.now(); resolve(fallback()); } });
+    }); };
     if (Date.now() - downAt < 30000) { net.then((r) => { if (r && r.ok) downAt = 0; }).catch(() => {}); return fb(); }
     const timer = setTimeout(fb, WAIT_MS); // computer off: don't wait for the network to give up (that can take a minute)
     net.then((r) => { downAt = 0; if (!done) { done = true; clearTimeout(timer); resolve(r); } }).catch(() => { clearTimeout(timer); fb(); });

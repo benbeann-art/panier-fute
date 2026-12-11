@@ -9,6 +9,7 @@
 // Florence-2 (a small free vision model, python3 robot/ocr_florence.py), on enlarged pictures. The text found is kept in r.ocr ("30 un."); the app reads the size from it like
 // from the name, and only if it gives a believable price. Photos still unreadable are copied to OCR_KEEP_DIR.
 // Test without writing anything: node robot/ocr.mjs --test=<flyer week file.json>
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -16,7 +17,7 @@ import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const Flipp = require(path.join(ROOT, "flipp.js"));
 
 // sizes written on a package or in small print: "30 un.", "12 x 100 g", "1,36 kg", "500 ml", "sac de 3 lb"
@@ -151,7 +152,7 @@ export async function ocrRebates(books, { stores = ["Maxi", "Provigo"], max = 70
   return n;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   const t = process.argv.find((a) => a.startsWith("--test="));
   if (t) {
     const wk = JSON.parse(fs.readFileSync(t.slice(7), "utf8"));

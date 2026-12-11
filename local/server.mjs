@@ -136,7 +136,7 @@ async function runWeek(force) {
       } catch (e) { log("costco: " + e.message); }
     }
     const reg = readJson("data/regions.json");
-    ok = !!(reg && reg.mtl);
+    ok = !!(reg && reg.week === wk && reg.mtl); // this week's Montreal flyers really read, not last week's file
     if (ok) state.lastOk = new Date().toISOString();
     log(ok ? `Semaine du ${wk} : circulaires prêtes` : "Circulaires pas prêtes : nouvel essai dans 3 heures");
   } catch (e) { log("robot: " + e.message); }

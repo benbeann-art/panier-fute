@@ -4,12 +4,13 @@
 // 3) With --backfill N: saves the weekly Noovo Moi flyer article of the past N weeks in <out>/data/noovo/<thursday>.txt
 // The files go to the "data" branch, rebuilt each week (only the last weeks are kept, so the repository stays small).
 // No AI key needed here: the app turns these files into specials (and uses its own AI only without web search).
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const Flipp = require(path.join(ROOT, "flipp.js"));
 import { addOcr, ocrRebates } from "./ocr.mjs";
 import { flyerBooks, saveBooks, addFromBooks, addDiscounts, siteRebates } from "./livres.mjs";

@@ -8,13 +8,14 @@
 //   data/hist/<thursday>.json            {debut, items:[{ing, mag, prix, qte, unite, txt, src}]}  (2026 weeks only)
 //   data/hist/index.json                 weeks available
 //   data/reg/latest.json                 {date, stores:{Maxi:{ing:{pu, n, txt}}, Provigo:{...}}}  everyday prices per gram / ml / unit
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const Flipp = require(path.join(ROOT, "flipp.js"));
 const args = process.argv.slice(2);
 const arg = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=").slice(1).join("=") : d; };

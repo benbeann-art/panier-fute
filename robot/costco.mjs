@@ -3,12 +3,13 @@
 // or the final price for an "OFFRE CHOC". It never gives the regular warehouse price.
 // Output: data/costco/latest.json  { made, url, items: [{ n, size, no, du, au, rabais, prix, ou, ing }] }
 // Usage: node robot/costco.mjs --out=../d   (or --file=page.html to parse a saved page)
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const Flipp = require(path.join(ROOT, "flipp.js"));
 const args = process.argv.slice(2);
 const arg = (k) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : null; };

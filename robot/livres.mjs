@@ -2,12 +2,13 @@
 // For each store's weekly flyer: its cover, its pages and where each item sits on the page (with the item's picture).
 // Saved in <out>/data/flyers/<region>/<thursday>-livres.json (only the current week is kept).
 // Standalone: node robot/livres.mjs --out=../d [--region=mtl]
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const Flipp = require(path.join(ROOT, "flipp.js"));
 const BASE = "https://backflipp.wishabi.com/flipp";
 const BOOKIMG = "https://f.wishabi.net/page_items/";
@@ -244,7 +245,7 @@ export function saveBooks(OUT, dir, debut, books) {
 }
 
 // ---------- standalone ----------
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   const args = process.argv.slice(2);
   const arg = (k, d) => { const a = args.find((x) => x.startsWith(`--${k}=`)); return a ? a.split("=").slice(1).join("=") : d; };
   const OUT = path.resolve(arg("out", ROOT)), rid = arg("region", "mtl");

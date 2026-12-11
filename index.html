@@ -2200,7 +2200,7 @@ function rSpec() {
   if (!BOOKS || BOOKS_WK !== (robotDir() || "") + (SPEC && SPEC.debut)) setTimeout(loadBooks, 0);
   $("#v-speciaux").innerHTML = `
   <div class="split"><div>
-    ${(() => { const f = flyerState(); return f.ok ? "" : `<div class="warn"${f.lvl === "err" ? ' style="background:#fde3e1;border-color:#d4241b;color:#8a1510"' : ""}>${f.lvl === "err" ? "⚠️ " : ""}${f.txt}.${SPEC && SPEC.debut ? ` Tu vois encore les spéciaux du ${frDate(SPEC.debut)} au ${frDate(SPEC.fin)}.` : ""}${f.lvl === "err" || f.drop ? ` <button class="btn sm red" id="dropGo" style="margin-top:6px">Déposer la circulaire moi-même</button>` : ""}</div>`; })()}
+    ${(() => { const f = flyerState(); return f.ok ? "" : `<div class="warn"${f.lvl === "err" ? ' style="background:#fde3e1;border-color:#d4241b;color:#8a1510"' : ""}>${f.lvl === "err" ? "⚠️ " : ""}${f.txt}.${SPEC && SPEC.debut ? ` Tu vois encore les spéciaux du ${frDate(SPEC.debut)} au ${frDate(SPEC.fin)}.` : ""}${f.run && !robotBusy ? ` <button class="btn sm red" id="robotGo" style="margin-top:6px">🔄 Chercher les circulaires maintenant</button>` : ""}${f.lvl === "err" || f.drop ? ` <button class="btn sm${f.run ? "" : " red"}" id="dropGo" style="margin-top:6px">Déposer la circulaire moi-même</button>` : ""}</div>`; })()}
     ${[3, 4].includes(new Date().getDay()) && S.bannerWk !== weekKey() + new Date().getDay() && (new Date().getDay() === 3 || flyerState().ok) ? `<div class="warn">${new Date().getDay() === 3 ? "Les nouvelles circulaires arrivent demain : c'est le bon moment pour vider le frigo." : "Les nouvelles circulaires sont là : fais ton menu de la semaine !"} <button class="btn sm" id="bannerOk" style="margin-left:6px">OK</button></div>` : ""}
     ${S.reg.postalSet ? "" : `<div class="warn">Pour voir les circulaires et les épiceries de <b>ton coin</b> : <button class="btn sm red" id="geoGo">📍 Utiliser ma position</button> ou mets ton code postal dans Réglages.</div>`}
     <h1>Les spéciaux de la semaine</h1>
@@ -2208,7 +2208,7 @@ function rSpec() {
     <div class="week"><b>${SPEC ? "Du " + frDate(SPEC.debut) + " au " + frDate(SPEC.fin) : "Aucune circulaire chargée"}</b><span class="mute small">${esc(SPEC ? SPEC.source : "")}</span>${dropMags().length ? `<span class="small">✋ Déposées à la main cette semaine : ${dropWeekTxt()}</span>` : ""}</div>
     ${exp && flyerState().ok ? `<div class="warn">Ces spéciaux sont terminés. Touche « Mettre à jour les circulaires » pour voir ceux de la semaine.</div>` : ""}
     <p class="lead">Deux notes de 1 à 10 :<br><b>sem</b> : 10 = le moins cher de toutes les circulaires de la semaine, seulement dans tes épiceries cochées. −1 point par 5 % plus cher.<br><b>an</b> : 10 = le plus bas prix vu cette année dans tes épiceries cochées. S'il a déjà été moins cher, la note baisse de 1 point par 5 % plus cher (ex. 10 % plus cher = 8). Historique : ${S.histWeeks.length} semaine${S.histWeeks.length > 1 ? "s" : ""}.<br>${COTE_LEG}</p>
-    <div class="row"><button class="btn red" data-go="menu-auto">Faire mon menu avec les spéciaux</button><button class="btn" id="majNow">Mettre à jour les circulaires</button></div><p class="small mute" id="majMsg"></p>
+    <div class="row"><button class="btn red" data-go="menu-auto">Faire mon menu avec les spéciaux</button><button class="btn" id="majNow">Mettre à jour les circulaires</button>${Sync.local && flyerState().ok && !robotBusy ? `<button class="btn" id="robotGo">🔄 Relancer la recherche sur l'ordi</button>` : ""}</div><p class="small mute" id="majMsg"></p>
     ${booksGrid()}
     <h2>Circulaires de la semaine</h2>
     <div class="seg" role="group" aria-label="Épicerie">${[""].concat(storesHere).map((s) => `<button data-store-f="${esc(s)}" aria-pressed="${S.store === s}">${s || "Toutes"}</button>`).join("")}</div>
@@ -6251,6 +6251,11 @@ function flyerState() {
     return miss.length ? { ok: false, lvl: "info", drop: 1, txt: `Circulaires déposées à la main : ${dm.join(", ")}. Pas encore déposées : ${miss.join(", ")}` } : { ok: true, txt: "" };
   }
   const n = new Date(), d = n.getDay(), h = n.getHours() + n.getMinutes() / 60;
+  if (Sync.local) { // the robot runs on my computer: from Thursday 8 h, as soon as the computer is on
+    if (robotBusy) return { ok: false, lvl: "info", run: 1, txt: "Ton ordi cherche les circulaires en ce moment" };
+    if (d === 4 && h < 8) return { ok: false, lvl: "info", run: 1, txt: "Les nouvelles circulaires sortent jeudi : ton ordi les cherche à partir de 8 h, s'il est allumé" };
+    return { ok: false, lvl: "err", run: 1, txt: "Les circulaires de cette semaine ne sont pas encore sur ton ordi (il était peut-être éteint)" };
+  }
   if (d === 4 && h < 12.5) return { ok: false, lvl: "info", txt: "Les nouvelles circulaires sont téléchargées une seule fois, jeudi midi" };
   if (d === 4 && h < 21) return { ok: false, lvl: "info", txt: "Le téléchargement de midi n'a pas marché ou n'est pas fini : nouvel essai à 20 h" };
   return { ok: false, lvl: "err", txt: "Les circulaires de cette semaine n'ont PAS pu être téléchargées (essais de jeudi midi et de 20 h)" };
@@ -7164,6 +7169,29 @@ async function backfillHistory(max, silent) {
 // Bumped when the way flyer lines are read changes (prices in cents, bags...): this week's robot file is read again once
 const PARSE_V = 7;
 let majBusy = false;
+// Start the flyer robot on my computer now (it otherwise starts by itself from Thursday 8 h when the computer is on)
+var robotBusy = false;
+const ROBOT_STEP = (st) => /circulaires/.test(st) ? "lecture des circulaires des magasins" : /historique/.test(st) ? "prix réguliers" : /costco/.test(st) ? "coupons Costco" : "en cours";
+async function robotRun() {
+  if (robotBusy) return;
+  const msg = (t) => { const el = $("#majMsg"); if (el) el.textContent = t; };
+  let r;
+  try { r = await fetch("api/robot/run", { cache: "no-store" }); } catch (e) { r = null; }
+  if (!r || !r.ok) { const t = r && r.status === 403 ? "Seul le propriétaire de l'ordi peut lancer la recherche des circulaires." : "Ton ordi ne répond pas : il doit être allumé (avec Tailscale) pour chercher les circulaires."; msg(t); toast(t); return; }
+  robotBusy = true; render(S.view); toast("Ton ordi cherche les circulaires (quelques minutes)…");
+  const t0 = Date.now();
+  while (Date.now() - t0 < 30 * 60000) {
+    await new Promise((ok) => setTimeout(ok, 5000));
+    let st = null; try { st = await (await fetch("api/robot", { cache: "no-store" })).json(); } catch (e) {}
+    if (!st) { msg("Ton ordi ne répond plus…"); continue; }
+    if (!st.running) break;
+    msg(`🔄 Ton ordi cherche les circulaires : ${ROBOT_STEP(st.step || "")} (${Math.round((Date.now() - t0) / 60000)} min)…`);
+  }
+  robotBusy = false;
+  const ok = await updateFlyers(false);
+  if (!ok) toast("Le robot a fini, mais les circulaires de la semaine ne sont pas encore complètes.");
+  render(S.view);
+}
 async function updateFlyers(silent) {
   if (majBusy) return false;
   majBusy = true;
@@ -7585,6 +7613,7 @@ document.addEventListener("click", (e) => {
   if (d.keep) return keepIA(d.keep);
   if (d.askq) { window.scrollTo(0, 0); return iaAsk(S.q); }
   if (t.id === "majNow") return updateFlyers(false);
+  if (t.id === "robotGo") return robotRun();
   if (d.plateadd && plateRes) { S.repas = (S.repas || []).concat({ id: today() + "-" + Date.now().toString(36), d: today(), t: new Date().toTimeString().slice(0, 5), n: plateRes.plat, k: plateRes.kcal, p: plateRes.prot }); plateRes.saved = true; save(); return rMince(); }
   if (d.plateclear) { plateRes = null; plateMsg = ""; return rMince(); }
   if (d.plateundo) { const i = (S.repas || []).map((x) => x.d).lastIndexOf(today()); if (i >= 0) S.repas.splice(i, 1); save(); return rMince(); }

@@ -44,11 +44,15 @@ async function flyers(reg) {
   const dir = `data/flyers/${reg.id}/`;
   const debut = weekKey(), file = `${dir}${debut}.json`;
   const old = read(file);
-  if (old && !force && JSON.parse(old).raw.length >= 80) { console.log(`${reg.name}: already done`); if (reg.id === "mtl" && !read(`${dir}${debut}-livres.json`)) await books(reg, dir, debut, JSON.parse(old).raw); return; }
+  if (old && !force && JSON.parse(old).raw.length >= 80 && !JSON.parse(old).partiel) { console.log(`${reg.name}: already done`); if (reg.id === "mtl" && !read(`${dir}${debut}-livres.json`)) await books(reg, dir, debut, JSON.parse(old).raw); return; }
   // searches like a person: one at a time, 4 to 10 s apart; then the item pages are downloaded quickly
   const raw = await Flipp.collect(reg.postal, debut, { pause: 4000, pauseMax: 10000, maxDetails: 400 });
   console.log(`${reg.name}: ${raw.length} flyer items for the week of ${debut}`);
   if (raw.length < 20) return;
+  // the specials go to the app right away; the slow, polite extras below (whole flyers, sizes, rebates) are added after
+  const saveIdx = () => { const idx = JSON.parse(read(`${dir}index.json`) || "[]").filter((w) => w !== debut).concat(debut).sort(); write(`${dir}index.json`, JSON.stringify(idx)); };
+  write(file, JSON.stringify({ debut, fin: addDays(debut, 6), made: new Date().toISOString(), region: reg.name, partiel: true, raw })); saveIdx();
+  console.log(`${reg.name}: specials saved (sizes and rebates are added next)`);
   // my region: the whole flyers, page by page (viewer), and the items of our products the search missed
   let bk = [];
   if (reg.id === "mtl") { try { bk = await flyerBooks(reg.postal, debut, raw); await addFromBooks(raw, bk); await addDiscounts(bk); try { await siteRebates(bk); } catch (e) { console.log("sites: " + e.message); } } catch (e) { console.log("livres: " + e.message); } }

@@ -13,6 +13,6 @@ if not exist "%WORK%\venv\Scripts\python.exe" (
   pause
   exit /b 1
 )
-"%WORK%\venv\Scripts\python.exe" "%DEST%\robot\photos_pc.py" --ids "^(h0(0[1-9]|10)|m3(4[6-9]|5[0-5]))-"
+"%WORK%\venv\Scripts\python.exe" "%DEST%\robot\photos_pc.py" --ids "herbes-de-provence"
 echo.
 pause

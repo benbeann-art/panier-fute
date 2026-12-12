@@ -144,6 +144,7 @@
     sauce_tomate: ["sauce tomate", ["passata|sauce tomate|sauce tomates|coulis de tomate|tomates tamisees"], ["pizza", "pates", "spaghetti", "viande", "boulette", "ketchup", "soupe"]],
     pate_tomate: ["pâte de tomate", ["pate de tomate|pate de tomates|concentre de tomate"], ["sauce", "pizza"]],
     mozza_pe: ["mozzarella partiellement écrémée (bloc)", ["mozza|mozzarella", "partiellement|ecreme|p tit quebec|ptit quebec"], ["rape", "tranch", "baton", "ficelle", "pizza", "sans lactose", "bocconcini"]],
+    lasagne_smart: ["lasagnes Catelli Smart", ["lasagne", "smart|fibre"], ["sauce", "surgel", "repas", "plat"]],
     cottage: ["fromage cottage", ["cottage"], ["fruit", "peche", "ananas", "fraise"]],
     jus_tomate: ["jus de tomate", ["jus de tomate|jus de tomates"], ["cocktail", "clamato", "legumes", "v8", "v 8"]],
     legumes_spag: ["légumes pour spaghetti", ["legume", "spaghetti"], ["sauce", "pate", "repas", "courge"]],

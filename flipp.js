@@ -143,6 +143,7 @@
     tomates_des: ["tomates en dés", ["tomate", "en des|broye|entiere|conserve|en boite|796"], ["sauce", "pate", "seche", "soupe", "jus", "ketchup", "salsa", "cerise", "raisin", "bruschetta", "fraiche", "serre", "grappe", "roma", "rouge", "lb", "kg"]],
     sauce_tomate: ["sauce tomate", ["passata|sauce tomate|sauce tomates|coulis de tomate|tomates tamisees"], ["pizza", "pates", "spaghetti", "viande", "boulette", "ketchup", "soupe"]],
     pate_tomate: ["pâte de tomate", ["pate de tomate|pate de tomates|concentre de tomate"], ["sauce", "pizza"]],
+    mozza_pe: ["mozzarella partiellement écrémée (bloc)", ["mozza|mozzarella", "partiellement|ecreme|p tit quebec|ptit quebec"], ["rape", "tranch", "baton", "ficelle", "pizza", "sans lactose", "bocconcini"]],
     cottage: ["fromage cottage", ["cottage"], ["fruit", "peche", "ananas", "fraise"]],
     jus_tomate: ["jus de tomate", ["jus de tomate|jus de tomates"], ["cocktail", "clamato", "legumes", "v8", "v 8"]],
     legumes_spag: ["légumes pour spaghetti", ["legume", "spaghetti"], ["sauce", "pate", "repas", "courge"]],

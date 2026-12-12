@@ -143,6 +143,9 @@
     tomates_des: ["tomates en dés", ["tomate", "en des|broye|entiere|conserve|en boite|796"], ["sauce", "pate", "seche", "soupe", "jus", "ketchup", "salsa", "cerise", "raisin", "bruschetta", "fraiche", "serre", "grappe", "roma", "rouge", "lb", "kg"]],
     sauce_tomate: ["sauce tomate", ["passata|sauce tomate|sauce tomates|coulis de tomate|tomates tamisees"], ["pizza", "pates", "spaghetti", "viande", "boulette", "ketchup", "soupe"]],
     pate_tomate: ["pâte de tomate", ["pate de tomate|pate de tomates|concentre de tomate"], ["sauce", "pizza"]],
+    jus_tomate: ["jus de tomate", ["jus de tomate|jus de tomates"], ["cocktail", "clamato", "legumes", "v8", "v 8"]],
+    legumes_spag: ["légumes pour spaghetti", ["legume", "spaghetti"], ["sauce", "pate", "repas", "courge"]],
+    assais_spag: ["assaisonnement pour sauce à spaghetti", ["assaisonnement|epices|el ma mia|elmamia|el-ma-mia", "spaghetti"], ["sauce prete", "pot", "pates"]],
     bouillon_poulet: ["bouillon de poulet", ["bouillon", "poulet"], ["cube", "poudre", "soupe aux nouilles", "nouille", "base", "cubes", "concentre en"]],
     bouillon_legumes: ["bouillon de légumes", ["bouillon", "legume"], ["cube", "poudre", "soupe", "nouille", "base", "cubes", "concentre en", "poulet", "boeuf"]],
     // snacks, coffee, nuts and drinks (not in recipes): compared between stores per 100 g / per litre (Costco too)

@@ -2115,8 +2115,11 @@ function cleanIA(x) {
     const w = ING[k].n.split(" (")[0].split(" / ")[0].split(/\s+/);
     for (let n = w.length; n >= 1; n--) if (!AI_STOPW.has(w[n - 1].toLowerCase())) txt = txt.replace(new RegExp(aiKeyRe(w.slice(0, n).join(" ")).source, "giu"), " ");
   }
+  const low = txt.toLowerCase().replace(/œ/g, "oe");
   for (const id of Object.keys(ING)) {
     if (i.some((l) => l[0] === id) || !ING[id].n) continue;
+    const w0 = ING[id].n.split(" (")[0].split(" / ")[0].trim().split(/\s+/)[0].toLowerCase().replace(/œ/g, "oe").replace(/(?:s|x)$/, "");
+    if (w0.length > 2 && !low.includes(w0)) continue; // quick check before the exact pattern
     if (aiKeyRe(ING[id].n.split(" (")[0].split(" / ")[0]).test(txt)) { const q = usualQty(id); if (q > 0) i.push([id, q]); }
   }
   // only quantity tokens of ingredients in the list
@@ -5794,7 +5797,12 @@ function toF(t) {
 }
 // ---------- AI recipes: put the quantities in the steps ----------
 // A name -> regex that accepts singular or plural and "œ" or "oe", whole words only
+const AIKRE = new Map(); // the same names are looked up again and again (each AI recipe, each opening): build each pattern once
 function aiKeyRe(name) {
+  const key = String(name); if (AIKRE.has(key)) { const r = AIKRE.get(key); r.lastIndex = 0; return r; }
+  const re = aiKeyRe0(key); AIKRE.set(key, re); return re;
+}
+function aiKeyRe0(name) {
   const w = String(name).toLowerCase().trim().split(/\s+/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/œ/g, "(?:œ|oe)").replace(/(?:s|x)$/, "") + "(?:s|x)?");
   return new RegExp("(?<![\\p{L}])" + w.join("\\s+") + "(?![\\p{L}])", "iu");
 }

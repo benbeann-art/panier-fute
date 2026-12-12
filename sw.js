@@ -2,7 +2,7 @@
 // The app is served by Benoit's computer: when it is off or asleep, the phone gets no answer at all, so a request that takes
 // more than a few seconds falls back to the saved copy instead of leaving the app hanging.
 // Two caches: the app itself (renewed with each version) and the files it reads (specials, photos, videos: kept between versions).
-const CACHE = "panierfute-v3.25.14", FILES_CACHE = "panierfute-files";
+const CACHE = "panierfute-v3.25.15", FILES_CACHE = "panierfute-files";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 const WAIT_MS = 3000;
 let downAt = 0; // last time the computer did not answer: for a while, answer from the copy right away (the network still updates it)
@@ -46,6 +46,13 @@ self.addEventListener("fetch", (e) => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/")) return;
   if (req.headers.get("range")) { e.respondWith(race(req, fetch(req), () => rangeFromCache(req))); return; }
+  // opening the app: the saved copy right away (a new version comes with a new sw.js, and the app then offers a reload);
+  // the copy is refreshed in the background for next time
+  if (req.mode === "navigate") {
+    const net = fetch(req, { cache: "no-cache" }).then((r) => { if (r.ok && r.status === 200) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(keyOf(req), copy)); } return r; });
+    e.respondWith(saved(req).then((c) => c || caches.match("index.html")).then((c) => { if (c) { e.waitUntil(net.catch(() => {})); return c; } return race(req, net, () => fromCache(req)); }));
+    return;
+  }
   // network first (no-cache: always ask if the file changed) so new versions arrive right away
   e.respondWith(race(req, fetch(req, { cache: "no-cache" }).then((r) => {
     if (r.ok && r.status === 200) { const copy = r.clone(); caches.open(isFile(u) ? FILES_CACHE : CACHE).then((c) => c.put(keyOf(req), copy)); }

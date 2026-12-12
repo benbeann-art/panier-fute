@@ -4,6 +4,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
+import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -86,6 +87,19 @@ const server = http.createServer((req, res) => {
       if (req.method === "HEAD") return res.end();
       fs.createReadStream(file, { start: a, end: b }).pipe(res); return;
     }
+    // the phone asks "did it change?": same file -> 304, nothing to download (the app opens much faster on 5G)
+    const etag = `"${st.size.toString(36)}-${Math.round(st.mtimeMs).toString(36)}"`;
+    head.etag = etag;
+    if (req.headers["if-none-match"] === etag) { res.writeHead(304, head); res.end(); return; }
+    // text files are sent compressed: index.html goes from 2.7 MB to about 0.4 MB
+    if (/\.(html|js|json|webmanifest|txt|css|svg)$/.test(ext) && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
+      gzipOf(file, st, (z) => {
+        if (!z) { res.writeHead(200, { ...head, "content-length": st.size }); if (req.method === "HEAD") return res.end(); fs.createReadStream(file).pipe(res); return; }
+        res.writeHead(200, { ...head, "content-encoding": "gzip", vary: "Accept-Encoding", "content-length": z.length });
+        res.end(req.method === "HEAD" ? undefined : z);
+      });
+      return;
+    }
     res.writeHead(200, { ...head, "content-length": st.size });
     if (req.method === "HEAD") return res.end();
     fs.createReadStream(file).pipe(res);
@@ -103,6 +117,13 @@ function listen(tries = 0) {
 listen();
 
 // ---------- the weekly robot (same steps as the GitHub workflow) ----------
+// compressed copies kept in memory until the file changes
+const GZ = new Map();
+function gzipOf(file, st, done) {
+  const k = file, c = GZ.get(k);
+  if (c && c.m === st.mtimeMs && c.s === st.size) return done(c.z);
+  fs.readFile(file, (e, b) => { if (e) return done(null); zlib.gzip(b, { level: 6 }, (e2, z) => { if (e2) return done(null); if (GZ.size > 300) GZ.clear(); GZ.set(k, { m: st.mtimeMs, s: st.size, z }); done(z); }); });
+}
 const state = { running: false, last: null, lastOk: null, step: "", next: "" };
 const torontoNow = () => new Date(new Date().toLocaleString("en-US", { timeZone: "America/Toronto" }));
 const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

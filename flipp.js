@@ -31,27 +31,27 @@
   // A word list is "a|b" (any of them). One word = start of a word in the name ("poitrine" finds "poitrines");
   // "=word" = exact word; text with a space = that exact phrase.
   const T = {
-    poulet_poitrine: ["poitrines de poulet", ["poitrine", "poulet"], ["pane", "nugget", "croquette", "burger", "dinde", "cuit", "tranch", "fume", "bouillon", "soupe", "farci", "fondue", "tournedos", "assaison", "marine", "chimichurri", "bbq", "avec dos", "avec os", "non desoss", "dos attache", "garni", "pret a cuire", "c est pret"]],
+    poulet_poitrine: ["poitrines de poulet", ["poitrine", "poulet"], ["pane", "nugget", "croquette", "burger", "dinde", "cuit", "tranch", "fume", "bouillon", "soupe", "farci", "fondue", "tournedos", "assaison", "marine", "chimichurri", "bbq", "avec dos", "avec os", "non desoss", "dos attache", "garni", "pret a cuire", "c est pret", "conserve"]],
     poulet_cuisse: ["hauts de cuisse de poulet", ["cuisse", "poulet", "desoss|sans os|boneless"], ["pane", "cuit", "dinde", "bouillon", "garni", "pret a cuire", "c est pret", "marine"]],
     poulet_pilon: ["pilons de poulet", ["pilon"], ["pane", "cuit", "dinde", "marine", "bbq", "dindon"]],
     poulet_entier: ["poulet entier", ["poulet", "entier"], ["cuit", "roti", "bbq", "barbecue", "chien", "chat", "nourriture", "assaison", "portugais"]],
     boeuf_hache: ["boeuf haché", ["boeuf", "hache"], ["burger", "galette", "boulette", "sauce", "lasagne", "simili"]],
     boeuf_hache_xm: ["boeuf haché extra-maigre", ["boeuf", "hache", "extra"], ["burger", "galette", "boulette", "sauce", "lasagne", "simili"]],
     boeuf_cubes: ["cubes de boeuf à ragoût", ["boeuf", "ragout|cube|braiser"], ["soupe", "sauce", "conserve", "cordon"]],
-    boeuf_bifteck: ["bifteck", ["bifteck|steak|surlonge|faux filet|contre filet|entrecote|t bone|ribeye"], ["hache", "burger", "sauce", "epice", "assaison", "porc", "saumon", "thon", "chou", "jambon", "=ham", "garni", "pret a cuire", "c est pret", "marine", "rouleau", "croustillant", "fromage"]],
+    boeuf_bifteck: ["bifteck", ["bifteck|steak|surlonge|faux filet|contre filet|contrefilet|entrecote|t bone|ribeye"], ["hache", "burger", "sauce", "epice", "assaison", "porc", "saumon", "thon", "chou", "jambon", "=ham", "garni", "pret a cuire", "c est pret", "marine", "rouleau", "croustillant", "fromage", "tuna", "poisson"]],
     boeuf_roti: ["rôti de boeuf", ["roti", "boeuf"], ["tranch", "charcut", "sous vide", "cuit", "bouillon", "base", "saveur", "assaison", "garni", "marine", "fume", "pastrami", "deli"]],
     porc_filet: ["filet de porc", ["filet", "porc"], ["bacon", "tranch", "fume", "garni", "pret a cuire", "c est pret", "marine", "assaison"]],
     porc_epaule: ["épaule de porc", ["epaule", "porc"], ["fume", "effiloche", "cuit", "agneau", "veau", "carnitas", "pulled", "braise", "garni", "pret a cuire", "c est pret", "marine"]],
     porc_cotelettes: ["côtelettes de porc", ["cotelette", "porc"], ["fume", "cuit", "garni", "pret a cuire", "c est pret", "marine"]],
     cotes_levees: ["côtes levées", ["cotes levees|cote levee|cotes levee"], ["sauce", "cuit", "poulet", "boeuf", "mais", "facon"]],
     porc_hache: ["porc haché", ["porc", "hache"], ["burger", "galette", "boulette"]],
-    saucisses: ["saucisses", ["saucisse"], ["hot dog", "wiener", "cocktail", "pain", "seche", "pepperoni", "hors", "vegetal", "vegan"]],
+    saucisses: ["saucisses", ["saucisse"], ["hot dog", "wiener", "cocktail", "pain", "seche", "pepperoni", "hors", "vegetal", "vegan", "vege"]],
     dinde_hachee: ["dinde hachée", ["dinde", "hache"], ["burger", "galette"]],
-    dinde_entiere: ["dinde entière", ["dinde|dindon"], ["hache", "tranch", "charcut", "fume", "poitrine", "cuisse", "pilon", "aile", "burger", "galette", "saucisse", "bacon", "cuit", "roti de dinde", "medaillon", "escalope", "bouillon", "soupe", "pate", "tourtiere", "sandwich"]],
+    dinde_entiere: ["dinde entière", ["dinde|dindon"], ["hache", "tranch", "charcut", "fume", "poitrine", "cuisse", "pilon", "aile", "burger", "galette", "saucisse", "bacon", "cuit", "roti de dinde", "medaillon", "escalope", "bouillon", "soupe", "pate", "tourtiere", "sandwich", "=rotie", "rotie au four"]],
     jambon: ["jambon", ["jambon"], ["pizza", "sandwich", "pois", "soupe", "croquette", "prosciutto", "salami", "flocon", "iberique", "serrano", "plateau", "avec os", "portion", "toupie"]],
     bacon: ["bacon", ["bacon"], ["bits", "miettes", "morceaux", "croustil", "burger", "saveur", "dinde", "poulet", "tortellini", "genre", "vegetal", "vegan", "roti", "enrobe", "longe"]],
-    dinde_tranchee: ["dinde tranchée", ["dinde", "tranch|charcut|fume|roti de dinde|poitrine de dinde"], ["hache", "entiere", "burger", "galette", "sans peau", "desoss", "butterball"]],
-    saumon: ["filet de saumon", ["saumon"], ["fume", "farci", "tournedos", "conserve", "boite", "roulade", "burger", "galette", "sushi", "pate", "mousse", "croquette", "nourriture", "truite", "garni", "pret a cuire", "c est pret", "grille", "poke", "tartare"]],
+    dinde_tranchee: ["dinde tranchée", ["dinde", "tranch|charcut|fume|roti de dinde|poitrine de dinde"], ["hache", "entiere", "burger", "galette", "sans peau", "desoss", "butterball", "vege"]],
+    saumon: ["filet de saumon", ["saumon"], ["fume", "farci", "tournedos", "conserve", "boite", "roulade", "burger", "galette", "sushi", "pate", "mousse", "croquette", "nourriture", "truite", "garni", "pret a cuire", "c est pret", "grille", "poke", "tartare", "wellington", "ricardo"]],
     truite: ["truite", ["truite"], ["fume", "fumoir", "farci", "conserve"]],
     tilapia: ["tilapia", ["tilapia"], ["pane", "farci"]],
     sole: ["filets de sole", ["=sole"], ["pane", "farci", "fume", "frit"]],
@@ -108,8 +108,8 @@
     fromage_creme: ["fromage à la crème", ["fromage a la creme|philadelphia|fromage creme"], ["gateau", "bagel", "biscuit", "glacage", "trempette", "rangoon", "jalapeno", "won"]],
     creme_sure: ["crème sure", ["creme sure"], ["croustil", "chips", "trempette", "oignon"]],
     fromage_tranche: ["tranches de fromage", ["fromage", "tranch"], ["burger", "sandwich", "craquelin", "plateau"]],
-    yogourt: ["yogourt", ["yogourt|yaourt|yogurt"], ["glace", "glacee", "barre", "boisson", "a boire", "tube", "enrobe", "chien", "chat", "bebe", "pretzel", "raisins", "croustil", "biscuit", "nourriture", "cereale", "liquide", "coupes", "cremeux", "x 100 g", "x 100g", "activia", "bouchee", "lyophilis", "fondant", "source 0", "=source"]],
-    yogourt_grec: ["yogourt grec", ["yogourt|yaourt|yogurt", "grec|greek|grecque"], ["glace", "glacee", "barre", "boisson", "a boire", "tube", "enrobe", "chien", "chat", "bebe", "pretzel", "raisins", "croustil", "biscuit", "nourriture", "cereale", "liquide", "coupes", "cremeux", "x 100 g", "x 100g", "activia", "bouchee", "lyophilis", "fondant", "source 0", "=source"]],
+    yogourt: ["yogourt", ["yogourt|yaourt|yogurt"], ["glace", "glacee", "barre", "boisson", "a boire", "tube", "enrobe", "chien", "chat", "bebe", "pretzel", "raisins", "croustil", "biscuit", "nourriture", "cereale", "liquide", "coupes", "cremeux", "x 100 g", "x 100g", "activia", "bouchee", "lyophilis", "fondant", "source 0", "=source", "silk", "coco", "vegetal"]],
+    yogourt_grec: ["yogourt grec", ["yogourt|yaourt|yogurt", "grec|greek|grecque"], ["glace", "glacee", "barre", "boisson", "a boire", "tube", "enrobe", "chien", "chat", "bebe", "pretzel", "raisins", "croustil", "biscuit", "nourriture", "cereale", "liquide", "coupes", "cremeux", "x 100 g", "x 100g", "activia", "bouchee", "lyophilis", "fondant", "source 0", "=source", "silk", "coco", "vegetal"]],
     feta: ["feta", ["feta"], ["pizza", "trempette", "spanakopita", "salade", "pate", "feuillete"]],
     pain_tranche: ["pain tranché", ["=pain|=pains"], ["raisin", "kaiser", "hamburger", "hot", "burger", "naan", "pita", "baguette", "dore", "miettes", "gateau", "viande", "sous marin", "bagel", "croissant", "ail", "epice", "banane", "courgette", "mais", "sucre", "chocolat", "fromage", "sandwich", "chapelure", "pizza", "panini", "ciabatta", "tortilla", "brioche", "muffin", "pita", "croute", "plat", "pudding", "pouding", "farine", "levure", "machine", "grille", "papier", "cereale", "savon", "repas", "chiens", "chats", "sushi", "panettone", "croustille", "chips", "four", "fonte"]],
     pain_blanc: ["pain blanc", ["=pain|=pains", "blanc|white"], ["raisin", "kaiser", "hamburger", "hot", "burger", "naan", "pita", "baguette", "dore", "miettes", "gateau", "viande", "sous marin", "bagel", "croissant", "ail", "epice", "banane", "courgette", "mais", "sucre", "chocolat", "fromage", "sandwich", "chapelure", "pizza", "panini", "ciabatta", "tortilla", "brioche", "muffin", "pita", "croute", "plat", "pudding", "pouding", "farine", "levure", "machine", "grille", "papier", "cereale", "savon", "repas", "chiens", "chats", "sushi", "panettone", "croustille", "chips", "four", "fonte"]],
@@ -136,7 +136,7 @@
     lasagne: ["pâtes à lasagne", ["lasagne"], ["surgel", "congel", "sauce", "plat", "repas", "cuit", "pret", "familiale", "viande", "legumes", "fromage"]],
     nouilles_oeufs: ["nouilles aux oeufs", ["nouille", "oeuf"], ["soupe", "repas", "bol", "sauce", "poulet"]],
     nouilles_riz: ["nouilles de riz", ["nouille|vermicelle", "riz"], ["soupe", "repas", "bol", "sauce", "pret", "instantan"]],
-    nouilles_lomein: ["nouilles lo mein", ["lo mein|ramen|udon|nouilles chinoises|chow mein"], ["soupe", "bol", "repas", "sauce", "instantan", "tasse", "saveur", "poulet", "boeuf", "crevette", "porc"]],
+    nouilles_lomein: ["nouilles lo mein", ["lo mein|ramen|udon|nouilles chinoises|chow mein"], ["soupe", "bol", "repas", "sauce", "instantan", "tasse", "saveur", "poulet", "boeuf", "crevette", "porc", "nongshim", "tonkotsu"]],
     couscous: ["couscous", ["couscous"], ["salade", "plat", "repas", "melange"]],
     quinoa: ["quinoa", ["quinoa"], ["salade", "plat", "repas", "croustil", "chips", "barre", "riz", "melange", "galette", "burger", "pates", "legume"]],
     orge: ["orge perlé", ["orge"], ["soupe", "boisson", "the", "farine", "malt"]],
@@ -147,10 +147,10 @@
     bouillon_legumes: ["bouillon de légumes", ["bouillon", "legume"], ["cube", "poudre", "soupe", "nouille", "base", "cubes", "concentre en", "poulet", "boeuf"]],
     // snacks, coffee, nuts and drinks (not in recipes): compared between stores per 100 g / per litre (Costco too)
     k_chips: ["croustilles", ["croustille|chips|ruffles|lays|doritos|miss vickie|kettle chips|croustilles kettle|pringles|old dutch"], ["tortilla", "bagel", "pita", "pomme", "legume", "trempette", "salsa", "chocolat", "bonbon", "bretzel", "pretzel", "rold gold", "ahoy"]],
-    k_chocolat: ["chocolat", ["chocolat|lindt|lindor|godiva|ferrero|toblerone|cadbury|hershey|kinder"], ["lait au chocolat", "boisson", "cereale", "biscuit", "gateau", "muffin", "pouding", "glace", "lait", "croissant", "chaud", "tartinade", "nutella", "barre tendre", "granola", "pepite", "brisure", "cuisson", "fondue", "patisserie", "halva", "halwa", "surprise", "=oeuf", "=oeufs", "buche", "panettone", "fondant", "tarte", "fibre"]],
+    k_chocolat: ["chocolat", ["chocolat|lindt|lindor|godiva|ferrero|toblerone|cadbury|hershey|kinder"], ["lait au chocolat", "boisson", "cereale", "biscuit", "gateau", "muffin", "pouding", "glace", "lait", "croissant", "chaud", "tartinade", "nutella", "barre tendre", "granola", "pepite", "brisure", "cuisson", "fondue", "patisserie", "halva", "halwa", "surprise", "=oeuf", "=oeufs", "buche", "panettone", "fondant", "tarte", "fibre", "dessert", "trempette", "jell", "bonbon", "refrigere"]],
     k_cafe: ["café", ["=cafe|cafe moulu|cafe en grains|cafe entier|cafe torrefie"], ["capsule", "k cup", "kcup", "dosette", "instantane", "creme", "cafetiere", "glace", "tasse", "infuse", "latte", "pod", "biscuit", "gateau", "chocolat", "liqueur", "machine", "soluble"]],
     k_cafe_inst: ["café instantané", ["cafe|nescafe|maxwell|folgers|taster", "instantane"], ["the", "soupe", "nouille", "gruau", "pouding", "riz", "capsule"]],
-    k_noix: ["noix", ["noix de cajou|cajou|amandes|pistaches|noix melangees|noix de grenoble|pacanes|noisettes"], ["beurre", "lait", "boisson", "barre", "chocolat", "biscuit", "cereale", "huile", "farine", "yogourt", "olive", "baguette", "pain", "ecaille", "shell", "buche", "tarte", "gaufrette"]],
+    k_noix: ["noix", ["noix de cajou|cajou|amandes|pistaches|noix melangees|noix de grenoble|pacanes|noisettes"], ["beurre", "lait", "boisson", "barre", "chocolat", "biscuit", "cereale", "huile", "farine", "yogourt", "olive", "baguette", "pain", "ecaille", "shell", "buche", "tarte", "gaufrette", "tartinade", "miel"]],
     k_craquelins: ["craquelins", ["craquelin|triscuit|ritz|breton|wheat thins|crackers"], ["fromage a la creme", "soupe", "porc", "croissant"]],
     k_canneberges: ["canneberges séchées", ["canneberge|craisins"], ["jus", "cocktail", "sauce", "boisson", "fraiche", "surgel", "brie", "feuillete"]],
     k_eau_gaz: ["eau pétillante", ["eau petillante|eau gazeifiee|perrier|pellegrino|bubly|montellier|eska petillante"], ["jus", "vin", "biere", "tonique", "tonic"]],
@@ -186,14 +186,14 @@
     sirop_erable: ["sirop d'érable", ["sirop", "erable"], ["saveur", "biscuit", "cereale", "gruau", "bacon", "jambon", "saucisse", "bonbon", "beurre", "tire", "sucre", "the", "cafe", "creme", "yogourt", "barre", "noix"]],
     fromage_grains: ["fromage en grains", ["fromage", "grain|grains|crottes"], ["poutine kit", "chips"]],
     aubergine: ["aubergines", ["aubergine"], ["trempette", "baba", "parmigiana", "grille", "marine"]],
-    pomme: ["pommes", ["=pomme|=pommes|=apple|=apples"], ["terre", "jus", "compote", "compte", "applesnax", "collation", "coupe", "tarte", "chips", "croustil", "sauce", "cidre", "vinaigre", "chausson", "muffin", "barre", "boisson", "puree", "gateau", "beigne", "cannelle et", "sechees", "pain", "yogourt", "gourde", "collation", "frite", "rondelle", "grenade", "mout"]],
+    pomme: ["pommes", ["=pomme|=pommes|=apple|=apples"], ["terre", "jus", "compote", "compte", "applesnax", "collation", "coupe", "tarte", "chips", "croustil", "sauce", "cidre", "vinaigre", "chausson", "muffin", "barre", "boisson", "puree", "gateau", "beigne", "cannelle et", "sechees", "pain", "yogourt", "gourde", "collation", "frite", "rondelle", "grenade", "mout", "oignon"]],
     ricotta: ["ricotta", ["ricotta"], ["ravioli", "cannelloni", "pizza", "lasagne", "tortellini", "gateau", "gnocchi", "farci"]],
     gnocchi: ["gnocchis", ["gnocchi"], ["sauce", "repas", "plat", "farci"]],
     haricots_blancs: ["haricots blancs", ["haricot|haricots|feve", "blanc|cannellini|romano"], ["sauce", "soupe", "lard", "beans", "au lard"]],
     haricots_verts: ["haricots verts", ["haricot", "vert|jaune"], ["surgel", "congel", "conserve", "boite", "salade"]],
     courge: ["courge musquée", ["courge|butternut"], ["soupe", "potage", "ravioli", "surgel", "spaghetti", "puree", "muffin", "courgette", "zucchini", "graine"]],
     kale: ["chou kale", ["kale|frise"], ["chips", "croustil", "salade cesar", "salade de", "smoothie", "persil"]],
-    gruyere: ["fromage gruyère", ["gruyere|suisse|emmental|jarlsberg"], ["tranche", "pain", "chips", "craquelin", "fondue", "quiche", "sandwich", "saucisse"]],
+    gruyere: ["fromage gruyère", ["gruyere|suisse|emmental|jarlsberg"], ["tranche", "pain", "chips", "craquelin", "fondue", "quiche", "sandwich", "saucisse", "chocolat"]],
     poivre: ["poivre noir moulu", ["=poivre"], ["poivron", "citron", "chips", "croustil", "saucisse", "bifteck", "steak", "salami", "sauce", "rose", "vert", "assaison", "sel et poivre", "melange", "moulin a", "jambon", "pepperoni", "dinde", "poulet", "boeuf", "porc", "fromage", "craquelin"]],
     // snacks (Collations tab)
     banane: ["bananes", ["banane"], ["plantain", "chips", "croustil", "pain", "muffin", "yogourt", "barre", "sechee", "seche", "nourriture", "bebe", "smoothie", "boisson", "gateau", "puree", "collation"]],
@@ -201,9 +201,9 @@
     clementine: ["clémentines", ["clementine|mandarine"], ["jus", "conserve", "coupe", "yogourt", "boisson", "gelee"]],
     orange: ["oranges", ["=orange|=oranges"], ["jus", "boisson", "marmelade", "saveur", "chocolat", "poivron", "carotte", "patate", "courge", "yogourt", "bonbon", "gelee", "nectar", "the", "tisane", "cheddar", "poudre", "emergen", "effervesc", "conserve", "boite"]],
     raisins: ["raisins", ["raisin"], ["sec", "secs", "sultana", "jus", "gelee", "pain", "biscuit", "muffin", "cereale", "yogourt", "vinaigre", "huile", "confiture", "boisson", "chocolat", "bagel", "son", "tomate", "panettone", "confit", "gateau", "brioche", "corinthe"]],
-    bleuets: ["bleuets", ["bleuet"], ["muffin", "yogourt", "jus", "confiture", "gaufre", "barre", "pain", "cereale", "seche", "sauce", "tarte", "boisson", "the", "gelee", "pancake", "crepe"]],
+    bleuets: ["bleuets", ["bleuet"], ["muffin", "yogourt", "jus", "confiture", "gaufre", "barre", "pain", "cereale", "seche", "sauce", "tarte", "boisson", "the", "gelee", "pancake", "crepe", "chocolat", "acai"]],
     fraises: ["fraises", ["fraise"], ["confiture", "yogourt", "jus", "gelee", "boisson", "barre", "saveur", "sirop", "tarte", "bonbon", "the", "lait", "creme glacee", "gateau", "smoothie", "rhubarbe et", "melange", "mangue"]],
-    avoine: ["flocons d'avoine", ["avoine|gruau"], ["barre", "biscuit", "cereale", "boisson", "lait", "sachet", "instantane", "saveur", "muffin", "pain", "son d", "granola", "galette", "bouchee"]],
+    avoine: ["flocons d'avoine", ["avoine|gruau"], ["barre", "biscuit", "cereale", "boisson", "lait", "sachet", "instantane", "saveur", "muffin", "pain", "son d", "granola", "galette", "bouchee", "patisserie", "farine"]],
     dattes: ["dattes", ["datte"], ["carre", "barre", "biscuit", "pain", "muffin", "sirop"]],
     raisins_secs: ["raisins secs", ["raisin", "sec|secs|sultana"], ["pain", "biscuit", "cereale", "bagel", "muffin", "son", "chocolat", "yogourt", "enrobe"]],
     graines_tournesol: ["graines de tournesol", ["tournesol", "graine"], ["huile", "beurre", "pain", "craquelin", "barre", "oiseau", "semence", "margarine", "tartinade", "saveur", "pacane"]],
@@ -348,8 +348,10 @@
   // the most one fruit or vegetable costs, even on special
   // usual count in a bag of fruits or vegetables sold one by one, when the flyer gives only the bag's price
   const BAG = { avocat: 5, citron: 6, lime: 8, poivron: 3, oignon: 9, pomme: 9, poire: 6, concombre: 3, poireau: 3 };
-  const MAXEACH = { oignon: 1.5, orange: 2, pomme: 2, poire: 2, clementine: 1, citron: 1.5, lime: 1, concombre: 3.5, poivron: 3.5, avocat: 3.5, poireau: 3, laitue: 5, brocoli: 5, chou_fleur: 6 };
+  const MAXEACH = { oignon: 1.5, orange: 2, pomme: 1.25, poire: 1.5, clementine: 1, citron: 1.5, lime: 1, concombre: 3.5, poivron: 3.5, avocat: 3.5, poireau: 3, laitue: 5, brocoli: 5, chou_fleur: 6 };
   const EACH_LB = { ail: 90, orange: 2, pomme: 3, poire: 2.5, clementine: 6, citron: 4, lime: 7, concombre: 1.5, poivron: 2.5, oignon: 3, avocat: 2.5, brocoli: 1.5, chou_fleur: 0.5, laitue: 1, poireau: 2.5 };
+  // the sizes of a name, written plainly: "375 ou 500 g" and "170-280 g" become the smallest, "1/2 lb" becomes 0,5 lb
+  const sizesTxt = (name) => String(name).toLowerCase().replace(/œ/g, "oe").replace(/\b(\d+)\s*(?:-|–|à|a)\s*(\d+)\s*(un\b|unités?\b|unites?\b)/g, (m0, x, y, u) => Math.min(Number(x), Number(y)) + " " + u).replace(/(\d+(?:[.,]\d+)?)\s+ou\s+(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|lb)\b/g, (m0, x, y, u) => String(Math.min(NUM(x), NUM(y))).replace(".", ",") + " " + u).replace(/(\d+(?:[.,]\d+)?)\s*(-|–|\/)\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|lb)\b/g, (m0, x, sep, y, u) => (sep === "/" && NUM(x) < 10 ? m0 : String(Math.min(NUM(x), NUM(y))).replace(".", ",") + " " + u)).replace(/\b([1-3])\s*\/\s*([2-4])\s*(kg|lb)\b/g, (m0, x, y, u) => (Number(x) < Number(y) ? String(Math.round((x / y) * 100) / 100).replace(".", ",") + " " + u : m0));
   function sizeOf(r, ingU) {
     const post = norm(r.post), nm = norm(r.name);
     const pm = String(r.pre || "").match(/^\s*(\d+)\s*(?:\/|pour\b)/i);
@@ -360,7 +362,7 @@
     if (/^\/?\s*lb\b/.test(pst) || (/(^| )lb( |$)/.test(post) && !/\/\s*kg/.test(pst))) return { qte: 1 * mult, unite: "lb" };
     if (/^\/?\s*kg\b/.test(pst) || /(^| )kg( |$)/.test(post) && !/\d\s*\/\s*kg/.test(pst)) return { qte: 1 * mult, unite: "kg" };
     // "170-280 g", "200/475 g", "915 - 930 g": several sizes at the same price, count the smallest (never a better deal than real)
-    const raw = String(r.name).toLowerCase().replace(/œ/g, "oe").replace(/(\d+(?:[.,]\d+)?)\s*(-|–|\/)\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|lb)\b/g, (m0, x, sep, y, u) => (sep === "/" && NUM(x) < 10 ? m0 : String(Math.min(NUM(x), NUM(y))).replace(".", ",") + " " + u)).replace(/\b([1-3])\s*\/\s*([2-4])\s*(kg|lb)\b/g, (m0, x, y, u) => (Number(x) < Number(y) ? String(Math.round((x / y) * 100) / 100).replace(".", ",") + " " + u : m0)); // "1/2 lb" is half a pound
+    const raw = sizesTxt(r.name); // "1/2 lb" is half a pound
     // several products in one name ("carottes 5 lb, betteraves 5 lb et panais 1 lb"): the size written right after our product
     const key = T[r.ing] && T[r.ing][1].map((x) => String(x).split("|")[0].replace(/^=/, "")).sort((x, y) => y.length - x.length)[0];
     const own = key && raw.match(new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-zàâçéèêëîïôûù]*\\s+(\\d+(?:[.,]\\d+)?)\\s*(kg|g|ml|l|lb)\\b"));
@@ -374,8 +376,8 @@
     if (many && T[r.ing]) {
       const flat = raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       const at = Math.min(...T[r.ing][1][0].split("|").map((w) => flat.indexOf(w.replace(/^=/, ""))).filter((i) => i >= 0));
-      const after = at > 0 && isFinite(at) ? raw.slice(at).match(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|lb)\b/) : null;
-      if (after) afterQ = { qte: NUM(after[1]), unite: after[2] };
+      const after = at > 0 && isFinite(at) ? raw.slice(at).match(/(?:(\d+)\s*[x×]\s*)?(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|lb)\b/) : null;
+      if (after) afterQ = { qte: (after[1] ? Number(after[1]) : 1) * NUM(after[2]), unite: after[3] }; // "bubly (12 x 355 ml)": 12 cans
     }
     if (!own && !afterQ && firstSize >= 0 && keyAt > firstSize && / ou |, /.test(raw.slice(firstSize, keyAt))) return null; // "saucisson 375 g ou cheddar": 375 g is not the cheddar
     if (own && many) q = { qte: NUM(own[1]), unite: own[2] };
@@ -412,11 +414,22 @@
   const DELI = new Set(["jambon", "dinde_tranchee", "salami", "pepperoni", "cheddar", "mozzarella", "gruyere", "parmesan", "feta", "suisse", "fromage_tranche"]); // sold per 100 g at the counter
   const refP = (ing) => Math.max(Number(ing.p0) || 0, Number(ing.p) || 0);
   const GR = { kg: 1000, lb: 453.6, g: 1 };
+  const GR2 = { kg: 1000, lb: 453.6, g: 1, ml: 1, L: 1000 };
   function perLbNotKg(prix, s, ing) {
     const ref = refP(ing), g = (Number(s.qte) || 0) * (GR[s.unite] || 0);
     if (!(ref > 0) || !(prix > 0) || g < 900 || g > 1100) return false;
     const k = prix / g / ref, lb = prix / 453.6 / ref;
     return k < 0.5 && lb >= 0.5 && lb <= 1.5;
+  }
+  // the name's size comes after " ou " and another product: "X ou céréales granola 800 g"
+  function sizeOfOther(r) {
+    const txt = sizesTxt(r.name), at = txt.search(/\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|lb)\b/);
+    if (at < 0) return false;
+    const segs = txt.slice(0, at).split(/ ou /);
+    if (segs.length < 2) return false;
+    const last = segs[segs.length - 1];
+    const mine = T[r.ing] ? T[r.ing][1][0].split("|").some((w) => norm(last).includes(w.replace(/^=/, ""))) : false;
+    return !mine && !matches(r.ing, last);
   }
   // Raw flyer items -> app specials {ing, mag, prix, qte, unite, txt}; the ones with an unknown size are returned apart
   // oil, sauces, spices are counted in spoons: their flyer size is in ml (or g), the app turns it into spoons
@@ -460,7 +473,7 @@
         // too much for one ("Avocats des Caraïbes 4,98 $"): it is a bag; its count is not written, so the usual bag (a guess: no note)
         else if (opts.guess && BAG[r.ing]) { s = { qte: m * BAG[r.ing], unite: "u" }; guessed = true; }
       }
-      if (!s && opts.guess && ing.u === "u" && PACK[r.ing] && !sizeOf(r, "g")) { s = { qte: PACK[r.ing], unite: "u" }; guessed = true; }
+      if (!s && opts.guess && ing.u === "u" && PACK[r.ing] && !sizeOf(r, "g")) { s = { qte: PACK[r.ing], unite: "u" }; guessed = r.ing !== "oeufs"; } // eggs with no count written: always a dozen (18 and 30 are always written)
       if (!s) { unknown.push(r); continue; }
       // deli counter: "3,99 $/100 g, rég. 19,91 $/lb" sent by Flipp as "/lb". A regular price 4,4+ times the sale price is per lb vs per 100 g.
       if (!ff && s.unite === "lb" && r.orig > 0 && r.orig / r.prix >= 4.4 && r.orig / r.prix <= 12) { s = { qte: 100 * (s.qte || 1), unite: "g" }; r = Object.assign({}, r, { orig: Math.round((r.orig / 4.536) * 100) / 100 }); }
@@ -469,7 +482,20 @@
       if (!ff && ing.u === "g" && (s.unite === "kg" || s.unite === "lb") && refP(ing) > 0) {
         const ratio = r.prix / ((s.qte || 1) * GR[s.unite]) / refP(ing);
         if (ratio < 0.25 && s.unite === "kg" && ratio * 2.2046 >= 0.3 && ratio * 2.2046 <= 1.6) s = { qte: s.qte, unite: "lb" };
-        else if (ratio < 0.25 && s.unite === "lb" && DELI.has(r.ing) && ratio * 4.536 >= 0.5 && ratio * 4.536 <= 1.6) s = { qte: 100 * s.qte, unite: "g" };
+        else if (ratio < 0.4 && s.unite === "lb" && DELI.has(r.ing) && ratio * 4.536 >= 0.5 && ratio * 4.536 <= 1.6) s = { qte: 100 * s.qte, unite: "g" };
+      }
+      // "Café moulu Starbucks ou céréales granola 800 g 9,99 $": the only size is written after another product, and it makes
+      // the price unbelievably low: it is that product's size, not ours
+      if (!ff && (ing.u === "g" || ing.u === "ml") && refP(ing) > 0 && GR2[s.unite] && r.prix / (s.qte * GR2[s.unite]) / refP(ing) < 0.4 && sizeOfOther(r)) { unknown.push(r); continue; }
+      // "Lafleur (375 g) ou bacon précuit (90 g) 7,99 $": the size read makes the price unbelievable (over 2.5 times the usual);
+      // another size written in the same name gives a believable one: take it. None does: the size is wrong, skip the item.
+      if (!ff && (ing.u === "g" || ing.u === "ml") && refP(ing) > 0 && GR2[s.unite]) {
+        const rt = (q) => r.prix / (q.qte * GR2[q.unite]) / refP(ing);
+        if (rt(s) > 2.5) {
+          const alts = [...sizesTxt(r.name).matchAll(/(?:(\d+)\s*[x×]\s*)?(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|lb)\b/g)].map((a) => ({ qte: (a[1] ? Number(a[1]) : 1) * NUM(a[2]) * ((String(r.pre || "").match(/^\s*(\d+)\s*(?:\/|pour\b)/i) || [0, 1])[1] * 1), unite: a[3] === "l" ? "L" : a[3] })).filter((q) => GR2[q.unite] && (ing.u === "ml") === (q.unite === "ml" || q.unite === "L") && rt(q) >= 0.3 && rt(q) <= 2.5).sort((a, b) => rt(b) - rt(a));
+          if (alts.length) s = { qte: alts[0].qte, unite: alts[0].unite };
+          else if (rt(s) > 4) { unknown.push(r); continue; }
+        }
       }
       // mini cucumbers counted one by one: about 3 make one cucumber
       if (!ff && r.ing === "concombre" && s.unite === "u" && /\bmini/i.test(r.name) && !/\d\s*(g|kg|lb)\b/i.test(r.name)) s = { ...s, qte: Math.max(1, Math.round((s.qte / 3) * 100) / 100) };

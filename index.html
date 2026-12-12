@@ -4168,6 +4168,7 @@ const MealPh = (() => {
     async del(id) { try { await req("readwrite", (s) => s.delete(id)); } catch (e) {} delete urls[id]; },
   };
 })();
+let suHint = "", suHintRec = ""; // what the person says the photo is, and the app recipe it is
 let suDay = null, suRes = null, suBusy = false, suMsg = "", suPer = 30, suAll = false, suYear = null, suPhoto = null;
 const suMeals = (d) => (S.repas || []).filter((x) => x.d === d);
 const suTot = (d) => suMeals(d).reduce((t, x) => t + (Number(x.k) || 0), 0);
@@ -4200,6 +4201,7 @@ function rSuivi() {
       ${mac.n ? `<p class="small" style="margin:4px 0 0;text-align:center">Glucides <b>${L.FR(mac.c, 0)} g</b> · lipides <b>${L.FR(mac.l, 0)} g</b> · fibres <b>${L.FR(mac.fb, 0)} g</b> <span class="mute">(vise ≈ 30 g)</span>${mac.n < meals.length ? `<span class="mute"> · ${meals.length - mac.n} repas sans détail</span>` : ""}</p>` : ""}
       ${suCoach(d)}
       ${suNet(d)}${suWater(d)}
+      ${aiOn() ? suHintBox() : ""}
       ${aiOn() ? `<div class="row" style="gap:8px;margin-top:12px;justify-content:center"><label class="btn red" for="suShot">${suBusy ? "L'IA regarde…" : "📷 Photo de ce que je mange"}</label><input type="file" id="suShot" accept="image/*" capture="environment" hidden ${suBusy ? "disabled" : ""}>
         <label class="btn sm" for="suPick">🖼️ Choisir une photo</label><input type="file" id="suPick" accept="image/*" hidden ${suBusy ? "disabled" : ""}></div>`
         : `<p class="small mute" style="margin:10px 0 0">Ajoute ta clé Gemini dans Réglages (roue dentée) pour calculer avec une photo. Tu peux quand même écrire tes repas plus bas.</p>`}
@@ -4207,6 +4209,7 @@ function rSuivi() {
       ${r ? `<div style="margin-top:10px;padding:10px;border-radius:12px;background:var(--bg2,#f4f1ea)">
         ${suPhoto ? `<img src="${suPhoto}" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:8px">` : ""}
         <label class="small">Ce que c'est<input id="suN" maxlength="80" value="${esc(r.plat)}"></label>
+        ${r.rec && BYID[r.rec] ? `<p class="small" style="margin:6px 0 0;color:var(--green)">✅ Calories de ta recette de l'app « ${esc(BYID[r.rec].n)} » : l'IA a seulement estimé le poids (≈ ${L.FR(r.recG, 0)} g)${r.extra ? `, plus ${esc(r.extra)}` : ""}.</p>` : ""}
         <div class="small mute" style="margin:4px 0">L'IA voit environ ${L.FR(r.g, 0)} g. J'en ai mangé :</div>
         <div class="chips">${[[1, "Tout"], [0.75, "¾"], [0.5, "La moitié"], [0.25, "¼"]].map(([f, t]) => `<button class="chip" data-suport="${f}" aria-pressed="${(r.f || 1) === f}">${t}</button>`).join("")}</div>
         ${r.kcalIA != null ? `<p class="small" style="margin:8px 0 0;color:#b7791f">⚠️ L'IA disait ${L.FR(r.kcalIA, 0)} cal, mais ses protéines, glucides et lipides font ≈ ${L.FR(r.kcal, 0)} cal : j'ai mis ${L.FR(r.kcal, 0)}.</p>` : ""}
@@ -4955,13 +4958,16 @@ async function suRead(files) {
   const f = [...(files || [])].find((x) => /^image\//.test(x.type));
   if (!f || suBusy) return;
   suBusy = true; suMsg = "L'IA regarde ce que tu manges…"; suRes = null; suPhoto = null; rSuivi();
+  const hr = BYID[suHintRec], hkc = hr ? kcalOf(hr) : null;
+  if (hr && hkc && hkc.k && hkc.w) return suReadRecipe(f, hr, hkc);
+  const said = (suHint || "").trim() ? `\nLa personne précise ce que c'est : « ${suHint.trim().slice(0, 80)} ». Tiens-en compte (nom du plat, ingrédients, quantités) ; c'est plus fiable que ce que tu devines.` : "";
   const prompt = `Voici la photo de ce qu'une personne s'apprête à manger (repas, collation, boisson ou dessert, au Québec). Estime de façon réaliste :
 - le nom en français (court),
 - le poids total de nourriture en grammes (compare avec l'assiette, les ustensiles, l'emballage),
 - les calories, les protéines, les glucides, les lipides (gras) et les fibres (en g) de TOUT ce qui est sur la photo, sauces, gras et boissons compris,
 - 0 à 2 conseils courts pour alléger la prochaine fois (sans être moralisateur ; rien si c'est déjà léger).
 Si c'est un produit emballé avec un tableau de valeur nutritive lisible, utilise-le.
-Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"kcal":620,"prot":35,"gluc":60,"lip":25,"fib":6,"conseils":["…"]}`;
+Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"kcal":620,"prot":35,"gluc":60,"lip":25,"fib":6,"conseils":["…"]}${said}`;
   try {
     const small = await shrinkImg(f, 1600);
     const j = AI.extractJSON(await askAI(prompt, { images: [small], maxTokens: 2000, json: true }), "object");
@@ -4971,6 +4977,45 @@ Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"kcal":620,"prot":35,"gl
     suPhoto = URL.createObjectURL(suRes.blob); suMsg = "";
   } catch (e) { suMsg = "Ça n'a pas marché : " + (e.message || "erreur") + ". Réessaie, ou écris le repas à la main plus bas."; }
   suBusy = false; rSuivi();
+}
+// The person said the photo is one of the app's recipes: its calories are known, the AI only estimates how many grams
+// of it are on the plate, and what else is there (bread, salad, drink...).
+async function suReadRecipe(f, r, kc) {
+  const per100 = Math.round((kc.k / kc.w) * 100);
+  const prompt = `Voici la photo de ce qu'une personne s'apprête à manger (au Québec). Elle dit que c'est la recette « ${r.n} » de son app (≈ ${per100} cal pour 100 g, déjà calculées : ne les recalcule pas).${(suHint || "").trim() && norm(suHint) !== norm(r.n) ? ` Elle précise : « ${suHint.trim().slice(0, 80)} ».` : ""}
+Estime seulement :
+- "g_recette" : le poids en grammes de cette recette dans l'assiette (compare avec l'assiette, les ustensiles, le contenant),
+- "extra" : tout ce qui n'est PAS cette recette (pain, salade, sauce à part, boisson…) : son nom court, son poids et ses calories, protéines, glucides, lipides et fibres (en g) ; tout à 0 et nom vide s'il n'y a rien d'autre,
+- 0 à 2 conseils courts pour alléger la prochaine fois (rien si c'est déjà léger).
+Réponds UNIQUEMENT par ce JSON : {"g_recette":350,"extra":{"nom":"","g":0,"kcal":0,"prot":0,"gluc":0,"lip":0,"fib":0},"conseils":["…"]}`;
+  try {
+    const small = await shrinkImg(f, 1600);
+    const j = AI.extractJSON(await askAI(prompt, { images: [small], maxTokens: 1500, json: true }), "object");
+    const g = Math.round(Number(j && j.g_recette) || 0);
+    if (!j || !(g > 0)) throw new Error("je n'ai pas vu la recette dans l'assiette");
+    const x = recPlate(r, g, []), e = j.extra && typeof j.extra === "object" ? j.extra : {}, num = (v) => Math.max(0, Math.round(Number(v) || 0));
+    const ek = num(e.kcal), en = ek > 0 ? String(e.nom || "autre chose").slice(0, 40) : "";
+    suRes = { plat: (r.n.split(" (")[0] + (en ? " + " + en.toLowerCase() : "")).slice(0, 80), g: g + (ek ? num(e.g) : 0), kcal: x.k + ek, prot: x.p + (ek ? num(e.prot) : 0), c: x.c + (ek ? num(e.gluc) : 0), l: x.l + (ek ? num(e.lip) : 0), fb: x.fb + (ek ? num(e.fib) : 0), f: 1,
+      rec: r.id, recG: g, extra: en ? `${en.toLowerCase()} (≈ ${ek} cal, estimé par l'IA)` : "",
+      conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 2).map((c) => String(c).slice(0, 160)), blob: await shrinkImg(f, 480) };
+    suPhoto = URL.createObjectURL(suRes.blob); suMsg = "";
+  } catch (e) { suMsg = "Ça n'a pas marché : " + (e.message || "erreur") + ". Réessaie, ou utilise « Une recette de l'app (au poids) » plus bas."; }
+  suBusy = false; rSuivi();
+}
+// "Ce que c'est" before the photo: free words for the AI, and the app recipes that match them
+function suHintMatches() {
+  const words = norm(suHint || "").split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
+  if (!words.length) return (S.menu || []).map((id) => BYID[id]).filter(Boolean).slice(0, 6);
+  return REC.concat(COL).map((r) => { const n = norm(r.n); return [r, words.filter((w) => n.includes(w)).length]; })
+    .filter(([, sc]) => sc === words.length || sc >= 2).sort((a, b) => b[1] - a[1] || a[0].n.length - b[0].n.length).slice(0, 6).map(([r]) => r);
+}
+function suHintBox() {
+  const list = suHintMatches(), hr = BYID[suHintRec], hkc = hr ? kcalOf(hr) : null;
+  const chip = (x) => `<button class="chip" data-suhintrec="${x.id}" aria-pressed="${x.id === suHintRec}" style="${x.id === suHintRec ? "background:var(--redbg);color:#fff;border-color:var(--redbg);font-weight:700" : ""}">${esc(x.n.length > 48 ? x.n.slice(0, 46) + "…" : x.n)}</button>`;
+  return `<div style="margin-top:12px"><label class="small" for="suHint"><b>Ce que c'est</b> <span class="mute">(optionnel, avant la photo : aide l'IA)</span></label>
+    <input id="suHint" maxlength="80" autocomplete="off" placeholder="ex. lasagne minceur, ou pâté chinois + salade" value="${esc(suHint)}">
+    ${list.length ? `<p class="small mute" style="margin:6px 0 4px">${(suHint || "").trim() ? "C'est une de tes recettes ? Touche-la :" : "Du menu de la semaine ? Touche la recette :"}</p><div class="chips">${list.map(chip).join("")}</div>` : ""}
+    ${hr && hkc && hkc.k && hkc.w ? `<p class="small" style="margin:6px 0 0;color:var(--green)">✅ L'IA va prendre les calories de ta recette (≈ ${Math.round((hkc.k / hkc.w) * 100)} cal pour 100 g) et estimer seulement le poids dans l'assiette.</p>` : ""}</div>`;
 }
 // Calories that agree with the macros: 4 cal per g of protein and of digestible carbs, 2 per g of fiber, 9 per g of fat.
 // The photo AI sometimes gives calories far from its own macros (e.g. 150 cal with 27 g protein and 15 g fat = ~300 cal).
@@ -4985,8 +5030,8 @@ async function suAdd() {
   const num = (sel) => Math.max(0, Math.round(Number(($(sel) || {}).value) || 0));
   const k = num("#suK"), p = num("#suP"), c = num("#suC"), l = num("#suL"), fb = num("#suFb"), g = $("#suG") ? num("#suG") : Math.round(r.g * (r.f || 1)), n = String($("#suN").value || r.plat).trim().slice(0, 80);
   if (r.blob) await MealPh.put(id, r.blob);
-  S.repas = (S.repas || []).concat({ id, d, t: d === today() ? now.toTimeString().slice(0, 5) : "", n, k, p, c, l, fb, ...(g ? { g } : {}), ph: r.blob ? 1 : 0 });
-  suRes = null; suPhoto = null; save(); toast(`Ajouté : ${L.FR(k, 0)} cal`); rSuivi();
+  S.repas = (S.repas || []).concat({ id, d, t: d === today() ? now.toTimeString().slice(0, 5) : "", n, k, p, c, l, fb, ...(g ? { g } : {}), ...(r.rec ? { rec: r.rec } : {}), ph: r.blob ? 1 : 0 });
+  suRes = null; suPhoto = null; suHint = ""; suHintRec = ""; save(); toast(`Ajouté : ${L.FR(k, 0)} cal`); rSuivi();
 }
 function zoomSrc(src, caption) {
   closeZoom();
@@ -7654,6 +7699,7 @@ document.addEventListener("click", (e) => {
   if (d.exopause && exoRun) { if (exoRun.paused) { exoRun.paused = false; exoRun.t0 = Date.now(); } else { exoRun.acc = exoElapsed(); exoRun.paused = true; } const v = document.querySelector("#exo video"); if (v) exoRun.paused ? v.pause() : v.play(); const b = document.querySelector("[data-exopause]"); if (b) b.textContent = exoRun.paused ? "▶ Continuer" : "⏸ Pause"; return; }
   if (d.exoskip && exoRun) { let s = 0; if (exoElapsed() >= 0) for (let i = 0; i <= exoRun.i; i++) s += exoRun.p.steps[i].sec; exoRun.acc = s; /* during the 5 s to get ready: start now */ exoRun.t0 = Date.now(); exoRun.left = null; return exoTick(); }
   if (d.pedo) return pedoToggle();
+  if (d.suhintrec) { if (suHintRec === d.suhintrec) { suHintRec = ""; } else { suHintRec = d.suhintrec; suHint = (BYID[d.suhintrec] || {}).n || suHint; } return rSuivi(); }
   if (d.surec) { suRecId = suRecId === d.surec ? "" : d.surec; suRecPre = null; return rSuivi(); }
   if (d.coachok || d.coachedit) { const r = BYID[d.coachok || d.coachedit], left = suGoal() - suTot(today()); if (!r) return; const c = coachPlan(r, left);
     if (d.coachedit) { suRecId = r.id; suRecPre = { id: r.id, g: c.g, sg: c.sg }; rSuivi(); const f = $("#suRecForm"); if (f) f.scrollIntoView({ block: "center" }); return; }
@@ -7963,6 +8009,7 @@ document.addEventListener("input", (e) => {
     if (id === "rcKg") R[k + "Kg"] = e.target.value; else if (id === "rcHeure") R.heure = e.target.value; else if (id === "rcFarce") R.farce = e.target.checked; else if (id === "rcLent") R.lent = e.target.checked;
     save(false); const o = $("#rcOut"), r = BYID[S.open]; if (o && r) o.innerHTML = rotiOut(r); return; }
   if (e.target.id === "addTxt") return renderSugg();
+  if (e.target.id === "suHint") { clearTimeout(qTimer); qTimer = setTimeout(() => { suHint = e.target.value; if (suHintRec && BYID[suHintRec] && norm(suHint) !== norm(BYID[suHintRec].n)) suHintRec = ""; keepTyping("v-suivi", rSuivi); }, 300); return; }
   if (e.target.id === "suRecQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { suRecQ = e.target.value; suRecId = ""; keepTyping("v-suivi", rSuivi); }, 250); return; }
   if (e.target.id === "suG" && suRes && suRes.g) { const g = Number(e.target.value) || 0; if (g <= 0) return; const r = suRes; r.f = g / r.g;
     [["#suK", r.kcal], ["#suP", r.prot], ["#suC", r.c], ["#suL", r.l], ["#suFb", r.fb]].forEach(([sel, v]) => { const el = $(sel); if (el) el.value = Math.round((v || 0) * r.f); });

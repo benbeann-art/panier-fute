@@ -3769,7 +3769,7 @@ function searchScore(r, words, fuzzy) {
 }
 
 // ---------- nutrition (approximate): [kcal, protein g] per recipe unit ----------
-const NUT = { dinde_entiere: [1.05, 0.13],  poulet_poitrine: [1.2, .225], poulet_cuisse: [1.21, .2], poulet_pilon: [1.2, .13], poulet_entier: [1.5, .17], boeuf_hache: [2.5, .17], boeuf_hache_xm: [1.76, .2], boeuf_cubes: [1.6, .21],
+const NUT = { dinde_entiere: [1.05, 0.13],  poulet_poitrine: [1.2, .225], poulet_cuisse: [1.21, .2], poulet_pilon: [1.2, .13], poulet_entier: [1.5, .17], boeuf_hache: [2.5, .17], boeuf_hache_xm: [1.6, .18], boeuf_cubes: [1.6, .21],
   boeuf_bifteck: [1.7, .22], boeuf_roti: [1.6, .22], porc_filet: [1.2, .21], porc_epaule: [2.4, .17], porc_cotelettes: [1.6, .18], cotes_levees: [1.9, .11], porc_hache: [2.6, .17],
   saucisses: [3, .13], dinde_hachee: [1.5, .19], jambon: [1.2, .18], bacon: [3, .12], dinde_tranchee: [1, .18], saumon: [2, .2], truite: [1.4, .2], tilapia: [.96, .2], sole: [.86, .18], crevettes: [.85, .2],
   thon: [140, 30], oeufs: [72, 6.3], pois_chiches: [500, 27], lentilles: [400, 30], haricots_noirs: [400, 26], haricots_rouges: [400, 26], tofu: [640, 68], oignon: [60, 1.6], ail: [4, .2],
@@ -3795,7 +3795,7 @@ const NUT = { dinde_entiere: [1.05, 0.13],  poulet_poitrine: [1.2, .225], poulet
   ail_poudre: [10, .5], oignon_poudre: [8, .3], curcuma: [8, .2], herbes_prov: [3, .1], romarin: [3, .1], sarriette: [3, .1], muscade: [12, .1], girofle: [7, .1], poudre_pate: [2, 0] };
 // carbs, fat, fiber: per 100 g [kcal, carbs, fat, fiber] (USDA-type averages). Only the proportions are used: they are
 // scaled to the calories of each NUT unit, so the units always match NUT.
-const MAC100 = { dinde_entiere:[105,0,6.5,0], poulet_poitrine:[120,0,2.6,0],poulet_cuisse:[121,0,4.5,0],poulet_pilon:[120,0,4,0],poulet_entier:[150,0,9,0],boeuf_hache:[250,0,20,0],boeuf_hache_xm:[176,0,10,0],boeuf_cubes:[160,0,7,0],
+const MAC100 = { dinde_entiere:[105,0,6.5,0], poulet_poitrine:[120,0,2.6,0],poulet_cuisse:[121,0,4.5,0],poulet_pilon:[120,0,4,0],poulet_entier:[150,0,9,0],boeuf_hache:[250,0,20,0],boeuf_hache_xm:[160,0,9,0],boeuf_cubes:[160,0,7,0],
   boeuf_bifteck:[170,0,8,0],boeuf_roti:[160,0,7,0],porc_filet:[120,0,3.5,0],porc_epaule:[240,0,19,0],porc_cotelettes:[160,0,9,0],cotes_levees:[190,0,16,0],porc_hache:[260,0,21,0],
   saucisses:[300,2,26,0],dinde_hachee:[150,0,8,0],jambon:[120,2,5,0],bacon:[300,1,26,0],dinde_tranchee:[100,3,2,0],saumon:[200,0,13,0],truite:[140,0,6,0],tilapia:[96,0,1.7,0],sole:[86,0,1.2,0],crevettes:[85,0.2,0.5,0],
   thon:[116,0,1,0],oeufs:[143,0.7,9.5,0],pois_chiches:[139,22.5,2.6,6.2],lentilles:[116,20,0.4,7.9],haricots_noirs:[132,24,0.5,8.7],haricots_rouges:[127,22.8,0.5,6.4],tofu:[144,3,8.7,2.3],oignon:[40,9.3,0.1,1.7],ail:[149,33,0.5,2.1],

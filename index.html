@@ -214,6 +214,13 @@ body:has(#timers:not([hidden])){padding-bottom:calc(170px + env(safe-area-inset-
 .art .ph.col{aspect-ratio:4/3}
 .ph .cred{position:absolute;right:6px;bottom:6px;max-width:80%;font-size:10px;line-height:1.3;color:#fff;background:rgba(0,0,0,.55);padding:1px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero{margin:0 0 10px;border-radius:14px;overflow:hidden;max-width:520px}
+.picw{position:relative}
+.rec .picw{margin:-12px -14px 4px}.rec .picw .pic{margin:0}
+.cook .thumbw{width:84px;flex:none;align-self:flex-start}
+.zbtn{position:absolute;top:0;right:0;width:58px;height:58px;border:0;padding:0;background:none;color:#fff;cursor:pointer;border-top-right-radius:14px;overflow:hidden}
+.zbtn::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.62);clip-path:polygon(0 0,100% 0,100% 100%)}
+.zbtn span{position:absolute;top:6px;right:8px;font-size:20px;line-height:1;font-weight:700}
+.cook .zbtn{width:34px;height:34px;border-top-right-radius:10px}.cook .zbtn span{top:3px;right:4px;font-size:13px}
 .cook .thumb{width:84px;border:0;padding:0;border-radius:10px;overflow:hidden;background:none}
 .rec .nm{font-weight:800;font-size:17px;line-height:1.25;background:none;border:0;padding:0;text-align:start}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
@@ -3168,7 +3175,7 @@ function rHome() {
     ${z === "garde" ? `<label class="chk" style="margin-top:10px"><input type="checkbox" id="spicesHome" ${S.spicesHome !== false ? "checked" : ""}>J'ai les épices et condiments de base (sel, poivre, huile, épices…)</label>` : ""}
     <h2>Recettes avec ce que j'ai</h2>
     ${aiOn() ? `<button class="btn sm red" id="invAsk" style="margin-bottom:10px">Demander à l'IA une recette avec mon stock</button>` : ""}
-    ${rec.length ? `<div class="recs">${rec.map((x) => `<article class="rec"><button class="pic" data-zoom="${x.r.id}" aria-label="Voir la photo en grand">${pic(x.r)}</button>
+    ${rec.length ? `<div class="recs">${rec.map((x) => `<article class="rec"><div class="picw picw"><button class="pic" data-open="${x.r.id}" aria-label="Ouvrir la recette">${pic(x.r)}</button><button class="zbtn" data-zoom="${x.r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div>
       <button class="nm" data-open="${x.r.id}">${esc(x.r.n)}</button>
       ${x.urgent ? `<p class="small" style="margin:0;color:var(--red);font-weight:700">Utilise ce qui expire bientôt</p>` : ""}
       <p class="small" style="margin:0">${x.miss.length ? `Il manque : ${x.miss.slice(0, 5).map((id) => esc(ING[id].n.split(" (")[0])).join(", ")}${x.miss.length > 5 ? "…" : ""}` : "<b style='color:var(--green)'>Tu as tout !</b>"}</p>
@@ -3186,7 +3193,7 @@ function colMenuBox() {
   return `<h2>Collations de la semaine</h2>
     <p class="small mute" style="margin:0 0 8px">${c.pers} personne${c.pers > 1 ? "s" : ""} × ${c.jours} jours × ${c.rpj} collation${c.rpj > 1 ? "s" : ""} par jour (à changer en haut de l'onglet Collations). Les collations au four se font d'avance, les fruits et légumes se coupent le matin.</p>
     ${cols.map((id) => { const r = BYID[id];
-      return `<div class="cook"><button class="thumb" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button><div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
+      return `<div class="cook"><div class="picw thumbw"><button class="thumb" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div><div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="small mute">${r.lot ? `${esc(r.lot)} · ` : ""}À préparer : <b>${(r.g || []).includes("a_l_avance") ? dayName(-1) + " (avant la semaine)" : "le matin même (ou la veille)"}</b> ${r.lot ? "" : ` · ${L.portions(c)} collations`}${(() => { const n = nutrition(r); return kcalOf(r).ok && n.kcal ? ` · <b>${Math.round(n.kcal / 10) * 10} cal</b> chacune` : ""; })()} · ≈ ${L.FR(recipeCost(r), 2)} $</div>
       ${isCooked(r.id) ? `<button class="btn sm" data-uncook="${r.id}" title="Annuler">✓ Préparée</button>` : `<button class="btn sm red" data-cooked="${r.id}">C'est préparé</button>`}
       <button class="btn sm" data-coltg="${r.id}">Retirer</button></div></div>`; }).join("")}
@@ -3223,7 +3230,7 @@ function rMenu() {
   const cooks = plan.info.map((x) => {
     const r = BYID[x.id];
     const when = x.cook.day < 0 ? dayName(-1) + " soir (avant le début)" : dayName(x.cook.day) + " soir";
-    return `<div class="cook"><button class="thumb" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button><div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
+    return `<div class="cook"><div class="picw thumbw"><button class="thumb" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div><div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="small mute">À cuisiner : <b>${when}</b> · ${cfgTxt(cfgOf(r.id))} · ${x.slots.length} repas${x.extra ? ` · ${x.extra} repas de surplus <button class="btn sm" data-frz="${r.id}" data-por="${x.extra * cfgOf(r.id).pers}">Mettre au congélateur</button>` : ""}</div></div>
       ${isCooked(r.id) ? `<button class="btn sm" data-uncook="${r.id}" title="Annuler">✓ Cuisinée</button>` : `<button class="btn sm red" data-cooked="${r.id}">C'est cuisiné</button>`}
       <button class="btn sm" data-rm="${r.id}">Retirer</button></div>`;
@@ -4997,7 +5004,7 @@ function minceSnacks(list) {
       <p class="small" style="margin:4px 0 0">À part des repas. Elles suivent ton menu minceur : « Faire mon menu Minceur » en choisit aussi pour chaque jour, et elles vont dans le menu de la semaine et la liste d'épicerie.</p>
       <div class="row" style="gap:8px;margin-top:8px;align-items:center"><button class="btn sm red" data-go="col-mince">Choisir mes collations minceur de la semaine</button>${inMenu ? `<span class="small"><b>${inMenu}</b> dans ton menu</span>` : ""}</div></div>
     <div class="recs">${list.map(({ r, x }) => { const on = (S.col || []).includes(r.id);
-      return `<article class="rec"><button class="pic" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
+      return `<article class="rec"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="chips"><span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">≈ ${x.k} kcal par portion</span><span class="chip">${fmtTime(r.t)}</span></div>
       <div class="foot"><span class="small">${Math.round(nutrition(r).prot)} g protéines</span><button class="btn sm ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans le menu" : "+ Ajouter"}</button></div></article>`; }).join("")}</div>`;
 }
@@ -5005,7 +5012,7 @@ function minceSnacks(list) {
 function recCard(r, mine, you) {
   mine = mine || [];
     const s = scoreOf(r.id), on = S.menu.includes(r.id);
-    return `<article class="rec"><button class="pic" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
+    return `<article class="rec"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="chips">${r.ia ? `<span class="chip sp">Nouvelle (IA)</span>` : ""}${S.aime[r.id] === 1 ? `<span class="chip">J'aime</span>` : ""}<span class="chip">${esc(r.c)}</span><span class="chip">Lunch : ${LUNCH[r.l][0]}</span><span class="chip">${fmtTime(r.t)}</span>${kcalChip(r)}${you ? youChip(r) : ""}
       ${mine.map((n) => `<span class="chip" style="background:var(--red);color:#fff;border-color:var(--red)">✓ ${esc(n)}</span>`).join("")}
       ${s.hits.filter((h) => !mine.includes(ING[h.id].n.split(" (")[0])).slice(0, 3).map((h) => `<span class="chip sp">${esc(ING[h.id].n.split(" (")[0])} ${noteTxt(h.cote)}/10</span>`).join("")}</div>
@@ -5062,7 +5069,7 @@ function rRec() {
         ${iaAskMsg ? `<p class="small mute" style="margin:8px 0 0">${esc(iaAskMsg)}</p>` : ""}`
       : `<p class="small mute" style="margin:0">Ajoute ta clé Gemini dans Réglages (roue dentée) pour demander des recettes à l'IA.</p>`}
     </details>`}
-    ${iaProps.length ? `<h2 style="margin-top:4px">Propositions de l'IA</h2><div class="recs" style="margin-bottom:18px">${iaProps.map((r) => `<article class="rec" style="outline:2px solid var(--yel)"><button class="pic" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button>
+    ${iaProps.length ? `<h2 style="margin-top:4px">Propositions de l'IA</h2><div class="recs" style="margin-bottom:18px">${iaProps.map((r) => `<article class="rec" style="outline:2px solid var(--yel)"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div>
       <button class="nm" data-open="${r.id}">${esc(r.n)}</button><p class="small" style="margin:0">${esc(r.why)}</p>
       <div class="chips"><span class="chip">${esc(r.c)}</span><span class="chip">Lunch : ${LUNCH[r.l][0]}</span><span class="chip">${fmtTime(r.t)}</span></div>
       <div class="foot"><button class="btn sm" data-open="${r.id}">Voir</button><button class="btn sm red" data-keep="${r.id}">Garder dans l'app</button></div></article>`).join("")}</div>` : ""}
@@ -5309,7 +5316,7 @@ function rCol() {
   const usedIng = [...new Set(COL.flatMap((r) => r.i.map((l) => l[0])))].filter((k) => ix[k] && ix[k][0].cote >= 2 && !/épices/.test(ING[k].r))
     .sort((a, b) => (ix[b][0].cote || 0) - (ix[a][0].cote || 0));
   const card = (x) => { const r = x.r, on = S.col.includes(r.id);
-    return `<article class="rec"><button class="pic" data-zoom="${r.id}" aria-label="Voir la photo en grand">${pic(r)}</button><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
+    return `<article class="rec"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="chips"><span class="chip">${esc(r.sc)}</span><span class="chip">${fmtTime(r.t)}</span>${(() => { const n = nutrition(r); return kcalOf(r).ok && n.kcal ? `<span class="chip"><b>${Math.round(n.kcal / 10) * 10} cal</b> · ${Math.round(n.prot)} g prot.</span>` : ""; })()}${(r.g || []).includes("a_l_avance") ? `<span class="chip">À faire d'avance</span>` : ""}
       ${x.h.slice(0, 3).map((h) => `<span class="chip sp">${esc(ING[h.k].n.split(" (")[0])} ${noteTxt(h.sp.cote)}/10 · ${esc(h.sp.mag)}</span>`).join("")}</div>
       <p class="small mute" style="margin:6px 0 0">${esc(String(r.keep || "").split(/(?<=\.) /)[0])}</p>

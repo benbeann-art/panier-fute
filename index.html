@@ -3908,6 +3908,7 @@ function rMince() {
   const by = S.msort || (myNumbers() ? "toi" : "spec");
   pool.sort(by === "toi" ? (a, b) => fitScore(b) + scoreOf(b.id).save / 5 - fitScore(a) - scoreOf(a.id).save / 5 : by === "kcal" ? (a, b) => kcalOf(a).k - kcalOf(b).k : by === "gros" ? (a, b) => kcalOf(b).w / kcalOf(b).k - kcalOf(a).w / kcalOf(a).k : by === "prot" ? (a, b) => protPer100(b) - protPer100(a)
     : (a, b) => scoreOf(b.id).save - scoreOf(a.id).save || kcalOf(a).k - kcalOf(b).k);
+  if (isKid()) { $("#v-minceur").innerHTML = `<h1>Minceur</h1>${minceTop()}`; return; } // a child profile: no slimming recipes
   const snacks = minceSnackList(), tab = S.mtab === "col" ? "col" : "repas";
   const tabs = `<div class="seg" role="group" aria-label="Repas ou collations" style="margin:4px 0 12px;display:flex">
     <button data-mtab="repas" aria-pressed="${tab === "repas"}" style="flex:1;font-weight:800">🍽️ Repas minceur</button><button data-mtab="col" aria-pressed="${tab === "col"}" style="flex:1;font-weight:800">🍎 Collations minceur (${snacks.length})</button></div>`;
@@ -3924,8 +3925,30 @@ function rMince() {
 }
 // ---- personal numbers (Mifflin-St Jeor) ----
 function lastKg() { const W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d)), w = W[W.length - 1]; return w ? ((S.poidsU || "lb") === "lb" ? w.v * 0.45359237 : w.v) : 0; }
+// ---- child profile (8 to 14 years): Health Canada's estimated energy needs by age, sex and activity, and the DRI for the rest.
+// A child is never put on a diet: the calories are what it takes to grow well, not a limit.
+const KID_KCAL = { H: { 8: [1500, 1750, 2000], 10: [1700, 2000, 2300], 12: [1900, 2250, 2600], 14: [2300, 2700, 3100] }, F: { 8: [1400, 1600, 1850], 10: [1500, 1800, 2050], 12: [1700, 2000, 2250], 14: [1750, 2100, 2350] } };
+const KID_ACT = ["Peu actif (surtout assis, écrans)", "Un peu actif (bouge chaque jour : marche, jeux dehors)", "Actif (sport ou jeux qui essoufflent, 1 h par jour et plus)"];
+function kidNeeds(pr) {
+  const a = Math.max(8, Math.min(14, Math.round(Number(pr.age) || 8))), s = pr.sexe === "F" ? "F" : "H", act = Math.max(0, Math.min(2, Number(pr.act) || 0));
+  const kcal = KID_KCAL[s][a >= 14 ? 14 : a >= 12 ? 12 : a >= 10 ? 10 : 8][act];
+  const g = (pct, per) => Math.round((kcal * pct) / per / 5) * 5, young = a <= 8, teen = a >= 14;
+  return { age: a, sexe: s, act, kcal,
+    protMin: young ? 19 : teen ? (s === "H" ? 52 : 46) : 34, protHi: g(0.3, 4), // the RDA, and up to 30 % of calories
+    carb: [g(0.45, 4), g(0.65, 4)], fat: [g(0.25, 9), g(0.35, 9)],
+    fib: young ? 25 : teen ? (s === "H" ? 38 : 26) : s === "H" ? 31 : 26,
+    sugarMax: Math.round((kcal * 0.1) / 4), // free sugars: under 10 % of calories
+    sodium: young ? 1500 : teen ? 2300 : 1800, calcium: young ? 1000 : 1300, iron: young ? 10 : teen ? (s === "H" ? 11 : 15) : 8, vitD: 600,
+    treat: Math.round((kcal * 0.1) / 10) * 10 };
+}
+const isKid = () => !!(S.prof && S.prof.enfant);
 function myNumbers() {
   const pr = S.prof, kg = lastKg();
+  if (pr && pr.enfant) { // a child: the goal is the calories to grow well, never a deficit
+    if (!pr.age) return null;
+    const k = kidNeeds(pr);
+    return { kid: true, need: k, maint: k.kcal, maintF: k.kcal, rb: null, advice: k.kcal, goal: k.kcal, lbWeek: 0, prot: k.protMin, meal: Math.round((k.kcal * 0.3) / 25) * 25, floor: k.kcal };
+  }
   if (!pr || !pr.age || !pr.cm || !kg) return null;
   const bmr = 10 * kg + 6.25 * pr.cm - 5 * pr.age + (pr.sexe === "F" ? -161 : 5);
   // activity from the steps of a work day and of a day off, plus sport (hours per week, ~5 MET above rest)
@@ -4130,7 +4153,7 @@ const MealPh = (() => {
 let suDay = null, suRes = null, suBusy = false, suMsg = "", suPer = 30, suAll = false, suYear = null, suPhoto = null;
 const suMeals = (d) => (S.repas || []).filter((x) => x.d === d);
 const suTot = (d) => suMeals(d).reduce((t, x) => t + (Number(x.k) || 0), 0);
-const suGoal = () => { const n = myNumbers(); return Number(S.kcalJour) || (n && n.goal) || 0; };
+const suGoal = () => { const n = myNumbers(); return n && n.kid ? n.goal : Number(S.kcalJour) || (n && n.goal) || 0; };
 const suFmt = (v) => L.FR(v, 1).replace(/,0$/, "");
 const suSign = (v) => (Math.abs(v) < 0.05 ? "0" : (v < 0 ? "−" : "+") + suFmt(Math.abs(v))); // −0,8 / +1,2 / 0
 const suDate = (d) => frDate(d) + (d.slice(0, 4) !== today().slice(0, 4) ? " " + d.slice(0, 4) : "");
@@ -4154,7 +4177,7 @@ function rSuivi() {
       ${d !== today() ? `<div style="text-align:center;margin-top:4px"><button class="btn sm" data-sud="0">Revenir à aujourd'hui</button></div>` : ""}
       <div style="margin-top:10px;font-size:26px;font-weight:900;text-align:center">${L.FR(tot, 0)}${goal ? ` <span style="font-size:16px;font-weight:600">/ ${L.FR(goal, 0)} cal</span>` : " cal"}</div>
       ${goal ? `<div style="height:12px;border-radius:6px;background:#e4e0d8;overflow:hidden;margin:6px 0"><div style="height:100%;width:${pct}%;background:${over ? "var(--red)" : "#2e8b47"}"></div></div>
-        <p class="small" style="margin:0;text-align:center">${over ? `<b style="color:var(--red)">${L.FR(tot - goal, 0)} cal de trop</b>` : `<b style="color:var(--green)">Il reste ${L.FR(goal - tot, 0)} cal</b>`} · ${L.FR(prot, 0)} g de protéines${n ? ` (vise ≈ ${n.prot} g)` : ""}</p>`
+        <p class="small" style="margin:0;text-align:center">${over && n && n.kid ? `<b style="color:#b7791f">${L.FR(tot - goal, 0)} cal de plus que le repère</b> <span class="mute">(correct si c\u2019est la faim et de bons aliments)</span>` : over ? `<b style="color:var(--red)">${L.FR(tot - goal, 0)} cal de trop</b>` : `<b style="color:var(--green)">Il reste ${L.FR(goal - tot, 0)} cal</b>`} · ${L.FR(prot, 0)} g de protéines${n ? ` (vise ≈ ${n.prot} g)` : ""}</p>`
         : `<p class="small mute" style="margin:4px 0 0;text-align:center">Mets ton objectif de calories dans l'onglet Minceur pour voir ce qui reste.</p>`}
       ${mac.n ? `<p class="small" style="margin:4px 0 0;text-align:center">Glucides <b>${L.FR(mac.c, 0)} g</b> · lipides <b>${L.FR(mac.l, 0)} g</b> · fibres <b>${L.FR(mac.fb, 0)} g</b> <span class="mute">(vise ≈ 30 g)</span>${mac.n < meals.length ? `<span class="mute"> · ${meals.length - mac.n} repas sans détail</span>` : ""}</p>` : ""}
       ${suCoach(d)}
@@ -4956,6 +4979,7 @@ function zoomSrc(src, caption) {
 
 // Goal, weight follow-up and "Minceur menu" button, at the top of the Minceur page
 function minceTop() {
+  if (isKid()) return `<div class="card" style="margin-bottom:12px;border:2px solid #1f6fb2">${myNumbersBox()}</div>`;
   const goal = Number(S.kcalJour) || 0, u = S.poidsU || "lb", W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d));
   const last = W[W.length - 1], first = W[0], diff = last && first ? last.v - first.v : 0;
   const fmt = (v) => L.FR(v, 1).replace(/,0$/, "");
@@ -4987,7 +5011,50 @@ function profilesBar() {
     <select id="profSel" style="max-width:160px">${names.map((n, i) => `<option value="${i}" ${i === cur ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>
     <button class="btn sm" data-profnew="1">+ Nouveau profil</button>${S.profils.length > 1 ? `<button class="btn sm" data-profdel="1">Supprimer ce profil</button>` : ""}</div>`;
 }
+function kidBox() {
+  const pr = S.prof || {}, n = myNumbers(), k = n && n.need, nom = esc(S.nomProfil && !/^Profil \d+$/.test(S.nomProfil) ? S.nomProfil : "ton enfant");
+  const pctOf = (v, max) => Math.round((v / max) * 100) + " %";
+  const row = (a, b) => `<tr><td style="padding:4px 8px 4px 0;vertical-align:top"><b>${a}</b></td><td style="padding:4px 0">${b}</td></tr>`;
+  const form = `<details style="margin-top:8px" ${k && !profOpen ? "" : "open"}><summary class="btn sm" style="display:inline-block">Modifier le profil enfant (nom, âge, activité)</summary>
+    <form id="kidForm" class="grid2" style="margin-top:8px">
+      <label class="small">Prénom<input id="kNom" maxlength="20" value="${esc(S.nomProfil && !/^Profil \d+$/.test(S.nomProfil) ? S.nomProfil : "")}"></label>
+      <label class="small">Sexe<select id="kSexe"><option value="H" ${pr.sexe !== "F" ? "selected" : ""}>Garçon</option><option value="F" ${pr.sexe === "F" ? "selected" : ""}>Fille</option></select></label>
+      <label class="small">Âge<select id="kAge">${[8, 9, 10, 11, 12, 13, 14].map((a) => `<option value="${a}" ${Number(pr.age) === a ? "selected" : ""}>${a} ans</option>`).join("")}</select></label>
+      <label class="small">Activité<select id="kAct">${KID_ACT.map((t, i) => `<option value="${i}" ${(Number(pr.act) || 0) === i ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+      <button class="btn sm red" style="align-self:end">Enregistrer et calculer</button></form>
+    <button class="btn sm" data-profadult="1" style="margin-top:6px">Ce profil est pour un adulte</button></details>`;
+  if (!k) return `${profilesBar()}<b>Profil enfant (8 à 14 ans)</b><p class="small mute" style="margin:6px 0 0">Choisis l'âge, le sexe et l'activité : l'app montre tout ce qu'il faut par jour pour grandir en santé.</p>${form}`;
+  const sex = k.sexe === "F" ? "fille" : "garçon", il = k.sexe === "F" ? "elle" : "il", actW = KID_ACT[k.act].split(" (")[0].toLowerCase().replace(/actif$/, k.sexe === "F" ? "active" : "actif");
+  return `${profilesBar()}<b>Pour grandir en santé : ${nom}</b>
+    <p class="small" style="margin:6px 0 0">${k.age} ans, ${sex}, ${actW}. Ce qu'il faut <b>chaque jour</b> :</p>
+    <table class="small" style="border-collapse:collapse;margin-top:6px;width:100%">
+      ${row("Calories", `≈ <b>${L.FR(k.kcal, 0)}</b> par jour. C'est un repère, pas une limite : ${k.sexe === "F" ? "si elle" : "s'il"} a faim, ${il} peut manger plus de bons aliments.`)}
+      ${row("Protéines", `au moins <b>${k.protMin} g</b>, un peu à chaque repas. Viande, poulet, poisson, œufs, lait, yogourt, fromage, légumineuses, tofu.`)}
+      ${row("Glucides", `<b>${k.carb[0]} à ${k.carb[1]} g</b>, surtout grains entiers, fruits et légumes.`)}
+      ${row("Lipides", `<b>${k.fat[0]} à ${k.fat[1]} g</b>, surtout les bons gras : noix, poisson, huile d'olive ou de canola, avocat.`)}
+      ${row("Fibres", `≈ <b>${k.fib} g</b> (fruits, légumes, grains entiers, légumineuses).`)}
+      ${row("Calcium", `<b>${L.FR(k.calcium, 0)} mg</b> ≈ ${k.calcium >= 1300 ? 4 : 3} portions de lait, yogourt, fromage ou boisson de soya enrichie (un verre de lait ≈ 300 mg). Pour des os solides.`)}
+      ${row("Fer", `<b>${k.iron} mg</b> : viande, œufs, légumineuses, céréales enrichies.`)}
+      ${row("Vitamine D", `<b>${k.vitD} UI</b> : lait, poisson gras. L'hiver au Québec, demande au médecin si un supplément est utile.`)}
+      ${row("Sucres ajoutés", `<b>au plus ${k.sugarMax} g</b> (≈ ${Math.round(k.sugarMax / 4)} c. à thé).`)}
+      ${row("Sel (sodium)", `<b>au plus ${L.FR(k.sodium, 0)} mg</b>.`)}
+    </table>
+    <p class="small" style="margin:8px 0 0"><b>Dans l'assiette :</b> la moitié en légumes et fruits, un quart en protéines, un quart en grains entiers. De l'eau pour boire.</p>
+    <div style="margin-top:10px;padding:10px;border-radius:12px;background:#fff4d6;border:1px solid #c99a1a">
+      <b>🍬 Chips, bonbons, liqueur : combien c'est ?</b>
+      <p class="small" style="margin:4px 0 0">Ce n'est pas interdit, mais <b>au plus ≈ ${k.treat} calories par jour</b> en petits plaisirs, et pas tous les jours. Pour ${nom} (environ) :</p>
+      <ul class="small" style="margin:4px 0 0;padding-left:18px">
+        <li>1 canette de liqueur (355 ml) : ≈ 39 g de sucre = <b>${pctOf(39, k.sugarMax)}</b> de son maximum de sucre de la journée.</li>
+        <li>1 sac de bonbons (50 g) : ≈ 23 g de sucre = <b>${pctOf(23, k.sugarMax)}</b> du maximum, et ≈ 170 cal.</li>
+        <li>1 petit sac de chips (40 g) : ≈ 230 cal = <b>${pctOf(230, k.treat)}</b> des petits plaisirs de la journée, et ≈ 240 mg de sel.</li>
+        <li>1 verre de jus (250 ml), même 100 % pur : ≈ 22 g de sucre = <b>${pctOf(22, k.sugarMax)}</b> du maximum. Mieux vaut le fruit entier.</li>
+      </ul>
+      <p class="small mute" style="margin:4px 0 0">Ces aliments prennent la place de ce qui fait grandir : protéines, calcium, fer, fibres.</p></div>
+    <p class="small mute" style="margin:8px 0 0">Repères de Santé Canada (besoins énergétiques selon l'âge, le sexe et l'activité, et apports nutritionnels de référence). Un enfant ne se met jamais au régime : si son poids ou sa croissance t'inquiète, parles-en à son médecin.</p>
+    ${form}`;
+}
 function myNumbersBox() {
+  if (isKid()) return kidBox();
   const pr = S.prof || {}, n = myNumbers(), fmt = (v) => L.FR(v, 1).replace(/,0$/, "");
   const ft = pr.cm ? Math.floor(pr.cm / 30.48) : "", inch = pr.cm ? Math.round((pr.cm / 2.54) % 12) : "";
   return `${profilesBar()}<b>Mes chiffres${S.nomProfil && S.nomProfil !== "Moi" ? ` (${esc(S.nomProfil)})` : ""}</b>
@@ -5007,7 +5074,8 @@ function myNumbersBox() {
       <label class="small">Pas par jour, les jours de congé<input type="number" id="pPasWe" inputmode="numeric" min="0" max="40000" step="500" value="${pr.pasWe != null ? pr.pasWe : oldSteps(pr.we, false)}"></label>
       <label class="small">Sport ou entraînement (heures par semaine)<input type="number" id="pSport" inputmode="decimal" min="0" max="30" step="0.5" value="${pr.sport || 0}"></label>
       <p class="small mute" style="grid-column:1/-1;margin:0">Pas : regarde ton cell (Santé, Google Fit) ou ta montre. Repères : assis toute la journée ≈ 3 000 · debout ou en mouvement ≈ 7 000 · travail physique ou marche ≈ 10 000 et plus.</p>
-      <button class="btn sm red" style="align-self:end">Enregistrer et calculer</button></form></details>
+      <button class="btn sm red" style="align-self:end">Enregistrer et calculer</button></form>
+    <button class="btn sm" data-profkid="1" style="margin-top:6px">Ce profil est pour un enfant (8 à 14 ans)</button></details>
     <p class="small mute" style="margin:6px 0 0">Chaque profil a son poids, son objectif et ses chiffres. Le menu et la liste d'épicerie restent ceux de la maison.</p>`;
 }
 function poidsChart(W, u) {
@@ -7540,6 +7608,8 @@ document.addEventListener("click", (e) => {
   if (d.mmore) { minLimit += 40; return rMince(); }
   if (d.colqclear) { S.colQ = ""; save(false); rCol(); const el = $("#colQ"); if (el) el.focus(); return; }
   if (d.qclear) { S.q = ""; recLimit = 40; save(); rRec(); const el = $("#q"); if (el) el.focus(); return; }
+  if (d.profkid) { S.prof = { enfant: true, sexe: "H", age: 0, act: 1 }; S.kcalJour = 0; profOpen = true; keepProfile(); save(); return rMince(); }
+  if (d.profadult) { S.prof = {}; profOpen = true; keepProfile(); save(); return rMince(); }
   if (d.profnew) { keepProfile(); S.profils.push({ nomProfil: "Profil " + (S.profils.length + 1) }); profOpen = true; return loadProfile(S.profils.length - 1); }
   if (d.profdel) { ensureProfiles(); if (S.profils.length < 2 || !confirm(`Supprimer le profil « ${S.nomProfil} » (son poids et ses chiffres) ?`)) return; const i = S.profIdx || 0; S.profils.splice(i, 1); S.profIdx = 0; const o = S.profils[0] || {}; for (const k of PROF_KEYS) { if (o[k] !== undefined) S[k] = JSON.parse(JSON.stringify(o[k])); else delete S[k]; } save(); return rMince(); }
   if (d.poidsu) { const nu = (S.poidsU || "lb") === "lb" ? "kg" : "lb", f = nu === "kg" ? 0.45359237 : 1 / 0.45359237; S.poids = (S.poids || []).map((x) => ({ d: x.d, v: Math.round(x.v * f * 10) / 10 })); if (S.poidsCible) S.poidsCible = Math.round(S.poidsCible * f * 10) / 10; if (S.taille) S.taille = S.taille.map((x) => ({ d: x.d, v: Math.round(x.v * (nu === "kg" ? 2.54 : 1 / 2.54) * 4) / 4 })); if (S.poidsDepart) S.poidsDepart.v = Math.round(S.poidsDepart.v * f * 10) / 10; S.poidsU = nu; save(); return S.view === "suivi" ? rSuivi() : rMince(); }
@@ -7906,6 +7976,10 @@ document.addEventListener("submit", (e) => {
     S.prof = { sexe: $("#pSexe").value, age, cm, jours: Number($("#pJours").value), pasSem: num("#pPasSem", 0, 40000), pasWe: num("#pPasWe", 0, 40000), sport: num("#pSport", 0, 30) }; S.msort = "toi";
     S.nomProfil = ($("#pNom").value || "").trim().slice(0, 20) || S.nomProfil || "Moi"; profOpen = false; keepProfile(); save();
     const n = myNumbers(); toast(n ? `Maintien ≈ ${L.FR(n.maint, 0)} calories par jour` : "Profil enregistré : ajoute ton poids"); return rMince(); }
+  if (e.target.id === "kidForm") { e.preventDefault();
+    S.prof = { enfant: true, sexe: $("#kSexe").value === "F" ? "F" : "H", age: Number($("#kAge").value) || 8, act: Number($("#kAct").value) || 0 }; S.kcalJour = 0;
+    const nm = ($("#kNom").value || "").trim().slice(0, 20); if (nm) S.nomProfil = nm; profOpen = false; keepProfile(); save();
+    toast(`≈ ${L.FR(kidNeeds(S.prof).kcal, 0)} calories par jour pour grandir en santé`); return rMince(); }
   if (e.target.id === "kcalForm") { e.preventDefault(); const v = Math.round(Number($("#kcalJour").value) || 0); S.kcalJour = v >= 800 && v <= 5000 ? v : 0; save(); toast(S.kcalJour ? `Objectif : ${S.kcalJour} calories par jour` : "Objectif enlevé"); return rMince(); }
   if (e.target.id === "suManual") { e.preventDefault(); const d = suDay || today(), n = $("#suMn").value.trim().slice(0, 80), k = Math.round(Number($("#suMk").value) || 0), p = Math.round(Number($("#suMp").value) || 0); if (!n) return;
     const mc = ["#suMc", "#suMl", "#suMf"].map((x) => $(x).value), hasM = mc.some((v) => v !== ""), [c, l, fb] = mc.map((v) => Math.max(0, Math.round(Number(v) || 0)));

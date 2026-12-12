@@ -1658,3 +1658,4 @@ m352-poulet-aux-herbes-de-provence-minceur-et-ratatouille-legere|Au four|Poulet 
 m353-wraps-minceur-en-feuilles-de-laitue-poulet-aux-herbes-de-provence-et-t|Salades-repas|Wraps minceur en feuilles de laitue, poulet aux herbes de Provence et tzatziki|poitrines de poulet désossées, laitue romaine, concombres, tomates
 m354-poulet-aux-herbes-de-provence-minceur-champignons-epinards-et-tomates-|Au four|Poulet aux herbes de Provence minceur, champignons, épinards et tomates cerises|poitrines de poulet désossées, champignons, oignons, tomates cerises
 m355-poulet-aux-herbes-de-provence-minceur-patates-douces-et-chou-kale|Au four|Poulet aux herbes de Provence minceur, patates douces et chou kale|poitrines de poulet désossées, patates douces, chou-fleur, chou kale
+s001-spaghetti-sante-sauce-au-boeuf-hache-extra-maigre-et-legumes|Pâtes|Spaghetti santé, sauce au bœuf haché extra-maigre et légumes|bœuf haché extra-maigre, spaghettis, champignons, courgettes

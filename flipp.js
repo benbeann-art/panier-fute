@@ -36,6 +36,7 @@
     poulet_pilon: ["pilons de poulet", ["pilon"], ["pane", "cuit", "dinde", "marine", "bbq", "dindon"]],
     poulet_entier: ["poulet entier", ["poulet", "entier"], ["cuit", "roti", "bbq", "barbecue", "chien", "chat", "nourriture", "assaison", "portugais"]],
     boeuf_hache: ["boeuf haché", ["boeuf", "hache"], ["burger", "galette", "boulette", "sauce", "lasagne", "simili"]],
+    boeuf_hache_xm: ["boeuf haché extra-maigre", ["boeuf", "hache", "extra"], ["burger", "galette", "boulette", "sauce", "lasagne", "simili"]],
     boeuf_cubes: ["cubes de boeuf à ragoût", ["boeuf", "ragout|cube|braiser"], ["soupe", "sauce", "conserve", "cordon"]],
     boeuf_bifteck: ["bifteck", ["bifteck|steak|surlonge|faux filet|contre filet|entrecote|t bone|ribeye"], ["hache", "burger", "sauce", "epice", "assaison", "porc", "saumon", "thon", "chou", "jambon", "=ham", "garni", "pret a cuire", "c est pret", "marine", "rouleau", "croustillant", "fromage"]],
     boeuf_roti: ["rôti de boeuf", ["roti", "boeuf"], ["tranch", "charcut", "sous vide", "cuit", "bouillon", "base", "saveur", "assaison", "garni", "marine", "fume", "pastrami", "deli"]],

@@ -2037,6 +2037,7 @@ async function syncNow(manual) {
         const days = new Set((S.poids || []).map((x) => x.d)); for (const x of mine.poids || []) if (!days.has(x.d)) (S.poids = S.poids || []).push(x);
         S.pas = Object.assign({}, mine.pas || {}, S.pas || {});
         S.eau = Object.assign({}, mine.eau || {}, S.eau || {});
+        S.pil = Object.assign({}, mine.pil || {}, S.pil || {});
         const td = new Set((S.taille || []).map((x) => x.d)); for (const x of mine.taille || []) if (!td.has(x.d)) (S.taille = S.taille || []).push(x);
         const pd = new Set((S.progPh || []).map((x) => x.id)); for (const x of mine.progPh || []) if (!pd.has(x.id)) (S.progPh = S.progPh || []).push(x);
         if (mine.exo && mine.exo.done) { S.exo = S.exo || {}; S.exo.done = Object.assign({}, mine.exo.done, S.exo.done || {}); }
@@ -4728,9 +4729,16 @@ function suNet(d) {
   const net = burn - eat, ex = exoDone(d), st = (S.pas || {})[d];
   return `<p class="small" style="margin:6px 0 0;text-align:center">Brûlé ≈ <b>${L.FR(burn, 0)} cal</b> (corps + ${st ? L.FR(st, 0) + " pas" : "pas habituels"}${ex ? " + exercice " + ex.k : ""}) · ${eat ? (net >= 0 ? `déficit <b style="color:var(--green)">${L.FR(net, 0)} cal</b> ≈ ${L.FR(net / 3500, 2)} lb` : `surplus <b style="color:var(--red)">${L.FR(-net, 0)} cal</b>`) : "rien de mangé noté"}</p>`;
 }
+// pills of the day: morning, noon, evening, touched when taken
+const PILLS = [["m", "Matin"], ["j", "Midi"], ["s", "Soir"]];
+function suPills(d) {
+  const t = (S.pil || {})[d] || {};
+  return `<div style="margin-top:10px;text-align:center"><span class="small"><b>💊 Pilules</b> ${PILLS.filter(([k]) => t[k]).length}/3</span>
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:4px">${PILLS.map(([k, n]) => `<button data-supil="${k}" aria-pressed="${!!t[k]}" style="border:2px solid ${t[k] ? "#2e8b47" : "var(--line,#ccc)"};background:${t[k] ? "#e3f4e6" : "#fff"};border-radius:999px;padding:6px 12px;font-size:15px;font-weight:700;color:${t[k] ? "#1d6332" : "inherit"};opacity:${t[k] ? 1 : 0.6}">💊 ${n}${t[k] ? " ✓" : ""}</button>`).join("")}</div></div>`;
+}
 function suWater(d) {
   const n = suEau(d), goal = 8;
-  return `<div style="margin-top:10px;text-align:center"><span class="small"><b>💧 Eau</b> ${n}/${goal} verres</span>
+  return `${suPills(d)}<div style="margin-top:10px;text-align:center"><span class="small"><b>💧 Eau</b> ${n}/${goal} verres</span>
     <div style="display:flex;justify-content:center;gap:4px;margin-top:4px;flex-wrap:wrap">${Array.from({ length: Math.max(goal, n + 1) }, (_, i) => `<button data-sueau="${i + 1}" aria-label="${i + 1} verres" style="border:0;background:none;font-size:24px;padding:2px;opacity:${i < n ? 1 : 0.25}">🥛</button>`).join("")}</div></div>`;
 }
 function suWaist(d) {
@@ -5105,7 +5113,7 @@ function minceTop() {
   </div>`;
 }
 let profOpen = false;
-const PROF_KEYS = ["nomProfil", "prof", "poids", "poidsU", "kcalJour", "repas", "poidsCible", "poidsDepart", "exo", "pas", "eau", "taille", "progPh", "rappels", "autoKcal"];
+const PROF_KEYS = ["nomProfil", "prof", "poids", "poidsU", "kcalJour", "repas", "poidsCible", "poidsDepart", "exo", "pas", "eau", "taille", "pil", "progPh", "rappels", "autoKcal"];
 function ensureProfiles() { if (!Array.isArray(S.profils) || !S.profils.length) { S.profils = [{}]; S.profIdx = 0; } if (!S.nomProfil) S.nomProfil = "Moi"; }
 function keepProfile() { ensureProfiles(); const o = {}; for (const k of PROF_KEYS) if (S[k] !== undefined) o[k] = JSON.parse(JSON.stringify(S[k])); S.profils[S.profIdx || 0] = o; }
 function loadProfile(i) { keepProfile(); const o = S.profils[i] || {}; for (const k of PROF_KEYS) { if (o[k] !== undefined) S[k] = JSON.parse(JSON.stringify(o[k])); else delete S[k]; } S.profIdx = i; ensureProfiles(); save(); rMince(); }
@@ -7754,6 +7762,7 @@ document.addEventListener("click", (e) => {
   if (d.autopace) { S.autoKcal = Object.assign({}, S.autoKcal, { pace: Number(d.autopace) }); if (S.autoKcal.on) S.autoKcal.last = ""; save(); return rSuivi(); }
   if (d.autouse) { S.kcalJour = Number(d.autouse); save(); toast(`Objectif : ${L.FR(S.kcalJour, 0)} cal par jour`); return rSuivi(); }
   if (d.autokcal) { const a = S.autoKcal = Object.assign({}, S.autoKcal); a.on = !a.on; a.last = ""; save(); toast(a.on ? "L'objectif s'ajustera tout seul chaque semaine" : "Ajustement automatique arrêté"); return rSuivi(); }
+  if (d.supil) { const dd = suDay || today(); S.pil = S.pil || {}; const t = Object.assign({}, S.pil[dd] || {}); if (t[d.supil]) delete t[d.supil]; else t[d.supil] = 1; if (Object.keys(t).length) S.pil[dd] = t; else delete S.pil[dd]; save(); return rSuivi(); }
   if (d.sueau) { const v = Number(d.sueau), dd = suDay || today(); S.eau = S.eau || {}; S.eau[dd] = suEau(dd) === v ? v - 1 : v; if (!S.eau[dd]) delete S.eau[dd]; save(); return rSuivi(); }
   if (d.sucopy) { const dd = suDay || today(), src = suMeals(d.sucopy); S.repas = (S.repas || []).concat(src.map((x, i) => ({ id: dd + "-" + Date.now().toString(36) + i, d: dd, t: x.t || "", n: x.n, k: x.k, p: x.p, ...suMacKeep(x), ph: x.ph ? 1 : 0, phid: x.ph ? (x.phid || x.id) : undefined }))); save(); toast(`${src.length} repas ajoutés`); return rSuivi(); }
   if (d.sufreq) { const x = (S.repas || []).find((m) => m.id === d.sufreq); if (!x) return; const dd = suDay || today(); S.repas = S.repas.concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: dd === today() ? new Date().toTimeString().slice(0, 5) : "", n: x.n, k: x.k, p: x.p, ...suMacKeep(x), ph: x.ph ? 1 : 0, phid: x.ph ? (x.phid || x.id) : undefined }); save(); toast(`Ajouté : ${x.n}`); return rSuivi(); }

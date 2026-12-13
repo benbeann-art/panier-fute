@@ -4173,6 +4173,9 @@ function plateCard() {
       <button class="btn sm" data-plateundo="1" style="margin-left:6px">Enlever le dernier</button></p>` : ""}
   </div>`;
 }
+// the plate is often on a kitchen scale: its number is the real weight, better than any guess
+const SCALE_RULE = `\nBALANCE : si une balance de cuisine est visible avec un nombre affiché, lis ce nombre (en g ; convertis s'il est en oz ou en lb) et mets-le dans "balance". La personne tare l'assiette : ce nombre est le poids de la nourriture. Utilise-le comme poids total au lieu de le deviner, et calcule les calories pour ce poids. Sans balance lisible, "balance": null.`;
+const scaleG = (j) => { const b = Math.round(Number(j && j.balance) || 0); return b > 0 && b < 5000 ? b : 0; };
 async function plateRead(files) {
   const f = [...(files || [])].find((x) => /^image\//.test(x.type));
   if (!f || plateBusy) return;
@@ -4182,12 +4185,12 @@ async function plateRead(files) {
 - le poids total de nourriture dans l'assiette en grammes (compare avec l'assiette, les ustensiles),
 - les calories et les protéines (g) de TOUT ce qui est dans l'assiette, sauces et gras compris,
 - 1 à 3 conseils courts pour alléger ce plat la prochaine fois (sans être moralisateur).
-Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"kcal":620,"prot":35,"conseils":["…"]}`;
+Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"balance":null,"kcal":620,"prot":35,"conseils":["…"]}${SCALE_RULE}`;
   try {
     const j = AI.extractJSON(await askAI(prompt, { images: [await shrinkImg(f, 1600)], maxTokens: 2000, json: true, fast: true }), "object");
     if (!j || !(Number(j.kcal) > 0)) throw new Error("je n'ai pas reconnu de plat");
-    plateRes = { plat: String(j.plat || "Mon assiette").slice(0, 80), g: Math.round(Number(j.g) || 0), kcal: Math.round(Number(j.kcal)), prot: Math.round(Number(j.prot) || 0), conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 3).map((c) => String(c).slice(0, 160)) };
-    plateMsg = "Estimation de l'IA (± 20 %) :";
+    plateRes = { plat: String(j.plat || "Mon assiette").slice(0, 80), g: scaleG(j) || Math.round(Number(j.g) || 0), bal: scaleG(j), kcal: Math.round(Number(j.kcal)), prot: Math.round(Number(j.prot) || 0), conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 3).map((c) => String(c).slice(0, 160)) };
+    plateMsg = plateRes.bal ? `⚖️ Poids lu sur la balance : ${plateRes.bal} g. Calories estimées par l'IA pour ce poids :` : "Estimation de l'IA (± 20 %) :";
   } catch (e) { plateMsg = "Ça n'a pas marché : " + (e.message || "erreur"); }
   plateBusy = false; rMince();
 }
@@ -4245,10 +4248,11 @@ function rSuivi() {
       ${r ? `<div style="margin-top:10px;padding:10px;border-radius:12px;background:var(--bg2,#f4f1ea)">
         ${suPhoto ? `<img src="${suPhoto}" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:8px">` : ""}
         <label class="small">Ce que c'est<input id="suN" maxlength="80" value="${esc(r.plat)}"></label>
-        ${r.rec && BYID[r.rec] ? `<p class="small" style="margin:6px 0 0;color:var(--green)">✅ Calories de ta recette de l'app « ${esc(BYID[r.rec].n)} » : l'IA a seulement estimé le poids (≈ ${L.FR(r.recG, 0)} g)${r.extra ? `, plus ${esc(r.extra)}` : ""}.</p>` : ""}
-        <div class="small mute" style="margin:4px 0">L'IA voit environ ${L.FR(r.g, 0)} g. J'en ai mangé :</div>
+        ${r.rec && BYID[r.rec] ? `<p class="small" style="margin:6px 0 0;color:var(--green)">✅ Calories de ta recette de l'app « ${esc(BYID[r.rec].n)} » : ${r.bal ? "poids lu sur ta balance" : "l'IA a seulement estimé le poids"} (≈ ${L.FR(r.recG, 0)} g)${r.extra ? `, plus ${esc(r.extra)}` : ""}.</p>` : ""}
+        <div class="small mute" style="margin:4px 0">${r.bal ? `Ta balance dit ${L.FR(r.g, 0)} g` : `L'IA voit environ ${L.FR(r.g, 0)} g`}. J'en ai mangé :</div>
         <div class="chips">${[[1, "Tout"], [0.75, "¾"], [0.5, "La moitié"], [0.25, "¼"]].map(([f, t]) => `<button class="chip" data-suport="${f}" aria-pressed="${(r.f || 1) === f}">${t}</button>`).join("")}</div>
         ${r.kcalIA != null ? `<p class="small" style="margin:8px 0 0;color:#b7791f">⚠️ L'IA disait ${L.FR(r.kcalIA, 0)} cal, mais ses protéines, glucides et lipides font ≈ ${L.FR(r.kcal, 0)} cal : j'ai mis ${L.FR(r.kcal, 0)}.</p>` : ""}
+        ${r.bal ? `<p class="small" style="margin:8px 0 0;color:var(--green)"><b>⚖️ Poids lu sur ta balance : ${r.bal} g</b> (pas deviné).</p>` : ""}
         ${r.g ? `<label class="small" style="display:block;margin-top:8px">⚖️ Poids pesé (g) <span class="mute">— pèse ton assiette (sans l'assiette) : les chiffres suivent</span><input type="number" id="suG" inputmode="numeric" min="1" max="5000" value="${Math.round(r.g * (r.f || 1))}" style="max-width:130px"></label>` : ""}
         <div class="row" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><label class="small">Calories<input type="number" id="suK" inputmode="numeric" min="0" max="5000" value="${Math.round(r.kcal * (r.f || 1))}"></label>
           <label class="small">Protéines (g)<input type="number" id="suP" inputmode="numeric" min="0" max="300" value="${Math.round(r.prot * (r.f || 1))}"></label></div>
@@ -5003,12 +5007,12 @@ async function suRead(files) {
 - les calories, les protéines, les glucides, les lipides (gras) et les fibres (en g) de TOUT ce qui est sur la photo, sauces, gras et boissons compris,
 - 0 à 2 conseils courts pour alléger la prochaine fois (sans être moralisateur ; rien si c'est déjà léger).
 Si c'est un produit emballé avec un tableau de valeur nutritive lisible, utilise-le.
-Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"kcal":620,"prot":35,"gluc":60,"lip":25,"fib":6,"conseils":["…"]}${said}`;
+Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"balance":null,"kcal":620,"prot":35,"gluc":60,"lip":25,"fib":6,"conseils":["…"]}${said}${SCALE_RULE}`;
   try {
     const small = await shrinkImg(f, 1600);
     const j = AI.extractJSON(await askAI(prompt, { images: [small], maxTokens: 2000, json: true, fast: true }), "object");
     if (!j || !(Number(j.kcal) >= 0) || !j.plat) throw new Error("je n'ai pas reconnu de nourriture");
-    suRes = { plat: String(j.plat).slice(0, 80), g: Math.round(Number(j.g) || 0), kcal: Math.round(Number(j.kcal)), prot: Math.round(Number(j.prot) || 0), c: Math.round(Number(j.gluc) || 0), l: Math.round(Number(j.lip) || 0), fb: Math.round(Number(j.fib) || 0), f: 1, conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 2).map((c) => String(c).slice(0, 160)), blob: await shrinkImg(f, 480) };
+    suRes = { plat: String(j.plat).slice(0, 80), g: scaleG(j) || Math.round(Number(j.g) || 0), bal: scaleG(j), kcal: Math.round(Number(j.kcal)), prot: Math.round(Number(j.prot) || 0), c: Math.round(Number(j.gluc) || 0), l: Math.round(Number(j.lip) || 0), fb: Math.round(Number(j.fib) || 0), f: 1, conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 2).map((c) => String(c).slice(0, 160)), blob: await shrinkImg(f, 480) };
     { const mk = macroKcal(suRes); if (kcalOff(suRes.kcal, mk)) { suRes.kcalIA = suRes.kcal; suRes.kcal = mk; } }
     suPhoto = URL.createObjectURL(suRes.blob); suMsg = "";
   } catch (e) { suMsg = "Ça n'a pas marché : " + (e.message || "erreur") + ". Réessaie, ou écris le repas à la main plus bas."; }
@@ -5023,16 +5027,18 @@ Estime seulement :
 - "g_recette" : le poids en grammes de cette recette dans l'assiette (compare avec l'assiette, les ustensiles, le contenant),
 - "extra" : tout ce qui n'est PAS cette recette (pain, salade, sauce à part, boisson…) : son nom court, son poids et ses calories, protéines, glucides, lipides et fibres (en g) ; tout à 0 et nom vide s'il n'y a rien d'autre,
 - 0 à 2 conseils courts pour alléger la prochaine fois (rien si c'est déjà léger).
-Réponds UNIQUEMENT par ce JSON : {"g_recette":350,"extra":{"nom":"","g":0,"kcal":0,"prot":0,"gluc":0,"lip":0,"fib":0},"conseils":["…"]}`;
+Réponds UNIQUEMENT par ce JSON : {"balance":null,"g_recette":350,"extra":{"nom":"","g":0,"kcal":0,"prot":0,"gluc":0,"lip":0,"fib":0},"conseils":["…"]}
+BALANCE : si une balance de cuisine est visible avec un nombre affiché, lis ce nombre (en g ; convertis s'il est en oz ou en lb) et mets-le dans "balance" (sinon null). La personne tare l'assiette : ce nombre est le poids de TOUT ce qui est dessus. Alors "g_recette" = ce nombre moins le poids de l'extra (s'il y en a un).`;
   try {
     const small = await shrinkImg(f, 1600);
     const j = AI.extractJSON(await askAI(prompt, { images: [small], maxTokens: 1500, json: true, fast: true }), "object");
-    const g = Math.round(Number(j && j.g_recette) || 0);
+    const bal = scaleG(j), eg0 = j && j.extra && Number(j.extra.kcal) > 0 ? Math.max(0, Math.round(Number(j.extra.g) || 0)) : 0;
+    const g = bal ? Math.max(1, bal - eg0) : Math.round(Number(j && j.g_recette) || 0); // the scale wins over the AI's guess
     if (!j || !(g > 0)) throw new Error("je n'ai pas vu la recette dans l'assiette");
     const x = recPlate(r, g, []), e = j.extra && typeof j.extra === "object" ? j.extra : {}, num = (v) => Math.max(0, Math.round(Number(v) || 0));
     const ek = num(e.kcal), en = ek > 0 ? String(e.nom || "autre chose").slice(0, 40) : "";
     suRes = { plat: (r.n.split(" (")[0] + (en ? " + " + en.toLowerCase() : "")).slice(0, 80), g: g + (ek ? num(e.g) : 0), kcal: x.k + ek, prot: x.p + (ek ? num(e.prot) : 0), c: x.c + (ek ? num(e.gluc) : 0), l: x.l + (ek ? num(e.lip) : 0), fb: x.fb + (ek ? num(e.fib) : 0), f: 1,
-      rec: r.id, recG: g, extra: en ? `${en.toLowerCase()} (≈ ${ek} cal, estimé par l'IA)` : "",
+      rec: r.id, recG: g, bal, extra: en ? `${en.toLowerCase()} (≈ ${ek} cal, estimé par l'IA)` : "",
       conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 2).map((c) => String(c).slice(0, 160)), blob: await shrinkImg(f, 480) };
     suPhoto = URL.createObjectURL(suRes.blob); suMsg = "";
   } catch (e) { suMsg = "Ça n'a pas marché : " + (e.message || "erreur") + ". Réessaie, ou utilise « Une recette de l'app (au poids) » plus bas."; }

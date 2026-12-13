@@ -28,7 +28,7 @@ ids_re = args[args.index("--ids") + 1] if "--ids" in args else "" # only the rec
 nums = [a for a in args if a.isdigit() and (not tries or a != str(tries))]
 n = int(nums[0]) if nums else 100000
 # the image model reads English: the French words of the dish names, translated
-FR = [("sauce à spaghetti", "chunky ground beef and tomato stew"), (" de benoit", ""), ("extra-maigre", "extra-lean"), ("fromage cottage", "cottage cheese"), ("cottage 1 %", "cottage cheese"), ("dans un chaudron", "in a big pot"), ("sans pâtes", "no pasta"), ("gratinée", "baked with golden melted cheese"), ("en aluminium", "aluminium"), ("mozza partiellement écrémée", "mozzarella"), ("dorée", "golden"), ("épaisse", "thick"), ("sauce seulement", "sauce only"), ("3 sacs de légumes", "vegetables"), ("4 sacs de légumes", "vegetables"), ("pains à sous-marin", "sub rolls"), ("pain à sous-marin", "sub roll"), ("fromage en grains", "cheese curds"), ("poitrines de poulet désossées", "chicken breasts"), (" et ", " and "), (" au ", " with "), (" aux ", " with "), (" à la ", " with "), ("de grand-maman", "grandma-style"), ("maison", "homemade"), ("classique", "classic"),
+FR = [("œufs marinés dans le vinaigre", "pickled hard-boiled eggs in clear vinegar brine"), ("vinaigre blanc", "white vinegar"), ("sauce à spaghetti", "chunky ground beef and tomato stew"), (" de benoit", ""), ("extra-maigre", "extra-lean"), ("fromage cottage", "cottage cheese"), ("cottage 1 %", "cottage cheese"), ("dans un chaudron", "in a big pot"), ("sans pâtes", "no pasta"), ("gratinée", "baked with golden melted cheese"), ("en aluminium", "aluminium"), ("mozza partiellement écrémée", "mozzarella"), ("dorée", "golden"), ("épaisse", "thick"), ("sauce seulement", "sauce only"), ("3 sacs de légumes", "vegetables"), ("4 sacs de légumes", "vegetables"), ("pains à sous-marin", "sub rolls"), ("pain à sous-marin", "sub roll"), ("fromage en grains", "cheese curds"), ("poitrines de poulet désossées", "chicken breasts"), (" et ", " and "), (" au ", " with "), (" aux ", " with "), (" à la ", " with "), ("de grand-maman", "grandma-style"), ("maison", "homemade"), ("classique", "classic"),
       ("sous-marins au bœuf", "beef submarine sandwiches"), ("pain sous-marin", "long toasted sub roll"), ("sur pain sous-marin", "on a long toasted sub roll"),
       ("sous-marin", "submarine sandwich on a long toasted sub roll"), ("sous-marins", "submarine sandwiches on long toasted sub rolls"),
       ("guédille", "guedille: a soft split-top roll overflowing with creamy salad and shredded lettuce, no sausage, no meat stick"), ("hot chicken", "Quebec hot chicken: a white bread sandwich lying flat on a plate, brown gravy poured over the top slice of bread so the top of the bread is completely covered and glossy with gravy, gravy running down onto the plate, green peas on top of the gravy, chicken barely visible at the edges, french fries on the side, white plate, overhead three-quarter view, no cheese, no bun"),
@@ -122,11 +122,12 @@ def add_idx(pid):
 def prompt_of(name, ings):
     dish = re.sub(r"\s*\([^)]*\)", "", name) # "(se congèlent)", "(15 min)" are not food
     hand = re.search(HAND, name, re.I) and not re.search("hot chicken|hot hamburger|en bol|\\bbols?\\b", name, re.I) # eaten with a fork, on a plate
+    jar = re.search(r"marin[ée]s?\b.*vinaigre", name, re.I) # pickles: shown in their glass jar
     sauce = re.match(r"\s*sauce\b", name, re.I) # a sauce alone: shown in its pot (the words "no pasta" make the model draw pasta)
     starch = None if re.match(r"\s*sauce\b", name, re.I) else re.search("riz|pâte|pates|nouille|spaghetti|macaroni|lasagne|couscous|quinoa|orge|gnocchi|pain|tortilla|pita|polenta|ravioli|penne", name + " " + ings, re.I)
     return (f"professional food photography of {en(dish)}, made with {en(ings)}, "
-            + ("in a big cooking pot with a wooden spoon, seen from above" if sauce else "served on a wooden cutting board" if hand else "served in a ceramic bowl or plate")
-            + ("" if starch or sauce else ", no rice, no pasta, no noodles, no bread")
+            + ("in a glass mason jar full of brine, a few peeled eggs beside it on a small plate" if jar else "in a big cooking pot with a wooden spoon, seen from above" if sauce else "served on a wooden cutting board" if hand else "served in a ceramic bowl or plate")
+            + ("" if starch or sauce or jar else ", no rice, no pasta, no noodles, no bread")
             + " on a rustic wooden kitchen table, natural window light, appetizing, realistic, high detail, no text")
 keep_path = os.path.join(ROOT, "photos-ia", "garder.txt") # photos picked by hand: never made again
 keep = set(open(keep_path, encoding="utf-8").read().split()) if os.path.exists(keep_path) else set()

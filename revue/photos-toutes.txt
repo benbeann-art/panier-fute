@@ -1664,3 +1664,4 @@ s003-lasagne-sante-sans-ricotta-ni-parmesan-boeuf-extra-maigre-oignons|Au four|L
 s004-sauce-spaghetti-minceur-de-benoit|Pâtes|Sauce à spaghetti minceur de Benoit (bœuf extra-maigre, 4 sacs de légumes, champignons)|bœuf haché extra-maigre, oignons, carottes, champignons, tomates, dans une casserole
 s005-lasagne-minceur-de-benoit-sauce-maison-cottage|Au four|Lasagne minceur de Benoit (sa sauce aux légumes, cottage 1 %, mozza partiellement écrémée)|lasagne gratinée dans un grand plat en aluminium, sauce à la viande aux légumes, fromage cottage, mozzarella dorée
 s006-pate-chinois-sante-de-benoit-boeuf-extra-maigre|Au four|Pâté chinois santé de Benoit (bœuf extra-maigre)|bœuf haché extra-maigre, maïs en crème, purée de pommes de terre
+c-oeufs-marines|Collations|Œufs marinés dans le vinaigre|œufs, vinaigre blanc

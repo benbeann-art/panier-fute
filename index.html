@@ -2781,6 +2781,9 @@ function toFreezer(name, por) {
 // ---------- HOME INVENTORY: fridge, freezer, pantry (photos read by the AI) ----------
 const ZONES = { frigo: "Frigo", congel: "Congélateur", garde: "Garde-manger" };
 let invReview = null, invBusy = false, invMsg = "";
+const INV_RV = "panierfute.invReview"; // the articles read on the photos, kept until added or cancelled (the app can be closed by Android while the camera is open)
+try { const o = JSON.parse(localStorage.getItem(INV_RV) || "null"); if (o && Array.isArray(o.r) && o.r.length) { invReview = o.r; if (o.rc) invReview.receipts = o.rc; if (o.rr) invReview.receipt = o.rr; invMsg = "Les articles de tes photos t'attendent : vérifie-les, puis touche « Ajouter à l'inventaire »."; } } catch (e) {}
+function keepInvReview() { try { if (invReview && invReview.length) localStorage.setItem(INV_RV, JSON.stringify({ r: invReview, rc: invReview.receipts || null, rr: invReview.receipt || null })); else localStorage.removeItem(INV_RV); } catch (e) {} }
 const zoneList = (z) => ((S.inv || (S.inv = { frigo: [], congel: [], garde: [] }))[z] = S.inv[z] || []);
 // all things I have at home: inventory + "always have" pantry + (if ticked) the basic spices
 function haveSet() {
@@ -3072,6 +3075,7 @@ Réponds UNIQUEMENT par un tableau JSON : [{"n":"nom","qte":"quantité","id":"id
   invMsg = invReview.length ? `${found} articles trouvés${failed ? ` (${failed} groupe${failed > 1 ? "s" : ""} de photos n'a pas marché : ${lastErr} — reprends ces photos)` : ""}. Vérifie, décoche ce qui est faux, puis touche « Ajouter ». Tu peux prendre d'autres photos avant : elles s'ajoutent à la liste.`
     : failed ? "La lecture n'a pas marché : " + lastErr : "Rien de reconnu. Essaie une photo plus proche et bien éclairée.";
   invBusy = false; rHome();
+  if (invReview && invReview.length) { toast(`${invReview.length} articles trouvés : touche « Ajouter à l'inventaire »`, 6000); const c = $("#rvAdd"); if (c) c.scrollIntoView({ behavior: "smooth", block: "center" }); }
 }
 // "environ 500 g", "1 L", "2 kg", "6", "2 lb", "une douzaine" -> amount in the ingredient's own unit (g, ml or count), or null
 function parseAmt(text, id) {
@@ -3190,6 +3194,7 @@ function expiryBox() {
 }
 
 function rHome() {
+  keepInvReview();
   const z = S.invTab || "frigo", items = zoneList(z);
   const rec = stockRecipes();
   const tabs = Object.entries(ZONES).map(([k, n]) => `<button data-invtab="${k}" aria-pressed="${z === k}">${n} (${zoneList(k).length})</button>`).join("");
@@ -3206,9 +3211,11 @@ function rHome() {
     <div class="card" style="margin-top:12px">
       ${aiOn() ? `<label class="btn red" for="invPhoto" style="display:inline-flex;align-items:center">Prendre en photo : ${ZONES[z].toLowerCase()}</label>
         <input type="file" id="invPhoto" accept="image/*" capture="environment" multiple hidden>
+        <label class="btn sm" for="invPick" style="display:inline-flex;align-items:center;margin-left:4px">🖼️ Choisir des photos</label>
+        <input type="file" id="invPick" accept="image/*" multiple hidden>
         <label class="btn" for="rcPhoto" style="display:inline-flex;align-items:center;margin-left:4px">Scanner un reçu</label>
         <input type="file" id="rcPhoto" accept="image/*" multiple hidden>
-        <p class="small mute" style="margin:6px 0 0">Tu peux prendre plusieurs photos (une par tablette). Le reçu ajoute tes achats à l'inventaire et garde les vrais prix payés.</p>`
+        <p class="small mute" style="margin:6px 0 0">Une photo par tablette. Pour en mettre plusieurs d'un coup, prends-les avec l'appareil photo du cell, puis « Choisir des photos ». Rien n'entre dans l'inventaire avant que tu touches « Ajouter à l'inventaire ». Le reçu ajoute tes achats et garde les vrais prix payés.</p>`
         : `<p class="small" style="margin:0">Ajoute ta clé Gemini dans Réglages pour que l'IA reconnaisse tes photos. En attendant, ajoute tes articles à la main.</p>`}
       ${invMsg ? `<p class="small" id="invMsg" style="margin:8px 0 0"><b>${esc(invMsg)}</b></p>` : ""}
       <form id="invForm" class="row" style="margin-top:12px;flex-wrap:nowrap"><input type="text" id="invTxt" placeholder="Ajouter à la main : ex. lait, poulet, riz…" aria-label="Article"><button class="btn sm">Ajouter</button></form>
@@ -7933,7 +7940,7 @@ document.addEventListener("change", (e) => {
   if (t.dataset.xp !== undefined) { const ex = S.extras[Number(t.dataset.xp)]; if (ex) { ex.p = Math.max(0, Number(t.value) || 0); ensureCustom(ex); rankCache = null; save(); rList(); } return; }
   if (t.id === "vraieCit") { S.vraieCit = t.checked; save(); toast(t.checked ? "Les étapes commencent par la cuisson de la citrouille" : "Les étapes utilisent la boîte de purée"); return openRec(t.dataset.rid); }
   if (t.id === "awake") { keepAwake(t.checked); toast(t.checked ? "L'écran restera allumé" : "Écran normal"); return; }
-  if (t.id === "invPhoto" && t.files && t.files.length) return readFridgePhotos([...t.files].slice(0, 6), S.invTab || "frigo");
+  if ((t.id === "invPhoto" || t.id === "invPick") && t.files && t.files.length) { const f = [...t.files].slice(0, 8); t.value = ""; return readFridgePhotos(f, S.invTab || "frigo"); }
   if (t.id === "costcoShots" && t.files && t.files.length) { const f = [...t.files].slice(0, 6); t.value = ""; return readCostcoShots(f); }
   if (t.id === "rcPhoto" && t.files && t.files.length) { const f = [...t.files].slice(0, 4); t.value = ""; return readReceipt(f); }
   if (t.dataset.invexp !== undefined) { const x = zoneList(S.invTab || "frigo")[Number(t.dataset.invexp)]; if (x) { x.exp = t.value; save(); rHome(); } return; }

@@ -3931,23 +3931,29 @@ function rMince() {
   if (S.mcat && cats.includes(S.mcat)) pool = pool.filter((r) => r.c === S.mcat);
   const nVite = pool.filter((r) => r.t <= 25).length;
   if (S.mvite) pool = pool.filter((r) => r.t <= 25); // quick: 25 min or less, no oven
+  const mw = searchWords(S.mQ || ""); // search: all Minceur meals, whatever the filters
+  if (mw.length) pool = REC.filter((r) => isMince(r) && S.aime[r.id] !== -1 && !isBanned(r, bans) && searchScore(r, mw, false) > 0);
   const by = S.msort || (myNumbers() ? "toi" : "spec");
   pool.sort(by === "toi" ? (a, b) => fitScore(b) + scoreOf(b.id).save / 5 - fitScore(a) - scoreOf(a.id).save / 5 : by === "kcal" ? (a, b) => kcalOf(a).k - kcalOf(b).k : by === "gros" ? (a, b) => kcalOf(b).w / kcalOf(b).k - kcalOf(a).w / kcalOf(a).k : by === "prot" ? (a, b) => protPer100(b) - protPer100(a)
     : (a, b) => scoreOf(b.id).save - scoreOf(a.id).save || kcalOf(a).k - kcalOf(b).k);
+  if (mw.length) pool.sort((a, b) => searchScore(b, mw, false) - searchScore(a, mw, false));
   if (isKid()) { $("#v-minceur").innerHTML = `<h1>Minceur</h1>${minceTop()}`; return; } // a child profile: no slimming recipes
+  const mSearch = `<div class="row" style="flex-wrap:nowrap;gap:6px;margin:0 0 10px"><input type="search" id="mQ" placeholder="Chercher un repas minceur : poulet, chili, soupe…" value="${esc(S.mQ || "")}" aria-label="Chercher un repas minceur" enterkeyhint="search" style="font-size:18px;padding:12px 14px;flex:1;min-width:0">${S.mQ ? `<button class="btn sm" data-mqclear="1" aria-label="Effacer la recherche">✕</button>` : ""}</div>`;
   const snacks = minceSnackList(), tab = S.mtab === "col" ? "col" : "repas";
   const tabs = `<div class="seg" role="group" aria-label="Repas ou collations" style="margin:4px 0 12px;display:flex">
     <button data-mtab="repas" aria-pressed="${tab === "repas"}" style="flex:1;font-weight:800">🍽️ Repas minceur</button><button data-mtab="col" aria-pressed="${tab === "col"}" style="flex:1;font-weight:800">🍎 Collations minceur (${snacks.length})</button></div>`;
   if (tab === "col") { $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}${tabs}${minceSnacks(snacks)}`; return; }
-  $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}${tabs}${dealsMinceCard()}
+  const list = `<div class="recs">${pool.slice(0, minLimit).map((r) => recCard(r, [], true)).join("")}</div>
+    ${pool.length > minLimit ? `<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-mmore="1">Voir plus (${pool.length - minLimit})</button></div>` : ""}
+    ${!pool.length ? `<div class="empty" style="margin-top:12px">Aucune recette minceur ${mw.length ? `pour « ${esc(S.mQ)} »` : "avec ce choix"}.</div>` : ""}`;
+  if (mw.length) { $("#v-minceur").innerHTML = `<h1>Minceur</h1>${tabs}${mSearch}<p class="small mute" style="margin:0 0 6px">${pool.length} repas minceur pour « ${esc(S.mQ)} »</p>${list}`; return; } // while searching, the results come right under the search bar
+  $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}${tabs}${mSearch}${dealsMinceCard()}
     <p class="lead">${pool.length} repas à <b>350 calories ou moins</b> par portion, avec une <b>grosse assiette</b> (400 g et plus) : beaucoup de légumes, des protéines maigres, peu de gras. Elles s'ajoutent au menu et à la liste d'épicerie comme les autres.</p>
     <div class="seg" role="group" aria-label="Ordre">${(myNumbers() ? [["toi", "Pour toi"]] : []).concat([["spec", "Avec les spéciaux"], ["kcal", "Moins de calories"], ["prot", "Plus de protéines"], ["gros", "Plus grosse assiette"]]).map(([k, t]) => `<button data-msort="${k}" aria-pressed="${by === k}">${t}</button>`).join("")}</div>
     <div style="margin-top:8px"><button class="btn sm ${S.mvite ? "red" : ""}" data-mvite="1" aria-pressed="${!!S.mvite}">⚡ Vite fait : 25 min et moins (${nVite})</button></div>
     <div class="seg" role="group" aria-label="Sorte de plat" style="margin-top:8px">${[["", "Toutes"]].concat(cats.map((c) => [c, c])).map(([k, t]) => `<button data-mcat="${esc(k)}" aria-pressed="${(S.mcat || "") === k}">${esc(t)}</button>`).join("")}</div>
     <p class="small mute" style="margin:8px 0 0">Calories calculées avec les ingrédients de la recette (environ). Pour maigrir, garde les mêmes portions et n'ajoute pas de gras, de fromage ou de sauce en plus. « Plus de protéines » : celles qui tiennent le plus longtemps sans avoir faim.</p>
-    <div class="recs">${pool.slice(0, minLimit).map((r) => recCard(r, [], true)).join("")}</div>
-    ${pool.length > minLimit ? `<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-mmore="1">Voir plus (${pool.length - minLimit})</button></div>` : ""}
-    ${!pool.length ? `<div class="empty" style="margin-top:12px">Aucune recette minceur avec ce choix.</div>` : ""}`;
+    ${list}`;
 }
 // ---- personal numbers (Mifflin-St Jeor) ----
 function lastKg() { const W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d)), w = W[W.length - 1]; return w ? ((S.poidsU || "lb") === "lb" ? w.v * 0.45359237 : w.v) : 0; }
@@ -4115,9 +4121,24 @@ function fitScore(r) {
 // Portion for me: Minceur meals are small for a big man; 1, 1 1/2 or 2 portions to reach my meal budget
 function myPortion(r) { const n = myNumbers(), x = kcalOf(r); if (!n || !x.ok || !x.k) return 1; return Math.max(1, Math.min(2, Math.floor((n.meal / x.k) * 2) / 2)); }
 const fracTxt = (m) => (m === 1 ? "1 portion" : m === 1.5 ? "1 portion et demie" : "2 portions");
+// my portion of any meal, for my meal budget: Minceur recipes 1 to 2 portions, the others down to ¼ (by quarters)
+function youPortion(r) {
+  if (isMince(r)) return myPortion(r);
+  const n = myNumbers(), x = kcalOf(r); if (!n || !x.ok || !x.k) return 1;
+  return Math.max(0.25, Math.min(2, Math.floor((n.meal / x.k) * 4) / 4));
+}
+function fracQ(m) {
+  const w = Math.floor(m), f = { 0: "", 0.25: "¼", 0.5: "½", 0.75: "¾" }[m - w] || "";
+  if (!w) return m === 0.5 ? "½ portion" : f + " de portion";
+  return w + (f ? " " + f : "") + (m >= 2 ? " portions" : " portion");
+}
+function youTxt(r) { // "¾ de portion (≈ 380 g) ≈ 520 cal · 32 g protéines"
+  const m = youPortion(r), x = kcalOf(r);
+  return `${fracQ(m)}${x.w && !r.col ? ` (≈ ${Math.round((x.w * m) / 10) * 10} g)` : ""} ≈ ${Math.round(x.k * m)} cal · ${Math.round(nutrition(r).prot * m)} g protéines`;
+}
 function youChip(r) {
-  const m = myPortion(r), x = kcalOf(r); if (!x.ok || !myNumbers()) return "";
-  return `<span class="chip" style="background:#fff4d6;border-color:#c99a1a;color:#6b4e00">Pour toi : ${fracTxt(m)} ≈ ${Math.round(x.k * m)} kcal · ${Math.round(nutrition(r).prot * m)} g protéines</span>`;
+  const x = kcalOf(r); if (r.col || !x.ok || !myNumbers()) return "";
+  return `<span class="chip" style="background:#fff4d6;border-color:#c99a1a;color:#6b4e00">Pour toi : ${youTxt(r)}</span>`;
 }
 // ---------- Minceur camera: photo of my plate -> calories, protein, fit to my meal budget, lighter recipes of the app ----------
 let plateBusy = false, plateMsg = "", plateRes = null;
@@ -5225,7 +5246,7 @@ function rRec() {
   if (S.tag === "sg") pool = pool.filter((r) => !isBanned(r, new Set(BANS.gluten[1])));
   else if (S.tag) pool = pool.filter((r) => tagsOf(r).includes(S.tag));
   const selNames = (r) => S.rf === "sel" ? r.i.filter((l) => S.sel.includes(l[0])).map((l) => ING[l[0]].n.split(" (")[0]) : [];
-  const card = (r) => recCard(r, selNames(r));
+  const card = (r) => recCard(r, selNames(r), true);
   const searching = !!S.q.trim();
   $("#v-recettes").innerHTML = `<h1>Recettes</h1>
     <div class="card" style="margin-bottom:12px;border:3px solid var(--red);padding:12px">
@@ -5453,7 +5474,7 @@ function openRec(id) {
       <button class="btn sm" data-like="1" aria-pressed="${like === 1}" style="${like === 1 ? "background:var(--green);border-color:var(--green);color:#fff" : ""}">J'aime</button>
       <button class="btn sm" data-like="-1" aria-pressed="${like === -1}" style="${like === -1 ? "background:var(--ink);color:var(--bg)" : ""}">Pas pour nous</button></div>
     <p class="small mute" style="margin:8px 0 0">${r.col ? esc(r.keep || "") + " Sans noix ni arachides." : LUNCH[r.l][1] + " Se garde 3 jours au frigo ; au-delà, congeler."}</p>
-    ${(() => { const n = nutrition(r), x = kcalOf(r); return `<p class="small" style="margin:10px 0 0"><b>Par portion (environ) :</b> ${Math.round(n.kcal / 10) * 10} calories · ${Math.round(n.prot)} g de protéines${x.w && !r.col ? ` · une assiette d'environ ${x.w} g` : ""}${isMince(r) ? ` <span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">Minceur</span>` : ""}</p>${x.w && !r.col && densityTxt(r) ? `<p class="small" style="margin:4px 0 0">${densityTxt(r)}</p>` : ""}`; })()}
+    ${(() => { const n = nutrition(r), x = kcalOf(r); return `<p class="small" style="margin:10px 0 0"><b>Par portion (environ) :</b> ${Math.round(n.kcal / 10) * 10} calories · ${Math.round(n.prot)} g de protéines${x.w && !r.col ? ` · une assiette d'environ ${x.w} g` : ""}${isMince(r) ? ` <span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">Minceur</span>` : ""}</p>${!r.col && x.ok && myNumbers() ? `<p style="margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#fff4d6;color:#6b4e00">🍽️ <b>Pour toi</b> (ton repas ≈ ${myNumbers().meal} cal) : <b>${youTxt(r)}</b></p>` : ""}${x.w && !r.col && densityTxt(r) ? `<p class="small" style="margin:4px 0 0">${densityTxt(r)}</p>` : ""}`; })()}
     ${rotiCalc(r)}
     <button class="btn red" id="cookGo" style="margin-top:12px;width:100%">Mode cuisine pas à pas</button>
     <h3 style="margin:22px 0 4px;font-weight:900">Ingrédients</h3>
@@ -7677,6 +7698,7 @@ document.addEventListener("click", (e) => {
   if (d.mtab) { S.mtab = d.mtab; save(); window.scrollTo(0, 0); return rMince(); }
   if (d.mvite) { S.mvite = !S.mvite; minLimit = 40; save(); return rMince(); }
   if (d.mmore) { minLimit += 40; return rMince(); }
+  if (d.mqclear) { S.mQ = ""; save(false); rMince(); const el = $("#mQ"); if (el) el.focus(); return; }
   if (d.colqclear) { S.colQ = ""; save(false); rCol(); const el = $("#colQ"); if (el) el.focus(); return; }
   if (d.qclear) { S.q = ""; recLimit = 40; save(); rRec(); const el = $("#q"); if (el) el.focus(); return; }
   if (d.profkid) { S.prof = { enfant: true, sexe: "H", age: 0, act: 1 }; S.kcalJour = 0; profOpen = true; keepProfile(); save(); return rMince(); }
@@ -8023,6 +8045,7 @@ document.addEventListener("input", (e) => {
     [["#suK", r.kcal], ["#suP", r.prot], ["#suC", r.c], ["#suL", r.l], ["#suFb", r.fb]].forEach(([sel, v]) => { const el = $(sel); if (el) el.value = Math.round((v || 0) * r.f); });
     document.querySelectorAll("[data-suport]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.suport) === r.f))); return; }
   if (e.target.id === "suRecG" || /^suRecS\d$/.test(e.target.id)) { const r = BYID[suRecId], kc = r && kcalOf(r), el = $("#suRecInfo"); if (el && kc && kc.w) { const t = suRecInfoTxt(r); if (t) el.textContent = `${t} (1 portion = ${kc.w} g)`; } return; }
+  if (e.target.id === "mQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.mQ = e.target.value; save(false); keepTyping("v-minceur", rMince); }, 250); return; }
   if (e.target.id === "colQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.colQ = e.target.value; save(false); keepTyping("v-collations", rCol); }, 250); return; }
   if (e.target.id !== "q") return;
   clearTimeout(qTimer);

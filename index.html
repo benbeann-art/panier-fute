@@ -4746,9 +4746,8 @@ function suProgress() {
   const due = !last || last.d <= addDays(today(), -28);
   return `<hr style="border:0;border-top:1px solid var(--line,#ddd);margin:12px 0"><b>📸 Photos de progrès</b> <span class="small mute">(une fois par mois, restent sur ton cell)</span>
     <div class="row" style="gap:8px;margin-top:6px"><label class="btn sm ${due ? "red" : ""}" for="suProg">📷 Prendre la photo du mois</label><input type="file" id="suProg" accept="image/*" capture="user" hidden></div>
-    ${P.length >= 2 ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">${[P[0], last].map((x, i) => `<button data-suzoom="${x.id}" style="border:0;padding:0;background:none"><img data-mph="${x.id}" alt="" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:#ddd"><div class="small"><b>${i ? "Maintenant" : "Départ"}</b> · ${suDate(x.d)}</div></button>`).join("")}</div>` : ""}
-    ${P.length ? `<div style="display:flex;gap:6px;overflow-x:auto;margin-top:6px">${P.map((x) => `<button data-suzoom="${x.id}" style="border:0;padding:0;background:none;flex:none;position:relative"><img data-mph="${x.id}" alt="" style="width:64px;height:84px;object-fit:cover;border-radius:8px;background:#ddd"><div class="small">${frDate(x.d)}</div></button>`).join("")}</div>
-      <p class="small mute" style="margin:4px 0 0">Même endroit, même lumière, même pose (de face, puis de profil) : la comparaison est plus parlante. Touche une photo pour la voir en grand.</p>` : `<p class="small mute" style="margin:4px 0 0">De face, debout, au même endroit chaque mois. Tu pourras comparer le départ et maintenant côte à côte.</p>`}`;
+    ${P.length ? `<div style="display:flex;gap:6px;overflow-x:auto;margin-top:6px">${P.map((x, i) => `<button data-suzoom="${x.id}" style="border:0;padding:0;background:none;flex:none;position:relative"><img data-mph="${x.id}" alt="" style="width:64px;height:84px;object-fit:cover;border-radius:8px;background:#ddd"><div class="small">${P.length >= 2 && i === 0 ? "<b>Départ</b><br>" : P.length >= 2 && i === P.length - 1 ? "<b>Maintenant</b><br>" : ""}${frDate(x.d)}</div></button>`).join("")}</div>
+      <p class="small mute" style="margin:4px 0 0">Touche une photo pour la voir en grand ou la supprimer. Même endroit, même lumière, même pose : la comparaison est plus parlante.</p>` : `<p class="small mute" style="margin:4px 0 0">De face, debout, au même endroit chaque mois. Tu pourras comparer le départ et maintenant côte à côte.</p>`}`;
 }
 // the week (Monday to Sunday): averages, planned vs real loss, days in the goal, workouts, water
 function suWeekCard() {
@@ -5075,10 +5074,10 @@ async function suAdd() {
   S.repas = (S.repas || []).concat({ id, d, t: d === today() ? now.toTimeString().slice(0, 5) : "", n, k, p, c, l, fb, ...(g ? { g } : {}), ...(r.rec ? { rec: r.rec } : {}), ph: r.blob ? 1 : 0 });
   suRes = null; suPhoto = null; suHint = ""; suHintRec = ""; save(); toast(`Ajouté : ${L.FR(k, 0)} cal`); rSuivi();
 }
-function zoomSrc(src, caption) {
+function zoomSrc(src, caption, extra) {
   closeZoom();
   const el = document.createElement("div"); el.id = "zp";
-  el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button><img src="${src}" alt=""><div class="zpn">${esc(caption || "")}</div>`;
+  el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button><img src="${src}" alt=""><div class="zpn">${esc(caption || "")}</div>${extra || ""}`;
   document.body.appendChild(el); document.body.style.overflow = "hidden"; history.pushState({ zp: 1 }, "");
 }
 
@@ -7684,6 +7683,9 @@ Réponds UNIQUEMENT en JSON : {"q":{"id":quantité,...},"conseils":["...","..."]
 
 // ---------- events ----------
 document.addEventListener("click", (e) => {
+  if (e.target.closest("#zp [data-progdel]")) { const id = e.target.closest("[data-progdel]").dataset.progdel, pg = (S.progPh || []).find((m) => m.id === id); // delete a progress photo from its big view
+    if (!pg || !confirm(`Supprimer la photo de progrès du ${suDate(pg.d)} ? Elle ne pourra pas être récupérée.`)) return;
+    S.progPh = S.progPh.filter((m) => m.id !== pg.id); MealPh.del(pg.id); closeZoom(true); save(); toast("Photo supprimée"); if (S.view === "suivi") rSuivi(); return; }
   if (e.target.closest("#zp")) { const yw = e.target.closest("[data-ytweb]"); if (yw) return openWeb("https://www.youtube.com/watch?v=" + yw.dataset.ytweb + (YT_CUT[yw.dataset.ytweb] ? "&t=" + YT_CUT[yw.dataset.ytweb][0] + "s" : "")); const go = e.target.closest("[data-exogo]"); if (!go) return closeZoom(true); closeZoom(); return exoStart(go.dataset.exogo); } // touching the video starts the workout
   const t = e.target.closest("button, [data-go], [data-vf], [data-zoom], [data-rpon], [data-autokcal]");
   if (!t) { if (e.target.id === "sheet") closeRec(); return; }
@@ -7767,7 +7769,7 @@ document.addEventListener("click", (e) => {
   }
   if (d.exovid) { closeZoom(); const el = document.createElement("div"); el.id = "zp"; el.innerHTML = `<button class="close" id="zpClose" aria-label="Fermer">×</button><div style="position:relative;width:100%">${exoMedia(d.exovid, "display:block;width:100%;aspect-ratio:" + (exoYT(d.exovid) ? "16/9" : "auto") + ";max-height:70vh")}${!exoDone(today()) ? `<button data-exogo="${today()}" aria-label="Commencer la séance" style="position:absolute;inset:0;background:transparent;border:0"></button>` : ""}</div>${!exoDone(today()) ? `<button class="btn red" data-exogo="${today()}" style="margin-top:12px">▶ Commencer la séance (${exoPlan(today(), exoLvl()).min} min)</button>` : ""}<div class="zpn">${esc(EXO[d.exovid].n)}<div style="font-weight:400;font-size:15px;margin-top:6px">${esc(EXO[d.exovid].how)}</div></div>${exoYT(d.exovid) ? `<button class="btn sm" data-ytweb="${exoYT(d.exovid)}" style="margin-top:10px">La vidéo ne joue pas ? L'ouvrir dans le navigateur</button>` : ""}`; document.body.appendChild(el); document.body.style.overflow = "hidden"; history.pushState({ zp: 1 }, ""); return; }
   if (d.sudepart) { const W = suWeights(); if (!W.length) return; const w = W[W.length - 1]; S.poidsDepart = { d: w.d, v: w.v }; save(); toast("Nouveau départ : " + suFmt(w.v) + " " + (S.poidsU || "lb")); return rSuivi(); }
-  if (d.suzoom) { const x = (S.repas || []).find((m) => m.id === d.suzoom), pg = (S.progPh || []).find((m) => m.id === d.suzoom); MealPh.url((x && x.phid) || d.suzoom).then((u) => u && zoomSrc(u, x ? `${x.n} · ${L.FR(Number(x.k) || 0, 0)} cal` : pg ? "Photo de progrès · " + suDate(pg.d) : "")); return; }
+  if (d.suzoom) { const x = (S.repas || []).find((m) => m.id === d.suzoom), pg = (S.progPh || []).find((m) => m.id === d.suzoom); MealPh.url((x && x.phid) || d.suzoom).then((u) => u && zoomSrc(u, x ? `${x.n} · ${L.FR(Number(x.k) || 0, 0)} cal` : pg ? "Photo de progrès · " + suDate(pg.d) : "", pg ? `<button class="btn" data-progdel="${pg.id}" style="margin-top:12px;background:#fff">🗑️ Supprimer cette photo</button>` : "")); return; }
   if (d.poidsdel) { const W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d)); W.pop(); S.poids = W; save(); return rMince(); }
   if (d.ing) { S.rf = "spec"; S.q = ING[d.ing].n.split(" (")[0]; S.cat = ""; S.cuis = ""; S.tag = ""; return show("recettes", false); }
   if (d.del) { S.extra = S.extra.filter((x) => x.perso !== d.del); rankCache = null; save(); return rSpec(); }

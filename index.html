@@ -1944,7 +1944,7 @@ async function askAI(prompt, opt = {}) {
 const updateAIBadge = () => { const el = $("#sync"); if (el) el.textContent = aiOn() ? "IA : " + AI.PROVIDERS[AIS.last || AIS.main].name : "IA non configurée"; };
 const fresh = () => ({ t: 0, view: "speciaux", menu: [], mes: [], coches: {}, extra: [], scroll: {}, open: null,
   rf: "spec", q: "", cat: "", cfg: {}, col: [], colHide: [], colCfg: { pers: 0, jours: 5, rpj: 1 }, colF: "", aime: {}, gouts: "", ia: [], ajust: {}, extras: [], pantry: [], frigo: [], verif: {}, depenses: [], regPrices: {}, inv: { frigo: [], congel: [], garde: [] }, invTab: "frigo", spicesHome: true, spec: null, iaWeek: "", majTry: "", hist: {}, histWeeks: [], histFail: {}, sel: [], store: "",
-  reg: { postal: "H2X1Y4", stores: L.STORES.slice(), home: "Maxi", pen: 15, max: 2, debut: 0, pers: 4, jours: 3, rpj: 1, budget: 0, ban: [] } });
+  reg: { postal: "H2X1Y4", stores: L.STORES.slice(), home: "Maxi", pen: 15, max: 2, debut: 5, pers: 4, jours: 3, rpj: 1, budget: 0, ban: [] } });
 let S = fresh();
 try { const j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j) S = Object.assign(fresh(), j, { reg: Object.assign(fresh().reg, j.reg || {}) }); } catch (e) {}
 try { const c = JSON.parse(localStorage.getItem("panierfute.registry") || "{}"); for (const x of (c.list || []).concat(S.myStores || [])) if (x && x.name && !L.STORES.includes(x.name)) L.STORES.push(x.name); } catch (e) {}
@@ -8143,6 +8143,7 @@ Promise.all([getJSON("recettes.json", window.DATA_RECETTES), getJSON("speciaux.j
     if (S.histV !== 2) { S.hist = {}; S.histWeeks = []; S.histFail = {}; S.histV = 2; save(); } // price history restarted from zero: stores' own flyers only
     L.setHistory(S.hist); if (officialSpec(SPEC)) recordWeek(SPEC);
     addIA(S.ia || []);
+    if (!S.debutV) { S.debutV = 1; if (!S.reg.debut) { S.reg.debut = 5; save(false); } } // once: the menu week runs Saturday (grocery day) to Friday, not Monday to Sunday
 
     S.menu = S.menu.filter((id) => BYID[id] && !isCol(id)); S.mes = S.mes.filter((id) => BYID[id]); S.col = (S.col || []).filter((id) => BYID[id]);
     start();

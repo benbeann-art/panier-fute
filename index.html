@@ -4855,7 +4855,7 @@ function suGoalBox() {
     <div style="height:12px;border-radius:6px;background:#e4e0d8;overflow:hidden;margin:6px 0"><div style="height:100%;width:${done}%;background:#2e8b47"></div></div>
     <p class="small" style="margin:0">${done} % du chemin fait.</p>${left > 0 ? `<p class="small" style="margin:4px 0 0">${goalEtaTxt(g, u)}.</p>` : ""}
     ${fast ? `<p class="small" style="margin:4px 0 0;color:var(--red)">Tu perds plus de 1 kg par semaine : c'est rapide. Assure-toi de manger assez de protéines, et parles-en à ton médecin si ça continue.</p>` : ""}
-    <details style="margin-top:6px"><summary class="small" style="cursor:pointer">Changer le but ou le point de départ</summary>${form}
+    <details style="margin-top:10px"><summary class="btn sm" style="cursor:pointer;list-style:none;display:inline-block">✏️ Changer mon but</summary>${form}
       <p class="small mute" style="margin:4px 0 0">Départ : ${S.poidsDepart ? `${suFmt(S.poidsDepart.v)} ${u} le ${suDate(S.poidsDepart.d)}` : `ta première pesée (${suFmt(W[0].v)} ${u}, ${suDate(W[0].d)})`}. <button class="btn sm" data-sudepart="1">Repartir d'aujourd'hui</button></p></details>`;
 }
 async function suHydrate() { for (const im of document.querySelectorAll("#v-suivi img[data-mph]")) { const m = (S.repas || []).find((x) => x.id === im.dataset.mph), u = await MealPh.url((m && m.phid) || im.dataset.mph); if (u) im.src = u; else im.closest(".suth") && (im.closest(".suth").style.display = "none"); } }

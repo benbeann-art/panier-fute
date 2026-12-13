@@ -4738,7 +4738,7 @@ function suPills(d) {
 }
 function suWater(d) {
   const n = suEau(d), goal = 8;
-  return `${suPills(d)}<div style="margin-top:10px;text-align:center"><span class="small"><b>💧 Eau</b> ${n}/${goal} verres</span>
+  return `${suPills(d)}<div style="margin-top:10px;text-align:center"><span class="small"><b>💧 Eau</b> ${n}/${goal} verres (${L.FR(n * 250, 0)} ml) <span class="mute">· 1 verre = 250 ml</span></span>
     <div style="display:flex;justify-content:center;gap:4px;margin-top:4px;flex-wrap:wrap">${Array.from({ length: Math.max(goal, n + 1) }, (_, i) => `<button data-sueau="${i + 1}" aria-label="${i + 1} verres" style="border:0;background:none;font-size:24px;padding:2px;opacity:${i < n ? 1 : 0.25}">🥛</button>`).join("")}</div></div>`;
 }
 function suWaist(d) {

@@ -1666,3 +1666,4 @@ s005-lasagne-minceur-de-benoit-sauce-maison-cottage|Au four|Lasagne minceur de B
 s006-pate-chinois-sante-de-benoit-boeuf-extra-maigre|Au four|Pâté chinois santé de Benoit (bœuf extra-maigre)|bœuf haché extra-maigre, maïs en crème, purée de pommes de terre
 c-oeufs-marines|Collations|Œufs marinés dans le vinaigre|œufs, vinaigre blanc
 c-betteraves-marinees|Collations|Betteraves marinées (vinaigrette eau, vinaigre et sucre)|betteraves fraîches, vinaigre blanc
+s007-dog-de-benoit-pain-brun|Sandwichs|Dog de Benoit (pain brun, relish, moutarde, ketchup, mayo, oignon, ½ tranche de fromage)|pain brun, saucisse à hot-dog, fromage, relish

@@ -181,6 +181,7 @@
     sauce_soya: ["sauce soya", ["sauce", "soya|soja|tamari"], ["boisson", "lait", "tofu", "edamame", "germe", "chips", "croustil", "nouille", "repas", "huile", "lecithine", "teriyaki", "tamari", "sans gluten"]],
     tamari: ["sauce tamari (sans gluten)", ["tamari"], ["boisson", "lait", "tofu", "edamame", "germe", "chips", "croustil", "nouille", "repas", "huile", "lecithine", "teriyaki", "amande", "graine", "noix", "tamarillo"]],
     moutarde: ["moutarde", ["moutarde"], ["miel et", "graine", "vinaigrette", "saucisse", "poulet", "porc", "chips", "croustil", "bretzel", "pretzel", "jambon"]],
+    relish: ["relish", ["relish"], ["chips", "croustil"]],
     mayo: ["mayonnaise", ["mayonnaise|=mayo"], ["sandwich", "salade", "thon", "oeufs", "poulet", "vinaigrette", "sushi", "chips"]],
     ketchup: ["ketchup", ["ketchup"], ["chips", "croustil", "saveur", "assaison"]],
     miel: ["miel", ["=miel"], ["moutarde", "ail", "barbecue", "bbq", "cereale", "pain", "yogourt", "the", "noix", "jambon", "granola", "barre", "biscuit", "graham", "poulet", "ailes", "porc", "saumon", "jambon", "bonbon", "pastille", "sirop", "rince", "lotion", "savon", "shampo", "baume", "creme", "corps", "pop", "vinaigrette", "sauce", "poire", "beurre", "tartinade"]],

@@ -70,6 +70,7 @@
     oignon: ["oignons", ["oignon"], ["brochette", "kafta", "merguez", "vert", "rondelle", "frit", "soupe", "poudre", "croustil", "trempette", "sauce", "rouge et", "marine", "perle"]],
     ail: ["ail", ["=ail"], ["poudre", "pain", "beurre", "sauce", "sel", "noir", "trempette", "croutons", "moulu", "aioli", "pate", "hache", "derlea", "puree", "confit", "a l ail", "crevette", "galette", "quartier", "pomme de terre", "fines herbes", "romarin", "huile"]],
     carotte: ["carottes", ["carotte"], ["gateau", "muffin", "jus", "nourriture", "carrot cake", "surgel", "congel"]],
+    betterave: ["betteraves", ["betterave"], ["marine", "conserve", "pot", "jus", "chips", "croustil", "sucre", "poudre", "surgel", "cuite", "vinaigre"]],
     celeri: ["céleri", ["celeri"], ["sel", "rave", "graine", "soupe"]],
     patate: ["pommes de terre", ["pommes de terre|pomme de terre|patate"], ["douce", "frite", "rondelle", "quartier", "croustil", "chips", "pile", "salade", "pilee", "surgel", "congel", "galette", "pate", "gnocchi", "sachet", "pures"]],
     patate_douce: ["patates douces", ["patate|pomme de terre", "douce"], ["frite", "croustil", "chips", "surgel", "congel", "nourriture"]],
@@ -283,7 +284,7 @@
   // Fruits and vegetables: the search result often hides "the pound, when you buy a 4 lb bag: 3,96 $ the bag".
   // That text is in the item's own page: read it for these items and fix the price and size.
   const PRODUCE = new Set(["ail", "pomme", "poire", "orange", "clementine", "citron", "lime", "banane", "raisins", "bleuets", "fraises", "concombre", "poivron", "tomate", "tomate_cerise",
-    "carotte", "patate", "patate_douce", "oignon", "celeri", "brocoli", "chou_fleur", "chou", "courgette", "champignons", "avocat", "laitue", "poireau", "navet", "ananas", "courge", "aubergine", "pois_mange_tout"]);
+    "carotte", "betterave", "patate", "patate_douce", "oignon", "celeri", "brocoli", "chou_fleur", "chou", "courgette", "champignons", "avocat", "laitue", "poireau", "navet", "ananas", "courge", "aubergine", "pois_mange_tout"]);
   const DETAIL = new Map();
   async function detailOf(id, fetchFn) {
     if (DETAIL.has(id)) return DETAIL.get(id);

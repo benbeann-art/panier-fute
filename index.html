@@ -8248,27 +8248,8 @@ async function offSync() {
   OFFSYNC = { busy: false, total: want.length, ok: want.filter(([p, , m]) => have[p] === m).length, at: Date.now() };
   if (todo.length > 40) toast(`Prêt sans l'ordi : ${OFFSYNC.ok} fichiers gardés sur ton cell`);
 }
-// The app cannot start Tailscale by itself (Android does not let a web page start a VPN). When my computer does not answer,
-// a bar offers to open the Tailscale app in one touch (Android), then come back.
-async function pcCheck() {
-  if (!Sync.local || document.hidden) return;
-  let ok = false;
-  try { const ac = new AbortController(); setTimeout(() => ac.abort(), 5000); const r = await fetch("api/robot", { cache: "no-store", signal: ac.signal }); ok = r.ok || r.status === 403; } catch (e) {}
-  const bar = $("#pcBar");
-  if (ok) { if (bar) bar.remove(); return; }
-  if (bar) return;
-  const b = document.createElement("div"); b.id = "pcBar";
-  b.style.cssText = "position:fixed;left:12px;right:12px;top:calc(70px + var(--sat));z-index:9998;padding:12px 14px;border-radius:14px;background:#fde3e1;border:2px solid #d4241b;color:#8a1510;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.25)";
-  const android = /Android/i.test(navigator.userAgent);
-  b.innerHTML = `Ton ordi ne répond pas : Tailscale est peut-être fermé sur ton cell (ou l'ordi est éteint). L'app marche quand même avec ta copie.
-    <div class="row" style="margin-top:8px">${android ? `<button class="btn sm red" id="pcTs">Ouvrir Tailscale</button>` : ""}<button class="btn sm" id="pcRetry">Réessayer</button><button class="btn sm" id="pcHide">OK</button></div>`;
-  document.body.appendChild(b);
-  const ts = $("#pcTs"); if (ts) ts.onclick = () => { location.href = "intent://#Intent;package=com.tailscale.ipn;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end"; };
-  $("#pcRetry").onclick = () => { b.remove(); pcCheck(); };
-  $("#pcHide").onclick = () => b.remove();
-}
-setTimeout(pcCheck, 2500);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(pcCheck, 1500); });
+// The computer is often off: no bar when it does not answer. The app works with the copy on the phone,
+// and the few actions that need the computer (flyer search) say so themselves.
 setTimeout(offSync, 6000); // after the start, without slowing it
 document.addEventListener("visibilitychange", () => { if (!document.hidden) offSync(); });
 updateAIBadge();

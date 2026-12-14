@@ -3932,7 +3932,12 @@ function tagsOf(r) {
 }
 // ---------- MINCEUR: very low calorie recipes with a big plate ----------
 let minLimit = 40;
-function rMince() {
+function rMince() { // the page, then its top cards fold to their titles
+  rMince0();
+  const goal = Number(S.kcalJour) || 0, day = plateDay(), tot = day.reduce((t, x) => t + x.k, 0);
+  foldCards("minceur", { menu: goal ? `${L.FR(goal, 0)} cal/jour` : "", photo: day.length ? `${L.FR(tot, 0)} cal aujourd'hui` : "" });
+}
+function rMince0() {
   const bans = banIds();
   let pool = REC.filter((r) => isMince(r) && S.aime[r.id] !== -1 && !isBanned(r, bans));
   const cats = [...new Set(pool.map((r) => r.c))].sort((a, b) => a.localeCompare(b, "fr"));
@@ -4106,7 +4111,7 @@ function dealsMinceCard() {
   const D = dealsMince(); if (!D.prot.length && !D.veg.length) return "";
   const nm = (id) => esc(ING[id].n.split(" (")[0]);
   const row = (x, txt) => `<li style="margin:4px 0"><button class="nm" data-ing="${x.id}" style="font-weight:700">${nm(x.id)}</button> — ${esc(x.sp.mag)}, ${L.fmtSpecial(x.sp)}<br><span class="small"><b>${txt(x.v)}</b>${x.reg ? ` <span class="mute">(au prix normal : ${txt(x.reg)})</span>` : ""}</span></li>`;
-  return `<div class="card" style="margin-bottom:12px;border:2px solid #2e8b47"><b>🏷️ Les meilleurs deals minceur de la semaine</b>
+  return `<div class="card" data-fold="deals" data-ft="🏷️ Les meilleurs deals minceur" style="margin-bottom:12px;border:2px solid #2e8b47"><b>🏷️ Les meilleurs deals minceur de la semaine</b>
     <p class="small mute" style="margin:4px 0 0">Avec les vrais prix des circulaires, dans tes épiceries cochées. Le menu Minceur choisit d'abord les recettes qui utilisent ces deals.</p>
     ${D.prot.length ? `<div class="small" style="font-weight:700;margin-top:8px">💪 Protéines maigres (ce qui coupe la faim) :</div><ol style="margin:2px 0 0;padding-left:20px">${D.prot.map((x) => row(x, (v) => `${L.FR(v, 0)} g de protéines pour 1 $`)).join("")}</ol>` : ""}
     ${D.veg.length ? `<div class="small" style="font-weight:700;margin-top:8px">🥦 Légumes et fruits qui remplissent (presque pas de calories) :</div><ol style="margin:2px 0 0;padding-left:20px">${D.veg.map((x) => row(x, (v) => `${L.FR(v, 0)} g pour 1 $`)).join("")}</ol>` : ""}
@@ -4155,7 +4160,7 @@ function plateCard() {
   const n = myNumbers(), goal = Number(S.kcalJour) || (n && n.goal) || 0, day = plateDay(), tot = day.reduce((t, x) => t + x.k, 0), pr = day.reduce((t, x) => t + (x.p || 0), 0);
   const r = plateRes, meal = n ? n.meal : 0;
   const alike = r ? REC.filter((x) => isMince(x) && S.aime[x.id] !== -1).map((x) => ({ x, s: searchScore(x, searchWords(r.plat), true) })).filter((o) => o.s > 0).sort((a, b) => b.s - a.s).slice(0, 4).map((o) => o.x) : [];
-  return `<div class="card" id="plateCard" style="margin-bottom:12px;border:3px solid #2e8b47;padding:12px">
+  return `<div class="card" id="plateCard" data-fold="photo" data-ft="📷 Calories de mon assiette" style="margin-bottom:12px;border:3px solid #2e8b47;padding:12px">
     <div style="font-weight:800;font-size:18px;margin-bottom:6px">📷 Combien de calories dans mon assiette ?</div>
     <p class="small mute" style="margin:0 0 8px">Prends ton plat en photo avant de manger : l'IA estime les calories et les protéines, et te dit si ça entre dans ton objectif.</p>
     ${aiOn() ? `<div class="row" style="gap:8px"><label class="btn red" for="plateShot">${plateBusy ? "L'IA regarde ton assiette…" : "📷 Photo de mon assiette"}</label><input type="file" id="plateShot" accept="image/*" capture="environment" hidden ${plateBusy ? "disabled" : ""}>
@@ -4297,16 +4302,21 @@ function rSuivi() {
 }
 // every Suivi section folds to its title (touch to open); the day's meals stay open unless closed. The choice is kept.
 function suFolds(tot, goal) {
-  const open = S.suOpen || {}, W = suWeights(), lw = W[W.length - 1], u = S.poidsU || "lb";
-  const sum = { jour: `${L.FR(tot, 0)}${goal ? " / " + L.FR(goal, 0) : ""} cal`, poids: lw ? `${suFmt(lw.v)} ${u}` : "" };
-  for (const el of document.querySelectorAll("#v-suivi [data-fold]")) {
-    const k = el.dataset.fold, on = k in open ? open[k] : k === "jour";
+  const W = suWeights(), lw = W[W.length - 1], u = S.poidsU || "lb";
+  foldCards("suivi", { jour: `${L.FR(tot, 0)}${goal ? " / " + L.FR(goal, 0) : ""} cal`, poids: lw ? `${suFmt(lw.v)} ${u}` : "" });
+}
+// cards with data-fold in a tab fold to a title bar; open[k] is kept in S.folds[tab]; FOLD_OPEN: open the first time
+const FOLD_OPEN = { suivi: ["jour"], minceur: [] };
+const foldIsOpen = (tab, k) => { const o = (S.folds || {})[tab] || {}; return k in o ? o[k] : FOLD_OPEN[tab].includes(k); };
+function foldCards(tab, sum) {
+  for (const el of document.querySelectorAll(`#v-${tab} [data-fold]`)) {
+    const k = el.dataset.fold, on = foldIsOpen(tab, k);
     if (on) {
-      const b = document.createElement("button"); b.dataset.sufold = k; b.textContent = el.dataset.ft + " ▴"; b.setAttribute("aria-label", "Refermer " + el.dataset.ft);
+      const b = document.createElement("button"); b.dataset.foldtg = tab + ":" + k; b.textContent = el.dataset.ft + " ▴"; b.setAttribute("aria-label", "Refermer " + el.dataset.ft);
       b.style.cssText = "display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line,#ddd);background:none;padding:0 0 8px;margin:0 0 10px;font:inherit;font-size:13px;font-weight:700;color:var(--mute,#777);cursor:pointer";
       el.prepend(b); continue; // a thin line on top: touch it to close
     }
-    const bar = document.createElement("button"); bar.dataset.sufold = k; bar.className = "card"; bar.setAttribute("aria-expanded", "false");
+    const bar = document.createElement("button"); bar.dataset.foldtg = tab + ":" + k; bar.className = "card"; bar.setAttribute("aria-expanded", "false");
     bar.style.cssText = "display:flex;width:100%;justify-content:space-between;align-items:center;margin-bottom:12px;padding:12px;font:inherit;text-align:left;cursor:pointer;" + (el.style.border ? "border:" + el.style.border : "");
     bar.innerHTML = `<b style="font-size:17px">${esc(el.dataset.ft)}</b><span class="small">${sum[k] ? esc(sum[k]) + " · " : ""}Ouvrir ▾</span>`;
     el.replaceWith(bar);
@@ -5116,7 +5126,7 @@ function minceTop() {
   const goal = Number(S.kcalJour) || 0, u = S.poidsU || "lb", W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d));
   const last = W[W.length - 1], first = W[0], diff = last && first ? last.v - first.v : 0;
   const fmt = (v) => L.FR(v, 1).replace(/,0$/, "");
-  return `<div class="card" style="margin-bottom:12px;border:2px solid #2e8b47">
+  return `<div class="card" data-fold="menu" data-ft="🥗 Mon menu minceur et mes chiffres" style="margin-bottom:12px;border:2px solid #2e8b47">
     <div class="row" style="justify-content:space-between;align-items:center"><b>Mon menu minceur</b><button class="btn red sm" data-go="menu-mince">Faire mon menu Minceur</button></div>
     <p class="small mute" style="margin:6px 0 0">L'app choisit seulement des recettes Minceur, celles qui profitent le plus des spéciaux de la semaine.</p>
     <form id="kcalForm" class="row" style="margin-top:10px;align-items:center;flex-wrap:nowrap"><label for="kcalJour" class="small" style="white-space:nowrap">Objectif par jour</label>
@@ -7782,7 +7792,7 @@ document.addEventListener("click", (e) => {
   if (d.autopace) { S.autoKcal = Object.assign({}, S.autoKcal, { pace: Number(d.autopace) }); if (S.autoKcal.on) S.autoKcal.last = ""; save(); return rSuivi(); }
   if (d.autouse) { S.kcalJour = Number(d.autouse); save(); toast(`Objectif : ${L.FR(S.kcalJour, 0)} cal par jour`); return rSuivi(); }
   if (d.autokcal) { const a = S.autoKcal = Object.assign({}, S.autoKcal); a.on = !a.on; a.last = ""; save(); toast(a.on ? "L'objectif s'ajustera tout seul chaque semaine" : "Ajustement automatique arrêté"); return rSuivi(); }
-  if (d.sufold) { const k = d.sufold, o = (S.suOpen = S.suOpen || {}); o[k] = !(k in o ? o[k] : k === "jour"); save(false); return rSuivi(); }
+  if (d.foldtg) { const [tab, k] = d.foldtg.split(":"), F = (S.folds = S.folds || {}); F[tab] = F[tab] || {}; F[tab][k] = !foldIsOpen(tab, k); save(false); return tab === "suivi" ? rSuivi() : rMince(); }
   if (d.exotg) { S.exoOpen = !S.exoOpen; save(false); return rSuivi(); }
   if (d.supil) { const dd = suDay || today(); S.pil = S.pil || {}; const t = Object.assign({}, S.pil[dd] || {}); if (t[d.supil]) delete t[d.supil]; else t[d.supil] = 1; if (Object.keys(t).length) S.pil[dd] = t; else delete S.pil[dd]; save(); return rSuivi(); }
   if (d.sueau) { const v = Number(d.sueau), dd = suDay || today(); S.eau = S.eau || {}; S.eau[dd] = suEau(dd) === v ? v - 1 : v; if (!S.eau[dd]) delete S.eau[dd]; save(); return rSuivi(); }

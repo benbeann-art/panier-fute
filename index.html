@@ -4479,8 +4479,10 @@ function exoCard(d) {
   const wDone = wk.filter((o) => o.dn), wMiss = wk.filter((o) => exoMissed(o.x));
   const mPre = d.slice(0, 7), mDays = Object.entries((S.exo && S.exo.done) || {}).filter(([k]) => k.startsWith(mPre));
   let mMiss = 0; for (let x = mPre + "-01"; x < today() && x.startsWith(mPre); x = addDays(x, 1)) if (exoMissed(x)) mMiss += exoPlan(x, exoLvl()).kcal;
+  if (!S.exoOpen) return `<button class="card" data-exotg="1" aria-expanded="false" style="display:flex;width:100%;justify-content:space-between;align-items:center;margin-bottom:12px;border:3px solid #f26a21;padding:12px;font:inherit;text-align:left;cursor:pointer">
+    <b style="font-size:18px">🏃 Bouger</b><span class="small">${done ? `<b style="color:var(--green)">✓ Fait aujourd'hui</b>` : `${p.kcal ? `≈ ${p.kcal} cal · ` : ""}Ouvrir ▾`}</span></button>`; // closed: just the title, touch to open
   return `<div class="card" style="margin-bottom:12px;border:3px solid #f26a21;padding:12px">
-    <div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:18px">🏃 Bouger</b>
+    <div class="row" style="justify-content:space-between;align-items:center"><button data-exotg="1" aria-expanded="true" style="border:0;background:none;padding:0;font:inherit;cursor:pointer"><b style="font-size:18px">🏃 Bouger ▴</b></button>
       <div class="seg" role="group" aria-label="Durée" style="margin:0">${EXO_NIV[exoNiv()].mins.map((m) => `<button data-exomin="${m}" aria-pressed="${exoLvl() === m}">${m} min</button>`).join("")}</div></div>
     <div class="seg" role="group" aria-label="Niveau" style="margin:10px 0 0;display:flex">${Object.entries(EXO_NIV).map(([k, v]) => `<button data-exoniv="${k}" aria-pressed="${exoNiv() === k}" style="flex:1">${v.t}</button>`).join("")}</div>
     <p class="small mute" style="margin:4px 0 0">${EXO_NIV[exoNiv()].about}</p>
@@ -7762,6 +7764,7 @@ document.addEventListener("click", (e) => {
   if (d.autopace) { S.autoKcal = Object.assign({}, S.autoKcal, { pace: Number(d.autopace) }); if (S.autoKcal.on) S.autoKcal.last = ""; save(); return rSuivi(); }
   if (d.autouse) { S.kcalJour = Number(d.autouse); save(); toast(`Objectif : ${L.FR(S.kcalJour, 0)} cal par jour`); return rSuivi(); }
   if (d.autokcal) { const a = S.autoKcal = Object.assign({}, S.autoKcal); a.on = !a.on; a.last = ""; save(); toast(a.on ? "L'objectif s'ajustera tout seul chaque semaine" : "Ajustement automatique arrêté"); return rSuivi(); }
+  if (d.exotg) { S.exoOpen = !S.exoOpen; save(false); return rSuivi(); }
   if (d.supil) { const dd = suDay || today(); S.pil = S.pil || {}; const t = Object.assign({}, S.pil[dd] || {}); if (t[d.supil]) delete t[d.supil]; else t[d.supil] = 1; if (Object.keys(t).length) S.pil[dd] = t; else delete S.pil[dd]; save(); return rSuivi(); }
   if (d.sueau) { const v = Number(d.sueau), dd = suDay || today(); S.eau = S.eau || {}; S.eau[dd] = suEau(dd) === v ? v - 1 : v; if (!S.eau[dd]) delete S.eau[dd]; save(); return rSuivi(); }
   if (d.sucopy) { const dd = suDay || today(), src = suMeals(d.sucopy); S.repas = (S.repas || []).concat(src.map((x, i) => ({ id: dd + "-" + Date.now().toString(36) + i, d: dd, t: x.t || "", n: x.n, k: x.k, p: x.p, ...suMacKeep(x), ph: x.ph ? 1 : 0, phid: x.ph ? (x.phid || x.id) : undefined }))); save(); toast(`${src.length} repas ajoutés`); return rSuivi(); }

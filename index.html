@@ -5252,7 +5252,7 @@ function minceSnacks(list) {
     <div class="recs">${list.map(({ r, x }) => { const on = (S.col || []).includes(r.id);
       return `<article class="rec"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="chips"><span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">≈ ${x.k} kcal par portion</span><span class="chip">${fmtTime(r.t)}</span></div>
-      <div class="foot"><span class="small">${Math.round(nutrition(r).prot)} g protéines</span><button class="btn sm ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans le menu" : "+ Ajouter"}</button></div></article>`; }).join("")}</div>`;
+      <div class="foot"><span class="small">${Math.round(nutrition(r).prot)} g protéines</span><span class="row" style="gap:6px"><button class="btn sm" data-colate="${r.id}" title="Ajouter 1 portion à ce que j'ai mangé aujourd'hui (Suivi)">🍴 J'en mange</button><button class="btn sm ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans le menu" : "+ Menu"}</button></span></div></article>`; }).join("")}</div>`;
 }
 // recipe card, shared by Recettes and Minceur
 function recCard(r, mine, you) {
@@ -5567,7 +5567,7 @@ function rCol() {
       ${x.h.slice(0, 3).map((h) => `<span class="chip sp">${esc(ING[h.k].n.split(" (")[0])} ${noteTxt(h.sp.cote)}/10 · ${esc(h.sp.mag)}</span>`).join("")}</div>
       <p class="small mute" style="margin:6px 0 0">${esc(String(r.keep || "").split(/(?<=\.) /)[0])}</p>
       <div class="foot"><span class="small">${x.s.save > 0.3 ? `<span class="save">−${L.FR(x.s.save, 2)} $</span> avec les spéciaux` : x.h.length ? `<span class="save">En spécial</span>` : `<span class="mute">Pas de spécial</span>`}</span>
-      <span class="row" style="gap:6px"><button class="btn sm" data-colhide="${r.id}" title="Ne plus me la proposer">Enlever</button>
+      <span class="row" style="gap:6px"><button class="btn sm" data-colate="${r.id}" title="Ajouter 1 portion à ce que j'ai mangé aujourd'hui (Suivi)">🍴 J'en mange</button><button class="btn sm" data-colhide="${r.id}" title="Ne plus me la proposer">Enlever</button>
       <button class="btn sm ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans ma liste" : "+ Ajouter"}</button></span></div></article>`; };
   // while searching, the results come right under the search bar
   const colTop = `    <p class="lead">Pour le sac à lunch : des collations simples qui <b>se gardent à la température de la pièce</b>, <b>sans noix ni arachides</b> (permis à l'école), faites d'aliments vrais, sans rien de chimique. Celles qui profitent des spéciaux de la semaine sont en premier. Touche « Enlever » pour celles qui ne te conviennent pas.</p>
@@ -7794,6 +7794,11 @@ document.addEventListener("click", (e) => {
   if (d.autokcal) { const a = S.autoKcal = Object.assign({}, S.autoKcal); a.on = !a.on; a.last = ""; save(); toast(a.on ? "L'objectif s'ajustera tout seul chaque semaine" : "Ajustement automatique arrêté"); return rSuivi(); }
   if (d.foldtg) { const [tab, k] = d.foldtg.split(":"), F = (S.folds = S.folds || {}); F[tab] = F[tab] || {}; F[tab][k] = !foldIsOpen(tab, k); save(false); return tab === "suivi" ? rSuivi() : rMince(); }
   if (d.exotg) { S.exoOpen = !S.exoOpen; save(false); return rSuivi(); }
+  if (d.colate) { // I eat one: 1 portion of this snack goes in today's Suivi
+    const r = BYID[d.colate], kc = r && kcalOf(r); if (!r || !kc || !kc.ok) return toast("Calories inconnues pour cette collation");
+    const x = kc.w ? recPlate(r, kc.w, []) : { k: Math.round(kc.k), p: Math.round(nutrition(r).prot) }, dd = today();
+    S.repas = (S.repas || []).concat({ id: dd + "-" + Date.now().toString(36), d: dd, t: new Date().toTimeString().slice(0, 5), n: r.n.split(" (")[0] + " (1 portion)", k: x.k, p: x.p, c: x.c, l: x.l, fb: x.fb, g: kc.w ? Math.round(kc.w) : undefined, rec: r.id });
+    save(); return toast(`Ajouté au Suivi d'aujourd'hui : ${x.k} cal, ${x.p} g prot.`); }
   if (d.supil) { const dd = suDay || today(); S.pil = S.pil || {}; const t = Object.assign({}, S.pil[dd] || {}); if (t[d.supil]) delete t[d.supil]; else t[d.supil] = 1; if (Object.keys(t).length) S.pil[dd] = t; else delete S.pil[dd]; save(); return rSuivi(); }
   if (d.sueau) { const v = Number(d.sueau), dd = suDay || today(); S.eau = S.eau || {}; S.eau[dd] = suEau(dd) === v ? v - 1 : v; if (!S.eau[dd]) delete S.eau[dd]; save(); return rSuivi(); }
   if (d.sucopy) { const dd = suDay || today(), src = suMeals(d.sucopy); S.repas = (S.repas || []).concat(src.map((x, i) => ({ id: dd + "-" + Date.now().toString(36) + i, d: dd, t: x.t || "", n: x.n, k: x.k, p: x.p, ...suMacKeep(x), ph: x.ph ? 1 : 0, phid: x.ph ? (x.phid || x.id) : undefined }))); save(); toast(`${src.length} repas ajoutés`); return rSuivi(); }

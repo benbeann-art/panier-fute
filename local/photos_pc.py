@@ -126,7 +126,7 @@ def prompt_of(name, ings):
     sauce = re.match(r"\s*sauce\b", name, re.I) # a sauce alone: shown in its pot (the words "no pasta" make the model draw pasta)
     starch = None if re.match(r"\s*sauce\b", name, re.I) else re.search("riz|pâte|pates|nouille|spaghetti|macaroni|lasagne|couscous|quinoa|orge|gnocchi|pain|tortilla|pita|polenta|ravioli|penne", name + " " + ings, re.I)
     return (f"professional food photography of {en(dish)}, made with {en(ings)}, "
-            + ("in a glass mason jar full of brine, a few peeled eggs beside it on a small plate" if jar else "in a big cooking pot with a wooden spoon, seen from above" if sauce else "served on a wooden cutting board" if hand else "served in a ceramic bowl or plate")
+            + ("in a glass mason jar full of brine, a few pieces served beside it on a small plate" if jar else "in a big cooking pot with a wooden spoon, seen from above" if sauce else "served on a wooden cutting board" if hand else "served in a ceramic bowl or plate")
             + ("" if starch or sauce or jar else ", no rice, no pasta, no noodles, no bread")
             + " on a rustic wooden kitchen table, natural window light, appetizing, realistic, high detail, no text")
 keep_path = os.path.join(ROOT, "photos-ia", "garder.txt") # photos picked by hand: never made again

@@ -1015,8 +1015,8 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
     const body = { contents: [{ role: "user", parts }], generationConfig: { maxOutputTokens: opt.maxTokens || 8000 } };
     if (opt.web) body.tools = [{ google_search: {} }];
     else if (opt.json) body.generationConfig.responseMimeType = "application/json"; // JSON only: no text around it, faster
-    // meal photos (opt.fast): almost no thinking ("minimal") so the answer comes quickly; another level can be asked with opt.think
-    const think = opt.think || (opt.fast ? "minimal" : "");
+    // thinking: the model's own standard level for everything (Benoit's choice); a level can still be asked with opt.think
+    const think = opt.think || "";
     if (think && /gemini-(3|flash)/.test(modelName)) body.generationConfig.thinkingConfig = { thinkingLevel: think };
     const model = encodeURIComponent(modelName), url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     let data;

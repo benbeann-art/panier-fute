@@ -1015,8 +1015,8 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
     const body = { contents: [{ role: "user", parts }], generationConfig: { maxOutputTokens: opt.maxTokens || 8000 } };
     if (opt.web) body.tools = [{ google_search: {} }];
     else if (opt.json) body.generationConfig.responseMimeType = "application/json"; // JSON only: no text around it, faster
-    // quick reads (a meal photo): almost no thinking ("minimal"), so the answer comes in a few seconds; Gemini 3 models think a lot by default
-    if (opt.fast && /gemini-(3|flash)/.test(modelName)) body.generationConfig.thinkingConfig = { thinkingLevel: "minimal" };
+    // thinking: the model's own standard level (Benoit's choice); a level can still be asked with opt.think
+    if (opt.think && /gemini-(3|flash)/.test(modelName)) body.generationConfig.thinkingConfig = { thinkingLevel: opt.think };
     const model = encodeURIComponent(modelName), url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     let data;
     const wait = opt.fast ? 40000 : 180000; // a meal photo that takes more than 40 s: the next model answers
@@ -4200,7 +4200,7 @@ async function plateRead(files) {
 - 1 à 3 conseils courts pour alléger ce plat la prochaine fois (sans être moralisateur).
 Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"balance":null,"kcal":620,"prot":35,"conseils":["…"]}${SCALE_RULE}`;
   try {
-    const j = AI.extractJSON(await askAI(prompt, { images: [await shrinkImg(f, 1024, 0.8)], maxTokens: 2000, json: true, fast: true }), "object");
+    const j = AI.extractJSON(await askAI(prompt, { images: [await shrinkImg(f, 1024, 0.8)], maxTokens: 8000, json: true, fast: true }), "object");
     if (!j || !(Number(j.kcal) > 0)) throw new Error("je n'ai pas reconnu de plat");
     plateRes = { plat: String(j.plat || "Mon assiette").slice(0, 80), g: scaleG(j) || Math.round(Number(j.g) || 0), bal: scaleG(j), kcal: Math.round(Number(j.kcal)), prot: Math.round(Number(j.prot) || 0), conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 3).map((c) => String(c).slice(0, 160)) };
     plateMsg = plateRes.bal ? `⚖️ Poids lu sur la balance : ${plateRes.bal} g. Calories estimées par l'IA pour ce poids :` : "Estimation de l'IA (± 20 %) :";
@@ -5055,7 +5055,7 @@ Si c'est un produit emballé avec un tableau de valeur nutritive lisible, utilis
 Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"balance":null,"kcal":620,"prot":35,"gluc":60,"lip":25,"fib":6,"conseils":["…"]}${said}${SCALE_RULE}`;
   try {
     const small = await shrinkImg(f, 1024, 0.8); // enough to see a plate or read a scale, and quick to send
-    const j = AI.extractJSON(await askAI(prompt, { images: [small], maxTokens: 2000, json: true, fast: true }), "object");
+    const j = AI.extractJSON(await askAI(prompt, { images: [small], maxTokens: 8000, json: true, fast: true }), "object");
     if (!j || !(Number(j.kcal) >= 0) || !j.plat) throw new Error("je n'ai pas reconnu de nourriture");
     suRes = { plat: String(j.plat).slice(0, 80), g: scaleG(j) || Math.round(Number(j.g) || 0), bal: scaleG(j), kcal: Math.round(Number(j.kcal)), prot: Math.round(Number(j.prot) || 0), c: Math.round(Number(j.gluc) || 0), l: Math.round(Number(j.lip) || 0), fb: Math.round(Number(j.fib) || 0), f: 1, conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 2).map((c) => String(c).slice(0, 160)), blob: await shrinkImg(f, 480) };
     { const mk = macroKcal(suRes); if (kcalOff(suRes.kcal, mk)) { suRes.kcalIA = suRes.kcal; suRes.kcal = mk; } }
@@ -5076,7 +5076,7 @@ Réponds UNIQUEMENT par ce JSON : {"balance":null,"g_recette":350,"extra":{"nom"
 BALANCE : si une balance de cuisine est visible avec un nombre affiché, lis ce nombre (en g ; convertis s'il est en oz ou en lb) et mets-le dans "balance" (sinon null). La personne tare l'assiette : ce nombre est le poids de TOUT ce qui est dessus. Alors "g_recette" = ce nombre moins le poids de l'extra (s'il y en a un).`;
   try {
     const small = await shrinkImg(f, 1024, 0.8); // enough to see a plate or read a scale, and quick to send
-    const j = AI.extractJSON(await askAI(prompt, { images: [small], maxTokens: 1500, json: true, fast: true }), "object");
+    const j = AI.extractJSON(await askAI(prompt, { images: [small], maxTokens: 8000, json: true, fast: true }), "object");
     const bal = scaleG(j), eg0 = j && j.extra && Number(j.extra.kcal) > 0 ? Math.max(0, Math.round(Number(j.extra.g) || 0)) : 0;
     const g = bal ? Math.max(1, bal - eg0) : Math.round(Number(j && j.g_recette) || 0); // the scale wins over the AI's guess
     if (!j || !(g > 0)) throw new Error("je n'ai pas vu la recette dans l'assiette");

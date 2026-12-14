@@ -936,7 +936,7 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
 (function (root) {
   const PROVIDERS = {
     claude: { name: "Claude", model: "claude-sonnet-5-5", keyUrl: "https://console.anthropic.com/settings/keys" },
-    gemini: { name: "Gemini", model: "gemini-3.5-flash", keyUrl: "https://aistudio.google.com/apikey" },
+    gemini: { name: "Gemini", model: "gemini-3.6-flash", keyUrl: "https://aistudio.google.com/apikey" },
     grok: { name: "Grok", model: "grok-4.7", keyUrl: "https://console.x.ai" },
   };
   const ORDER = ["claude", "gemini", "grok"];
@@ -961,15 +961,15 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
     return btoa(s);
   }
 
-  async function post(url, headers, body, signal) {
+  async function post(url, headers, body, signal, wait = 180000) {
     let res;
     try {
       // never wait forever: an answer that hangs (seen with big flyer pages) is dropped after 3 minutes and the next model answers
-      const tm = typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(180000) : null;
+      const tm = typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(wait) : null;
       const sig = tm && signal && typeof AbortSignal.any === "function" ? AbortSignal.any([signal, tm]) : signal || tm || undefined;
       res = await fetch(url, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, headers), body: JSON.stringify(body), signal: sig });
     } catch (e) {
-      if (e && e.name === "TimeoutError") throw new AIError("down", "Cette IA n'a pas répondu après 3 minutes.");
+      if (e && e.name === "TimeoutError") throw new AIError("down", `Cette IA n'a pas répondu après ${wait >= 60000 ? Math.round(wait / 60000) + " minutes" : Math.round(wait / 1000) + " secondes"}.`);
       throw new AIError("network", "Impossible de joindre cette IA (Internet coupé, ou elle refuse les appels depuis une app web).");
     }
     const text = await res.text();
@@ -995,7 +995,8 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
   const GEM_BACKUP = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.8-flash"];
   const gemTired = {};
   async function callGemini(cfg, prompt, opt) {
-    const list = [cfg.model || PROVIDERS.gemini.model].concat(opt.web ? [] : GEM_BACKUP.filter((m) => m !== cfg.model));
+    const main = !cfg.model || cfg.model === "gemini-3.5-flash" ? PROVIDERS.gemini.model : cfg.model; // 3.5 is retired: Google sends it to 3.6 anyway
+    const list = [main].concat(opt.web ? [] : GEM_BACKUP.filter((m) => m !== main));
     let last;
     for (const m of list) {
       if (gemTired[m] && Date.now() - gemTired[m] < 15 * 60e3) continue;
@@ -1014,14 +1015,15 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
     const body = { contents: [{ role: "user", parts }], generationConfig: { maxOutputTokens: opt.maxTokens || 8000 } };
     if (opt.web) body.tools = [{ google_search: {} }];
     else if (opt.json) body.generationConfig.responseMimeType = "application/json"; // JSON only: no text around it, faster
-    // quick reads (a meal photo): little thinking, so the answer comes in a few seconds; Gemini 3 models think a lot by default
-    if (opt.fast && /gemini-(3|flash)/.test(modelName)) body.generationConfig.thinkingConfig = { thinkingLevel: "low" };
+    // quick reads (a meal photo): almost no thinking ("minimal"), so the answer comes in a few seconds; Gemini 3 models think a lot by default
+    if (opt.fast && /gemini-(3|flash)/.test(modelName)) body.generationConfig.thinkingConfig = { thinkingLevel: "minimal" };
     const model = encodeURIComponent(modelName), url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     let data;
-    try { data = await post(url, { "x-goog-api-key": cfg.key }, body, opt.signal); }
+    const wait = opt.fast ? 40000 : 180000; // a meal photo that takes more than 40 s: the next model answers
+    try { data = await post(url, { "x-goog-api-key": cfg.key }, body, opt.signal, wait); }
     catch (e) { // a model that does not know the setting: ask again without it
       if (!body.generationConfig.thinkingConfig || e.code !== "other" || !/think/i.test(e.message || "")) throw e;
-      delete body.generationConfig.thinkingConfig; data = await post(url, { "x-goog-api-key": cfg.key }, body, opt.signal);
+      delete body.generationConfig.thinkingConfig; data = await post(url, { "x-goog-api-key": cfg.key }, body, opt.signal, wait);
     }
     const c = (data.candidates || [])[0];
     if (!c) throw new AIError("other", "Gemini n'a rien répondu.");
@@ -3048,13 +3050,13 @@ Réponds UNIQUEMENT par un tableau JSON : [{"n":0,"z":"frigo"}]`;
   invBusy = false; rHome();
 }
 // Phone photos are big: shrink them before sending (faster, fewer failures, less quota)
-async function shrinkImg(file, max = 1600) {
+async function shrinkImg(file, max = 1600, q = 0.85) {
   try {
     const bmp = await createImageBitmap(file);
     const k = Math.min(1, max / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
     c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
     c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-    return await new Promise((res) => c.toBlob((b) => res(b || file), "image/jpeg", 0.85));
+    return await new Promise((res) => c.toBlob((b) => res(b || file), "image/jpeg", q));
   } catch (e) { return file; }
 }
 // Fridge / freezer / pantry photos: read 2 photos at a time and ADD to the list to check (nothing is lost if you take more photos)
@@ -4198,7 +4200,7 @@ async function plateRead(files) {
 - 1 à 3 conseils courts pour alléger ce plat la prochaine fois (sans être moralisateur).
 Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"balance":null,"kcal":620,"prot":35,"conseils":["…"]}${SCALE_RULE}`;
   try {
-    const j = AI.extractJSON(await askAI(prompt, { images: [await shrinkImg(f, 1600)], maxTokens: 2000, json: true, fast: true }), "object");
+    const j = AI.extractJSON(await askAI(prompt, { images: [await shrinkImg(f, 1024, 0.8)], maxTokens: 2000, json: true, fast: true }), "object");
     if (!j || !(Number(j.kcal) > 0)) throw new Error("je n'ai pas reconnu de plat");
     plateRes = { plat: String(j.plat || "Mon assiette").slice(0, 80), g: scaleG(j) || Math.round(Number(j.g) || 0), bal: scaleG(j), kcal: Math.round(Number(j.kcal)), prot: Math.round(Number(j.prot) || 0), conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 3).map((c) => String(c).slice(0, 160)) };
     plateMsg = plateRes.bal ? `⚖️ Poids lu sur la balance : ${plateRes.bal} g. Calories estimées par l'IA pour ce poids :` : "Estimation de l'IA (± 20 %) :";
@@ -5052,7 +5054,7 @@ async function suRead(files) {
 Si c'est un produit emballé avec un tableau de valeur nutritive lisible, utilise-le.
 Réponds UNIQUEMENT par ce JSON : {"plat":"nom","g":450,"balance":null,"kcal":620,"prot":35,"gluc":60,"lip":25,"fib":6,"conseils":["…"]}${said}${SCALE_RULE}`;
   try {
-    const small = await shrinkImg(f, 1600);
+    const small = await shrinkImg(f, 1024, 0.8); // enough to see a plate or read a scale, and quick to send
     const j = AI.extractJSON(await askAI(prompt, { images: [small], maxTokens: 2000, json: true, fast: true }), "object");
     if (!j || !(Number(j.kcal) >= 0) || !j.plat) throw new Error("je n'ai pas reconnu de nourriture");
     suRes = { plat: String(j.plat).slice(0, 80), g: scaleG(j) || Math.round(Number(j.g) || 0), bal: scaleG(j), kcal: Math.round(Number(j.kcal)), prot: Math.round(Number(j.prot) || 0), c: Math.round(Number(j.gluc) || 0), l: Math.round(Number(j.lip) || 0), fb: Math.round(Number(j.fib) || 0), f: 1, conseils: (Array.isArray(j.conseils) ? j.conseils : []).slice(0, 2).map((c) => String(c).slice(0, 160)), blob: await shrinkImg(f, 480) };
@@ -5073,7 +5075,7 @@ Estime seulement :
 Réponds UNIQUEMENT par ce JSON : {"balance":null,"g_recette":350,"extra":{"nom":"","g":0,"kcal":0,"prot":0,"gluc":0,"lip":0,"fib":0},"conseils":["…"]}
 BALANCE : si une balance de cuisine est visible avec un nombre affiché, lis ce nombre (en g ; convertis s'il est en oz ou en lb) et mets-le dans "balance" (sinon null). La personne tare l'assiette : ce nombre est le poids de TOUT ce qui est dessus. Alors "g_recette" = ce nombre moins le poids de l'extra (s'il y en a un).`;
   try {
-    const small = await shrinkImg(f, 1600);
+    const small = await shrinkImg(f, 1024, 0.8); // enough to see a plate or read a scale, and quick to send
     const j = AI.extractJSON(await askAI(prompt, { images: [small], maxTokens: 1500, json: true, fast: true }), "object");
     const bal = scaleG(j), eg0 = j && j.extra && Number(j.extra.kcal) > 0 ? Math.max(0, Math.round(Number(j.extra.g) || 0)) : 0;
     const g = bal ? Math.max(1, bal - eg0) : Math.round(Number(j && j.g_recette) || 0); // the scale wins over the AI's guess

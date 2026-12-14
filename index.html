@@ -3856,6 +3856,7 @@ const MAC100 = { dinde_entiere:[105,0,6.5,0], poulet_poitrine:[120,0,2.6,0],poul
   ail_poudre:[331,73,0.7,9],oignon_poudre:[341,79,1,15],curcuma:[312,67,3.3,22.7],herbes_prov:[270,62,6,40],romarin:[331,64,15,43],sarriette:[272,69,6,46],muscade:[525,49,36,21],girofle:[274,66,13,34],poudre_pate:[53,28,0,0.2] };
 const MAC = Object.fromEntries(Object.entries(NUT).map(([id, n]) => { const m = MAC100[id]; return [id, m && m[0] ? [1, 2, 3].map((j) => (n[0] * m[j]) / m[0]) : [0, 0, 0]]; }));
 // what is really eaten: in a pickle the brine stays in the jar, only part of its sugar and vinegar is eaten (r.part)
+const per100 = (r) => { const x = kcalOf(r); return x.ok && x.w ? Math.round((x.k / x.w) * 100) : 0; }; // cal for 100 g
 const eatI = (r) => (r.part ? (r.i || []).map(([id, q]) => [id, q * (id in r.part ? r.part[id] : 1)]) : r.i || []);
 function macroOf(r) { // grams of carbs (c), fat (l), fiber (fb) per portion
   let c = 0, l = 0, fb = 0; for (const [id, q] of eatI(r)) { const m = MAC[id]; if (m) { c += m[0] * q; l += m[1] * q; fb += m[2] * q; } }
@@ -5254,7 +5255,7 @@ function minceSnacks(list) {
       <div class="row" style="gap:8px;margin-top:8px;align-items:center"><button class="btn sm red" data-go="col-mince">Choisir mes collations minceur de la semaine</button>${inMenu ? `<span class="small"><b>${inMenu}</b> dans ton menu</span>` : ""}</div></div>
     <div class="recs">${list.map(({ r, x }) => { const on = (S.col || []).includes(r.id);
       return `<article class="rec"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
-      <div class="chips"><span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">≈ ${x.k} kcal par portion</span><span class="chip">${fmtTime(r.t)}</span></div>
+      <div class="chips"><span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">≈ ${x.k} kcal par portion${x.w ? ` (${x.w} g)` : ""}</span>${per100(r) ? `<span class="chip">${per100(r)} cal / 100 g</span>` : ""}<span class="chip">${fmtTime(r.t)}</span></div>
       <div class="foot"><span class="small">${Math.round(nutrition(r).prot)} g protéines</span><span class="row" style="gap:6px"><button class="btn sm" data-colate="${r.id}" title="Ajouter 1 portion à ce que j'ai mangé aujourd'hui (Suivi)">🍴 J'en mange</button><button class="btn sm ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans le menu" : "+ Menu"}</button></span></div></article>`; }).join("")}</div>`;
 }
 // recipe card, shared by Recettes and Minceur
@@ -5528,7 +5529,7 @@ function openRec(id) {
       <button class="btn sm" data-like="1" aria-pressed="${like === 1}" style="${like === 1 ? "background:var(--green);border-color:var(--green);color:#fff" : ""}">J'aime</button>
       <button class="btn sm" data-like="-1" aria-pressed="${like === -1}" style="${like === -1 ? "background:var(--ink);color:var(--bg)" : ""}">Pas pour nous</button></div>
     <p class="small mute" style="margin:8px 0 0">${r.col ? esc(r.keep || "") + " Sans noix ni arachides." : LUNCH[r.l][1] + " Se garde 3 jours au frigo ; au-delà, congeler."}</p>
-    ${(() => { const n = nutrition(r), x = kcalOf(r); return `<p class="small" style="margin:10px 0 0"><b>Par portion (environ) :</b> ${Math.round(n.kcal / 10) * 10} calories · ${Math.round(n.prot)} g de protéines${x.w && !r.col ? ` · une assiette d'environ ${x.w} g` : ""}${isMince(r) ? ` <span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">Minceur</span>` : ""}</p>${!r.col && x.ok && myNumbers() ? `<p style="margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#fff4d6;color:#6b4e00">🍽️ <b>Pour toi</b> (ton repas ≈ ${myNumbers().meal} cal) : <b>${youTxt(r)}</b></p>` : ""}${x.w && !r.col && densityTxt(r) ? `<p class="small" style="margin:4px 0 0">${densityTxt(r)}</p>` : ""}`; })()}
+    ${(() => { const n = nutrition(r), x = kcalOf(r); return `<p class="small" style="margin:10px 0 0"><b>Par portion (environ) :</b> ${Math.round(n.kcal / 10) * 10} calories · ${Math.round(n.prot)} g de protéines${x.w && !r.col ? ` · une assiette d'environ ${x.w} g` : x.w ? ` · une portion d'environ ${x.w} g · <b>${per100(r)} cal pour 100 g</b>` : ""}${isMince(r) ? ` <span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">Minceur</span>` : ""}</p>${!r.col && x.ok && myNumbers() ? `<p style="margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#fff4d6;color:#6b4e00">🍽️ <b>Pour toi</b> (ton repas ≈ ${myNumbers().meal} cal) : <b>${youTxt(r)}</b></p>` : ""}${x.w && !r.col && densityTxt(r) ? `<p class="small" style="margin:4px 0 0">${densityTxt(r)}</p>` : ""}`; })()}
     ${rotiCalc(r)}
     <button class="btn red" id="cookGo" style="margin-top:12px;width:100%">Mode cuisine pas à pas</button>
     <h3 style="margin:22px 0 4px;font-weight:900">Ingrédients</h3>
@@ -5566,7 +5567,7 @@ function rCol() {
     .sort((a, b) => (ix[b][0].cote || 0) - (ix[a][0].cote || 0));
   const card = (x) => { const r = x.r, on = S.col.includes(r.id);
     return `<article class="rec"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
-      <div class="chips"><span class="chip">${esc(r.sc)}</span><span class="chip">${fmtTime(r.t)}</span>${(() => { const n = nutrition(r); return kcalOf(r).ok && n.kcal ? `<span class="chip"><b>${Math.round(n.kcal / 10) * 10} cal</b> · ${Math.round(n.prot)} g prot.</span>` : ""; })()}${(r.g || []).includes("a_l_avance") ? `<span class="chip">À faire d'avance</span>` : ""}
+      <div class="chips"><span class="chip">${esc(r.sc)}</span><span class="chip">${fmtTime(r.t)}</span>${(() => { const n = nutrition(r); return kcalOf(r).ok && n.kcal ? `<span class="chip"><b>${Math.round(n.kcal / 10) * 10} cal</b>${kcalOf(r).w ? ` (${kcalOf(r).w} g)` : ""} · ${Math.round(n.prot)} g prot.</span>${per100(r) ? `<span class="chip">${per100(r)} cal / 100 g</span>` : ""}` : ""; })()}${(r.g || []).includes("a_l_avance") ? `<span class="chip">À faire d'avance</span>` : ""}
       ${x.h.slice(0, 3).map((h) => `<span class="chip sp">${esc(ING[h.k].n.split(" (")[0])} ${noteTxt(h.sp.cote)}/10 · ${esc(h.sp.mag)}</span>`).join("")}</div>
       <p class="small mute" style="margin:6px 0 0">${esc(String(r.keep || "").split(/(?<=\.) /)[0])}</p>
       <div class="foot"><span class="small">${x.s.save > 0.3 ? `<span class="save">−${L.FR(x.s.save, 2)} $</span> avec les spéciaux` : x.h.length ? `<span class="save">En spécial</span>` : `<span class="mute">Pas de spécial</span>`}</span>

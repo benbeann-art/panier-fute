@@ -994,14 +994,17 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
   // Each Gemini model has its own free quota: when one is used up, the next one answers
   const GEM_BACKUP = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.8-flash"];
   const gemTired = {};
+  const trail = []; // the models tried for the last calls, with their time (for the diagnostic log)
   async function callGemini(cfg, prompt, opt) {
     const main = !cfg.model || cfg.model === "gemini-3.5-flash" ? PROVIDERS.gemini.model : cfg.model; // 3.5 is retired: Google sends it to 3.6 anyway
     const list = [main].concat(opt.web ? [] : GEM_BACKUP.filter((m) => m !== main));
     let last;
     for (const m of list) {
       if (gemTired[m] && Date.now() - gemTired[m] < 15 * 60e3) continue;
-      try { return await gemOnce(cfg, m, prompt, opt); }
+      const t0 = Date.now();
+      try { const out = await gemOnce(cfg, m, prompt, opt); trail.push(m + " " + Math.round((Date.now() - t0) / 100) / 10 + " s"); return out; }
       catch (e) { // used up, unknown or overloaded (5xx / too slow): the next model answers
+        trail.push(m + " " + Math.round((Date.now() - t0) / 100) / 10 + " s : " + (e.code || "") + " " + String(e.message || "").slice(0, 60));
         last = e; if (e.code !== "limit" && e.code !== "model" && e.code !== "down") throw e;
         gemTired[m] = e.code === "down" ? Date.now() - 13 * 60e3 : Date.now(); // overloaded: try it again in 2 minutes
       }
@@ -1116,7 +1119,7 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
     try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { return null; }
   }
 
-  root.AI = { PROVIDERS, ORDER, ask, ready, extractJSON, AIError, image, imageReady, IMG_MODELS };
+  root.AI = { PROVIDERS, ORDER, ask, ready, extractJSON, AIError, image, imageReady, IMG_MODELS, trail };
 })(typeof window !== "undefined" ? window : globalThis);
 
 </script>
@@ -1941,16 +1944,21 @@ const aiOn = () => AI.ready(AIS).length > 0;
 const sample = { on: true };
 let sampleImg = true;
 const webOK = () => !S.webBlock || Date.now() - new Date(S.webBlock).getTime() > 24 * 36e5;
+// meal photos: keep the last 30 reads (time, models tried, photo size), to see why a phone is slow. No key, no photo.
+function aiLogPush(o) { if (!o.photo) return; S.aiLog = (S.aiLog || []).concat({ at: new Date().toISOString(), ...o }).slice(-30); save(false); }
 async function askAI(prompt, opt = {}) {
-  let r;
+  let r; const t0 = Date.now(), photo = !!(opt.fast && opt.images && opt.images.length), kb = photo ? Math.round(opt.images.reduce((t, b) => t + (b.size || 0), 0) / 1024) : 0;
+  AI.trail.length = 0;
   try {
     r = await AI.ask(AIS, prompt, Object.assign({}, opt, {
       onSwitch: (p, e) => { if (!opt.quiet) toast(`${AI.PROVIDERS[p].name} : ${e.message} On essaie l'IA suivante…`); },
     }));
   } catch (e) {
     if (opt.web && /limite|quota|429|crédit/i.test(e.message || "")) { S.webBlock = new Date().toISOString(); save(false); e.message = "Limite atteinte pour la recherche web de l'IA. " + (e.message || ""); }
+    aiLogPush({ photo, s: Math.round((Date.now() - t0) / 100) / 10, kb, ok: 0, err: String(e.message || "").slice(0, 120), tries: AI.trail.slice(), net: (navigator.connection && navigator.connection.effectiveType) || "" });
     throw e;
   }
+  aiLogPush({ photo, s: Math.round((Date.now() - t0) / 100) / 10, kb, ok: 1, by: r.by, tries: AI.trail.slice(), net: (navigator.connection && navigator.connection.effectiveType) || "" });
   AIS.last = r.by; saveAI(); updateAIBadge();
   return r.text;
 }

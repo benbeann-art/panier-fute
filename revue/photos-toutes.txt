@@ -1670,3 +1670,4 @@ s007-dog-de-benoit-pain-brun|Sandwichs|Dog de Benoit (pain brun, relish, moutard
 s008-sandwich-tomates-jambon|Sandwichs|Sandwich aux tomates et jambon de Benoit (pain POM, mayo légère)|pain de blé entier, jambon, tomates
 c-pouding-chomeur-isabelle|Collations|Pouding chômeur d’Isabelle dans une tasse|farine tout usage, cassonade, beurre, sirop d’érable
 s009-kd-saucisses-de-benoit|Pâtes|KD aux saucisses de Benoit (lait 2 %, sans beurre)|macaroni au fromage, saucisses à hot-dog, lait
+c-saucisse-hot-dog|Collations|1 saucisse à hot-dog (Olymel Original)|saucisses à hot-dog

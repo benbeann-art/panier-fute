@@ -1144,3 +1144,8 @@ s008-sandwich-tomates-jambon|Sandwichs|Sandwich aux tomates et jambon de Benoit 
 c-pouding-chomeur-isabelle|Collations|Pouding chômeur d’Isabelle dans une tasse|farine tout usage, cassonade, beurre, sirop d’érable
 s009-kd-saucisses-de-benoit|Pâtes|KD aux saucisses de Benoit (lait 2 %, sans beurre)|macaroni au fromage, saucisses à hot-dog, lait
 c-saucisse-hot-dog|Collations|1 saucisse à hot-dog (Olymel Original)|saucisses à hot-dog
+c-cottage-concombre|Collations|Cottage 1 % au concombre et poivre|fromage cottage, concombre
+c-poulet-froid-lanieres|Collations|Lanières de poulet grillé froid|poitrines de poulet, paprika
+c-roules-dinde-cottage|Collations|Roulés de dinde au cottage|dinde tranchée, fromage cottage, concombre
+c-oeufs-durs-jambon|Collations|2 œufs durs et jambon Forêt Noire|œufs, jambon Forêt Noire
+c-yogourt-grec-bleuets|Collations|Gros bol de yogourt grec 0 % aux bleuets|yogourt grec, bleuets, cannelle

@@ -3963,7 +3963,11 @@ function rMince0() {
   const snacks = minceSnackList(), tab = S.mtab === "col" ? "col" : "repas";
   const tabs = `<div class="seg" role="group" aria-label="Repas ou collations" style="margin:4px 0 12px;display:flex">
     <button data-mtab="repas" aria-pressed="${tab === "repas"}" style="flex:1;font-weight:800">🍽️ Repas minceur</button><button data-mtab="col" aria-pressed="${tab === "col"}" style="flex:1;font-weight:800">🍎 Collations minceur (${snacks.length})</button></div>`;
-  if (tab === "col") { $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}${tabs}${minceSnacks(snacks)}`; return; }
+  if (tab === "col") { // snacks, with their own search bar
+    const cw = searchWords(S.mcQ || ""), found = cw.length ? snacks.filter((o) => searchScore(o.r, cw, false) > 0).sort((a, b) => searchScore(b.r, cw, false) - searchScore(a.r, cw, false)) : snacks;
+    const cSearch = `<div class="row" style="flex-wrap:nowrap;gap:6px;margin:0 0 10px"><input type="search" id="mcQ" placeholder="Chercher une collation : œufs, fromage, fruits…" value="${esc(S.mcQ || "")}" aria-label="Chercher une collation minceur" enterkeyhint="search" style="font-size:18px;padding:12px 14px;flex:1;min-width:0">${S.mcQ ? `<button class="btn sm" data-mcqclear="1" aria-label="Effacer la recherche">✕</button>` : ""}</div>`;
+    if (cw.length) { $("#v-minceur").innerHTML = `<h1>Minceur</h1>${tabs}${cSearch}<p class="small mute" style="margin:0 0 6px">${found.length} collation${found.length > 1 ? "s" : ""} minceur pour « ${esc(S.mcQ)} »</p>${found.length ? minceSnacks(found) : `<div class="empty">Aucune collation minceur pour « ${esc(S.mcQ)} ».</div>`}`; return; }
+    $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}${tabs}${cSearch}${minceSnacks(snacks)}`; return; }
   const list = `<div class="recs">${pool.slice(0, minLimit).map((r) => recCard(r, [], true)).join("")}</div>
     ${pool.length > minLimit ? `<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-mmore="1">Voir plus (${pool.length - minLimit})</button></div>` : ""}
     ${!pool.length ? `<div class="empty" style="margin-top:12px">Aucune recette minceur ${mw.length ? `pour « ${esc(S.mQ)} »` : "avec ce choix"}.</div>` : ""}`;
@@ -7760,6 +7764,7 @@ document.addEventListener("click", (e) => {
   if (d.mtab) { S.mtab = d.mtab; save(); window.scrollTo(0, 0); return rMince(); }
   if (d.mvite) { S.mvite = !S.mvite; minLimit = 40; save(); return rMince(); }
   if (d.mmore) { minLimit += 40; return rMince(); }
+  if (d.mcqclear) { S.mcQ = ""; save(false); rMince(); const el = $("#mcQ"); if (el) el.focus(); return; }
   if (d.mqclear) { S.mQ = ""; save(false); rMince(); const el = $("#mQ"); if (el) el.focus(); return; }
   if (d.colqclear) { S.colQ = ""; save(false); rCol(); const el = $("#colQ"); if (el) el.focus(); return; }
   if (d.qclear) { S.q = ""; recLimit = 40; save(); rRec(); const el = $("#q"); if (el) el.focus(); return; }
@@ -8115,6 +8120,7 @@ document.addEventListener("input", (e) => {
     [["#suK", r.kcal], ["#suP", r.prot], ["#suC", r.c], ["#suL", r.l], ["#suFb", r.fb]].forEach(([sel, v]) => { const el = $(sel); if (el) el.value = Math.round((v || 0) * r.f); });
     document.querySelectorAll("[data-suport]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.suport) === r.f))); return; }
   if (e.target.id === "suRecG" || /^suRecS\d$/.test(e.target.id)) { const r = BYID[suRecId], kc = r && kcalOf(r), el = $("#suRecInfo"); if (el && kc && kc.w) { const t = suRecInfoTxt(r); if (t) el.textContent = `${t} (1 portion = ${kc.w} g)`; } return; }
+  if (e.target.id === "mcQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.mcQ = e.target.value; save(false); keepTyping("v-minceur", rMince); }, 250); return; }
   if (e.target.id === "mQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.mQ = e.target.value; save(false); keepTyping("v-minceur", rMince); }, 250); return; }
   if (e.target.id === "colQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.colQ = e.target.value; save(false); keepTyping("v-collations", rCol); }, 250); return; }
   if (e.target.id !== "q") return;

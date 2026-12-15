@@ -1667,3 +1667,4 @@ s006-pate-chinois-sante-de-benoit-boeuf-extra-maigre|Au four|Pâté chinois sant
 c-oeufs-marines|Collations|Œufs marinés dans le vinaigre|œufs, vinaigre blanc
 c-betteraves-marinees|Collations|Betteraves marinées (vinaigrette eau, vinaigre et sucre)|betteraves fraîches, vinaigre blanc
 s007-dog-de-benoit-pain-brun|Sandwichs|Dog de Benoit (pain brun, relish, moutarde, ketchup, mayo, oignon, ½ tranche de fromage)|pain brun, saucisse à hot-dog, fromage, relish
+s008-sandwich-tomates-jambon|Sandwichs|Sandwich aux tomates et jambon de Benoit (pain POM, mayo légère)|pain de blé entier, jambon, tomates

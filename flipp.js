@@ -168,7 +168,7 @@
     k_eau_gaz: ["eau pétillante", ["eau petillante|eau gazeifiee|perrier|pellegrino|bubly|montellier|eska petillante"], ["jus", "vin", "biere", "tonique", "tonic"]],
     k_biere: ["bière", ["=biere|bieres"], ["racinette", "gingembre", "pain", "marinade", "chocolat", "bonbon", "sauce", "moutarde", "sans alcool", "desalcool", "=zero", "0,0", "0.0"]],
     bouillon_boeuf: ["bouillon de boeuf", ["bouillon", "boeuf"], ["cube", "poudre", "soupe", "nouille", "base", "cubes"]],
-    creme_sure_l: ["crème sure légère", ["creme sure", "legere|light|5 %|5%"], ["trempette", "chips"]],
+    creme_sure_l: ["crème sure légère", ["creme sure", "legere|light|1 %|1%"], ["trempette", "chips"]],
     cheddar_l: ["cheddar léger", ["cheddar", "leger|light|lite|allege"], ["craquelin", "chips", "croustil", "biscuit", "macaroni", "sauce"]],
     mayo_l: ["mayonnaise légère", ["mayonnaise", "legere|light|1/2|moitie|moins de gras"], ["sandwich", "salade"]],
     fromage_creme_l: ["fromage à la crème léger", ["fromage a la creme|philadelphia|fromage creme", "leger|light"], ["gateau", "bagel", "trempette"]],

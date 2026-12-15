@@ -1676,3 +1676,4 @@ c-poulet-froid-lanieres|Collations|Lanières de poulet grillé froid|poitrines d
 c-roules-dinde-cottage|Collations|Roulés de dinde au cottage|dinde tranchée, fromage cottage, concombre
 c-oeufs-durs-jambon|Collations|2 œufs durs et jambon Forêt Noire|œufs, jambon Forêt Noire
 c-yogourt-grec-bleuets|Collations|Gros bol de yogourt grec 0 % aux bleuets|yogourt grec, bleuets, cannelle
+c-tasse-cottage|Collations|1 tasse de cottage 1 %|fromage cottage

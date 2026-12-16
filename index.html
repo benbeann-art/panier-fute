@@ -154,7 +154,7 @@ body:has(#timers:not([hidden])){padding-bottom:calc(170px + var(--sab))}body:has
 #exo{position:fixed;inset:0;z-index:330;color:#fff;display:flex;flex-direction:column;padding-top:var(--sat)}#exo .btn{background:#fff;color:#151515;border-color:#fff}
 #zp{position:fixed;inset:0;z-index:320;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--sat) 0 var(--sab)}#zp .ph{width:100%;height:auto;aspect-ratio:auto;border-radius:0;background:none}#zp img,#zp svg{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain}#zp .zpn{color:#fff;font-weight:800;font-size:18px;padding:14px 16px;text-align:center}#zp .close{position:absolute;top:calc(12px + var(--sat));right:12px;float:none}
 .fv{position:fixed;inset:0;z-index:300;background:#2b2b2b;display:flex;flex-direction:column}
-.fvbar{display:flex;gap:10px;align-items:center;padding:8px 10px;padding-top:calc(8px + var(--sat));background:#151515;color:#fff}.fvbar .x{color:#fff;font-size:28px}
+.fvfull{margin-left:auto;background:#fff;color:#151515;border-radius:16px;padding:5px 10px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}.fvbar{display:flex;gap:10px;align-items:center;padding:8px 10px;padding-top:calc(8px + var(--sat));background:#151515;color:#fff}.fvbar .x{color:#fff;font-size:28px}
 .fvs{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain}
 .fvp{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:8px 0}
 .fvpage{position:relative;width:min(100%,560px);background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.4)}
@@ -2385,6 +2385,11 @@ function booksGrid() {
   return `<div id="fvGrid"><h2>Feuilleter les circulaires</h2><div class="fvgrid">${b.map((x) => { const n = x.items.filter((it) => notes[it[0]] || otherNote(it) != null).length;
     return `<button class="fvc" data-fv="${x.id}"><span class="fvimg"><img src="${esc(https(x.cover))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><b>${esc(x.mag)}</b>${b.filter((y) => y.mag === x.mag).length > 1 && b.find((y) => y.mag === x.mag) !== x ? `<span class="small">${esc(x.nom.replace(/^(Quebec|Québec|QC)\s*-\s*/i, "").slice(0, 40))}</span>` : ""}<span class="small mute">Jusqu'au ${frDate(x.au)} · ${x.pages.length} p.</span>${n ? `<span class="small" style="color:var(--green);font-weight:700">${n} article${n > 1 ? "s" : ""} noté${n > 1 ? "s" : ""}</span>` : ""}</button>`; }).join("")}</div></div>`;
 }
+// the real, complete flyer (every page, as printed) on Flipp's own viewer, for the region's postal code
+function flippFull(bk) {
+  const r = myRegion(), pc = (r && r.postal) || "H2X1Y4", slug = Flipp.norm(bk.mag).replace(/ /g, "-") || "circulaire";
+  return `https://flipp.com/fr-ca/montreal-qc/circulaire/${bk.id}-${slug}?postal_code=${pc}`;
+}
 function openBook(id) {
   const bk = BOOKS && BOOKS.books.find((x) => String(x.id) === String(id));
   if (!bk) return;
@@ -2403,7 +2408,7 @@ function openBook(id) {
   closeBook();
   const el = document.createElement("div");
   el.id = "fv"; el.className = "fv"; el.dataset.book = bk.id;
-  el.innerHTML = `<div class="fvbar"><button class="x" id="fvClose" aria-label="Fermer">×</button><b>${esc(bk.mag)}</b><span class="small" id="fvPg">1 / ${bk.pages.length}</span><span class="small mute">Jusqu'au ${frDate(bk.au)}</span></div>
+  el.innerHTML = `<div class="fvbar"><button class="x" id="fvClose" aria-label="Fermer">×</button><b>${esc(bk.mag)}</b><span class="small" id="fvPg">1 / ${bk.pages.length}</span><span class="small mute">Jusqu'au ${frDate(bk.au)}</span><a class="fvfull" href="${flippFull(bk)}" target="_blank" rel="noopener">📰 Circulaire complète</a></div>
     <div class="fvs" id="fvS">${pages}</div><div class="fvinfo" id="fvInfo" hidden></div>`;
   document.body.appendChild(el);
   document.body.style.overflow = "hidden";

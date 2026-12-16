@@ -155,10 +155,11 @@ body:has(#timers:not([hidden])){padding-bottom:calc(170px + var(--sab))}body:has
 #zp{position:fixed;inset:0;z-index:320;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--sat) 0 var(--sab)}#zp .ph{width:100%;height:auto;aspect-ratio:auto;border-radius:0;background:none}#zp img,#zp svg{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain}#zp .zpn{color:#fff;font-weight:800;font-size:18px;padding:14px 16px;text-align:center}#zp .close{position:absolute;top:calc(12px + var(--sat));right:12px;float:none}
 .fv{position:fixed;inset:0;z-index:300;background:#2b2b2b;display:flex;flex-direction:column}
 .fvarr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:54px;height:54px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:38px;line-height:50px;cursor:pointer;display:none}.fvarr.l{left:10px}.fvarr.r{right:10px}@media (min-width:900px){.fvarr{display:block}}.fvfull{margin-left:auto;background:#fff;color:#151515;border-radius:16px;padding:5px 10px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}.fvbar{display:flex;gap:10px;align-items:center;padding:8px 10px;padding-top:calc(8px + var(--sat));background:#151515;color:#fff}.fvbar .x{color:#fff;font-size:28px}
-.fvs{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain}@media (min-width:900px){.fvs{scroll-snap-type:none}}
-.fvp{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:8px 0}
-.fvpage{position:relative;width:min(100%,560px);background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.4)}
-@media (min-width:900px){.fvp{flex:0 0 auto;padding:8px 5px;overflow:hidden;align-items:center}.fvpage{width:auto;height:calc(100vh - 72px - var(--sat,0px))}}
+.fvs{flex:1;display:flex;align-items:flex-start;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y}
+.fvp{flex:0 0 auto;display:flex;justify-content:center;align-items:flex-start;padding:8px 4px}
+.fvpage{position:relative;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+.fvzoom{position:absolute;right:12px;bottom:calc(14px + var(--sab,0px));z-index:3;display:flex;gap:8px}.fvzoom button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:28px;line-height:44px;cursor:pointer}
+@media (min-width:900px){.fvp{padding:8px 5px}}
 .fvi{position:absolute;padding:0;margin:0;border:0;background:none;cursor:default}.fvi img{width:100%;height:100%;object-fit:contain;display:block}
 .fvi.on{cursor:pointer}.fvn{position:absolute;top:-6px;left:-6px;min-width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.35);border:2px solid #fff}
 .fvn.c-g{background:#1f9d4c;color:#fff}.fvn.c-y{background:#f5c518;color:#151515}.fvn.c-o{background:#f26a21;color:#fff}.fvn.c-r{background:#d4241b;color:#fff}.fvn.c-n{background:#9a958c;color:#fff}
@@ -2420,7 +2421,7 @@ function openBook(id) {
     return { pos, ratio: 1 / total };
   };
   const pages = bk.pages.map((p, i) => { const pk = packPage(per[i], p[1] - p[0]);
-    return `<div class="fvp"><div class="fvpage" style="aspect-ratio:${Math.round(pk.ratio * 1000)}/1000">${per[i].map((it) => { const n = notes[it[0]], q = pk.pos[it[0]];
+    return `<div class="fvp"><div class="fvpage" data-r="${pk.ratio}">${per[i].map((it) => { const n = notes[it[0]], q = pk.pos[it[0]];
       const img = /^https?:/.test(it[5]) ? https(it[5]) : base + it[5] + "/extra_large.jpg";
       const rb = !n && Number(it[7]) > 0 ? otherNote(it) ?? "–" : 0; // not one of our products: the rebate written in the flyer, or the same product elsewhere ("–": nothing to compare)
       // our products: the best of the year note and the rebate on the store's own regular price (like a flyer reader does)
@@ -2430,7 +2431,7 @@ function openBook(id) {
   const el = document.createElement("div");
   el.id = "fv"; el.className = "fv"; el.dataset.book = bk.id;
   el.innerHTML = `<div class="fvbar"><button class="x" id="fvClose" aria-label="Fermer">×</button><b>${esc(bk.mag)}</b><span class="small" id="fvPg">1 / ${bk.pages.length}</span><span class="small mute">Jusqu'au ${frDate(bk.au)}</span><a class="fvfull" href="${flippFull(bk)}" target="_blank" rel="noopener">📰 Flipp</a>${FLYER_URL[bk.mag] ? `<a class="fvfull" style="margin-left:6px" href="${FLYER_URL[bk.mag]}" target="_blank" rel="noopener">🗞️ Autre site</a>` : ""}</div>
-    <div class="fvs" id="fvS">${pages}</div><button class="fvarr l" id="fvPrev" aria-label="Pages précédentes">‹</button><button class="fvarr r" id="fvNext" aria-label="Pages suivantes">›</button><div class="fvinfo" id="fvInfo" hidden></div>`;
+    <div class="fvs" id="fvS">${pages}</div><button class="fvarr l" id="fvPrev" aria-label="Pages précédentes">‹</button><button class="fvarr r" id="fvNext" aria-label="Pages suivantes">›</button><div class="fvzoom"><button id="fvZo" aria-label="Plus petit">−</button><button id="fvZi" aria-label="Plus grand">+</button></div><div class="fvinfo" id="fvInfo" hidden></div>`;
   document.body.appendChild(el);
   document.body.style.overflow = "hidden";
   const sc = $("#fvS");
@@ -2439,14 +2440,34 @@ function openBook(id) {
     let m = n; for (let i = n; i < ps.length; i++) if (ps[i].offsetLeft + ps[i].offsetWidth <= sc.scrollLeft + sc.clientWidth + 2) m = i + 1;
     $("#fvPg").textContent = `${m > n ? n + "–" + m : n} / ${bk.pages.length}`; }, { passive: true });
   sc.dispatchEvent(new Event("scroll"));
+  // every page fits the screen (several side by side when they are narrow); zoom in with two fingers or + / −,
+  // then move around in the page with one finger. z: 1 = whole page on screen, up to 5 times bigger
+  let z = 1;
+  const fit = () => { const H = sc.clientHeight - 16, W = sc.clientWidth - 8;
+    for (const pg of sc.querySelectorAll(".fvpage")) { const rt = Number(pg.dataset.r) || 0.7, h = Math.min(H, W / rt) * z; pg.style.height = h + "px"; pg.style.width = h * rt + "px"; } };
+  const setZ = (nz, cx, cy) => { nz = Math.max(1, Math.min(5, nz)); if (Math.abs(nz - z) < 0.001) return;
+    const r = sc.getBoundingClientRect(); cx = cx == null ? r.left + r.width / 2 : cx; cy = cy == null ? r.top + r.height / 2 : cy;
+    const px = sc.scrollLeft + cx - r.left, py = sc.scrollTop + cy - r.top, k = nz / z; z = nz; fit();
+    sc.scrollLeft = px * k - (cx - r.left); sc.scrollTop = py * k - (cy - r.top); sc.dispatchEvent(new Event("scroll")); };
+  fit(); window.__fvFit = fit; addEventListener("resize", fit); sc.dispatchEvent(new Event("scroll"));
+  $("#fvZi").onclick = () => setZ(z * 1.6); $("#fvZo").onclick = () => setZ(z / 1.6);
+  let pinch = null; // two fingers: the distance between them gives the zoom, around the point between them
+  const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  sc.addEventListener("touchstart", (e) => { if (e.touches.length === 2) pinch = { d: dist(e.touches), z }; }, { passive: true });
+  sc.addEventListener("touchmove", (e) => { if (!pinch || e.touches.length !== 2) return; e.preventDefault();
+    const t = e.touches; setZ(pinch.z * dist(t) / pinch.d, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2); }, { passive: false });
+  sc.addEventListener("touchend", (e) => { if (e.touches.length < 2 && pinch) { pinch = null; sc.dataset.pinched = Date.now(); } }, { passive: true });
+  sc.addEventListener("click", (e) => { if (Date.now() - Number(sc.dataset.pinched || 0) < 400) { e.stopPropagation(); e.preventDefault(); } }, true); // no item opened by the end of a pinch
   const step = (d) => sc.scrollBy({ left: d * Math.max(sc.clientWidth * 0.9, 200), behavior: "smooth" });
   $("#fvPrev").onclick = () => step(-1); $("#fvNext").onclick = () => step(1);
   // computer: the mouse wheel (up / down) moves the pages left / right
-  sc.addEventListener("wheel", (e) => { if (innerWidth < 900 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); sc.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 40 : 1.5); }, { passive: false });
+  sc.addEventListener("wheel", (e) => { if (e.ctrlKey) { e.preventDefault(); setZ(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); return; }
+    if (innerWidth < 900 || z > 1 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); sc.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 40 : 1.5); }, { passive: false });
   history.pushState({ fv: 1 }, "");
 }
 function closeBook(back) {
   const el = $("#fv"); if (!el) return;
+  if (window.__fvFit) { removeEventListener("resize", window.__fvFit); window.__fvFit = null; }
   el.remove(); document.body.style.overflow = "";
   if (back && history.state && history.state.fv) history.back();
 }

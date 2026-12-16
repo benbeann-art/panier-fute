@@ -2509,7 +2509,20 @@ function bookRebate(fid) {
 // Same product = the same first words (« jus de tomate », « tomates aylmer ») and a size written in the name (g or ml).
 // Note 10 = the cheapest per gram / ml this week, 1 point less per 5 % dearer. Only real flyer prices; no size = not compared.
 const CMP_STOP = new Set(["de", "du", "des", "d", "la", "le", "les", "l", "ou", "et", "en", "a", "au", "aux", "avec", "certaines", "certains", "varietes", "variete", "format", "produit", "sac", "paquet", "pqt", "boite", "un", "une", "ch", "frais", "fraiche", "fraiches", "surgele", "surgeles", "surgelee", "surgelees", "assortis", "assorties", "the"]);
+// Appliances and electronics: compared brand by brand, model by model ("téléviseur Samsung 55 po" only with the same one)
+const ELEC = /\b(televiseurs?|tele|tv|ecouteurs?|casque d ecoute|haut parleurs?|barre de son|aspirateurs?|cafetieres?|machine a cafe|friteuses?|air fryer|micro ondes|four a micro|melangeurs?|blender|robot culinaire|grille pain|bouilloires?|mijoteuses?|autocuiseur|multicuiseur|batteurs?|presse agrumes|gaufrier|plaque chauffante|grils? electriques?|consoles?|manettes?|jeux? video|tablettes?|ordinateurs?|portables?|laptop|chromebook|imprimantes?|moniteurs?|cameras?|appareils? photo|montres? intelligentes?|telephones?|cellulaires?|routeurs?|laveuses?|secheuses?|refrigerateurs?|congelateurs?|cuisinieres?|lave vaisselle|climatiseurs?|chaufferettes?|ventilateurs?|humidificateurs?|deshumidificateurs?|purificateurs?|fers? a repasser|seche cheveux|fers? plats?|tondeuses?|rasoirs? electriques?|brosses? a dents electriques?)\b/;
+const BRANDS = ["samsung", "lg", "sony", "panasonic", "toshiba", "hisense", "tcl", "insignia", "onn", "philips", "jbl", "bose", "apple", "beats", "skullcandy", "nintendo", "xbox", "playstation", "microsoft", "hp", "dell", "lenovo", "acer", "asus", "keurig", "nespresso", "ninja", "cuisinart", "hamilton", "black decker", "kitchenaid", "instant", "bissell", "shark", "dyson", "hoover", "oster", "sunbeam", "breville", "delonghi", "braun", "remington", "conair", "frigidaire", "whirlpool", "ge", "kenmore", "danby", "magic bullet", "nutribullet", "cosori", "chefman", "salton", "west bend", "proctor silex", "tefal", "t fal", "logitech", "razer", "turtle beach", "fitbit", "garmin", "google", "amazon", "roku", "canon", "epson", "brother", "gopro", "vtech", "eufy", "irobot", "midea", "honeywell", "vornado", "dimplex", "oral b", "sonicare", "wahl", "babyliss", "revlon", "hyperx", "corsair", "beko", "bosch", "maytag", "electrolux", "haier", "rca", "polaroid", "motorola", "pioneer", "yamaha", "denon", "anker", "belkin", "mainstays", "hart"];
+function elecKey(n) {
+  if (!ELEC.test(n)) return null;
+  const cat = n.match(ELEC)[1].replace(/s$/, ""), s = " " + n + " ";
+  const brand = BRANDS.find((b) => s.includes(" " + b + " ")) || "";
+  const model = (n.match(/\b(?=[a-z]*\d)(?=\d*[a-z])[a-z0-9]{4,}\b/g) || []).filter((t) => !/^\d+(po|pi|w|v|l|ml|g|kg|lb|mah|go|gb|to|tb|hz)$/.test(t)).slice(0, 2).join(" ");
+  const inch = (n.match(/\b(\d{2,3}) ?(po|pouces?)\b/) || [])[1] || "";
+  if (!brand) return "elec " + cat + " " + n.split(" ").filter((t) => t.length > 2).slice(0, 6).join(" "); // no brand found: only the very same product
+  return ["elec", cat, brand, model, inch && inch + "po"].filter(Boolean).join(" ");
+}
 function cmpKey(name) {
+  const ek = elecKey(Flipp.norm(String(name || "").split("|")[0])); if (ek) return ek;
   const w = Flipp.norm(String(name || "").split("|")[0]).split(" ").filter((t) => t && !/\d/.test(t) && !CMP_STOP.has(t) && !/^(g|kg|ml|l|lb|x|mm)$/.test(t));
   return w.length >= 2 ? w.slice(0, 2).map((t) => (t.length > 3 ? t.replace(/(s|x)$/, "") : t)).join(" ") : w.length === 1 && w[0].length >= 5 ? w[0].replace(/(s|x)$/, "") : ""; // « tomates » = « tomate »; one long word alone: « canneberges »
 }

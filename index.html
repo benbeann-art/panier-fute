@@ -154,10 +154,11 @@ body:has(#timers:not([hidden])){padding-bottom:calc(170px + var(--sab))}body:has
 #exo{position:fixed;inset:0;z-index:330;color:#fff;display:flex;flex-direction:column;padding-top:var(--sat)}#exo .btn{background:#fff;color:#151515;border-color:#fff}
 #zp{position:fixed;inset:0;z-index:320;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--sat) 0 var(--sab)}#zp .ph{width:100%;height:auto;aspect-ratio:auto;border-radius:0;background:none}#zp img,#zp svg{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain}#zp .zpn{color:#fff;font-weight:800;font-size:18px;padding:14px 16px;text-align:center}#zp .close{position:absolute;top:calc(12px + var(--sat));right:12px;float:none}
 .fv{position:fixed;inset:0;z-index:300;background:#2b2b2b;display:flex;flex-direction:column}
-.fvfull{margin-left:auto;background:#fff;color:#151515;border-radius:16px;padding:5px 10px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}.fvbar{display:flex;gap:10px;align-items:center;padding:8px 10px;padding-top:calc(8px + var(--sat));background:#151515;color:#fff}.fvbar .x{color:#fff;font-size:28px}
-.fvs{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain}
+.fvarr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:54px;height:54px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:38px;line-height:50px;cursor:pointer;display:none}.fvarr.l{left:10px}.fvarr.r{right:10px}@media (min-width:900px){.fvarr{display:block}}.fvfull{margin-left:auto;background:#fff;color:#151515;border-radius:16px;padding:5px 10px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}.fvbar{display:flex;gap:10px;align-items:center;padding:8px 10px;padding-top:calc(8px + var(--sat));background:#151515;color:#fff}.fvbar .x{color:#fff;font-size:28px}
+.fvs{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain}@media (min-width:900px){.fvs{scroll-snap-type:none}}
 .fvp{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:8px 0}
 .fvpage{position:relative;width:min(100%,560px);background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+@media (min-width:900px){.fvp{flex:0 0 auto;padding:8px 5px;overflow:hidden;align-items:center}.fvpage{width:auto;height:calc(100vh - 72px - var(--sat,0px))}}
 .fvi{position:absolute;padding:0;margin:0;border:0;background:none;cursor:default}.fvi img{width:100%;height:100%;object-fit:contain;display:block}
 .fvi.on{cursor:pointer}.fvn{position:absolute;top:-6px;left:-6px;min-width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.35);border:2px solid #fff}
 .fvn.c-g{background:#1f9d4c;color:#fff}.fvn.c-y{background:#f5c518;color:#151515}.fvn.c-o{background:#f26a21;color:#fff}.fvn.c-r{background:#d4241b;color:#fff}.fvn.c-n{background:#9a958c;color:#fff}
@@ -2400,22 +2401,46 @@ function openBook(id) {
   const per = bk.pages.map(() => []);
   for (const it of bk.items) { const i = pageOf(it); if (i >= 0) per[i].push(it); }
   const pct = (v) => (Math.round(v * 10000) / 100) + "%";
-  const pages = bk.pages.map((p, i) => { const pw = p[1] - p[0], ph = p[2];
-    return `<div class="fvp"><div class="fvpage" style="aspect-ratio:${pw}/${ph}">${per[i].map((it) => { const n = notes[it[0]];
+  // Each page's items packed edge to edge (no white gaps where the flyer had its decorations): the items are put in rows,
+  // in reading order, every row as wide as the page and every picture keeping its shape. pos: item id -> [x, y, w, h] in %
+  const packPage = (items, pw) => {
+    const its = items.slice().sort((a, b) => a[2] - b[2] || a[1] - b[1]), rows = [];
+    for (const it of its) { const r = rows[rows.length - 1]; if (r && it[2] < r.bot - 0.25 * (it[4] - it[2])) { r.items.push(it); r.bot = Math.min(r.bot, it[4]); } else rows.push({ items: [it], bot: it[4] }); }
+    // a row too crowded is split so the pictures stay big enough to read
+    const out = [];
+    for (const r of rows) { r.items.sort((a, b) => a[1] - b[1]); for (let k = 0; k < r.items.length; k += 4) out.push(r.items.slice(k, k + 4)); }
+    const pos = {}; let y = 0;
+    const H = out.map((row) => 1 / row.reduce((t, it) => t + Math.max(0.15, (it[3] - it[1]) / Math.max(1, it[4] - it[2])), 0)); // row height for a page 1 wide
+    const total = H.reduce((a, b) => a + b, 0) || 1;
+    out.forEach((row, ri) => { const h = H[ri]; let x = 0;
+      for (const it of row) { const w = Math.max(0.15, (it[3] - it[1]) / Math.max(1, it[4] - it[2])) * h; pos[it[0]] = [x, y / total, w, h / total]; x += w; }
+      y += h; });
+    return { pos, ratio: 1 / total };
+  };
+  const pages = bk.pages.map((p, i) => { const pk = packPage(per[i], p[1] - p[0]);
+    return `<div class="fvp"><div class="fvpage" style="aspect-ratio:${Math.round(pk.ratio * 1000)}/1000">${per[i].map((it) => { const n = notes[it[0]], q = pk.pos[it[0]];
       const img = /^https?:/.test(it[5]) ? https(it[5]) : base + it[5] + "/extra_large.jpg";
       const rb = !n && Number(it[7]) > 0 ? otherNote(it) ?? (NOTFOOD.test(Flipp.norm(String(it[6]).split("|")[0])) ? 0 : "–") : 0; // not one of our products: the rebate written in the flyer, or the same product elsewhere ("–": nothing to compare)
       // our products: the best of the year note and the rebate on the store's own regular price (like a flyer reader does)
       const nv = n ? badgeNote(n, it) : null;
-      return `<button class="fvi${n || rb ? " on" : ""}" ${n ? `data-fvi="${it[0]}"` : rb ? `data-fvr="${it[0]}"` : "tabindex=-1"} style="left:${pct((it[1] - p[0]) / pw)};top:${pct(it[2] / ph)};width:${pct((it[3] - it[1]) / pw)};height:${pct((it[4] - it[2]) / ph)}" aria-label="${esc(it[6])}"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${rb ? `<span class="fvn rb ${rb === "–" ? "c-n" : noteCls(rb)}">${rb}</span>` : ""}${n ? `<span class="fvn ${noteCls(nv)}">${noteTxt(nv)}</span>${S.sel.includes(n.sp.ing) && (!(S.selMag || {})[n.sp.ing] || S.selMag[n.sp.ing] === n.sp.mag) ? `<span class="fvok">✓</span>` : ""}` : ""}</button>`; }).join("")}</div></div>`; }).join("");
+      return `<button class="fvi${n || rb ? " on" : ""}" ${n ? `data-fvi="${it[0]}"` : rb ? `data-fvr="${it[0]}"` : "tabindex=-1"} style="left:${pct(q[0])};top:${pct(q[1])};width:${pct(q[2])};height:${pct(q[3])}" aria-label="${esc(it[6])}"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">${rb ? `<span class="fvn rb ${rb === "–" ? "c-n" : noteCls(rb)}">${rb}</span>` : ""}${n ? `<span class="fvn ${noteCls(nv)}">${noteTxt(nv)}</span>${S.sel.includes(n.sp.ing) && (!(S.selMag || {})[n.sp.ing] || S.selMag[n.sp.ing] === n.sp.mag) ? `<span class="fvok">✓</span>` : ""}` : ""}</button>`; }).join("")}</div></div>`; }).join("");
   closeBook();
   const el = document.createElement("div");
   el.id = "fv"; el.className = "fv"; el.dataset.book = bk.id;
   el.innerHTML = `<div class="fvbar"><button class="x" id="fvClose" aria-label="Fermer">×</button><b>${esc(bk.mag)}</b><span class="small" id="fvPg">1 / ${bk.pages.length}</span><span class="small mute">Jusqu'au ${frDate(bk.au)}</span><a class="fvfull" href="${flippFull(bk)}" target="_blank" rel="noopener">📰 Flipp</a>${FLYER_URL[bk.mag] ? `<a class="fvfull" style="margin-left:6px" href="${FLYER_URL[bk.mag]}" target="_blank" rel="noopener">🗞️ Autre site</a>` : ""}</div>
-    <div class="fvs" id="fvS">${pages}</div><div class="fvinfo" id="fvInfo" hidden></div>`;
+    <div class="fvs" id="fvS">${pages}</div><button class="fvarr l" id="fvPrev" aria-label="Pages précédentes">‹</button><button class="fvarr r" id="fvNext" aria-label="Pages suivantes">›</button><div class="fvinfo" id="fvInfo" hidden></div>`;
   document.body.appendChild(el);
   document.body.style.overflow = "hidden";
   const sc = $("#fvS");
-  sc.addEventListener("scroll", () => { const n = Math.round(sc.scrollLeft / sc.clientWidth) + 1; $("#fvPg").textContent = `${n} / ${bk.pages.length}`; }, { passive: true });
+  sc.addEventListener("scroll", () => { // first page seen (on a big screen several pages are side by side)
+    const ps = sc.children; let n = 1; for (let i = 0; i < ps.length; i++) if (ps[i].offsetLeft + ps[i].offsetWidth / 2 > sc.scrollLeft) { n = i + 1; break; }
+    let m = n; for (let i = n; i < ps.length; i++) if (ps[i].offsetLeft + ps[i].offsetWidth <= sc.scrollLeft + sc.clientWidth + 2) m = i + 1;
+    $("#fvPg").textContent = `${m > n ? n + "–" + m : n} / ${bk.pages.length}`; }, { passive: true });
+  sc.dispatchEvent(new Event("scroll"));
+  const step = (d) => sc.scrollBy({ left: d * Math.max(sc.clientWidth * 0.9, 200), behavior: "smooth" });
+  $("#fvPrev").onclick = () => step(-1); $("#fvNext").onclick = () => step(1);
+  // computer: the mouse wheel (up / down) moves the pages left / right
+  sc.addEventListener("wheel", (e) => { if (innerWidth < 900 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); sc.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 40 : 1.5); }, { passive: false });
   history.pushState({ fv: 1 }, "");
 }
 function closeBook(back) {

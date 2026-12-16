@@ -2286,9 +2286,7 @@ function rSpec() {
       <span class="body">${also ? `<span class="also">✓ Déjà choisi chez ${esc(at)}</span>` : ""}<span class="mag">${esc(x.sp.mag)}</span><span class="nm">${esc(x.sp.txt || (x.ing && x.ing.n))}</span>
       <span class="price">${L.fmtSpecial(x.sp)}</span><span class="meta">${notRealTxt(x.sp) ? notRealTxt(x.sp) : x.h ? (x.h.lowest ? "<b style='color:var(--green)'>Plus bas de l'année</b>" : `Déjà été moins cher (${esc(x.h.min[1])})`) : x.ing && x.n ? `${x.n} recettes` : x.nc ? `${x.nc} collation${x.nc > 1 ? "s" : ""}` : "Pas dans les recettes"}</span></span></button>`; };
   const selBar = S.sel.length ? `<div class="selbar"><span><b>${S.sel.length}</b> article${S.sel.length > 1 ? "s" : ""} choisi${S.sel.length > 1 ? "s" : ""}</span><button class="btn sm" id="selClear">Effacer</button><button class="btn sm red" id="selGo">Voir les recettes →</button></div>` : "";
-  const FLYER = { Maxi: "https://www.circulaire-en-ligne.ca/circulaire-maxi/speciaux-promotions-rabais-semaine", "Super C": "https://www.circulaire-en-ligne.ca/circulaire-super-c",
-    IGA: "https://www.iga.net/fr/circulaire", Metro: "https://www.circulaire-en-ligne.ca/circulaire-metro", Provigo: "https://www.circulaire-en-ligne.ca/circulaire-provigo/speciaux-promotions-rabais-semaine",
-    Walmart: "https://www.circulaire-en-ligne.ca/circulaire-walmart/speciaux-promotions-rabais-semaine", Adonis: "https://www.circulaire-en-ligne.ca/circulaire-adonis", Bonanza: "https://bonanzalalumiere.com/pages/circulaire", Costco: "https://www.costco.ca/fr/coupons.html", "Marché Tradition": "https://www.marchestradition.com/fr/circulaire/" };
+  const FLYER = FLYER_URL;
   const hot = rows.filter((x) => x.c >= 8), rest = rows.filter((x) => !(x.c >= 8));
   const exp = SPEC && SPEC.fin < now;
   rSpec.list = () => shown.map(row).join(""); // the detailed list is drawn when it is opened
@@ -2385,6 +2383,10 @@ function booksGrid() {
   return `<div id="fvGrid"><h2>Feuilleter les circulaires</h2><div class="fvgrid">${b.map((x) => { const n = x.items.filter((it) => notes[it[0]] || otherNote(it) != null).length;
     return `<button class="fvc" data-fv="${x.id}"><span class="fvimg"><img src="${esc(https(x.cover))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><b>${esc(x.mag)}</b>${b.filter((y) => y.mag === x.mag).length > 1 && b.find((y) => y.mag === x.mag) !== x ? `<span class="small">${esc(x.nom.replace(/^(Quebec|Québec|QC)\s*-\s*/i, "").slice(0, 40))}</span>` : ""}<span class="small mute">Jusqu'au ${frDate(x.au)} · ${x.pages.length} p.</span>${n ? `<span class="small" style="color:var(--green);font-weight:700">${n} article${n > 1 ? "s" : ""} noté${n > 1 ? "s" : ""}</span>` : ""}</button>`; }).join("")}</div></div>`;
 }
+// each store's own complete flyer (its site, or a flyer site that shows every page)
+const FLYER_URL = { Maxi: "https://www.circulaire-en-ligne.ca/circulaire-maxi/speciaux-promotions-rabais-semaine", "Super C": "https://www.circulaire-en-ligne.ca/circulaire-super-c",
+    IGA: "https://www.iga.net/fr/circulaire", Metro: "https://www.circulaire-en-ligne.ca/circulaire-metro", Provigo: "https://www.circulaire-en-ligne.ca/circulaire-provigo/speciaux-promotions-rabais-semaine",
+    Walmart: "https://www.circulaire-en-ligne.ca/circulaire-walmart/speciaux-promotions-rabais-semaine", Adonis: "https://www.circulaire-en-ligne.ca/circulaire-adonis", Bonanza: "https://bonanzalalumiere.com/pages/circulaire", Costco: "https://www.costco.ca/fr/coupons.html", "Marché Tradition": "https://www.marchestradition.com/fr/circulaire/" };
 // the real, complete flyer (every page, as printed) on Flipp's own viewer, for the region's postal code
 function flippFull(bk) {
   const r = myRegion(), pc = (r && r.postal) || "H2X1Y4", slug = Flipp.norm(bk.mag).replace(/ /g, "-") || "circulaire";
@@ -2408,7 +2410,7 @@ function openBook(id) {
   closeBook();
   const el = document.createElement("div");
   el.id = "fv"; el.className = "fv"; el.dataset.book = bk.id;
-  el.innerHTML = `<div class="fvbar"><button class="x" id="fvClose" aria-label="Fermer">×</button><b>${esc(bk.mag)}</b><span class="small" id="fvPg">1 / ${bk.pages.length}</span><span class="small mute">Jusqu'au ${frDate(bk.au)}</span><a class="fvfull" href="${flippFull(bk)}" target="_blank" rel="noopener">📰 Circulaire complète</a></div>
+  el.innerHTML = `<div class="fvbar"><button class="x" id="fvClose" aria-label="Fermer">×</button><b>${esc(bk.mag)}</b><span class="small" id="fvPg">1 / ${bk.pages.length}</span><span class="small mute">Jusqu'au ${frDate(bk.au)}</span><a class="fvfull" href="${flippFull(bk)}" target="_blank" rel="noopener">📰 Flipp</a>${FLYER_URL[bk.mag] ? `<a class="fvfull" style="margin-left:6px" href="${FLYER_URL[bk.mag]}" target="_blank" rel="noopener">🗞️ Autre site</a>` : ""}</div>
     <div class="fvs" id="fvS">${pages}</div><div class="fvinfo" id="fvInfo" hidden></div>`;
   document.body.appendChild(el);
   document.body.style.overflow = "hidden";

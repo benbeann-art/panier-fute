@@ -8244,6 +8244,7 @@ Promise.all([getJSON("recettes.json", window.DATA_RECETTES), getJSON("speciaux.j
 // New version on the computer: check each time the app comes back on screen, and offer a one-tap reload (never reload by itself: a form may be half filled)
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   let swHad = !!navigator.serviceWorker.controller;
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then((p) => p || navigator.storage.persist()); } catch (e) {} // ask the browser to never clear this app's data on its own
   navigator.serviceWorker.register("sw.js").then((reg) => {
     const chk = () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); };
     document.addEventListener("visibilitychange", chk); setInterval(chk, 30 * 60000);

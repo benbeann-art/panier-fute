@@ -2499,7 +2499,7 @@ function bookRebate(fid) {
   const y = prodYear(it);
   if (y) lines.push(y.note === 10 ? `<b style="color:var(--green)">Plus bas prix de l'année</b> (${y.weeks} semaines de circulaires).` : `Déjà été moins cher : ${puTxt(y.min[2], y.f)} chez ${esc(y.min[1])} (${frDate(y.min[0])}).`);
   if (it[8] > 0) lines.push(`<b>${it[8]} % de rabais</b> sur le prix régulier du magasin (environ ${money(Number(it[7]) / (1 - it[8] / 100))}).`);
-  if (Number(it[10]) > 0) { const mp = maxiPct(it); lines.push(mp != null ? `${mp >= 3 ? `<b>${mp} % moins cher</b> que` : "À peu près le même prix que"} le prix de tous les jours chez ${esc(it[11] || "Maxi")} (${money(it[10])}).` : `Plus cher que le prix de tous les jours chez ${esc(it[11] || "Maxi")} (${money(it[10])}).`); }
+  if (Number(it[10]) > 0) { const mp = maxiPct(it); const p = Number(it[7]), reg = Number(it[10]); lines.push(`${mp >= 3 ? `<b>${mp} % moins cher</b> que` : p > reg * 1.03 ? "<b>Plus cher</b> que" : "<b>Pas un vrai rabais :</b> à peu près le même prix que"} le prix de tous les jours chez ${esc(it[11] || "Maxi")} (${money(reg)}).`); }
   box.hidden = false;
   box.innerHTML = `<button class="x" id="fvInfoX" aria-label="Fermer" style="float:right">×</button>
     <div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap"><span class="tag ${noteCls(v)}">${noteTxt(v)}<small>/10</small></span>
@@ -2583,7 +2583,8 @@ function prodYear(it) {
 }
 // the best of the real notes we have for an item outside my recipes: this week elsewhere, its year, its rebate
 // the everyday price of the same product at Maxi (found by the robot on maxi.ca): % below it, as a rebate
-const maxiPct = (it) => { const p = Number(it[7]), reg = Number(it[10]); return p > 0 && reg > p ? Math.round((1 - p / reg) * 100) : null; };
+// 0 when it is not cheaper (the same price or more): a poor deal, not "nothing known"
+const maxiPct = (it) => { const p = Number(it[7]), reg = Number(it[10]); return p > 0 && reg > 0 ? (reg > p ? Math.round((1 - p / reg) * 100) : 0) : null; };
 function otherNote(it) {
   const c = bookCompare()[it[0]], r = it[8] > 0 ? rebateNote(it[8]) : null, y = prodYear(it), mp = maxiPct(it), m = mp == null ? null : mp >= 3 ? rebateNote(mp) : 1;
   if (!c && r == null && !y && m == null) return null;

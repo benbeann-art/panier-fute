@@ -168,6 +168,7 @@
     k_craquelins: ["craquelins", ["craquelin|triscuit|ritz|breton|wheat thins|crackers"], ["fromage a la creme", "soupe", "porc", "croissant"]],
     k_canneberges: ["canneberges séchées", ["canneberge|craisins"], ["jus", "cocktail", "sauce", "boisson", "fraiche", "surgel", "brie", "feuillete"]],
     k_eau_gaz: ["eau pétillante", ["eau petillante|eau gazeifiee|perrier|pellegrino|bubly|montellier|eska petillante"], ["jus", "vin", "biere", "tonique", "tonic"]],
+    k_pepsi: ["pepsi", ["pepsi"], ["chips", "croustill", "gatorade", "doritos", "lay s", "tropicana", "quaker"]],
     k_biere: ["bière", ["=biere|bieres"], ["racinette", "gingembre", "pain", "marinade", "chocolat", "bonbon", "sauce", "moutarde", "sans alcool", "desalcool", "=zero", "0,0", "0.0"]],
     bouillon_boeuf: ["bouillon de boeuf", ["bouillon", "boeuf"], ["cube", "poudre", "soupe", "nouille", "base", "cubes"]],
     creme_sure_l: ["crème sure légère", ["creme sure", "legere|light|1 %|1%"], ["trempette", "chips"]],
@@ -408,6 +409,8 @@
     if (q && !xMul) { const pk = raw.match(/(?:paquet|paq\.?|caisse|emballage|boite|bo[iî]te)\s*de\s*(\d+)(?!\s*(?:g|kg|ml|l|lb)\b)/); if (pk && Number(pk[1]) > 1 && Number(pk[1]) <= 48 && /^(ml|l)$/.test(q.unite) && q.qte <= 750) q.qte *= Number(pk[1]); } // "355 ml paquet de 24"
     // a case of beer with only the can size written ("Bière ... 355 ml" at 36,74 $): about 24 cans (a guess: no price note)
     if (q && !xMul && /^(k_biere|biere)$/.test(r.ing) && q.qte <= 500 && q.unite === "ml" && r.prix / mult >= 12 && !/(paquet|paq|caisse|emballage|boite)\s*de/.test(raw)) { q.qte *= r.prix / mult >= 25 ? 24 : 12; q.g = 1; }
+    // soft drinks with only the can size written ("Pepsi 355 ml" at 7,99 $): 12 cans, 24 from 12 $ (a guess: no price note)
+    if (q && !xMul && r.ing === "k_pepsi" && q.qte <= 500 && q.unite === "ml" && r.prix / mult >= 4 && !/(paquet|paq|caisse|emballage|boite)\s*de/.test(raw)) { q.qte *= r.prix / mult >= 12 ? 24 : 12; q.g = 1; }
     // "Bifteck 290 g, paquet de 10" with "10 unités" after the price: 10 × 290 g
     if (q && !xMul && /^(g|kg|ml|l)$/.test(q.unite)) { const pk = raw.match(/(?:paquet|paq\.?|emballage|boite|bo[iî]te|caisse)\s*de\s*(\d+)(?!\s*(?:g|kg|ml|l|lb)\b)/), pu = String(r.post || "").match(/(\d+)\s*unit/i); if (pk && pu && pk[1] === pu[1] && Number(pk[1]) > 1 && Number(pk[1]) <= 48) q.qte *= Number(pk[1]); }
     if (q) { if (q.unite === "l") q.unite = "L"; q.qte *= mult; }

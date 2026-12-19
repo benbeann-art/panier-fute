@@ -1465,6 +1465,7 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
     k_craquelins: ["craquelins", ["craquelin|triscuit|ritz|breton|wheat thins|crackers"], ["fromage a la creme", "soupe", "porc", "croissant"]],
     k_canneberges: ["canneberges séchées", ["canneberge|craisins"], ["jus", "cocktail", "sauce", "boisson", "fraiche", "surgel", "brie", "feuillete"]],
     k_eau_gaz: ["eau pétillante", ["eau petillante|eau gazeifiee|perrier|pellegrino|bubly|montellier|eska petillante"], ["jus", "vin", "biere", "tonique", "tonic"]],
+    k_pepsi: ["pepsi", ["pepsi"], ["chips", "croustill", "gatorade", "doritos", "lay s", "tropicana", "quaker"]],
     k_biere: ["bière", ["=biere|bieres"], ["racinette", "gingembre", "pain", "marinade", "chocolat", "bonbon", "sauce", "moutarde", "sans alcool", "desalcool", "=zero", "0,0", "0.0"]],
     bouillon_boeuf: ["bouillon de boeuf", ["bouillon", "boeuf"], ["cube", "poudre", "soupe", "nouille", "base", "cubes"]],
     creme_sure_l: ["crème sure légère", ["creme sure", "legere|light|1 %|1%"], ["trempette", "chips"]],
@@ -1706,6 +1707,8 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
     if (q && !xMul) { const pk = raw.match(/(?:paquet|paq\.?|caisse|emballage|boite|bo[iî]te)\s*de\s*(\d+)(?!\s*(?:g|kg|ml|l|lb)\b)/); if (pk && Number(pk[1]) > 1 && Number(pk[1]) <= 48 && /^(ml|l)$/.test(q.unite) && q.qte <= 750) q.qte *= Number(pk[1]); } // "355 ml paquet de 24"
     // a case of beer with only the can size written ("Bière ... 355 ml" at 36,74 $): about 24 cans (a guess: no price note)
     if (q && !xMul && /^(k_biere|biere)$/.test(r.ing) && q.qte <= 500 && q.unite === "ml" && r.prix / mult >= 12 && !/(paquet|paq|caisse|emballage|boite)\s*de/.test(raw)) { q.qte *= r.prix / mult >= 25 ? 24 : 12; q.g = 1; }
+    // soft drinks with only the can size written ("Pepsi 355 ml" at 7,99 $): 12 cans, 24 from 12 $ (a guess: no price note)
+    if (q && !xMul && r.ing === "k_pepsi" && q.qte <= 500 && q.unite === "ml" && r.prix / mult >= 4 && !/(paquet|paq|caisse|emballage|boite)\s*de/.test(raw)) { q.qte *= r.prix / mult >= 12 ? 24 : 12; q.g = 1; }
     // "Bifteck 290 g, paquet de 10" with "10 unités" after the price: 10 × 290 g
     if (q && !xMul && /^(g|kg|ml|l)$/.test(q.unite)) { const pk = raw.match(/(?:paquet|paq\.?|emballage|boite|bo[iî]te|caisse)\s*de\s*(\d+)(?!\s*(?:g|kg|ml|l|lb)\b)/), pu = String(r.post || "").match(/(\d+)\s*unit/i); if (pk && pu && pk[1] === pu[1] && Number(pk[1]) > 1 && Number(pk[1]) <= 48) q.qte *= Number(pk[1]); }
     if (q) { if (q.unite === "l") q.unite = "L"; q.qte *= mult; }
@@ -3575,7 +3578,7 @@ const CAT = {};
 // p = a rough everyday price, only used to reject a wrongly read size (never shown, never used for a score).
 const KCATS = { k_chips: ["Croustilles", "g", 0.017], k_chocolat: ["Chocolat", "g", 0.03], k_cafe: ["Café (grains ou moulu)", "g", 0.025], k_cafe_inst: ["Café instantané", "g", 0.06],
   k_noix: ["Noix (cajou, amandes, pistaches)", "g", 0.028], k_craquelins: ["Craquelins", "g", 0.017], k_canneberges: ["Canneberges séchées", "g", 0.014],
-  k_eau_gaz: ["Eau pétillante", "ml", 0.0028], k_biere: ["Bière", "ml", 0.0075] };
+  k_eau_gaz: ["Eau pétillante", "ml", 0.0028], k_pepsi: ["Pepsi (boissons gazeuses)", "ml", 0.0019], k_biere: ["Bière", "ml", 0.0075] };
 function initCatalog() {
   for (const k in KCATS) if (!ING[k]) ING[k] = { n: KCATS[k][0], r: "Collations et boissons", u: KCATS[k][1], p: KCATS[k][2], x: true, k: true };
   for (const c of window.CATALOG || []) {
@@ -7587,6 +7590,7 @@ async function updateFlyers(silent) {
   try {
     const got = await fetchWeek(wk, true, msg);
     if (!(got.debut <= t && t <= got.fin)) throw new Error(`ce n'est pas la bonne semaine (${got.debut} au ${got.fin})`);
+    got.got = new Date().toISOString(); // when the app read the robot's file (it re-reads it when the robot corrects it)
     const j = got, items = got.items;
     SPEC = got; SPEC.pv = PARSE_V;
     if (officialSpec(SPEC)) recordWeek(SPEC); regFromFlyers(SPEC); learnRegular(SPEC.items, "flyer");
@@ -7683,6 +7687,9 @@ async function weeklyAuto() {
   const t = today();
   const recentTry = S.majTry && Date.now() - new Date(S.majTry).getTime() < 36e5; // retry after 1 h (Thursday: the robot file arrives around 12 h 30)
   if ((!SPEC || SPEC.fin < t || SPEC.debut < weekKey() || !/Flipp/.test(SPEC.source || "") || !(S.near && S.near.length)) && !recentTry || (SPEC && SPEC.debut === weekKey() && /Flipp/.test(SPEC.source || "") && SPEC.pv !== PARSE_V)) await updateFlyers(true);
+  else if (SPEC && SPEC.debut === weekKey() && /Flipp/.test(SPEC.source || "") && robotDir()) { // the robot corrected this week's file after I read it (sizes read on the photos, Super C prices): read it again
+    try { const reg = await repoFile("data/regions.json", true), maj = reg && reg.week === SPEC.debut && (reg.maj || reg.made); if (maj && maj > (SPEC.got || "")) { await updateFlyers(true); render(S.view); } } catch (e) {}
+  }
   try { await topUpSnackSpecials(); } catch (e) {}
   try { await ensureCoords(); await loadRegistry(); addNearCustom(); } catch (e) {}
   try { await robotHistory(); } catch (e) {}

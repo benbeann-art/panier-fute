@@ -247,6 +247,8 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
  nav.tabs button{flex-direction:row;min-height:52px;font-size:15px;padding:0 14px;gap:8px}nav.tabs button[aria-current=page]{box-shadow:inset 0 -3px 0 var(--red)}.toast{bottom:24px}}
 @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sum div:first-child{grid-column:1/3}}
 @media(prefers-reduced-motion:no-preference){.item,.meal{transition:opacity .2s}.sheet .in{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.5}}@media(min-width:900px){.sheet .in{animation:none}}}
+details.fold{margin:12px 0}details.fold>summary{cursor:pointer;list-style:none;padding:8px 0;border-bottom:1px solid #ddd}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::before{content:"▸ ";font-size:1.2em}details.fold[open]>summary::before{content:"▾ "}
+#jumpBtn{position:fixed;right:14px;bottom:84px;z-index:50;width:46px;height:46px;border-radius:50%;border:0;background:#d4241b;color:#fff;font-size:22px;box-shadow:0 2px 8px #0004}
 </style>
 </head>
 <body><script>
@@ -2275,6 +2277,16 @@ function ingUse() {
   return (ingUse.c = { n, rec: count(REC), col: count(COL) });
 }
 // Pepsi at the top of the specials: the 3 cheapest stores this week, compared per litre (cans, bottles, cases)
+// sections of the specials page that close and open with one touch (remembered)
+const foldOpen = (k, def = true) => ((S.fold || {})[k] ?? (def ? 1 : 0)) ? " open" : "";
+document.addEventListener("toggle", (e) => { const d = e.target; if (!d || !d.dataset || !d.dataset.fold) return; S.fold = S.fold || {}; S.fold[d.dataset.fold] = d.open ? 1 : 0; try { save(false); } catch (x) {} }, true);
+// one button to jump to the bottom of a long page (and back up)
+addEventListener("load", () => {
+  const b = document.createElement("button"); b.id = "jumpBtn"; b.setAttribute("aria-label", "Aller en bas ou en haut de la page"); b.hidden = true; document.body.appendChild(b);
+  const upd = () => { const long = document.documentElement.scrollHeight > innerHeight * 2.5; b.hidden = !long || !!document.getElementById("fv"); b.textContent = scrollY > (document.documentElement.scrollHeight - innerHeight) / 2 ? "⬆" : "⬇"; };
+  b.addEventListener("click", () => scrollTo({ top: b.textContent === "⬆" ? 0 : document.documentElement.scrollHeight, behavior: "smooth" }));
+  addEventListener("scroll", upd, { passive: true }); setInterval(upd, 1500); upd();
+});
 function pepsiCard() {
   const ing = ING.k_pepsi; if (!ing) return "";
   const best = {};
@@ -2285,12 +2297,13 @@ function pepsiCard() {
   }
   const top = Object.values(best).sort((a, b) => a.pu - b.pu).slice(0, 3);
   const L1 = (pu) => (pu * 1000).toFixed(2).replace(".", ",") + " $ le litre";
-  return `<div class="card" style="margin:10px 0;border:2px solid #1f4fa8">
-    <h2 style="margin:0 0 6px">🥤 Pepsi : les ${top.length > 1 ? top.length + " " : ""}moins chers cette semaine</h2>
+  return `<details class="fold card" data-fold="pepsi" style="margin:10px 0;border:2px solid #1f4fa8"${foldOpen("pepsi")}>
+    <summary><h2 style="display:inline;margin:0">🥤 Pepsi</h2> <span class="small mute" style="margin-left:8px">${top.length ? "meilleur : " + esc(top[0].sp.mag) + ", " + L1(top[0].pu) : "pas en spécial"}</span></summary>
+    <p class="small mute" style="margin:6px 0 4px">Les ${top.length > 1 ? top.length + " " : ""}moins chers cette semaine, au litre</p>
     ${top.length ? top.map((x, i) => `<div class="row" style="justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:${i ? "1px solid var(--line, #ddd)" : "0"}">
       <div><b>${i + 1}. ${esc(x.sp.mag)}</b> <span class="small">${esc(x.sp.txt || "")}</span><div class="small mute">${L.fmtSpecial(x.sp)}</div></div>
       <b style="white-space:nowrap${i ? "" : ";color:var(--green)"}">${L1(x.pu)}</b></div>`).join("") : `<p class="small mute" style="margin:0">Pas de Pepsi en spécial dans tes épiceries cette semaine.</p>`}
-  </div>`;
+  </details>`;
 }
 function rSpec() {
   const items = allSpecials().filter((sp) => sp.perso || !S.reg.stores.length || S.reg.stores.includes(sp.mag)); // unchecked stores are hidden
@@ -2337,20 +2350,23 @@ function rSpec() {
     ${[3, 4].includes(new Date().getDay()) && S.bannerWk !== weekKey() + new Date().getDay() && (new Date().getDay() === 3 || flyerState().ok) ? `<div class="warn">${new Date().getDay() === 3 ? "Les nouvelles circulaires arrivent demain : c'est le bon moment pour vider le frigo." : "Les nouvelles circulaires sont là : fais ton menu de la semaine !"} <button class="btn sm" id="bannerOk" style="margin-left:6px">OK</button></div>` : ""}
     ${S.reg.postalSet ? "" : `<div class="warn">Pour voir les circulaires et les épiceries de <b>ton coin</b> : <button class="btn sm red" id="geoGo">📍 Utiliser ma position</button> ou mets ton code postal dans Réglages.</div>`}
     <h1>Les spéciaux de la semaine</h1>
-    ${(() => { try { return dealsMinceCard(); } catch (e) { return ""; } })()}
     ${(() => { try { return pepsiCard(); } catch (e) { return ""; } })()}
+    <details class="fold" data-fold="semaine"${foldOpen("semaine")}><summary><h2 style="display:inline">🏷️ Meilleurs deals et notes de la semaine</h2></summary>
+    ${(() => { try { return dealsMinceCard(); } catch (e) { return ""; } })()}
     <div class="week"><b>${SPEC ? "Du " + frDate(SPEC.debut) + " au " + frDate(SPEC.fin) : "Aucune circulaire chargée"}</b><span class="mute small">${esc(SPEC ? SPEC.source : "")}</span>${dropMags().length ? `<span class="small">✋ Déposées à la main cette semaine : ${dropWeekTxt()}</span>` : ""}</div>
     ${exp && flyerState().ok ? `<div class="warn">Ces spéciaux sont terminés. Touche « Mettre à jour les circulaires » pour voir ceux de la semaine.</div>` : ""}
-    <p class="lead">Deux notes de 1 à 10 :<br><b>sem</b> : 10 = le moins cher de toutes les circulaires de la semaine, seulement dans tes épiceries cochées. −1 point par 5 % plus cher.<br><b>an</b> : 10 = le plus bas prix vu cette année dans tes épiceries cochées. S'il a déjà été moins cher, la note baisse de 1 point par 5 % plus cher (ex. 10 % plus cher = 8). Historique : ${S.histWeeks.length} semaine${S.histWeeks.length > 1 ? "s" : ""}.<br>${COTE_LEG}</p>
+    <details class="small" style="margin:6px 0"><summary>Comment lire les notes</summary><p class="lead">Deux notes de 1 à 10 :<br><b>sem</b> : 10 = le moins cher de toutes les circulaires de la semaine, seulement dans tes épiceries cochées. −1 point par 5 % plus cher.<br><b>an</b> : 10 = le plus bas prix vu cette année dans tes épiceries cochées. S'il a déjà été moins cher, la note baisse de 1 point par 5 % plus cher (ex. 10 % plus cher = 8). Historique : ${S.histWeeks.length} semaine${S.histWeeks.length > 1 ? "s" : ""}.<br>${COTE_LEG}</p></details>
+    </details>
     <div class="row"><button class="btn red" data-go="menu-auto">Faire mon menu avec les spéciaux</button><button class="btn" id="majNow">Mettre à jour les circulaires</button>${Sync.local && flyerState().ok && !robotBusy ? `<button class="btn" id="robotGo">🔄 Relancer la recherche sur l'ordi</button>` : ""}</div><p class="small mute" id="majMsg"></p>
-    ${booksGrid()}
-    <h2>Circulaires de la semaine</h2>
+    <details class="fold" data-fold="livres"${foldOpen("livres")}><summary><h2 style="display:inline">📖 Feuilleter les circulaires</h2></summary>${booksGrid()}</details>
+    <details class="fold" data-fold="rabais"${foldOpen("rabais")}><summary><h2 style="display:inline">🛒 Tous les rabais de la semaine</h2> <span class="small mute" style="margin-left:8px">${shown.length} articles</span></summary>
     <div class="seg" role="group" aria-label="Épicerie">${[""].concat(storesHere).map((s) => `<button data-store-f="${esc(s)}" aria-pressed="${S.store === s}">${s || "Toutes"}</button>`).join("")}</div>
     <p class="small mute" style="margin:8px 0">Touche un article pour le choisir, puis « Voir les recettes ».${S.store && FLYER[S.store] ? ` <a href="${FLYER[S.store]}" target="_blank" rel="noopener">Voir la vraie circulaire ${esc(S.store)} →</a>` : ""}</p>
     ${selBar}
     ${costcoBox()}
     <div class="flyer">${shown.map((x) => `<div class="artw">${card(x)}${x.sp.k ? `<button class="spchk" data-spchk="${esc(x.sp.k)}" aria-label="Vérifier ce spécial" title="Vérifier ce spécial">${x.sp.fix === "ia" ? "🤖" : x.sp.fix ? "✎" : S.spChk && S.spChk.wk === spWk() && S.spChk.ok[x.sp.k] ? "✓" : "🔍"}</button>` : ""}</div>`).join("") || (S.store === "Costco" ? "" : `<p class="mute">Aucun spécial pour ce magasin cette semaine.</p>`)}</div>
     <details id="specList" style="margin-top:14px"><summary>Voir en liste détaillée (historique des prix)</summary></details>
+    </details>
   </div><div>
     <h2 style="margin-top:8px">Historique des prix (12 mois)</h2>
     <div class="card" style="margin-bottom:8px">
@@ -2421,7 +2437,7 @@ function booksGrid() {
     .sort((p, q) => L.STORES.indexOf(p.x.mag) - L.STORES.indexOf(q.x.mag) || q.n - p.n)
     .filter((o, i, a) => a.findIndex((y) => y.x.mag === o.x.mag) === i || o.n >= 10).map((o) => o.x);
   if (!b.length) return `<div id="fvGrid"></div>`;
-  return `<div id="fvGrid"><h2>Feuilleter les circulaires</h2><div class="fvgrid">${b.map((x) => { const n = x.items.filter((it) => notes[it[0]] || otherNote(it) != null).length;
+  return `<div id="fvGrid"><div class="fvgrid">${b.map((x) => { const n = x.items.filter((it) => notes[it[0]] || otherNote(it) != null).length;
     return `<button class="fvc" data-fv="${x.id}"><span class="fvimg"><img src="${esc(https(x.cover))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><b>${esc(x.mag)}</b>${b.filter((y) => y.mag === x.mag).length > 1 && b.find((y) => y.mag === x.mag) !== x ? `<span class="small">${esc(x.nom.replace(/^(Quebec|Québec|QC)\s*-\s*/i, "").slice(0, 40))}</span>` : ""}<span class="small mute">Jusqu'au ${frDate(x.au)} · ${x.pages.length} p.</span>${n ? `<span class="small" style="color:var(--green);font-weight:700">${n} article${n > 1 ? "s" : ""} noté${n > 1 ? "s" : ""}</span>` : ""}</button>`; }).join("")}</div></div>`;
 }
 // each store's own complete flyer (its site, or a flyer site that shows every page)

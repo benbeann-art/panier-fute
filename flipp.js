@@ -168,6 +168,8 @@
     k_craquelins: ["craquelins", ["craquelin|triscuit|ritz|breton|wheat thins|crackers"], ["fromage a la creme", "soupe", "porc", "croissant"]],
     k_canneberges: ["canneberges séchées", ["canneberge|craisins"], ["jus", "cocktail", "sauce", "boisson", "fraiche", "surgel", "brie", "feuillete"]],
     k_eau_gaz: ["eau pétillante", ["eau petillante|eau gazeifiee|perrier|pellegrino|bubly|montellier|eska petillante"], ["jus", "vin", "biere", "tonique", "tonic"]],
+    jus_ananas: ["jus d'ananas", ["jus d ananas|jus ananas"], ["cocktail", "boisson", "morceaux"]],
+    jus_orange: ["jus d'orange", ["jus d orange|jus orange"], ["cocktail", "boisson", "punch", "concentr"]],
     k_pepsi: ["pepsi", ["pepsi"], ["chips", "croustill", "gatorade", "doritos", "lay s", "tropicana", "quaker"]],
     k_biere: ["bière", ["=biere|bieres"], ["racinette", "gingembre", "pain", "marinade", "chocolat", "bonbon", "sauce", "moutarde", "sans alcool", "desalcool", "=zero", "0,0", "0.0"]],
     bouillon_boeuf: ["bouillon de boeuf", ["bouillon", "boeuf"], ["cube", "poudre", "soupe", "nouille", "base", "cubes"]],

@@ -24,6 +24,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
+body::before{content:"";position:absolute;top:calc(58px + var(--sat));left:0;right:0;height:min(44vw,210px);background:url(fond-haut.webp) center top/contain no-repeat;opacity:.35;pointer-events:none;z-index:-1;-webkit-mask-image:radial-gradient(circle min(24vw,115px) at 50% 46%,#000 45%,transparent);mask-image:radial-gradient(circle min(24vw,115px) at 50% 46%,#000 45%,transparent)}
+main{padding-top:min(34vw,160px)!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + var(--sab))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -2876,7 +2878,7 @@ const frDate = (d) => FRDATE.format(new Date(d + "T12:00"));
 // ---------- SETTINGS ----------
 // ---------- the Android app (Panier futé in a real app: same site + the steps of Samsung Health) ----------
 const IN_APP = !!window.PFAndroid;
-const APP_VERSION = "1.0.0", APP_APK = "apps/PanierFute-v" + APP_VERSION + ".apk";
+const APP_VERSION = "1.0.1", APP_APK = "apps/PanierFute-v" + APP_VERSION + ".apk";
 let apkReady = null; // does the app file exist on the site yet?
 function checkApk() {
   if (apkReady !== null || IN_APP) return;

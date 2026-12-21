@@ -336,7 +336,7 @@ details.fold2{margin:10px 0}
 .card.deal{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px}
 .deal .dpic{width:88px;height:88px;border-radius:12px;overflow:hidden;background:#fff;flex:none}
 .deal .dpic .ph{width:100%;height:100%}.deal .dpic img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;padding:4px;background:#fff}
-.deal .dpic .ph-empty{display:grid;place-items:center;height:100%;font-size:11px;padding:4px;line-height:1.2;aspect-ratio:auto}
+.deal .dpic .ph-empty{display:grid;place-items:center;height:100%;font-size:11px;padding:4px;line-height:1.2;aspect-ratio:auto}.deal .dpic span{color:#334;font-size:11px;font-weight:700;padding:4px;display:grid;place-items:center;height:100%;text-align:center}
 .deal .dpic .cred{display:none}
 .deal .tag.big{margin-top:4px}
 @media (max-width:380px){.card.deal{grid-template-columns:72px minmax(0,1fr) auto}.deal .dpic{width:72px;height:72px}}
@@ -2707,8 +2707,20 @@ function pepsiCard() {
 }
 // picture of a special: the item cut from the flyer, else the flyer's photo, else the ingredient's photo
 function spPic(sp) {
-  return sp.box && sp.pdf ? ((u) => u ? `<div class="ph fl"><img src="${u}" alt=""></div>` : `<div class="ph fl ph-empty" data-crop="${cropKey(sp)}"><span>${esc(sp.txt)}</span></div>`)(flyerImg(sp))
-    : sp.img && AIS.photos !== "off" ? `<div class="ph fl"><img src="${esc(sp.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph-empty');this.remove()"></div>` : ING[sp.ing] ? ingPic(sp.ing) : `<div class="ph ph-empty"><span>${esc(sp.txt || "")}</span></div>`;
+  // a real photo: the item cut from the flyer (when ready, it replaces the fallback), the flyer's own photo,
+  // the ingredient's photo, else the photo of a recipe made with it (never an empty box)
+  const fallback = () => {
+    const r = REC.find((x) => x.p === sp.ing && (REPO_PH.has(x.id) || Photos.url(x.id))) || REC.find((x) => (x.i || []).some(([k]) => k === sp.ing) && (REPO_PH.has(x.id) || Photos.url(x.id)));
+    const ru = r ? Photos.url(r.id) || "photos/" + r.id + ".jpg" : "";
+    const recImg = ru ? `<img src="${ru}" alt="" loading="lazy" style="object-fit:cover;padding:0">` : `<span>${esc(sp.txt || (ING[sp.ing] || {}).n || "")}</span>`;
+    const onerr = ru ? `this.onerror=null;this.style.objectFit='cover';this.style.padding='0';this.src='${ru}'` : `this.remove()`;
+    if (sp.img && AIS.photos !== "off") return `<img src="${esc(sp.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="${onerr}">`;
+    const w = WEB["ing:" + sp.ing]; if (w && w.url && AIS.photos !== "off") return `<img src="${esc(w.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="${onerr}">`;
+    return recImg;
+  };
+  if (sp.box && sp.pdf) { const u = flyerImg(sp); return u ? `<div class="ph fl"><img src="${u}" alt=""></div>` : `<div class="ph fl" data-crop="${cropKey(sp)}">${fallback()}</div>`; }
+  const f = fallback();
+  return `<div class="ph fl${f.startsWith("<span") ? " ph-empty" : ""}">${f}</div>`;
 }
 // one special as a card: picture, store, name, price, button, and the big price tag with its note
 function dealCard(sp, v, sub, btn) {
@@ -2763,8 +2775,7 @@ function rSpec() {
   // the ingredient is chosen (for the recipes), shown on the card that was touched; the same product at another store says so in small
   const card = (x) => { const picked = x.ing && S.sel.includes(x.sp.ing), at = (S.selMag || {})[x.sp.ing], on = picked && (!at || at === x.sp.mag), also = picked && !on;
     return `<button class="art ${on ? "on" : ""}" ${x.ing ? `data-sel="${x.sp.ing}" data-selmag="${esc(x.sp.mag)}"` : "disabled"} aria-pressed="${on}" style="${x.on ? "" : "opacity:.5"}">
-      ${x.sp.box && x.sp.pdf ? ((u) => u ? `<div class="ph fl"><img src="${u}" alt=""></div>` : `<div class="ph fl ph-empty" data-crop="${cropKey(x.sp)}"><span>${esc(x.sp.txt)}</span></div>`)(flyerImg(x.sp))
-      : x.sp.img && AIS.photos !== "off" ? `<div class="ph fl"><img src="${esc(x.sp.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph-empty');this.remove()"></div>` : x.ing ? ingPic(x.sp.ing) : `<div class="ph ph-empty"><span>${esc(x.sp.txt)}</span></div>`}
+      ${spPic(x.sp)}
       ${two(x)}${on ? `<span class="ok">✓ Choisi</span>` : ""}
       <span class="body">${also ? `<span class="also">✓ Déjà choisi chez ${esc(at)}</span>` : ""}<span class="mag">${esc(x.sp.mag)}</span><span class="nm">${esc(x.sp.txt || (x.ing && x.ing.n))}</span>
       <span class="price">${L.fmtSpecial(x.sp)}</span><span class="meta">${notRealTxt(x.sp) ? notRealTxt(x.sp) : x.h ? (x.h.lowest ? "<b style='color:var(--green)'>Plus bas de l'année</b>" : `Déjà été moins cher (${esc(x.h.min[1])})`) : x.ing && x.n ? `${x.n} recettes` : x.nc ? `${x.nc} collation${x.nc > 1 ? "s" : ""}` : "Pas dans les recettes"}</span></span></button>`; };

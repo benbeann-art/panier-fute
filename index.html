@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Panier futé</title>
-<meta name="theme-color" content="#d4241b">
+<meta name="theme-color" content="#0d1b3e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.look=localStorage.getItem("panierfute.look")||"glass"}catch(e){document.documentElement.dataset.look="glass"}</script>
 <style>:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 /* VOICE: practical, cheerful, like the Thursday flyer on the kitchen table
    IDEA: a grocery flyer + the fridge list — specials as bold price tags with a 1-10 deal score
@@ -250,7 +251,49 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
 @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sum div:first-child{grid-column:1/3}}
 @media(prefers-reduced-motion:no-preference){.item,.meal{transition:opacity .2s}.sheet .in{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.5}}@media(min-width:900px){.sheet .in{animation:none}}}
 details.fold{margin:12px 0}details.fold>summary{cursor:pointer;list-style:none;padding:8px 0;border-bottom:1px solid #ddd}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::before{content:"▸ ";font-size:1.2em}details.fold[open]>summary::before{content:"▾ "}
-#jumpBtn{position:fixed;right:14px;bottom:84px;z-index:50;width:46px;height:46px;border-radius:50%;border:0;background:#d4241b;color:#fff;font-size:22px;box-shadow:0 2px 8px #0004}
+#jumpBtn{position:fixed;right:14px;bottom:84px;z-index:50;width:46px;height:46px;border-radius:50%;border:0;background:var(--redbg);color:#fff;font-size:22px;box-shadow:0 2px 8px #0004}
+
+/* LOOK "glass": night navy to teal like the app icon, frosted cards, mint + amber accents (default; Réglages → Apparence → Classique brings back the red flyer look) */
+:root[data-look=glass]{color-scheme:dark;--bg:#0f2148;--paper:rgba(255,255,255,.075);--ink:#f8fafc;--mute:#b6c3d6;--line:rgba(255,255,255,.14);
+ --red:#ff7a66;--redbg:#0d1b3e;--yel:#fbbf24;--green:#34d399;--mint:#34d399;--amber:#fbbf24}
+:root[data-look=glass] body{background:radial-gradient(circle at 15% 10%,#163063 0%,#0d1b3e 45%,#0c4d52 82%,#0f766e 100%) fixed;background-color:#0d1b3e}
+:root[data-look=glass] body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(28rem 28rem at 105% 35%,rgba(52,211,153,.13),transparent 70%),radial-gradient(22rem 22rem at 30% 105%,rgba(251,191,36,.09),transparent 70%),radial-gradient(24rem 24rem at -5% -5%,rgba(59,130,246,.18),transparent 70%)}
+:root[data-look=glass] body::before{opacity:.55}
+:root[data-look=glass] h1,:root[data-look=glass] h2,:root[data-look=glass] .logo,:root[data-look=glass] #cook h2{font-family:"Plus Jakarta Sans",Archivo,system-ui,sans-serif;letter-spacing:-.02em}
+:root[data-look=glass] header.top{background:rgba(13,27,62,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(4,12,32,.35)}
+:root[data-look=glass] .logo{display:flex;align-items:center;gap:10px}
+:root[data-look=glass] .logo::before{content:"";width:42px;height:42px;flex:none;border-radius:13px;background:url(icon-192.png) center/cover;box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.22);animation:pfFloat 3.5s ease-in-out infinite}
+:root[data-look=glass] .logo small{color:#b6c3d6;font-weight:500;font-size:11.5px;margin-top:3px}
+:root[data-look=glass] #jumpBtn{background:linear-gradient(135deg,#34d399,#2dd4bf);color:#0d1b3e;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+:root[data-look=glass] .logo b{color:var(--amber)}
+@keyframes pfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){:root[data-look=glass] .logo::before{animation:none}}
+:root[data-look=glass] .gear{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+:root[data-look=glass] .gear.on{background:var(--mint);color:#0d1b3e}
+:root[data-look=glass] nav.tabs{background:rgba(13,27,62,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.12)}
+:root[data-look=glass] nav.tabs button{color:#a9b6ca}
+:root[data-look=glass] nav.tabs button[aria-current=page]{color:#fff}
+:root[data-look=glass] nav.tabs button[aria-current=page] svg{color:var(--mint);filter:drop-shadow(0 0 6px rgba(52,211,153,.55))}
+:root[data-look=glass] nav.tabs .n{background:var(--amber);color:#0d1b3e;font-weight:800}
+:root[data-look=glass] .card,:root[data-look=glass] details.fold{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:22px;box-shadow:0 12px 30px rgba(4,12,32,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+:root[data-look=glass] .btn{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);color:#f8fafc;border-radius:14px}
+:root[data-look=glass] .btn:hover{background:rgba(255,255,255,.15)}
+:root[data-look=glass] .btn.red,:root[data-look=glass] .selbar .btn.red{background:linear-gradient(90deg,#34d399,#2dd4bf);border-color:transparent;color:#0d1b3e;font-weight:800;box-shadow:0 6px 18px rgba(52,211,153,.25)}
+:root[data-look=glass] .tag.hot,:root[data-look=glass] .tm.done{color:#fff;background:#e2574a}
+:root[data-look=glass] .spec .go,:root[data-look=glass] #cook .kicker{color:var(--mint)}
+:root[data-look=glass] .warn{background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.35)}
+:root[data-look=glass] input:not([type]),:root[data-look=glass] input[type=text],:root[data-look=glass] input[type=password],:root[data-look=glass] input[type=number],:root[data-look=glass] input[type=search],:root[data-look=glass] select,:root[data-look=glass] textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);border-radius:14px}
+:root[data-look=glass] select option{background:#13254c}
+:root[data-look=glass] input:focus,:root[data-look=glass] select:focus,:root[data-look=glass] textarea:focus{border-color:rgba(52,211,153,.7);outline:none}
+:root[data-look=glass] .chk input{accent-color:var(--mint)}
+:root[data-look=glass] .bar .track span,:root[data-look=glass] .mbar,:root[data-look=glass] #cook .cdots .on{background:linear-gradient(90deg,#34d399,#fbbf24)}
+:root[data-look=glass] .bar .track{background:rgba(255,255,255,.1)}
+:root[data-look=glass] #cook,:root[data-look=glass] #shop{background:#0d1b3e}
+:root[data-look=glass] #cook .ctop,:root[data-look=glass] #shop .ctop{background:rgba(255,255,255,.06);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+:root[data-look=glass] #shop .ctop .close{color:#fff}
+:root[data-look=glass] #cook .cnav{background:rgba(13,27,62,.92)}
+:root[data-look=glass] .srow.done .bx{background:var(--mint);border-color:var(--mint);color:#0d1b3e}
+:root[data-look=glass] ::-webkit-scrollbar{width:8px;height:8px}:root[data-look=glass] ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:999px}
 </style>
 </head>
 <body><script>
@@ -271,7 +314,7 @@ details.fold{margin:12px 0}details.fold>summary{cursor:pointer;list-style:none;p
 })();
 </script>
 <header class="top">
-  <div class="logo">Panier futé<small>Spéciaux → recettes</small></div>
+  <div class="logo"><span>Panier <b>futé</b><small>Spéciaux • Recettes • Calories</small></span></div>
   <div class="sync" id="sync"></div>
   <button class="gear" id="micBtn" aria-label="Commande vocale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button>
   <button class="gear" data-v="reglages" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -2917,6 +2960,7 @@ function rReg() {
   const P = AI.PROVIDERS;
   $("#v-reglages").innerHTML = `<h1>Réglages</h1>
   ${installCard("reglages")}
+  <div class="card" style="margin:10px 0"><b>🎨 Apparence</b><div class="row" style="margin-top:8px"><button class="btn sm ${document.documentElement.dataset.look !== "classic" ? "red" : ""}" data-setlook="glass">Nouveau look (bleu nuit)</button><button class="btn sm ${document.documentElement.dataset.look === "classic" ? "red" : ""}" data-setlook="classic">Classique (rouge)</button></div></div>
   <div class="split"><div>
     <h2 style="margin-top:8px">Intelligence artificielle</h2>
     <div class="card">
@@ -4788,7 +4832,7 @@ function exoCard(d) {
     <p class="small mute" style="margin:4px 0 0">${EXO_NIV[exoNiv()].about}</p>
     <div class="row" style="align-items:center;gap:6px;margin-top:8px;flex-wrap:nowrap"><span class="small" style="white-space:nowrap"><b>🩹 Épaule qui fait mal</b></span>
       <div class="seg" role="group" aria-label="Épaule qui fait mal" style="margin:0;flex:1;display:flex">${[["", "Non"], ["D", "Droite"], ["G", "Gauche"]].map(([k, t]) => `<button data-exoep="${k || "0"}" aria-pressed="${exoEp() === k}" style="flex:1">${t}</button>`).join("")}</div></div>
-    ${exoEp() ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff3e8">
+    ${exoEp() ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:light-dark(#fff3e8,#3a2614)">
       <p class="small" style="margin:0">Épaule ${exoEpName()} : les mouvements de bras qui la chargent ou montent au-dessus de l'épaule sont remplacés, et le jour « haut du corps » devient de la physio douce. Fais aussi la routine épaule chaque jour.</p>
       <div class="row" style="gap:8px;margin-top:6px;align-items:center">${d === today() ? `<button class="btn sm red" data-exophysio="${d}">▶ Routine épaule (${exoPhysioPlan(d).min} min)</button>` : ""}<button class="btn sm" data-epvid="1">🎬 Voir la vidéo de la routine</button>${(S.exo.phy || {})[d] ? `<b class="small" style="color:var(--green)">✓ Faite ${d === today() ? "aujourd'hui" : "ce jour-là"}</b>` : ""}</div>
       <p class="small mute" style="margin:6px 0 0">Bouge seulement dans la zone sans douleur, sous la hauteur de l'épaule. Une petite gêne (2 sur 10) qui part vite, ça va ; si ça accroche ou fait mal, arrête ce mouvement. Ça ne remplace pas un physiothérapeute : si la douleur dure plus de 2-3 semaines, te réveille la nuit, ou si le bras devient faible, consulte (médecin ou physio).</p></div>` : ""}
@@ -4812,7 +4856,7 @@ function exoCard(d) {
 
     <hr style="border:0;border-top:1px solid var(--line,#ddd);margin:12px 0">
     <b>Ma semaine</b>
-    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px;text-align:center">${wk.map((o) => `<button data-sudgo="${o.x}" style="border:1px solid var(--line,#ddd);border-radius:10px;padding:4px 0;background:${o.dn ? "#1f9d4c" : exoMissed(o.x) ? "#fde3e1" : o.x === d ? "#fff3e8" : "transparent"};color:${o.dn ? "#fff" : "inherit"};font:inherit">
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px;text-align:center">${wk.map((o) => `<button data-sudgo="${o.x}" style="border:1px solid var(--line,#ddd);border-radius:10px;padding:4px 0;background:${o.dn ? "#1f9d4c" : exoMissed(o.x) ? "light-dark(#fde3e1,#4a1d19)" : o.x === d ? "light-dark(#fff3e8,#3a2614)" : "transparent"};color:${o.dn ? "#fff" : "inherit"};font:inherit">
       <div class="small" style="font-weight:700">${EXO_DOW[exoDow(o.x)].slice(0, 3)}</div><div style="font-size:18px">${o.dn ? "✓" : exoMissed(o.x) ? "✗" : "·"}</div><div class="small">${o.dn ? o.dn.k : o.pl.kcal}</div></button>`).join("")}</div>
     <p class="small" style="margin:6px 0 0">${wDone.length}/7 faits · <b>${wDone.reduce((t, o) => t + o.dn.k, 0)} cal</b> brûlées${wMiss.length ? ` · <span style="color:var(--red)">manqués : tu aurais brûlé ${wMiss.reduce((t, o) => t + o.pl.kcal, 0)} cal de plus</span>` : ""}.</p>
     <p class="small mute" style="margin:2px 0 0">Ce mois-ci : ${mDays.length} jour${mDays.length > 1 ? "s" : ""}, ${mDays.reduce((t, [, v]) => t + v.k, 0)} cal${mMiss ? ` (${mMiss} cal manquées)` : ""}. Le programme recommence chaque mois : semaines 1-2 plus douces, semaines 3-4 un peu plus fortes.</p>
@@ -5038,7 +5082,7 @@ const PILLS = [["m", "Matin"], ["j", "Midi"], ["s", "Soir"]];
 function suPills(d) {
   const t = (S.pil || {})[d] || {};
   return `<div style="margin-top:10px;text-align:center"><span class="small"><b>💊 Pilules</b> ${PILLS.filter(([k]) => t[k]).length}/3</span>
-    <div style="display:flex;justify-content:center;gap:8px;margin-top:4px">${PILLS.map(([k, n]) => `<button data-supil="${k}" aria-pressed="${!!t[k]}" style="border:2px solid ${t[k] ? "#2e8b47" : "var(--line,#ccc)"};background:${t[k] ? "#e3f4e6" : "#fff"};border-radius:999px;padding:6px 12px;font-size:15px;font-weight:700;color:${t[k] ? "#1d6332" : "inherit"};opacity:${t[k] ? 1 : 0.6}">💊 ${n}${t[k] ? " ✓" : ""}</button>`).join("")}</div></div>`;
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:4px">${PILLS.map(([k, n]) => `<button data-supil="${k}" aria-pressed="${!!t[k]}" style="border:2px solid ${t[k] ? "#2e8b47" : "var(--line,#ccc)"};background:${t[k] ? "#e3f4e6" : "var(--bg)"};border-radius:999px;padding:6px 12px;font-size:15px;font-weight:700;color:${t[k] ? "#1d6332" : "inherit"};opacity:${t[k] ? 1 : 0.6}">💊 ${n}${t[k] ? " ✓" : ""}</button>`).join("")}</div></div>`;
 }
 function suWater(d) {
   const n = suEau(d), goal = 8;
@@ -5457,7 +5501,7 @@ function kidBox() {
       ${row("Sel (sodium)", `<b>au plus ${L.FR(k.sodium, 0)} mg</b>.`)}
     </table>
     <p class="small" style="margin:8px 0 0"><b>Dans l'assiette :</b> la moitié en légumes et fruits, un quart en protéines, un quart en grains entiers. De l'eau pour boire.</p>
-    <div style="margin-top:10px;padding:10px;border-radius:12px;background:#fff4d6;border:1px solid #c99a1a">
+    <div style="margin-top:10px;padding:10px;border-radius:12px;background:light-dark(#fff4d6,#3a3110);border:1px solid #c99a1a">
       <b>🍬 Chips, bonbons, liqueur : combien c'est ?</b>
       <p class="small" style="margin:4px 0 0">Ce n'est pas interdit, mais <b>au plus ≈ ${k.treat} calories par jour</b> en petits plaisirs, et pas tous les jours. Pour ${nom} (environ) :</p>
       <ul class="small" style="margin:4px 0 0;padding-left:18px">
@@ -8039,6 +8083,7 @@ document.addEventListener("click", (e) => {
   if (d.drf !== undefined) { S.drF = d.drf; colLimit = 40; save(false); return rCol(); }
   if (d.colmore) { colLimit += 40; return rCol(); }
   if (d.insthide) { S.instHide = 1; save(false); return render(S.view); }
+  if (d.setlook) { document.documentElement.dataset.look = d.setlook; try { localStorage.setItem("panierfute.look", d.setlook); } catch (e) {} return render(S.view); }
   if (d.pfsteps && IN_APP) { window.PFAndroid.askSteps(); return; }
   if (t.id === "colClear") { S.col = []; save(); updateBadge(); return rCol(); }
   if (d.ck && shop) { S.coches[d.ck] = !S.coches[d.ck]; if (!S.coches[d.ck]) delete S.coches[d.ck]; pendingCk[d.ck] = 1; save(); if (Sync.on() && !Sync.local) { clearTimeout(saveTimer); saveTimer = setTimeout(() => syncNow(), 600); } return renderShop(); }

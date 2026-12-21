@@ -303,6 +303,14 @@ details.fold2{margin:10px 0}
 .tag.big{width:64px;height:68px;min-width:64px;font-size:26px;flex-direction:column;gap:0;border-radius:8px 8px 12px 12px;clip-path:polygon(18% 0,82% 0,100% 22%,100% 100%,0 100%,0 22%);padding-top:12px}
 .tag.big::before{content:"";position:absolute;top:6px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
 .tag.big b{font-weight:900;line-height:1}.tag.big small{position:static;font-size:10px;margin-top:2px}
+.card.deal{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px}
+.deal .dpic{width:88px;height:88px;border-radius:12px;overflow:hidden;background:#fff;flex:none}
+.deal .dpic .ph{width:100%;height:100%}.deal .dpic img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;padding:4px;background:#fff}
+.deal .dpic .ph-empty{display:grid;place-items:center;height:100%;font-size:11px;padding:4px;line-height:1.2;aspect-ratio:auto}
+.deal .dpic .cred{display:none}
+.deal .tag.big{margin-top:4px}
+@media (max-width:380px){.card.deal{grid-template-columns:72px minmax(0,1fr) auto}.deal .dpic{width:72px;height:72px}}
+details.kgoal>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;cursor:pointer}details.kgoal>summary::-webkit-details-marker{display:none}
 /* LOOK "2070" (default; design by Gemini for Benoit, adapted to this app's classes). Réglages → Apparence → Classique brings back the red flyer look */
 :root[data-look=glass]{color-scheme:dark;
  --pf-navy:#0d1b3e;--pf-navy-deep:#070f24;--pf-teal:#0f766e;--pf-teal-bright:#14b8a6;--pf-mint:#34d399;--pf-amber:#fbbf24;--pf-amber-warm:#f59e0b;
@@ -2550,16 +2558,35 @@ function pepsiCard() {
       <b style="white-space:nowrap${i ? "" : ";color:var(--green)"}">${L1(x.pu)}</b></div>`).join("") : `<p class="small mute" style="margin:0">Pas de Pepsi en spécial dans tes épiceries cette semaine.</p>`}
   </details>`;
 }
+// picture of a special: the item cut from the flyer, else the flyer's photo, else the ingredient's photo
+function spPic(sp) {
+  return sp.box && sp.pdf ? ((u) => u ? `<div class="ph fl"><img src="${u}" alt=""></div>` : `<div class="ph fl ph-empty" data-crop="${cropKey(sp)}"><span>${esc(sp.txt)}</span></div>`)(flyerImg(sp))
+    : sp.img && AIS.photos !== "off" ? `<div class="ph fl"><img src="${esc(sp.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph-empty');this.remove()"></div>` : ING[sp.ing] ? ingPic(sp.ing) : `<div class="ph ph-empty"><span>${esc(sp.txt || "")}</span></div>`;
+}
+// one special as a card: picture, store, name, price, button, and the big price tag with its note
+function dealCard(sp, v, sub, btn) {
+  const ing = ING[sp.ing];
+  return `<article class="card deal"><div class="dpic">${spPic(sp)}</div>
+    <div class="dbody"><span class="dstore">${esc(sp.mag)}</span><span class="dname">${esc(sp.txt || (ing && ing.n) || "")}</span>${sub ? `<span class="small mute">${sub}</span>` : ""}
+      <div class="dbot"><span class="dprice">${L.fmtSpecial(sp)}</span>${btn || ""}</div></div>
+    <span class="tag big ${noteCls(v)}"><b>${noteTxt(v)}</b><small>/10</small></span></article>`;
+}
+// Spéciaux → Minceur: the same deals as the Minceur menu uses, as cards with pictures
+function minceDealsCards() {
+  const D = dealsMince(); if (!D.prot.length && !D.veg.length) return `<p class="mute">Les deals minceur apparaissent dès que les circulaires de la semaine sont lues.</p>`;
+  const one = (x, txt) => { const ing = ING[x.id], v = ing ? L.cote(x.sp, ing) : null, n = ingUse().rec[x.id] || 0;
+    return dealCard(Object.assign({ ing: x.id }, x.sp), v, `<b style="color:var(--green)">${txt(x.v)}</b>${x.reg ? ` · prix normal : ${txt(x.reg)}` : ""}`, n ? `<button class="btn sm" data-ing="${x.id}">${n} recette${n > 1 ? "s" : ""} →</button>` : ""); };
+  return `<p class="small mute" style="margin:0 0 4px">Les vrais prix des circulaires, dans tes épiceries cochées. Le menu Minceur choisit d'abord les recettes qui utilisent ces deals.</p>
+    ${D.prot.length ? `<div class="sechead"><h2>💪 Protéines maigres</h2><span class="small mute">coupent la faim</span></div>${D.prot.map((x) => one(x, (v) => `${L.FR(v, 0)} g de protéines pour 1 $`)).join("")}` : ""}
+    ${D.veg.length ? `<div class="sechead"><h2>🥦 Légumes et fruits qui remplissent</h2><span class="small mute">presque pas de calories</span></div>${D.veg.map((x) => one(x, (v) => `${L.FR(v, 0)} g pour 1 $`)).join("")}` : ""}`;
+}
 // Spéciaux page shows one part at a time (calmer): top deals, minceur, flyers, all
 const spTab = () => (["top", "mince", "livres", "tous"].includes(S.spTab) ? S.spTab : "top");
 function topDeals(rows) {
   const seen = new Set(), list = rows.filter((x) => x.ing && x.on && !x.sp.perso && (x.costco ? x.w : x.c) != null).filter((x) => { const k = x.sp.ing; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 12);
   if (!list.length) return `<p class="mute">Les deals apparaissent dès que les circulaires de la semaine sont lues.</p>`;
-  return list.map((x) => { const v = x.costco ? x.w : x.c;
-    return `<article class="card deal"><span class="tag big ${noteCls(v)}"><b>${noteTxt(v)}</b><small>/10</small></span>
-      <div class="dbody"><span class="dstore">${esc(x.sp.mag)}</span><span class="dname">${esc(x.sp.txt || x.ing.n)}</span>
-        ${x.h ? `<span class="small mute">${x.h.lowest ? "<b style='color:var(--green)'>Plus bas prix de l'année</b>" : `Déjà été moins cher (${esc(x.h.min[1])})`}</span>` : ""}
-        <div class="dbot"><span class="dprice">${L.fmtSpecial(x.sp)}</span>${x.n ? `<button class="btn sm" data-ing="${x.sp.ing}">${x.n} recette${x.n > 1 ? "s" : ""} →</button>` : x.nc ? `<button class="btn sm" data-go="collations">Collations →</button>` : ""}</div></div></article>`; }).join("");
+  return list.map((x) => dealCard(x.sp, x.costco ? x.w : x.c, x.h ? (x.h.lowest ? "<b style='color:var(--green)'>Plus bas prix de l'année</b>" : `Déjà été moins cher (${esc(x.h.min[1])})`) : "",
+    x.n ? `<button class="btn sm" data-ing="${x.sp.ing}">${x.n} recette${x.n > 1 ? "s" : ""} →</button>` : x.nc ? `<button class="btn sm" data-go="collations">Collations →</button>` : "")).join("");
 }
 function rSpec() {
   const items = allSpecials().filter((sp) => sp.perso || !S.reg.stores.length || S.reg.stores.includes(sp.mag)); // unchecked stores are hidden
@@ -2618,7 +2645,7 @@ function rSpec() {
     <div class="sechead"><h2>Meilleurs deals de la semaine</h2><span class="small mute">10 = plus bas en 12 mois</span></div>
     ${topDeals(rows)}
     <details class="card fold2"><summary>Comment lire les notes</summary><p class="small" style="margin:8px 0 0">Deux notes de 1 à 10 :<br><b>sem</b> : 10 = le moins cher de toutes les circulaires de la semaine, seulement dans tes épiceries cochées. −1 point par 5 % plus cher.<br><b>an</b> : 10 = le plus bas prix vu cette année dans tes épiceries cochées. S'il a déjà été moins cher, la note baisse de 1 point par 5 % plus cher (ex. 10 % plus cher = 8). Historique : ${S.histWeeks.length} semaine${S.histWeeks.length > 1 ? "s" : ""}.<br>${COTE_LEG}</p></details>` : ""}
-    ${spTab() === "mince" ? (() => { try { return dealsMinceCard(); } catch (e) { return ""; } })() : ""}
+    ${spTab() === "mince" ? (() => { try { return minceDealsCards(); } catch (e) { return ""; } })() : ""}
     ${spTab() === "livres" ? `<div class="sechead"><h2>Feuilleter les circulaires</h2><span class="small mute">${esc(SPEC ? SPEC.source : "")}</span></div>${booksGrid()}` : ""}
     ${spTab() === "tous" ? `
     <div class="seg" role="group" aria-label="Épicerie">${[""].concat(storesHere).map((s) => `<button data-store-f="${esc(s)}" aria-pressed="${S.store === s}">${s || "Toutes"}</button>`).join("")}</div>
@@ -4140,7 +4167,7 @@ function packTxt(id, a) {
 }
 function rList() {
   if (!S.menu.length && !S.extras.length && !S.col.length) {
-    $("#v-epicerie").innerHTML = `<h1>Liste d'épicerie</h1>${addBox()}<div class="empty"><p>Choisis tes recettes et la liste se fait toute seule, ou ajoute tes articles ci-dessus.</p><button class="btn red" data-go="menu-auto">Faire mon menu</button></div><div id="sumHost">${summaryBox()}</div>`;
+    $("#v-epicerie").innerHTML = `<h1>Liste d'épicerie</h1>${addBox()}<p class="small mute" style="margin:6px 0 14px">Ta liste est vide : les recettes du Menu s'y ajoutent toutes seules, ou ajoute tes articles ci-dessus.</p><div id="sumHost">${summaryBox()}</div>`;
     return;
   }
   const { list, ch, pantryItems, checkItems } = listData();
@@ -4416,12 +4443,12 @@ function rMince0() {
     const cw = searchWords(S.mcQ || ""), found = cw.length ? snacks.filter((o) => searchScore(o.r, cw, false) > 0).sort((a, b) => searchScore(b.r, cw, false) - searchScore(a.r, cw, false)) : snacks;
     const cSearch = `<div class="row" style="flex-wrap:nowrap;gap:6px;margin:0 0 10px"><input type="search" id="mcQ" placeholder="Chercher une collation : œufs, fromage, fruits…" value="${esc(S.mcQ || "")}" aria-label="Chercher une collation minceur" enterkeyhint="search" style="font-size:18px;padding:12px 14px;flex:1;min-width:0">${S.mcQ ? `<button class="btn sm" data-mcqclear="1" aria-label="Effacer la recherche">✕</button>` : ""}</div>`;
     if (cw.length) { $("#v-minceur").innerHTML = `<h1>Minceur</h1>${tabs}${cSearch}<p class="small mute" style="margin:0 0 6px">${found.length} collation${found.length > 1 ? "s" : ""} minceur pour « ${esc(S.mcQ)} »</p>${found.length ? minceSnacks(found) : `<div class="empty">Aucune collation minceur pour « ${esc(S.mcQ)} ».</div>`}`; return; }
-    $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}${tabs}${cSearch}${minceSnacks(snacks)}`; return; }
+    $("#v-minceur").innerHTML = `<h1>Minceur</h1>${minceMenuBtn()}${tabs}${cSearch}${minceSnacks(snacks)}`; return; }
   const list = `<div class="recs">${pool.slice(0, minLimit).map((r) => recCard(r, [], true)).join("")}</div>
     ${pool.length > minLimit ? `<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-mmore="1">Voir plus (${pool.length - minLimit})</button></div>` : ""}
     ${!pool.length ? `<div class="empty" style="margin-top:12px">Aucune recette minceur ${mw.length ? `pour « ${esc(S.mQ)} »` : "avec ce choix"}.</div>` : ""}`;
   if (mw.length) { $("#v-minceur").innerHTML = `<h1>Minceur</h1>${tabs}${mSearch}<p class="small mute" style="margin:0 0 6px">${pool.length} repas minceur pour « ${esc(S.mQ)} »</p>${list}`; return; } // while searching, the results come right under the search bar
-  $("#v-minceur").innerHTML = `<h1>Minceur</h1>${plateCard()}${minceTop()}${tabs}${mSearch}${dealsMinceCard()}
+  $("#v-minceur").innerHTML = `<h1>Minceur</h1>${minceMenuBtn()}${tabs}${mSearch}${(() => { const h = minceDealsCards(); return /class="card deal"/.test(h) ? `<div class="card" data-fold="deals" data-ft="🏷️ Les meilleurs deals minceur" style="margin-bottom:12px">${h}</div>` : ""; })()}
     <p class="lead">${pool.length} repas à <b>350 calories ou moins</b> par portion, avec une <b>grosse assiette</b> (400 g et plus) : beaucoup de légumes, des protéines maigres, peu de gras. Elles s'ajoutent au menu et à la liste d'épicerie comme les autres.</p>
     <div class="seg" role="group" aria-label="Ordre">${(myNumbers() ? [["toi", "Pour toi"]] : []).concat([["spec", "Avec les spéciaux"], ["kcal", "Moins de calories"], ["prot", "Plus de protéines"], ["gros", "Plus grosse assiette"]]).map(([k, t]) => `<button data-msort="${k}" aria-pressed="${by === k}">${t}</button>`).join("")}</div>
     <div style="margin-top:8px"><button class="btn sm ${S.mvite ? "red" : ""}" data-mvite="1" aria-pressed="${!!S.mvite}">⚡ Vite fait : 25 min et moins (${nVite})</button></div>
@@ -4756,12 +4783,20 @@ function rSuivi() {
           <button class="btn sm red">Ajouter</button></form></details>
     </div>
 
-    <div class="card" data-fold="poids" data-ft="⚖️ Mon poids et mon but" style="margin-bottom:12px">
+    <div class="card" data-fold="poids" data-ft="⚖️ Mon profil, mon poids et mon but" style="margin-bottom:12px">
+
       <b>Mon poids ${d === today() ? "ce matin" : "du " + frDate(d)}</b>
       <form id="suPoids" class="row" style="margin-top:8px;align-items:center;flex-wrap:nowrap"><input type="number" id="suPv" inputmode="decimal" step="0.1" min="40" max="900" value="${wDay ? suFmt(wDay.v) : ""}" placeholder="${W.length ? suFmt(W[W.length - 1].v) : u === "lb" ? "ex. 210" : "ex. 95"}" style="max-width:120px">
         <button type="button" class="btn sm" data-poidsu="1">${u}</button><button class="btn sm red">${wDay ? "Corriger" : "Enregistrer"}</button></form>
       <p class="small mute" style="margin:6px 0 0">Pèse-toi le matin, après la toilette et avant de manger : c'est plus juste. Le poids varie de 1 à 3 lb d'un jour à l'autre (eau, sel) : regarde la tendance.</p>
       ${suGoalBox()}${suWaist(d)}${suProgress()}
+      <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      ${myNumbersBox()}
+      ${isKid() ? "" : `<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      <b>Mon objectif de calories</b>
+      ${Number(S.kcalJour) ? `<details class="kgoal"><summary><span><b style="font-size:20px">${L.FR(S.kcalJour, 0)}</b> calories par jour</span><span class="textlink" style="min-height:0;padding:0">Modifier</span></summary>` : ""}
+      <form id="kcalForm" class="row" style="margin:8px 0 4px;align-items:center;flex-wrap:nowrap"><input type="number" id="kcalJour" inputmode="numeric" min="1000" max="4000" step="50" placeholder="ex. 1800" value="${Number(S.kcalJour) || ""}" style="max-width:110px"><span class="small">calories par jour</span><button class="btn sm red">OK</button></form>
+      ${Number(S.kcalJour) ? "</details>" : `<p class="small mute" style="margin:0">Mets-le une fois : il sert au cercle de calories, au menu Minceur et à ce qui reste chaque jour.</p>`}`}
     </div>
     ${exoCard(d)}
     ${realBurnCard()}
@@ -5596,6 +5631,12 @@ function zoomSrc(src, caption, extra) {
 }
 
 // Goal, weight follow-up and "Minceur menu" button, at the top of the Minceur page
+// Minceur page: only the button (the goal, weight and profile live in Suivi)
+function minceMenuBtn() {
+  const goal = Number(S.kcalJour) || 0;
+  return `<div class="card" style="margin-bottom:14px"><button class="btn red wide" data-go="menu-mince" style="margin:0">🥗 Faire mon menu Minceur</button>
+    <p class="small mute" style="margin:8px 0 0;text-align:center">${goal ? `Objectif : <b>${L.FR(goal, 0)} calories par jour</b>` : `<button class="textlink" data-v="suivi" style="min-height:0;padding:0;text-decoration:underline">Mets ton objectif de calories dans Suivi</button>`}</p></div>`;
+}
 function minceTop() {
   if (isKid()) return `<div class="card" style="margin-bottom:12px;border:2px solid #1f6fb2">${myNumbersBox()}</div>`;
   const goal = Number(S.kcalJour) || 0, u = S.poidsU || "lb", W = (S.poids || []).slice().sort((a, b) => a.d.localeCompare(b.d));
@@ -5621,7 +5662,7 @@ let profOpen = false;
 const PROF_KEYS = ["nomProfil", "prof", "poids", "poidsU", "kcalJour", "repas", "poidsCible", "poidsDepart", "exo", "pas", "eau", "taille", "pil", "progPh", "rappels", "autoKcal"];
 function ensureProfiles() { if (!Array.isArray(S.profils) || !S.profils.length) { S.profils = [{}]; S.profIdx = 0; } if (!S.nomProfil) S.nomProfil = "Moi"; }
 function keepProfile() { ensureProfiles(); const o = {}; for (const k of PROF_KEYS) if (S[k] !== undefined) o[k] = JSON.parse(JSON.stringify(S[k])); S.profils[S.profIdx || 0] = o; }
-function loadProfile(i) { keepProfile(); const o = S.profils[i] || {}; for (const k of PROF_KEYS) { if (o[k] !== undefined) S[k] = JSON.parse(JSON.stringify(o[k])); else delete S[k]; } S.profIdx = i; ensureProfiles(); save(); rMince(); }
+function loadProfile(i) { keepProfile(); const o = S.profils[i] || {}; for (const k of PROF_KEYS) { if (o[k] !== undefined) S[k] = JSON.parse(JSON.stringify(o[k])); else delete S[k]; } S.profIdx = i; ensureProfiles(); save(); render(S.view); }
 function profilesBar() {
   ensureProfiles(); const cur = S.profIdx || 0;
   const names = S.profils.map((o, i) => (i === cur ? S.nomProfil : o.nomProfil) || "Profil " + (i + 1));
@@ -5784,32 +5825,15 @@ function rRec() {
     </div>
     ${searching ? "" : camCard()}
     <p class="lead">${searching ? `Résultats pour « ${esc(S.q.trim())} » dans toutes les recettes, les plus proches en premier.` : `${REC.length} recettes. Celles qui profitent le plus des spéciaux sont en premier.`}</p>
-    ${searching ? "" : `<details class="card" style="margin-bottom:12px" ${iaAskBusy || iaAskMsg ? "open" : ""}><summary><b>🤖 Demander une nouvelle recette à l'IA</b></summary>
-      <label class="f" for="askTxt" style="margin-top:8px">Une recette qui n'est pas dans l'app ${aiOn() ? `(${AI.PROVIDERS[AI.ready(AIS).includes(AIS.main) ? AIS.main : AI.ready(AIS)[0]].name})` : ""}</label>
-      ${aiOn() ? `<form id="askForm" class="row" style="flex-wrap:nowrap"><input type="text" id="askTxt" value="${esc(iaAskText)}" placeholder="Ex. : ragoût de bœuf, poulet au beurre pas épicé…" enterkeyhint="send">
-        <button class="btn red" ${iaAskBusy ? "disabled" : ""}>${iaAskBusy ? "…" : "Demander"}</button></form>
-        ${iaAskMsg ? `<p class="small mute" style="margin:8px 0 0">${esc(iaAskMsg)}</p>` : ""}`
-      : `<p class="small mute" style="margin:0">Ajoute ta clé Gemini dans Réglages (roue dentée) pour demander des recettes à l'IA.</p>`}
-    </details>`}
     ${iaProps.length ? `<h2 style="margin-top:4px">Propositions de l'IA</h2><div class="recs" style="margin-bottom:18px">${iaProps.map((r) => `<article class="rec" style="outline:2px solid var(--yel)"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div>
       <button class="nm" data-open="${r.id}">${esc(r.n)}</button><p class="small" style="margin:0">${esc(r.why)}</p>
       <div class="chips"><span class="chip">${esc(r.c)}</span><span class="chip">Lunch : ${LUNCH[r.l][0]}</span><span class="chip">${fmtTime(r.t)}</span></div>
       <div class="foot"><button class="btn sm" data-open="${r.id}">Voir</button><button class="btn sm red" data-keep="${r.id}">Garder dans l'app</button></div></article>`).join("")}</div>` : ""}
-    ${searching ? "" : `    <details class="card" ${S.rf === "ia" ? "open" : ""} style="margin-bottom:12px"><summary>Mes goûts et nouvelles recettes</summary>
-      <label class="f" for="gouts">Ce qu'on aime, ce qu'on n'aime pas, allergies (l'IA s'en sert pour inventer des recettes)</label>
-      <textarea id="gouts" placeholder="Ex. : on adore le poulet et le mexicain, pas de champignons, pas trop épicé pour ma fille">${esc(S.gouts)}</textarea>
-      <p class="small mute">${Object.values(S.aime).filter((v) => v === 1).length} recettes aimées · ${Object.values(S.aime).filter((v) => v === -1).length} refusées. Chaque semaine, 4 nouvelles recettes arrivent toutes seules quand tu ouvres l'app${aiOn() ? " ; tu peux aussi en demander tout de suite." : "."}</p>
-      ${aiOn() ? `<button class="btn red sm" id="iaGen">Me suggérer 4 nouvelles recettes</button> <span class="small mute" id="iaMsg"></span>` : ""}
-    </details>
-    <details class="card" id="impBox" ${impOpen ? "open" : ""} style="margin-bottom:12px"><summary>Importer une recette (Ricardo, un livre, ta mère…)</summary>
-      <p class="small">Copie le texte d'une recette que tu aimes (ingrédients et étapes) et colle-le ici. ${aiOn() ? "L'IA la met au format de l'app : portions ajustables, liste d'épicerie, minuteries et spéciaux. Elle reste dans tes recettes, pour toi." : "Il faut une clé d'IA dans Réglages pour importer."}</p>
-      <label class="f" for="impSrc">D'où vient-elle ? (optionnel)</label><input id="impSrc" placeholder="Ex. : Ricardo, livre de grand-maman" value="${esc(impSrc)}">
-      <div class="row" style="margin-top:8px"><label class="btn sm" for="impPhoto">📷 Photo de la recette (livre, fiche)</label><input type="file" id="impPhoto" accept="image/*" multiple hidden>
-        <label class="btn sm" for="impDish">🍲 Photo du plat (optionnel)</label><input type="file" id="impDish" accept="image/*" hidden></div>
-      <p class="small mute" id="impFiles">${impFiles.length ? `${impFiles.length} photo${impFiles.length > 1 ? "s" : ""} de recette choisie${impFiles.length > 1 ? "s" : ""}` : ""}${impDish ? (impFiles.length ? " · " : "") + "photo du plat choisie" : ""}</p>
-      <label class="f" for="impText">Texte de la recette (ou seulement la photo)</label><textarea id="impText" rows="7" placeholder="Colle ici le nom, les ingrédients et les étapes">${esc(impText)}</textarea>
-      ${aiOn() ? `<button class="btn red sm" id="impGo" ${impBusy ? "disabled" : ""}>${impBusy ? "Importation…" : "Importer la recette"}</button>` : ""} <span class="small mute" id="impMsg">${esc(impMsg)}</span>
-    </details>`}
+    ${searching ? "" : `<div class="card impcam" style="margin-bottom:12px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:10px"><div><b>📷 Ajouter une recette en photo</b><p class="small mute" style="margin:2px 0 0">Prends la page du livre ou la fiche : l'app ajoute la recette toute seule dans Mes recettes.</p></div>
+      ${aiOn() ? `<label class="btn red sm" for="impPhoto" style="flex:none">${impBusy ? "Lecture…" : "📷 Photo"}</label><input type="file" id="impPhoto" accept="image/*" capture="environment" multiple hidden>` : ""}</div>
+      ${aiOn() ? "" : `<p class="small mute" style="margin:6px 0 0">Ajoute ta clé Gemini dans Réglages (roue dentée) pour lire les recettes en photo.</p>`}
+      ${impMsg ? `<p class="small" id="impMsg" style="margin:8px 0 0">${esc(impMsg)}</p>` : ""}
+    </div>`}
     <div class="seg" role="group" aria-label="Quelles recettes">${(S.sel.length ? [["sel", `Avec mes choix (${S.sel.length})`]] : []).concat([["spec", "Avec les spéciaux"]]).concat([["ia", `Nouvelles IA (${REC.filter((r) => r.ia).length})`], ["mes", `Mes recettes (${S.mes.length})`], ["aime", "J'aime"], ["all", `Toutes (${REC.length})`]]).map(([k, t]) => `<button data-rf="${k}" aria-pressed="${S.rf === k}">${t}</button>`).join("")}</div>
     <div class="grid2" style="margin-top:10px">
       <select id="cat" aria-label="Catégorie"><option value="">Toutes les catégories</option>${cats.map((c) => `<option ${c === S.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
@@ -8258,10 +8282,10 @@ document.addEventListener("click", (e) => {
   if (d.mqclear) { S.mQ = ""; save(false); rMince(); const el = $("#mQ"); if (el) el.focus(); return; }
   if (d.colqclear) { S.colQ = ""; save(false); rCol(); const el = $("#colQ"); if (el) el.focus(); return; }
   if (d.qclear) { S.q = ""; recLimit = 40; save(); rRec(); const el = $("#q"); if (el) el.focus(); return; }
-  if (d.profkid) { S.prof = { enfant: true, sexe: "H", age: 0, act: 1 }; S.kcalJour = 0; profOpen = true; keepProfile(); save(); return rMince(); }
-  if (d.profadult) { S.prof = {}; profOpen = true; keepProfile(); save(); return rMince(); }
+  if (d.profkid) { S.prof = { enfant: true, sexe: "H", age: 0, act: 1 }; S.kcalJour = 0; profOpen = true; keepProfile(); save(); return render(S.view); }
+  if (d.profadult) { S.prof = {}; profOpen = true; keepProfile(); save(); return render(S.view); }
   if (d.profnew) { keepProfile(); S.profils.push({ nomProfil: "Profil " + (S.profils.length + 1) }); profOpen = true; return loadProfile(S.profils.length - 1); }
-  if (d.profdel) { ensureProfiles(); if (S.profils.length < 2 || !confirm(`Supprimer le profil « ${S.nomProfil} » (son poids et ses chiffres) ?`)) return; const i = S.profIdx || 0; S.profils.splice(i, 1); S.profIdx = 0; const o = S.profils[0] || {}; for (const k of PROF_KEYS) { if (o[k] !== undefined) S[k] = JSON.parse(JSON.stringify(o[k])); else delete S[k]; } save(); return rMince(); }
+  if (d.profdel) { ensureProfiles(); if (S.profils.length < 2 || !confirm(`Supprimer le profil « ${S.nomProfil} » (son poids et ses chiffres) ?`)) return; const i = S.profIdx || 0; S.profils.splice(i, 1); S.profIdx = 0; const o = S.profils[0] || {}; for (const k of PROF_KEYS) { if (o[k] !== undefined) S[k] = JSON.parse(JSON.stringify(o[k])); else delete S[k]; } save(); return render(S.view); }
   if (d.poidsu) { const nu = (S.poidsU || "lb") === "lb" ? "kg" : "lb", f = nu === "kg" ? 0.45359237 : 1 / 0.45359237; S.poids = (S.poids || []).map((x) => ({ d: x.d, v: Math.round(x.v * f * 10) / 10 })); if (S.poidsCible) S.poidsCible = Math.round(S.poidsCible * f * 10) / 10; if (S.taille) S.taille = S.taille.map((x) => ({ d: x.d, v: Math.round(x.v * (nu === "kg" ? 2.54 : 1 / 2.54) * 4) / 4 })); if (S.poidsDepart) S.poidsDepart.v = Math.round(S.poidsDepart.v * f * 10) / 10; S.poidsU = nu; save(); return S.view === "suivi" ? rSuivi() : rMince(); }
   if (d.sud != null) { suDay = d.sud === "0" ? null : addDays(suDay || today(), Number(d.sud)); if (suDay && suDay >= today()) suDay = null; suRes = null; suPhoto = null; return rSuivi(); }
   if (d.sudgo) { suDay = d.sudgo === today() ? null : d.sudgo; suRes = null; rSuivi(); return window.scrollTo(0, 0); }
@@ -8555,7 +8579,7 @@ document.addEventListener("change", (e) => {
   if (t.id === "suYear") { suYear = t.value; return rSuivi(); }
   if (t.id === "plateShot" || t.id === "platePick") { const f = [...(t.files || [])]; t.value = ""; plateRead(f); return; }
   if (t.id === "camShot" || t.id === "camPick") { const f = [...(t.files || [])]; t.value = ""; camRead(f); return; }
-  if (t.id === "impPhoto") { impFiles = [...(t.files || [])].filter((f) => /^image\//.test(f.type)).slice(0, 4); impOpen = true; return rRec(); }
+  if (t.id === "impPhoto") { impFiles = [...(t.files || [])].filter((f) => /^image\//.test(f.type)).slice(0, 4); impOpen = true; if (impFiles.length) return importRecipe(); return rRec(); }
   if (t.id === "impDish") { impDish = t.files && t.files[0] && /^image\//.test(t.files[0].type) ? t.files[0] : null; impOpen = true; return rRec(); }
   if (t.id === "rPostal") { const v = t.value.replace(/\s/g, "").toUpperCase(); if (/^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(v)) { setPostal(v); } else toast("Code postal invalide (ex. H2X 1Y4)"); return; }
   if (t.id === "rHome") S.reg.home = t.value;
@@ -8638,12 +8662,12 @@ document.addEventListener("submit", (e) => {
     const num = (id, lo, hi) => Math.max(lo, Math.min(hi, Number(String($(id).value).replace(",", ".")) || 0));
     S.prof = { sexe: $("#pSexe").value, age, cm, jours: Number($("#pJours").value), pasSem: num("#pPasSem", 0, 40000), pasWe: num("#pPasWe", 0, 40000), sport: num("#pSport", 0, 30) }; S.msort = "toi";
     S.nomProfil = ($("#pNom").value || "").trim().slice(0, 20) || S.nomProfil || "Moi"; profOpen = false; keepProfile(); save();
-    const n = myNumbers(); toast(n ? `Maintien ≈ ${L.FR(n.maint, 0)} calories par jour` : "Profil enregistré : ajoute ton poids"); return rMince(); }
+    const n = myNumbers(); toast(n ? `Maintien ≈ ${L.FR(n.maint, 0)} calories par jour` : "Profil enregistré : ajoute ton poids"); return render(S.view); }
   if (e.target.id === "kidForm") { e.preventDefault();
     S.prof = { enfant: true, sexe: $("#kSexe").value === "F" ? "F" : "H", age: Number($("#kAge").value) || 8, act: Number($("#kAct").value) || 0 }; S.kcalJour = 0;
     const nm = ($("#kNom").value || "").trim().slice(0, 20); if (nm) S.nomProfil = nm; profOpen = false; keepProfile(); save();
-    toast(`≈ ${L.FR(kidNeeds(S.prof).kcal, 0)} calories par jour pour grandir en santé`); return rMince(); }
-  if (e.target.id === "kcalForm") { e.preventDefault(); const v = Math.round(Number($("#kcalJour").value) || 0); S.kcalJour = v >= 800 && v <= 5000 ? v : 0; save(); toast(S.kcalJour ? `Objectif : ${S.kcalJour} calories par jour` : "Objectif enlevé"); return rMince(); }
+    toast(`≈ ${L.FR(kidNeeds(S.prof).kcal, 0)} calories par jour pour grandir en santé`); return render(S.view); }
+  if (e.target.id === "kcalForm") { e.preventDefault(); const v = Math.round(Number($("#kcalJour").value) || 0); S.kcalJour = v >= 800 && v <= 5000 ? v : 0; save(); toast(S.kcalJour ? `Objectif : ${S.kcalJour} calories par jour` : "Objectif enlevé"); return render(S.view); }
   if (e.target.id === "suManual") { e.preventDefault(); const d = suDay || today(), n = $("#suMn").value.trim().slice(0, 80), k = Math.round(Number($("#suMk").value) || 0), p = Math.round(Number($("#suMp").value) || 0); if (!n) return;
     const mc = ["#suMc", "#suMl", "#suMf"].map((x) => $(x).value), hasM = mc.some((v) => v !== ""), [c, l, fb] = mc.map((v) => Math.max(0, Math.round(Number(v) || 0)));
     S.repas = (S.repas || []).concat({ id: d + "-" + Date.now().toString(36), d, t: d === today() ? new Date().toTimeString().slice(0, 5) : "", n, k, p, ...(hasM ? { c, l, fb } : {}) }); save(); toast(`Ajouté : ${L.FR(k, 0)} cal`); return rSuivi(); }

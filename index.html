@@ -4269,7 +4269,7 @@ function useRecipe(r) {
 // recipes of the menu that fit this week (the ones "in excess" wait for next week and are not bought now)
 function weekMenu() { const un = new Set(L.planWeek(S.menu, BYID, mealsOf).unused || []); return S.menu.filter((id) => !un.has(id)); }
 function fullList() {
-  const list = L.buildList(weekMenu().filter((id) => !isCooked(id)).concat(S.col.filter((id) => BYID[id] && !isCooked(id))), BYID, ING, cfgOf, ajustOf), by = Object.fromEntries(list.map((it) => [it.id, it]));
+  const list = L.buildList(weekMenu().filter((id) => !isCooked(id) && !isStock(id)).concat(S.col.filter((id) => BYID[id] && !isCooked(id))), BYID, ING, cfgOf, ajustOf), by = Object.fromEntries(list.map((it) => [it.id, it]));
   for (const e of S.extras) {
     ensureCustom(e);
     const c = CAT[e.k], linked = c && c.link && ING[c.link];
@@ -4432,7 +4432,7 @@ function rList() {
     ${!todo.length && !checkItems.length ? "" : `<div class="card ghero"><div class="gtop"><div><span class="small mute">Où aller</span><b class="gwhere">${ch.stores.map(esc).join(" + ")}</b><span class="small mute">L'app choisit les épiceries les moins chères</span></div>
       <div class="gtot"><b>${L.FR(ch.cost + taxOf(list, ch))} $</b>${taxOf(list, ch) > 0 ? `<span class="small mute">dont ${L.FR(taxOf(list, ch))} $ de taxes</span>` : `<span class="small mute">avec taxes</span>`}</div></div>
       <div class="gsaved"><span class="small mute">Sauvé grâce aux spéciaux</span><b>${L.FR(Math.max(0, saved), 0)} $</b></div></div>`}
-    ${addBox()}<p class="lead">${weekMenu().length ? `Pour ${weekMenu().length} recettes (quantités ajustées) ` : ""}${(() => { const n = S.col.filter((id) => BYID[id] && !isCooked(id)).length; return n ? `${weekMenu().length ? "+ " : "Pour "}${n} sorte${n > 1 ? "s" : ""} de collations ` : ""; })()}${S.extras.length ? `${S.menu.length ? "+ " : ""}${S.extras.length} article(s) ajouté(s) à la main. ` : ""} Touche un article quand tu l'as déjà à la maison ou qu'il est dans le panier : il descend en bas.</p>
+    ${addBox()}<p class="lead">${(() => { const wm = weekMenu().filter((id) => !isStock(id)).length, nh = weekMenu().filter(isStock).length; return (wm ? `Pour ${wm} recette${wm > 1 ? "s" : ""} (quantités ajustées) ` : "") + (nh ? `(${nh} recette${nh > 1 ? "s" : ""} de la semaine déjà à la maison 🏠 : pas dans la liste) ` : ""); })()}${(() => { const n = S.col.filter((id) => BYID[id] && !isCooked(id)).length; return n ? `${weekMenu().filter((id) => !isStock(id)).length ? "+ " : "Pour "}${n} sorte${n > 1 ? "s" : ""} de collations ` : ""; })()}${S.extras.length ? `${S.menu.length ? "+ " : ""}${S.extras.length} article(s) ajouté(s) à la main. ` : ""} Touche un article quand tu l'as déjà à la maison ou qu'il est dans le panier : il descend en bas.</p>
     ${!todo.length && !checkItems.length ? "" : `<details class="small mute" style="margin:4px 0 8px"><summary>Comment l'app choisit</summary><p class="small mute" style="margin:4px 0">${why} Prix réguliers estimés (moyenne Montréal). Le prix est celui du format complet que tu paies au magasin (il te faut 200 ml d'un pot de 500 ml : c'est le prix du 500 ml), taxes comprises sur ce qui est taxable (collations, boissons, alcool, ménager).</p></details>`}
     ${checkItems.length ? `<div class="store"><h3 style="background:#b7791f"><span>À vérifier : tu en as à la maison</span><span class="small">${checkItems.length}</span></h3>
       <p class="small" style="margin:6px 2px">Ton inventaire dit que tu en as. Regarde si c'est assez pour la recette.</p>
@@ -6034,7 +6034,7 @@ function recCard(r, mine, you) {
       ${mine.map((n) => `<span class="chip" style="background:var(--red);color:#fff;border-color:var(--red)">✓ ${esc(n)}</span>`).join("")}
       ${s.hits.filter((h) => !mine.includes(ING[h.id].n.split(" (")[0])).slice(0, 3).map((h) => `<span class="chip sp">${esc(ING[h.id].n.split(" (")[0])} ${noteTxt(h.cote)}/10</span>`).join("")}</div>
       <div class="foot"><span class="small">${s.save > 0.5 ? "" : `<span class="mute">Pas de spécial</span>`}</span>
-      <span class="row" style="gap:6px">${(r.c === "Sandwichs" || r.eat) && /^s0/.test(r.id) ? `<button class="btn sm" data-colate="${r.id}" title="Ajouter 1 portion à ce que j'ai mangé aujourd'hui (Suivi)">🍴 J'en mange</button>` : ""}<button class="btn sm ${on ? "" : "red"}" data-tg="${r.id}">${on ? "✓ Dans ma liste" : "+ Ajouter"}</button></span></div></article>`;
+      <span class="row" style="gap:6px">${(r.c === "Sandwichs" || r.eat) && /^s0/.test(r.id) ? `<button class="btn sm" data-colate="${r.id}" title="Ajouter 1 portion à ce que j'ai mangé aujourd'hui (Suivi)">🍴 J'en mange</button>` : ""}${on ? "" : `<button class="btn sm" data-tgs="${r.id}" title="Ajouter à ma semaine sans rien mettre dans la liste d'épicerie (j'ai déjà tout à la maison)">🏠 Sans épicerie</button>`}<button class="btn sm ${on ? "" : "red"}" data-tg="${r.id}">${on ? (isStock(r.id) ? "✓ Semaine 🏠" : "✓ Dans ma liste") : "+ Ajouter"}</button></span></div></article>`;
 }
 function rRec() {
   const cats = [...new Set(REC.map((r) => r.c))];
@@ -6273,7 +6273,7 @@ function openRec(id) {
       ${aj ? `<div class="small" style="margin-top:8px"><b>Ajusté par l'IA</b> (quantités marquées « IA »)${aj.conseils && aj.conseils.length ? " :<ul style='margin:4px 0 0;padding-left:18px'>" + aj.conseils.map((t) => `<li>${esc(toF(t))}</li>`).join("") + "</ul>" : "."} <button class="btn sm" id="adjOff" style="margin-top:6px">Revenir au calcul normal</button></div>` : ""}
     </div>`}
     ${r.tmp ? `<div class="warn" style="margin:0 0 10px"><b>Proposition de l'IA</b> : pas encore dans l'app. <button class="btn sm red" data-keep="${r.id}" style="margin-left:6px">Garder dans l'app</button></div>` : ""}
-    <div class="row">${r.col || ((r.c === "Sandwichs" || r.eat) && /^s0/.test(r.id)) ? `<button class="btn" data-colate="${r.id}" title="Ajouter 1 portion à ce que j'ai mangé aujourd'hui (Suivi)">🍴 J'en mange (1 portion)</button>` : ""}${r.col ? `<button class="btn ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans le menu et la liste (retirer)" : "+ Ajouter au menu et à la liste d'épicerie"}</button>` : `<button class="btn ${on ? "" : "red"}" data-tg="${r.id}">${on ? "✓ Dans le menu et la liste (retirer)" : "+ Ajouter au menu et à la liste d'épicerie"}</button>`}
+    <div class="row">${r.col || ((r.c === "Sandwichs" || r.eat) && /^s0/.test(r.id)) ? `<button class="btn" data-colate="${r.id}" title="Ajouter 1 portion à ce que j'ai mangé aujourd'hui (Suivi)">🍴 J'en mange (1 portion)</button>` : ""}${r.col ? `<button class="btn ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans le menu et la liste (retirer)" : "+ Ajouter au menu et à la liste d'épicerie"}</button>` : `<button class="btn ${on ? "" : "red"}" data-tg="${r.id}">${on ? (isStock(r.id) ? "✓ Dans ma semaine, sans épicerie (retirer)" : "✓ Dans le menu et la liste (retirer)") : "+ Ajouter au menu et à la liste d'épicerie"}</button>${on ? `<button class="btn" data-tgstock="${r.id}">${isStock(r.id) ? "🛒 Remettre ses ingrédients dans l'épicerie" : "🏠 J'ai déjà tout à la maison (pas d'épicerie)"}</button>` : `<button class="btn" data-tgs="${r.id}">🏠 Ajouter à ma semaine sans épicerie</button>`}`}
       <button class="btn sm" data-like="1" aria-pressed="${like === 1}" style="${like === 1 ? "background:var(--green);border-color:var(--green);color:#fff" : ""}">J'aime</button>
       <button class="btn sm" data-like="-1" aria-pressed="${like === -1}" style="${like === -1 ? "background:var(--ink);color:var(--bg)" : ""}">Pas pour nous</button></div>
     <p class="small mute" style="margin:8px 0 0">${r.col ? esc(r.keep || "") + " Sans noix ni arachides." : LUNCH[r.l][1] + " Se garde 3 jours au frigo ; au-delà, congeler."}</p>
@@ -6294,10 +6294,19 @@ function openRec(id) {
 }
 function closeRec() { $("#sheet").classList.remove("on"); S.open = null; save(false); }
 
-function toggleMenu(id) {
+// recipes added to the week "without groceries": everything is already at home, so nothing goes to the grocery list
+const isStock = (id) => !!(S.stock && S.stock[id]);
+function setStock(id, on) { S.stock = S.stock || {}; if (on) S.stock[id] = 1; else delete S.stock[id]; }
+function toggleStock(id) {
+  const on = !isStock(id); setStock(id, on); save(); updateBadge();
+  toast(on ? "🏠 Déjà à la maison : ses ingrédients sont enlevés de la liste d'épicerie" : "Ses ingrédients sont remis dans la liste d'épicerie");
+  afterChange();
+}
+function toggleMenu(id, stock) {
   if (BYID[id] && BYID[id].tmp) keepIA(id);
-  if (S.menu.includes(id)) { S.menu = S.menu.filter((x) => x !== id); toast("Retirée du menu (elle reste dans Mes recettes)"); }
-  else { setMenu(S.menu.concat(id)); updateBadge(); toast(weekMenu().includes(id) ? "Ajoutée : tous ses ingrédients sont dans la liste d'épicerie" : "Ajoutée, mais la semaine est déjà pleine : elle attend la semaine prochaine (pas dans la liste d'épicerie)"); return afterChange(); }
+  if (S.menu.includes(id)) { S.menu = S.menu.filter((x) => x !== id); setStock(id, false); toast("Retirée du menu (elle reste dans Mes recettes)"); }
+  else if (stock) { setStock(id, true); setMenu(S.menu.concat(id)); updateBadge(); toast("🏠 Ajoutée à ta semaine, sans épicerie : rien n'est ajouté à la liste"); return afterChange(); }
+  else { setStock(id, false); setMenu(S.menu.concat(id)); updateBadge(); toast(weekMenu().includes(id) ? "Ajoutée : tous ses ingrédients sont dans la liste d'épicerie" : "Ajoutée, mais la semaine est déjà pleine : elle attend la semaine prochaine (pas dans la liste d'épicerie)"); return afterChange(); }
   save(); afterChange();
 }
 function afterChange() { render(S.view); if (S.open) openRec(S.open); }
@@ -8529,6 +8538,8 @@ document.addEventListener("click", (e) => {
   if (d.spundo) { const k = d.spundo; spSetFix(k, null); if (S.spChk && S.spChk.ok) S.spChk.ok[k] = 2; closeRec(); toast("Correction annulée."); reparseWeek(); return; }
   if (d.spai) { const k = d.spai, m = $("#spMsg"); if (m) m.textContent = "🤖 L'IA regarde la photo…"; if (S.spChk && S.spChk.ok) delete S.spChk.ok[k]; aiCheckSpecials([k], false).then(() => { if ($("#sheet").classList.contains("on") && $("#spFixForm") && spByKey(k)) openSpCheck(k); }); return; }
   if (d.tg) return toggleMenu(d.tg);
+  if (d.tgs) return toggleMenu(d.tgs, true);
+  if (d.tgstock) return toggleStock(d.tgstock);
   if (d.coltg) return toggleCol(d.coltg);
   if (d.colhide) { S.colHide = [...new Set(S.colHide.concat(d.colhide))]; S.col = S.col.filter((x) => x !== d.colhide); save(); updateBadge(); toast("Enlevée : elle ne sera plus proposée (tu peux la remettre en bas)"); return rCol(); }
   if (d.colshow) { S.colHide = S.colHide.filter((x) => x !== d.colshow); save(); return rCol(); }

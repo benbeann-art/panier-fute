@@ -2709,7 +2709,7 @@ function pepsiCard() {
 function spPic(sp) {
   // only the flyer's own picture of the item (never a dish); if it does not load, it is reloaded a few times
   const fallback = () => sp.img && AIS.photos !== "off"
-    ? `<img src="${esc(sp.img)}" alt="${esc(sp.txt || "")}" loading="lazy" referrerpolicy="no-referrer" onerror="pfImgRetry(this)">`
+    ? `<img src="${esc(https(sp.img))}" alt="${esc(sp.txt || "")}" loading="lazy" referrerpolicy="no-referrer" onerror="pfImgRetry(this)">`
     : `<span>${esc(sp.txt || (ING[sp.ing] || {}).n || "")}</span>`;
   if (sp.box && sp.pdf) { const u = flyerImg(sp); return u ? `<div class="ph fl"><img src="${u}" alt=""></div>` : `<div class="ph fl" data-crop="${cropKey(sp)}">${fallback()}</div>`; }
   const f = fallback();
@@ -3134,7 +3134,7 @@ function openSpCheck(k) {
   $("#sheetIn").innerHTML = `<button class="close" id="closeSheet" aria-label="Fermer">×</button>
     <h2>Vérifier ce spécial</h2>
     <p class="small mute" style="margin:0 0 8px">${esc(sp.mag)} · ${esc(sp.txt)}</p>
-    ${sp.img ? `<img src="${esc(sp.img)}" alt="Le spécial dans la circulaire" referrerpolicy="no-referrer" style="width:100%;max-height:60vh;object-fit:contain;background:#fff;border:2px solid var(--line);border-radius:12px">` : ""}
+    ${sp.img ? `<img src="${esc(https(sp.img))}" alt="Le spécial dans la circulaire" referrerpolicy="no-referrer" style="width:100%;max-height:60vh;object-fit:contain;background:#fff;border:2px solid var(--line);border-radius:12px">` : ""}
     <div class="card" style="margin:10px 0">
       <p style="margin:0"><b>Ce que l'app a compris :</b> ${L.fmtSpecial(sp)}${pu ? ` → <b>${perUnitTxt(ing, pu)}</b>` : ""} · cote <b>${noteTxt(c)}/10</b></p>
       <p class="small" style="margin:6px 0 0">Compare avec la photo : le prix, et s'il est <b>par lb</b>, <b>par 100 g</b>, <b>l'unité</b> ou pour <b>tout le paquet</b>.</p>
@@ -8118,7 +8118,7 @@ function costcoBox() {
     <div class="row" style="margin:8px 0"><label class="btn sm" style="cursor:pointer">📷 Lire mes captures de la page Costco<input type="file" id="costcoShots" accept="image/*" multiple hidden></label><a class="btn sm" href="https://www.costco.ca/coupons.html?langId=-25" target="_blank" rel="noopener">Ouvrir la page Costco</a></div>
     <p class="small mute" style="margin:6px 0">Costco montre ses prix aux gens, pas aux robots : ouvre la page Costco, fais des captures d'écran, puis « Lire mes captures ». L'IA y lit le prix en entrepôt, le rabais et le prix final. Quand le vrai prix est connu (article Narcity, « offre choc » ou ton prix Costco appris sur une facture moins le rabais), l'article est aussi dans les spéciaux avec ses 2 notes, au même prix par kg ou par litre que les autres.</p>
     <div class="flyer">${list.map((x) => `<div class="art" style="cursor:default">${costcoTags(x)}
-      <div class="ph fl">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph-empty');this.remove()">` : ""}</div>
+      <div class="ph fl">${x.img ? `<img src="${esc(https(x.img))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph-empty');this.remove()">` : ""}</div>
       <div style="padding:6px 8px"><div class="nm">${esc(x.n)}</div>
       <div class="meta">${esc(x.size || "")}${x.ou === "entrepôt" ? " · entrepôt seulement" : ""}</div>
       <div class="meta">jusqu'au ${frDate(x.au)}</div>

@@ -25,7 +25,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body::before{content:"";position:absolute;top:calc(110px + var(--sat));left:0;right:0;height:min(44vw,210px);background:url(fond-haut.webp) center top/contain no-repeat;opacity:.35;pointer-events:none;z-index:-1;-webkit-mask-image:radial-gradient(circle min(24vw,115px) at 50% 46%,#000 45%,transparent);mask-image:radial-gradient(circle min(24vw,115px) at 50% 46%,#000 45%,transparent)}
+body::before{content:"";position:absolute;top:calc(110px + var(--sat));left:0;right:0;height:min(44vw,210px);background:url(fond-haut.webp) center top/contain no-repeat;opacity:.75;pointer-events:none;z-index:-1;-webkit-mask-image:radial-gradient(circle min(24vw,115px) at 50% 46%,#000 45%,transparent);mask-image:radial-gradient(circle min(26vw,125px) at 50% 46%,#000 62%,transparent)}
 main{padding-top:min(34vw,160px)!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + var(--sab))}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -328,6 +328,27 @@ details.kgoal>summary{list-style:none;display:flex;justify-content:space-between
 .pills{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .pill{border:1px solid var(--line);background:transparent;border-radius:999px;min-height:32px;font-weight:700;font-size:13px;color:inherit;opacity:.7}
 .pill.on{background:rgba(52,211,153,.18);border-color:var(--green);color:var(--green);opacity:1}
+/* Épicerie 2070 (Gemini): total hero, aisles as cards, store pills */
+.ghero{margin-bottom:14px}
+.gtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.gtop>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gwhere{font-size:20px;font-weight:900;line-height:1.2}
+.gtot{text-align:right;display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.gtot b{font-size:30px;font-weight:900;line-height:1.05;color:var(--yel)}
+.gsaved{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.gsaved b{color:var(--green);font-size:18px}
+.storehd{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}
+.storepill{font-weight:800;padding:5px 14px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.card.aislecard{padding:6px 14px;margin-bottom:10px}
+.aislecard .aisle{padding:8px 0 2px;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.aislecard .item:last-child{border-bottom:0}
+/* Recettes 2070 (Gemini): photo tiles, filters panel, airy cards */
+.ptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.ptile{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:var(--paper);border:1px solid var(--line);cursor:pointer;min-height:120px}
+.ptile .pico{font-size:26px;line-height:1}.ptile b{line-height:1.25}
+.rfilt{margin:10px 0 4px}
+.savebadge{position:absolute;left:10px;bottom:10px;background:rgba(7,15,36,.78);color:#34d399;font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid rgba(52,211,153,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.recs{gap:14px}
 /* LOOK "2070" (default; design by Gemini for Benoit, adapted to this app's classes). Réglages → Apparence → Classique brings back the red flyer look */
 :root[data-look=glass]{color-scheme:dark;
  --pf-navy:#0d1b3e;--pf-navy-deep:#070f24;--pf-teal:#0f766e;--pf-teal-bright:#14b8a6;--pf-mint:#34d399;--pf-amber:#fbbf24;--pf-amber-warm:#f59e0b;
@@ -341,7 +362,7 @@ details.kgoal>summary{list-style:none;display:flex;justify-content:space-between
 :root[data-look=glass] body{background:radial-gradient(circle at 15% -10%,rgba(52,211,153,.14),transparent 45%),radial-gradient(circle at 90% 10%,rgba(251,191,36,.10),transparent 40%),linear-gradient(165deg,#0d1b3e 0%,#0b2a42 42%,#0f766e 100%) fixed;background-color:#070f24;-webkit-font-smoothing:antialiased}
 /* holographic grid, very faint */
 :root[data-look=glass] body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(52,211,153,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(52,211,153,.035) 1px,transparent 1px);background-size:28px 28px}
-:root[data-look=glass] body::before{opacity:.55}
+:root[data-look=glass] body::before{opacity:.95}
 :root[data-look=glass] h1{font-family:"Plus Jakarta Sans",Archivo,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;background:linear-gradient(90deg,#fff 30%,#a7f3d0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 :root[data-look=glass] h2{font-family:"Plus Jakarta Sans",Archivo,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
 :root[data-look=glass] h2::before{content:"";flex:none;width:4px;height:18px;border-radius:4px;background:linear-gradient(180deg,var(--pf-mint),var(--pf-teal-bright));box-shadow:0 0 8px rgba(52,211,153,.6)}
@@ -445,6 +466,23 @@ details.kgoal>summary{list-style:none;display:flex;justify-content:space-between
 :root[data-look=glass] .tile .tval{background:linear-gradient(90deg,#fff 40%,#a7f3d0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 :root[data-look=glass] .tile .tval small{-webkit-text-fill-color:#94a3b8}
 :root[data-look=glass] .pill.on{box-shadow:0 0 10px rgba(52,211,153,.25)}
+:root[data-look=glass] .gtot b{color:var(--pf-amber);text-shadow:0 0 18px rgba(251,191,36,.25)}
+:root[data-look=glass] .gsaved b{color:var(--pf-mint)}
+:root[data-look=glass] .storepill{background:rgba(52,211,153,.14);color:var(--pf-mint);border:1px solid var(--pf-border-mint)}
+:root[data-look=glass] .aislecard .aisle{color:var(--pf-amber)}
+:root[data-look=glass] .item{border-bottom-color:rgba(255,255,255,.07)}
+:root[data-look=glass] .item .bx{border-color:rgba(255,255,255,.3);border-radius:8px}
+:root[data-look=glass] .item.done .bx{background:var(--pf-mint);border-color:var(--pf-mint);color:#04131c}
+:root[data-look=glass] .item .p{color:var(--pf-amber)}
+:root[data-look=glass] .store h3{background:rgba(52,211,153,.12)!important;color:var(--pf-mint);border:1px solid var(--pf-border-mint);border-radius:14px}
+:root[data-look=glass] .store h3[style*="b7791f"]{background:rgba(251,191,36,.12)!important;color:var(--pf-amber);border-color:var(--pf-border-amber)}
+:root[data-look=glass] .ptile{background:linear-gradient(145deg,rgba(52,211,153,.14),rgba(13,27,62,.5));border-color:var(--pf-border-mint);box-shadow:var(--pf-shadow-card)}
+:root[data-look=glass] .ptile.amber{background:linear-gradient(145deg,rgba(251,191,36,.14),rgba(13,27,62,.5));border-color:var(--pf-border-amber)}
+:root[data-look=glass] .rec{background:var(--pf-glass);border:1px solid var(--pf-border);border-radius:20px;box-shadow:var(--pf-shadow-card);padding:14px 16px}
+:root[data-look=glass] .rec .picw{margin:-14px -16px 6px;border-radius:20px 20px 0 0;overflow:hidden}
+:root[data-look=glass] .rec .nm{font-family:"Plus Jakarta Sans",Archivo,system-ui,sans-serif}
+:root[data-look=glass] .seg button{background:var(--pf-glass-elevated);border-color:var(--pf-border);color:#cbd5e1}
+:root[data-look=glass] .seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--pf-mint),#2dd4bf);color:#04131c;border-color:transparent;box-shadow:var(--pf-glow-mint)}
 </style>
 </head>
 <body><script>
@@ -4218,20 +4256,19 @@ function rList() {
     const its = todo.filter((it) => ch.assign[it.id].mag === s);
     if (!its.length) return "";
     const tot = its.reduce((a, it) => a + ch.assign[it.id].cost, 0);
-    return `<div class="store"><h3><span>${esc(s)}</span><span class="small">${its.length} articles · ≈ ${L.FR(tot, 0)} $</span></h3>
-      ${aisles.map((al) => { const g = its.filter((it) => aisleOf(it.id) === al); return g.length ? `<div class="aisle">${al}</div>` + g.map(item).join("") : ""; }).join("")}</div>`;
+    return `<div class="store"><div class="storehd"><span class="storepill">${esc(s)}</span><span class="small mute">${its.length} articles · ≈ ${L.FR(tot, 0)} $</span></div>
+      ${aisles.map((al) => { const g = its.filter((it) => aisleOf(it.id) === al); return g.length ? `<div class="card aislecard"><div class="aisle">${al}</div>${g.map(item).join("")}</div>` : ""; }).join("")}</div>`;
   }).join("");
   const saved = ch.regular - ch.cost;
   const why = ch.stores.length > 1
     ? `${ch.stores.length} magasins : chaque arrêt de plus te fait sauver au moins ${S.reg.pen} $ (réglable dans Réglages).`
     : `Un seul magasin : les autres ne te feraient pas sauver assez (au moins ${S.reg.pen} $) pour valoir le déplacement.`;
   $("#v-epicerie").innerHTML = `<h1>Liste d'épicerie</h1>
+    ${!todo.length && !checkItems.length ? "" : `<div class="card ghero"><div class="gtop"><div><span class="small mute">Où aller</span><b class="gwhere">${ch.stores.map(esc).join(" + ")}</b><span class="small mute">L'app choisit les épiceries les moins chères</span></div>
+      <div class="gtot"><b>${L.FR(ch.cost + taxOf(list, ch))} $</b>${taxOf(list, ch) > 0 ? `<span class="small mute">dont ${L.FR(taxOf(list, ch))} $ de taxes</span>` : `<span class="small mute">avec taxes</span>`}</div></div>
+      <div class="gsaved"><span class="small mute">Sauvé grâce aux spéciaux</span><b>${L.FR(Math.max(0, saved), 0)} $</b></div></div>`}
     ${addBox()}<p class="lead">${weekMenu().length ? `Pour ${weekMenu().length} recettes (quantités ajustées) ` : ""}${(() => { const n = S.col.filter((id) => BYID[id] && !isCooked(id)).length; return n ? `${weekMenu().length ? "+ " : "Pour "}${n} sorte${n > 1 ? "s" : ""} de collations ` : ""; })()}${S.extras.length ? `${S.menu.length ? "+ " : ""}${S.extras.length} article(s) ajouté(s) à la main. ` : ""} Touche un article quand tu l'as déjà à la maison ou qu'il est dans le panier : il descend en bas.</p>
-    ${!todo.length && !checkItems.length ? "" : `<div class="sum"><div><span class="small mute">Où aller</span><b>${ch.stores.map(esc).join(" + ")}</b></div>
-      <div><span class="small mute">Total de l'épicerie (avec taxes)</span><b>${L.FR(ch.cost + taxOf(list, ch))} $</b>${taxOf(list, ch) > 0 ? `<span class="small mute">dont ${L.FR(taxOf(list, ch))} $ de taxes</span>` : ""}</div>
-      <div><span class="small mute">Sauvé grâce aux spéciaux</span><b style="color:var(--green)">${L.FR(Math.max(0, saved), 0)} $</b></div></div>
-    ${list.length ? `<button class="btn" id="tripDone" style="width:100%;margin:4px 0 10px;min-height:48px">✓ J'ai fini mon épicerie</button>` : ""}
-    <p class="small mute">${why} Prix réguliers estimés (moyenne Montréal). Le prix est celui du format complet que tu paies au magasin (il te faut 200 ml d'un pot de 500 ml : c'est le prix du 500 ml), taxes comprises sur ce qui est taxable (collations, boissons, alcool, ménager).</p>`}
+    ${!todo.length && !checkItems.length ? "" : `<details class="small mute" style="margin:4px 0 8px"><summary>Comment l'app choisit</summary><p class="small mute" style="margin:4px 0">${why} Prix réguliers estimés (moyenne Montréal). Le prix est celui du format complet que tu paies au magasin (il te faut 200 ml d'un pot de 500 ml : c'est le prix du 500 ml), taxes comprises sur ce qui est taxable (collations, boissons, alcool, ménager).</p></details>`}
     ${checkItems.length ? `<div class="store"><h3 style="background:#b7791f"><span>À vérifier : tu en as à la maison</span><span class="small">${checkItems.length}</span></h3>
       <p class="small" style="margin:6px 2px">Ton inventaire dit que tu en as. Regarde si c'est assez pour la recette.</p>
       ${checkItems.map((it) => { const h = invHas(it.id), ing = ING[it.id], ix = rankCache ? rankCache.ix : {}, sp = (ix[it.id] || []).find((x) => S.reg.stores.includes(x.mag));
@@ -4248,7 +4285,7 @@ function rList() {
         .map((id) => `<button class="chip ${inPantry(id) ? "sp" : ""}" data-pan="${id}" style="min-height:36px;padding:4px 10px">${inPantry(id) ? "✓ " : ""}${esc(ING[id].n.split(" (")[0])}</button>`).join("")}</div>
     </details>
     <div class="row" style="margin-top:18px"><button class="btn red" id="shopGo">Mode épicerie</button><button class="btn" id="tripDone">J'ai fini mon épicerie</button><button class="btn sm" id="shareList">Partager la liste</button><button class="btn sm" id="printList">Imprimer</button><button class="btn sm" id="copyList">Copier la liste</button><button class="btn sm" id="uncheck">Tout décocher</button></div>
-    <div id="sumHost">${summaryBox()}</div>`;
+    <details class="card fold2" style="margin-top:16px"><summary>Résumé du mois</summary><div id="sumHost">${summaryBox()}</div></details>`;
 }
 function updateBadge() {
   const sb = $("#sumHost"); if (sb) sb.innerHTML = summaryBox();
@@ -5508,7 +5545,7 @@ const suTrend = (rows) => rows.map((r, i) => { const win = rows.slice(Math.max(0
 function suCharts() {
   const to = today(), from = addDays(to, -(suPer - 1)), rows = suRows(from, to), goal = suGoal(), u = S.poidsU || "lb";
   const ws = rows.filter((r) => r.w != null), ks = rows.filter((r) => r.k > 0);
-  const seg = `<div class="seg" role="group" aria-label="Période" style="margin:8px 0">${[[30, "30 jours"], [90, "3 mois"], [365, "1 an"]].map(([p, t]) => `<button data-super="${p}" aria-pressed="${suPer === p}">${t}</button>`).join("")}</div>`;
+  const seg = `<div class="seg" role="group" aria-label="Période" style="margin:8px 0">${[[7, "1 semaine"], [30, "30 jours"], [90, "3 mois"], [365, "1 an"]].map(([p, t]) => `<button data-super="${p}" aria-pressed="${suPer === p}">${t}</button>`).join("")}</div>`;
   const Wd = 320, H = 150, X = (i) => 34 + (i * (Wd - 44)) / Math.max(1, rows.length - 1);
   let wsvg = `<p class="small mute">Pèse-toi au moins 2 jours pour voir ta courbe.</p>`;
   if (ws.length >= 2) {
@@ -5827,11 +5864,11 @@ function minceSnacks(list) {
 function recCard(r, mine, you) {
   mine = mine || [];
     const s = scoreOf(r.id), on = S.menu.includes(r.id);
-    return `<article class="rec"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
+    return `<article class="rec"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button>${s.save > 0.5 ? `<span class="savebadge">−${L.FR(s.save, 0)} $ avec les spéciaux</span>` : ""}</div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
       <div class="chips">${r.ia ? `<span class="chip sp">Nouvelle (IA)</span>` : ""}${S.aime[r.id] === 1 ? `<span class="chip">J'aime</span>` : ""}<span class="chip">${esc(r.c)}</span><span class="chip">Lunch : ${LUNCH[r.l][0]}</span><span class="chip">${fmtTime(r.t)}</span>${kcalChip(r)}${you ? youChip(r) : ""}
       ${mine.map((n) => `<span class="chip" style="background:var(--red);color:#fff;border-color:var(--red)">✓ ${esc(n)}</span>`).join("")}
       ${s.hits.filter((h) => !mine.includes(ING[h.id].n.split(" (")[0])).slice(0, 3).map((h) => `<span class="chip sp">${esc(ING[h.id].n.split(" (")[0])} ${noteTxt(h.cote)}/10</span>`).join("")}</div>
-      <div class="foot"><span class="small">${s.save > 0.5 ? `<span class="save">−${L.FR(s.save, 0)} $</span> avec les spéciaux` : `<span class="mute">Pas de spécial</span>`}</span>
+      <div class="foot"><span class="small">${s.save > 0.5 ? "" : `<span class="mute">Pas de spécial</span>`}</span>
       <span class="row" style="gap:6px">${(r.c === "Sandwichs" || r.eat) && /^s0/.test(r.id) ? `<button class="btn sm" data-colate="${r.id}" title="Ajouter 1 portion à ce que j'ai mangé aujourd'hui (Suivi)">🍴 J'en mange</button>` : ""}<button class="btn sm ${on ? "" : "red"}" data-tg="${r.id}">${on ? "✓ Dans ma liste" : "+ Ajouter"}</button></span></div></article>`;
 }
 function rRec() {
@@ -5876,22 +5913,18 @@ function rRec() {
         ${searching ? `<button class="btn" data-qclear="1" aria-label="Effacer la recherche">✕</button>` : ""}</div>
       <p class="small mute" style="margin:6px 0 0">Instantané, sans IA : par nom, viande ou ingrédient.</p>
     </div>
-    ${searching ? "" : camCard()}
+    ${searching ? "" : camIngs.length || camMsg || camBusy ? camCard() : photoTiles()}
     <p class="lead">${searching ? `Résultats pour « ${esc(S.q.trim())} » dans toutes les recettes, les plus proches en premier.` : `${REC.length} recettes. Celles qui profitent le plus des spéciaux sont en premier.`}</p>
     ${iaProps.length ? `<h2 style="margin-top:4px">Propositions de l'IA</h2><div class="recs" style="margin-bottom:18px">${iaProps.map((r) => `<article class="rec" style="outline:2px solid var(--yel)"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button></div>
       <button class="nm" data-open="${r.id}">${esc(r.n)}</button><p class="small" style="margin:0">${esc(r.why)}</p>
       <div class="chips"><span class="chip">${esc(r.c)}</span><span class="chip">Lunch : ${LUNCH[r.l][0]}</span><span class="chip">${fmtTime(r.t)}</span></div>
       <div class="foot"><button class="btn sm" data-open="${r.id}">Voir</button><button class="btn sm red" data-keep="${r.id}">Garder dans l'app</button></div></article>`).join("")}</div>` : ""}
-    ${searching ? "" : `<div class="card impcam" style="margin-bottom:12px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:10px"><div><b>📷 Ajouter une recette en photo</b><p class="small mute" style="margin:2px 0 0">Prends la page du livre ou la fiche : l'app ajoute la recette toute seule dans Mes recettes.</p></div>
-      ${aiOn() ? `<label class="btn red sm" for="impPhoto" style="flex:none">${impBusy ? "Lecture…" : "📷 Photo"}</label><input type="file" id="impPhoto" accept="image/*" capture="environment" multiple hidden>` : ""}</div>
-      ${aiOn() ? "" : `<p class="small mute" style="margin:6px 0 0">Ajoute ta clé Gemini dans Réglages (roue dentée) pour lire les recettes en photo.</p>`}
-      ${impMsg ? `<p class="small" id="impMsg" style="margin:8px 0 0">${esc(impMsg)}</p>` : ""}
-    </div>`}
     <div class="seg" role="group" aria-label="Quelles recettes">${(S.sel.length ? [["sel", `Avec mes choix (${S.sel.length})`]] : []).concat([["spec", "Avec les spéciaux"]]).concat([["ia", `Nouvelles IA (${REC.filter((r) => r.ia).length})`], ["mes", `Mes recettes (${S.mes.length})`], ["aime", "J'aime"], ["all", `Toutes (${REC.length})`]]).map(([k, t]) => `<button data-rf="${k}" aria-pressed="${S.rf === k}">${t}</button>`).join("")}</div>
+    <details class="card fold2 rfilt" ${S.cat || S.cuis || S.tag ? "open" : ""}><summary>Filtres${S.cat || S.cuis || S.tag ? ` <span class="small" style="color:var(--green)">· ${[S.cat, S.cuis, S.tag && { vite: "Vite fait", sante: "Santé", vege: "Végé", sg: "Sans gluten" }[S.tag]].filter(Boolean).map(esc).join(" · ")}</span>` : ` <span class="small mute">catégorie, cuisine, genre</span>`}</summary>
     <div class="grid2" style="margin-top:10px">
       <select id="cat" aria-label="Catégorie"><option value="">Toutes les catégories</option>${cats.map((c) => `<option ${c === S.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
       <select id="cuis" aria-label="Cuisine"><option value="">Toutes les cuisines</option>${CUIS.map((c) => `<option ${c === S.cuis ? "selected" : ""}>${c}</option>`).join("")}</select></div>
-    <div class="seg" role="group" aria-label="Genre de recette" style="margin-top:8px">${[["", "Toutes"], ["vite", "Vite fait (30 min)"], ["sante", "Santé"], ["vege", "Végé"], ["sg", "Sans gluten"]].map(([k, t]) => `<button data-tagf="${k}" aria-pressed="${(S.tag || "") === k}">${t}</button>`).join("")}</div>
+    <div class="seg" role="group" aria-label="Genre de recette" style="margin-top:8px">${[["", "Toutes"], ["vite", "Vite fait (30 min)"], ["sante", "Santé"], ["vege", "Végé"], ["sg", "Sans gluten"]].map(([k, t]) => `<button data-tagf="${k}" aria-pressed="${(S.tag || "") === k}">${t}</button>`).join("")}</div></details>
     ${S.rf === "mes" && !pool.length ? `<div class="empty" style="margin-top:12px">Les recettes que tu mets au menu restent ici.</div>` : ""}
     ${S.rf === "sel" ? `<p class="small" style="margin:10px 0 0">Recettes qui utilisent tes articles choisis, celles qui en utilisent le plus en premier. « + Ajouter » met la recette au menu et tous ses ingrédients dans la liste d'épicerie.</p>` : ""}
     ${S.rf === "ia" && !pool.length ? `<div class="empty" style="margin-top:12px">Pas encore de recettes inventées. Elles arrivent chaque semaine${aiOn() ? ", ou appuie sur « Me suggérer » ci-dessus" : ""}.</div>` : ""}
@@ -8155,6 +8188,14 @@ function camRecipes() {
     return { r, used, miss, main: want.has(r.p) };
   }).filter((x) => x.used.length >= Math.min(2, camIngs.length) || (x.main && x.used.length))
     .sort((a, b) => b.used.length - a.used.length || (b.main - a.main) || a.miss.length - b.miss.length).slice(0, 12);
+}
+// Recettes (Gemini): two photo tiles instead of big text blocks
+function photoTiles() {
+  if (!aiOn()) return `<p class="small mute" style="margin:0 0 12px">📷 Ajoute ta clé Gemini dans Réglages (roue dentée) pour utiliser les photos (frigo → recettes, livre → recette).</p>`;
+  return `<div class="ptiles">
+    <label class="ptile" for="camShot"><span class="pico">📷</span><b>Qu'est-ce que je fais avec ça ?</b><span class="small mute">Photo du frigo → recettes</span></label><input type="file" id="camShot" accept="image/*" capture="environment" multiple hidden>
+    <label class="ptile amber" for="impPhoto"><span class="pico">📖</span><b>${impBusy ? "Lecture de la recette…" : "Ajouter une recette en photo"}</b><span class="small mute">Page de livre → recette</span></label><input type="file" id="impPhoto" accept="image/*" capture="environment" multiple hidden ${impBusy ? "disabled" : ""}></div>
+    ${impMsg ? `<p class="small" id="impMsg" style="margin:-4px 0 12px">${esc(impMsg)}</p>` : ""}`;
 }
 function camCard() {
   const nm = (id) => esc(ING[id].n.split(" (")[0]);

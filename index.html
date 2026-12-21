@@ -152,7 +152,7 @@ body:has(#timers:not([hidden])){padding-bottom:calc(170px + var(--sab))}body:has
 .ph-empty{display:grid;place-items:center;background:#fff6cc;padding:8px;text-align:center;font-weight:800;font-size:14px;color:#6d5800}
 .art .tags2{position:absolute;top:6px;left:6px}.art .tags2 .tag{box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .fvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:6px 0 14px}
-.fvc{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:12px;padding:6px;cursor:pointer;font:inherit;color:inherit}
+.fvc{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:12px;padding:6px;cursor:pointer;font:inherit;color:inherit}
 .fvc .fvimg{display:block;width:100%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#eee}.fvc img{width:100%;height:100%;object-fit:cover;object-position:top}
 #exo{position:fixed;inset:0;z-index:330;color:#fff;display:flex;flex-direction:column;padding-top:var(--sat)}#exo .btn{background:#fff;color:#151515;border-color:#fff}
 #zp{position:fixed;inset:0;z-index:320;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--sat) 0 var(--sab)}#zp .ph{width:100%;height:auto;aspect-ratio:auto;border-radius:0;background:none}#zp img,#zp svg{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain}#zp .zpn{color:#fff;font-weight:800;font-size:18px;padding:14px 16px;text-align:center}#zp .close{position:absolute;top:calc(12px + var(--sat));right:12px;float:none}
@@ -253,47 +253,99 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
 details.fold{margin:12px 0}details.fold>summary{cursor:pointer;list-style:none;padding:8px 0;border-bottom:1px solid #ddd}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::before{content:"▸ ";font-size:1.2em}details.fold[open]>summary::before{content:"▾ "}
 #jumpBtn{position:fixed;right:14px;bottom:84px;z-index:50;width:46px;height:46px;border-radius:50%;border:0;background:var(--redbg);color:#fff;font-size:22px;box-shadow:0 2px 8px #0004}
 
-/* LOOK "glass": night navy to teal like the app icon, frosted cards, mint + amber accents (default; Réglages → Apparence → Classique brings back the red flyer look) */
-:root[data-look=glass]{color-scheme:dark;--bg:#0f2148;--paper:rgba(255,255,255,.075);--ink:#f8fafc;--mute:#b6c3d6;--line:rgba(255,255,255,.14);
+/* LOOK "2070" (default; design by Gemini for Benoit, adapted to this app's classes). Réglages → Apparence → Classique brings back the red flyer look */
+:root[data-look=glass]{color-scheme:dark;
+ --pf-navy:#0d1b3e;--pf-navy-deep:#070f24;--pf-teal:#0f766e;--pf-teal-bright:#14b8a6;--pf-mint:#34d399;--pf-amber:#fbbf24;--pf-amber-warm:#f59e0b;
+ --pf-glass:rgba(13,27,62,.56);--pf-glass-strong:rgba(9,20,46,.84);--pf-glass-elevated:rgba(255,255,255,.06);--pf-glass-hover:rgba(255,255,255,.11);--pf-glass-inset:rgba(4,10,24,.52);
+ --pf-border:rgba(255,255,255,.12);--pf-border-mint:rgba(52,211,153,.36);--pf-border-amber:rgba(251,191,36,.38);--pf-shine-top:inset 0 1px 0 rgba(255,255,255,.16);
+ --pf-glow-mint:0 0 18px rgba(52,211,153,.28),0 0 4px rgba(52,211,153,.45);--pf-glow-amber:0 0 16px rgba(251,191,36,.28),0 0 4px rgba(251,191,36,.45);
+ --pf-shadow-card:0 12px 32px -12px rgba(2,6,23,.72),var(--pf-shine-top);--pf-ease:.22s cubic-bezier(.22,1,.36,1);
+ /* the app's own variables, mapped onto the 2070 palette */
+ --bg:#0a1834;--paper:var(--pf-glass);--ink:#f0f9ff;--mute:#a3b1c6;--line:rgba(255,255,255,.12);
  --red:#ff7a66;--redbg:#0d1b3e;--yel:#fbbf24;--green:#34d399;--mint:#34d399;--amber:#fbbf24}
-:root[data-look=glass] body{background:radial-gradient(circle at 15% 10%,#163063 0%,#0d1b3e 45%,#0c4d52 82%,#0f766e 100%) fixed;background-color:#0d1b3e}
-:root[data-look=glass] body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(28rem 28rem at 105% 35%,rgba(52,211,153,.13),transparent 70%),radial-gradient(22rem 22rem at 30% 105%,rgba(251,191,36,.09),transparent 70%),radial-gradient(24rem 24rem at -5% -5%,rgba(59,130,246,.18),transparent 70%)}
+:root[data-look=glass] body{background:radial-gradient(circle at 15% -10%,rgba(52,211,153,.14),transparent 45%),radial-gradient(circle at 90% 10%,rgba(251,191,36,.10),transparent 40%),linear-gradient(165deg,#0d1b3e 0%,#0b2a42 42%,#0f766e 100%) fixed;background-color:#070f24;-webkit-font-smoothing:antialiased}
+/* holographic grid, very faint */
+:root[data-look=glass] body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(52,211,153,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(52,211,153,.035) 1px,transparent 1px);background-size:28px 28px}
 :root[data-look=glass] body::before{opacity:.55}
-:root[data-look=glass] h1,:root[data-look=glass] h2,:root[data-look=glass] .logo,:root[data-look=glass] #cook h2{font-family:"Plus Jakarta Sans",Archivo,system-ui,sans-serif;letter-spacing:-.02em}
-:root[data-look=glass] header.top{background:rgba(13,27,62,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(4,12,32,.35)}
-:root[data-look=glass] .logo{display:flex;align-items:center;gap:10px}
-:root[data-look=glass] .logo::before{content:"";width:42px;height:42px;flex:none;border-radius:13px;background:url(icon-192.png) center/cover;box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.22);animation:pfFloat 3.5s ease-in-out infinite}
-:root[data-look=glass] .logo small{color:#b6c3d6;font-weight:500;font-size:11.5px;margin-top:3px}
-:root[data-look=glass] #jumpBtn{background:linear-gradient(135deg,#34d399,#2dd4bf);color:#0d1b3e;box-shadow:0 6px 18px rgba(0,0,0,.4)}
-:root[data-look=glass] .logo b{color:var(--amber)}
+:root[data-look=glass] h1{font-family:"Plus Jakarta Sans",Archivo,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;background:linear-gradient(90deg,#fff 30%,#a7f3d0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+:root[data-look=glass] h2{font-family:"Plus Jakarta Sans",Archivo,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+:root[data-look=glass] h2::before{content:"";flex:none;width:4px;height:18px;border-radius:4px;background:linear-gradient(180deg,var(--pf-mint),var(--pf-teal-bright));box-shadow:0 0 8px rgba(52,211,153,.6)}
+:root[data-look=glass] #cook h2{font-family:"Plus Jakarta Sans",Archivo,system-ui,sans-serif}:root[data-look=glass] #cook h2::before{display:none}
+/* top bar */
+:root[data-look=glass] header.top{background:var(--pf-glass-strong);-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);border-bottom:1px solid var(--pf-border);box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+:root[data-look=glass] header.top::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--pf-mint),var(--pf-amber),transparent);opacity:.65}
+:root[data-look=glass] .logo{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans",Archivo,system-ui,sans-serif;font-weight:800;font-size:19px}
+:root[data-look=glass] .logo::before{content:"";width:40px;height:40px;flex:none;border-radius:12px;background:url(icon-192.png) center/cover;border:1px solid var(--pf-border-mint);box-shadow:var(--pf-glow-mint);animation:pfFloat 3.5s ease-in-out infinite}
+:root[data-look=glass] .logo>span{background:linear-gradient(90deg,#fff 10%,var(--pf-mint) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+:root[data-look=glass] .logo b{-webkit-text-fill-color:var(--pf-amber);color:var(--pf-amber)}
+:root[data-look=glass] .logo small{-webkit-text-fill-color:var(--pf-amber);color:var(--pf-amber);opacity:.9;font-size:11px;font-weight:600;letter-spacing:.01em;margin-top:3px}
 @keyframes pfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){:root[data-look=glass] .logo::before{animation:none}}
-:root[data-look=glass] .gear{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
-:root[data-look=glass] .gear.on{background:var(--mint);color:#0d1b3e}
-:root[data-look=glass] nav.tabs{background:rgba(13,27,62,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.12)}
-:root[data-look=glass] nav.tabs button{color:#a9b6ca}
-:root[data-look=glass] nav.tabs button[aria-current=page]{color:#fff}
-:root[data-look=glass] nav.tabs button[aria-current=page] svg{color:var(--mint);filter:drop-shadow(0 0 6px rgba(52,211,153,.55))}
-:root[data-look=glass] nav.tabs .n{background:var(--amber);color:#0d1b3e;font-weight:800}
-:root[data-look=glass] .card,:root[data-look=glass] details.fold{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:22px;box-shadow:0 12px 30px rgba(4,12,32,.28),inset 0 1px 0 rgba(255,255,255,.12)}
-:root[data-look=glass] .btn{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.09);color:#f8fafc;border-radius:14px}
-:root[data-look=glass] .btn:hover{background:rgba(255,255,255,.15)}
-:root[data-look=glass] .btn.red,:root[data-look=glass] .selbar .btn.red{background:linear-gradient(90deg,#34d399,#2dd4bf);border-color:transparent;color:#0d1b3e;font-weight:800;box-shadow:0 6px 18px rgba(52,211,153,.25)}
+:root[data-look=glass] .sync{color:#a3b1c6}
+:root[data-look=glass] .gear{background:var(--pf-glass-elevated);border:1px solid var(--pf-border);color:#cbd5e1;box-shadow:var(--pf-shine-top);transition:all var(--pf-ease)}
+:root[data-look=glass] .gear:active{border-color:var(--pf-border-mint);color:var(--pf-mint);box-shadow:var(--pf-glow-mint)}
+:root[data-look=glass] .gear svg{stroke-width:1.75}
+:root[data-look=glass] .gear.on{background:var(--pf-mint);color:#04131c}
+/* bottom tabs */
+:root[data-look=glass] nav.tabs{background:rgba(7,15,36,.88);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-top:1px solid var(--pf-border);box-shadow:0 -10px 30px rgba(0,0,0,.55);padding:4px 4px var(--sab)}
+:root[data-look=glass] nav.tabs::before{content:"";position:absolute;left:12px;right:12px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(52,211,153,.55),rgba(251,191,36,.45),transparent)}
+:root[data-look=glass] nav.tabs button{position:relative;color:#8b9ab0;border-radius:12px;font-size:10.5px;gap:4px;transition:color var(--pf-ease)}
+:root[data-look=glass] nav.tabs button svg{width:23px;height:23px;stroke-width:1.75;transition:transform var(--pf-ease),filter var(--pf-ease)}
+:root[data-look=glass] nav.tabs button[aria-current=page]{color:var(--pf-mint);background:radial-gradient(circle at 50% 35%,rgba(52,211,153,.18),transparent 72%)}
+:root[data-look=glass] nav.tabs button[aria-current=page] svg{transform:translateY(-2px);filter:drop-shadow(0 0 8px rgba(52,211,153,.75))}
+:root[data-look=glass] nav.tabs button[aria-current=page]::after{content:"";position:absolute;bottom:4px;width:18px;height:2.5px;border-radius:4px;background:linear-gradient(90deg,var(--pf-mint),var(--pf-amber));box-shadow:0 0 8px var(--pf-mint)}
+:root[data-look=glass] nav.tabs .n{background:var(--pf-amber);color:#04131c;font-weight:800}
+/* cards */
+:root[data-look=glass] .card,:root[data-look=glass] details.fold{position:relative;background:var(--pf-glass);-webkit-backdrop-filter:blur(14px) saturate(145%);backdrop-filter:blur(14px) saturate(145%);border:1px solid var(--pf-border);border-radius:18px;box-shadow:var(--pf-shadow-card)}
+:root[data-look=glass] .card::after,:root[data-look=glass] details.fold::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.08) 0%,transparent 40%,rgba(52,211,153,.04) 100%);pointer-events:none}
+:root[data-look=glass] details.fold{padding:2px 14px 10px}:root[data-look=glass] details.fold>summary{border-bottom-color:var(--line)}:root[data-look=glass] details.fold>summary::before{color:var(--pf-mint)}
+:root[data-look=glass] details[open].fold{border-color:rgba(52,211,153,.28)}
+/* buttons */
+:root[data-look=glass] .btn{border:1px solid var(--pf-border);background:var(--pf-glass-elevated);color:#f0f9ff;border-radius:12px;box-shadow:var(--pf-shine-top);transition:all var(--pf-ease)}
+:root[data-look=glass] .btn:active{background:var(--pf-glass-hover);border-color:rgba(255,255,255,.24);transform:translateY(1px)}
+:root[data-look=glass] .btn.red,:root[data-look=glass] .selbar .btn.red{border-color:rgba(52,211,153,.55);background:linear-gradient(135deg,var(--pf-mint) 0%,#10b981 55%,var(--pf-teal) 100%);color:#04131c;font-weight:800;box-shadow:var(--pf-glow-mint),inset 0 1px 0 rgba(255,255,255,.45)}
+:root[data-look=glass] .tag{box-shadow:0 0 14px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35)}
 :root[data-look=glass] .tag.hot,:root[data-look=glass] .tm.done{color:#fff;background:#e2574a}
-:root[data-look=glass] .spec .go,:root[data-look=glass] #cook .kicker{color:var(--mint)}
-:root[data-look=glass] .warn{background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.35)}
-:root[data-look=glass] input:not([type]),:root[data-look=glass] input[type=text],:root[data-look=glass] input[type=password],:root[data-look=glass] input[type=number],:root[data-look=glass] input[type=search],:root[data-look=glass] select,:root[data-look=glass] textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);border-radius:14px}
-:root[data-look=glass] select option{background:#13254c}
-:root[data-look=glass] input:focus,:root[data-look=glass] select:focus,:root[data-look=glass] textarea:focus{border-color:rgba(52,211,153,.7);outline:none}
-:root[data-look=glass] .chk input{accent-color:var(--mint)}
-:root[data-look=glass] .bar .track span,:root[data-look=glass] .mbar,:root[data-look=glass] #cook .cdots .on{background:linear-gradient(90deg,#34d399,#fbbf24)}
-:root[data-look=glass] .bar .track{background:rgba(255,255,255,.1)}
-:root[data-look=glass] #cook,:root[data-look=glass] #shop{background:#0d1b3e}
-:root[data-look=glass] #cook .ctop,:root[data-look=glass] #shop .ctop{background:rgba(255,255,255,.06);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+:root[data-look=glass] .tbtn{background:var(--pf-glass-elevated);border-color:var(--pf-mint);color:var(--pf-mint)}
+:root[data-look=glass] .spec .go,:root[data-look=glass] #cook .kicker{color:var(--pf-mint)}
+:root[data-look=glass] .warn{background:rgba(251,191,36,.12);border:1px solid var(--pf-border-amber)}
+/* fields */
+:root[data-look=glass] input:not([type]),:root[data-look=glass] input[type=text],:root[data-look=glass] input[type=password],:root[data-look=glass] input[type=number],:root[data-look=glass] input[type=search],:root[data-look=glass] select,:root[data-look=glass] textarea{background:var(--pf-glass-inset);border:1px solid var(--pf-border);border-radius:14px;box-shadow:inset 0 2px 6px rgba(0,0,0,.35);transition:all var(--pf-ease)}
+:root[data-look=glass] input:focus,:root[data-look=glass] select:focus,:root[data-look=glass] textarea:focus{border-color:var(--pf-mint);box-shadow:var(--pf-glow-mint),inset 0 2px 6px rgba(0,0,0,.35);outline:none}
+:root[data-look=glass] select option{background:#0d1b3e}
+:root[data-look=glass] .chk input{accent-color:var(--pf-mint)}
+/* chips */
+:root[data-look=glass] .chip{border-color:var(--pf-border);background:var(--pf-glass-elevated)}
+/* bars, overlays */
+:root[data-look=glass] .bar .track span,:root[data-look=glass] .mbar,:root[data-look=glass] #cook .cdots .on{background:linear-gradient(90deg,var(--pf-mint),var(--pf-amber))}
+:root[data-look=glass] .bar .track{background:rgba(255,255,255,.08)}
+:root[data-look=glass] #cook,:root[data-look=glass] #shop{background:linear-gradient(165deg,#0d1b3e,#0b2a42 60%,#0f766e)}
+:root[data-look=glass] #cook .ctop,:root[data-look=glass] #shop .ctop{background:var(--pf-glass-strong);color:#fff;border-bottom:1px solid var(--pf-border)}
 :root[data-look=glass] #shop .ctop .close{color:#fff}
-:root[data-look=glass] #cook .cnav{background:rgba(13,27,62,.92)}
-:root[data-look=glass] .srow.done .bx{background:var(--mint);border-color:var(--mint);color:#0d1b3e}
+:root[data-look=glass] #cook .cnav{background:rgba(7,15,36,.92)}
+:root[data-look=glass] .srow.done .bx{background:var(--pf-mint);border-color:var(--pf-mint);color:#04131c}
+:root[data-look=glass] #jumpBtn{background:linear-gradient(135deg,var(--pf-mint),#14b8a6);color:#04131c;box-shadow:var(--pf-glow-mint),0 6px 18px rgba(0,0,0,.4)}
 :root[data-look=glass] ::-webkit-scrollbar{width:8px;height:8px}:root[data-look=glass] ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:999px}
+/* calmer pages: no loud coloured frames, softer type, more air */
+:root[data-look=glass] body{font-size:15.5px;line-height:1.6}
+:root[data-look=glass] .card[style*="solid"],:root[data-look=glass] [class~=card][style*="border:2px"],:root[data-look=glass] input[style*="solid var(--red)"],:root[data-look=glass] .chip[style*="border"]{border:1px solid var(--pf-border)!important}
+:root[data-look=glass] .card[style*="#2e8b47"],:root[data-look=glass] .card[style*="#1f6fb2"],:root[data-look=glass] .card[style*="#1f4fa8"],:root[data-look=glass] .card[style*="#f26a21"],:root[data-look=glass] .card[style*="var(--red)"]{box-shadow:var(--pf-shadow-card),inset 3px 0 0 rgba(52,211,153,.55)!important}
+:root[data-look=glass] .card{padding:16px 18px}
+:root[data-look=glass] h1{font-size:clamp(26px,6.4vw,36px);margin:2px 0 10px}
+:root[data-look=glass] h2{font-size:18px;margin:30px 0 12px}
+:root[data-look=glass] .lead,:root[data-look=glass] .card .small,:root[data-look=glass] .mute{color:#a3b1c6}
+:root[data-look=glass] .lead{font-size:15px}
+:root[data-look=glass] button.nm[data-ing]{background:none;border:0;padding:0;color:var(--pf-mint);font:inherit;font-weight:700;text-decoration:underline;text-decoration-color:rgba(52,211,153,.35);text-underline-offset:3px}
+:root[data-look=glass] .art{background:var(--pf-glass);color:var(--ink);border:1px solid var(--pf-border)}
+:root[data-look=glass] .art .ph.fl,:root[data-look=glass] .fvc .fvimg{background:rgba(255,255,255,.92)}
+:root[data-look=glass] .art.on{border-color:var(--pf-mint);box-shadow:0 0 0 2px var(--pf-mint),var(--pf-glow-mint)}
+:root[data-look=glass] .art .ok{background:var(--pf-mint);color:#04131c}
+:root[data-look=glass] .fvc{border-color:var(--pf-border)}
+:root[data-look=glass] .spec{border-bottom-color:rgba(255,255,255,.07);padding:14px 0}
+:root[data-look=glass] .warn{color:#fde68a}
+:root[data-look=glass] .chip.sp{background:rgba(251,191,36,.14);border-color:var(--pf-border-amber);color:#fde68a}
+:root[data-look=glass] .chip[style*="#e3f4e6"]{background:rgba(52,211,153,.14)!important;border-color:var(--pf-border-mint)!important;color:#a7f3d0!important}
+:root[data-look=glass] .chip[style*="#fff4d6"]{background:rgba(251,191,36,.14)!important;border-color:var(--pf-border-amber)!important;color:#fde68a!important}
 </style>
 </head>
 <body><script>
@@ -320,14 +372,14 @@ details.fold{margin:12px 0}details.fold>summary{cursor:pointer;list-style:none;p
   <button class="gear" data-v="reglages" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <nav class="tabs" aria-label="Sections">
-  <button data-v="speciaux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Spéciaux</button>
-  <button data-v="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Menu</button>
-  <button data-v="epicerie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>Épicerie<span class="n" id="nleft" hidden></span></span></button>
-  <button data-v="recettes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4z"/><path d="M8 9h8M8 13h6"/></svg>Recettes</button>
-  <button data-v="minceur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M17 3l4 4M21 3l-4 4"/></svg>Minceur</button>
-  <button data-v="suivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Suivi</button>
-  <button data-v="collations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7c-1.5-2.5-6-2.5-7 1.5S7 20 9.5 20c1.2 0 1.6-.6 2.5-.6s1.3.6 2.5.6C17 20 20 12.5 19 8.5S13.5 4.5 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg>Collations</button>
-  <button data-v="maison"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12M9 5v2M9 13v3"/></svg>Maison</button>
+  <button data-v="speciaux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 3.6a2 2 0 0 1 1.4-.6h5a2 2 0 0 1 2 2v5a2 2 0 0 1-.6 1.4l-8.3 8.3a2 2 0 0 1-2.8 0l-5-5a2 2 0 0 1 0-2.8l8.3-8.3Z"/><circle cx="16.5" cy="7.5" r="1.25"/></svg>Spéciaux</button>
+  <button data-v="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3.2v3.6M16 3.2v3.6M3.5 9.8h17"/><path d="M8 14h3M13 14h3M8 17.2h5"/></svg>Menu</button>
+  <button data-v="epicerie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5h15l-1.5 8.5a2 2 0 0 1-2 1.6H8a2 2 0 0 1-2-1.6L4.5 9.5Z"/><path d="M8.5 9.5 11 4.8M15.5 9.5 13 4.8"/><path d="M9.5 13.5h5M10.5 16.5h3"/></svg><span>Épicerie<span class="n" id="nleft" hidden></span></span></button>
+  <button data-v="recettes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H11a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4V6.5Z"/><path d="M20 6.5A2.5 2.5 0 0 0 17.5 4H13a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7V6.5Z"/></svg>Recettes</button>
+  <button data-v="minceur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c4.8 0 8-3.4 8-8.2V5.5c-4.8 0-8 2.4-10.2 5.4"/><path d="M12 20c-4.2 0-7.5-3.2-7.5-7.5 0-3.2 1.8-6 4.8-7.5"/><path d="M8.2 15.8c1.4-2.1 3.6-4.1 6.8-5.8"/></svg>Minceur</button>
+  <button data-v="suivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h3.5l2.3-5.5 4 11 2.5-5.5H20.5"/></svg>Suivi</button>
+  <button data-v="collations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9h11l-1.2 9.2a2.2 2.2 0 0 1-2.2 1.8H9.9a2.2 2.2 0 0 1-2.2-1.8L6.5 9Z"/><path d="M5 9h14"/><path d="M12 9V4.8l3.5-1.3"/></svg>Collations</button>
+  <button data-v="maison"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.8 12 4l8.5 6.8"/><path d="M6 9.5V19a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V9.5"/><path d="M10 20.5v-5a2 2 0 0 1 4 0v5"/></svg>Maison</button>
 </nav>
 <main>
   <section class="view" id="v-speciaux"></section>
@@ -2960,7 +3012,7 @@ function rReg() {
   const P = AI.PROVIDERS;
   $("#v-reglages").innerHTML = `<h1>Réglages</h1>
   ${installCard("reglages")}
-  <div class="card" style="margin:10px 0"><b>🎨 Apparence</b><div class="row" style="margin-top:8px"><button class="btn sm ${document.documentElement.dataset.look !== "classic" ? "red" : ""}" data-setlook="glass">Nouveau look (bleu nuit)</button><button class="btn sm ${document.documentElement.dataset.look === "classic" ? "red" : ""}" data-setlook="classic">Classique (rouge)</button></div></div>
+  <div class="card" style="margin:10px 0"><b>🎨 Apparence</b><div class="row" style="margin-top:8px"><button class="btn sm ${document.documentElement.dataset.look !== "classic" ? "red" : ""}" data-setlook="glass">Look 2070 (bleu nuit)</button><button class="btn sm ${document.documentElement.dataset.look === "classic" ? "red" : ""}" data-setlook="classic">Classique (rouge)</button></div></div>
   <div class="split"><div>
     <h2 style="margin-top:8px">Intelligence artificielle</h2>
     <div class="card">

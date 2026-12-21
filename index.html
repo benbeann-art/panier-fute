@@ -3237,7 +3237,7 @@ const frDate = (d) => FRDATE.format(new Date(d + "T12:00"));
 // ---------- SETTINGS ----------
 // ---------- the Android app (Panier futé in a real app: same site + the steps of Samsung Health) ----------
 const IN_APP = !!window.PFAndroid;
-const APP_VERSION = "1.0.1", APP_APK = "apps/PanierFute-v" + APP_VERSION + ".apk";
+const APP_VERSION = "1.0.2", APP_APK = "apps/PanierFute-v" + APP_VERSION + ".apk";
 let apkReady = null; // does the app file exist on the site yet?
 function checkApk() {
   if (apkReady !== null || IN_APP) return;
@@ -6605,17 +6605,23 @@ function hydratePhotos() {
 
 // ---------- voice commands ("ajoute du lait", "minuterie 10 minutes", "qu'est-ce que je fais pour souper") ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let listening = false;
+let listening = false, recObj = null;
+// in the Android app: Google's speech dialog (reliable). In the browser: one listening session that waits for you (no on/off loop)
+window.pfVoice = (said) => { listening = false; const b = $("#micBtn"); if (b) b.classList.remove("on"); if (said == null) return toast("Le micro n'a pas pu démarrer."); if (said.trim()) handleVoice(said.trim()); };
 function voice() {
-  if (!SR) return toast("La commande vocale ne marche pas dans ce navigateur (essaie Chrome).");
-  if (listening) return;
-  const rec = new SR();
-  rec.lang = "fr-CA"; rec.interimResults = false; rec.maxAlternatives = 1;
-  listening = true; $("#micBtn") && $("#micBtn").classList.add("on"); toast("Je t'écoute…");
-  rec.onresult = (e) => handleVoice(e.results[0][0].transcript || "");
-  rec.onerror = (e) => toast(e.error === "not-allowed" ? "Autorise le micro pour utiliser la voix." : "Je n'ai pas compris, réessaie.");
-  rec.onend = () => { listening = false; $("#micBtn") && $("#micBtn").classList.remove("on"); };
-  try { rec.start(); } catch (e) { listening = false; }
+  if (IN_APP && window.PFAndroid.listen) { try { if (!window.PFAndroid.canListen || window.PFAndroid.canListen()) { window.PFAndroid.listen(); return; } } catch (e) {} }
+  if (!SR) return toast("La commande vocale ne marche pas ici. Mets à jour l'app Android (Réglages) ou ouvre le site dans Chrome.");
+  if (listening) { try { recObj && recObj.stop(); } catch (e) {} return; }
+  let final = "", interim = "", gotSpeech = false;
+  const mic = (on) => { const b = $("#micBtn"); if (b) b.classList.toggle("on", on); };
+  const rec = new SR(); recObj = rec;
+  rec.lang = "fr-CA"; rec.continuous = false; rec.interimResults = true; rec.maxAlternatives = 1;
+  rec.onspeechstart = () => { gotSpeech = true; };
+  rec.onresult = (e) => { let it = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) final += " " + r[0].transcript; else it += r[0].transcript; } if (it) { interim = it; toast("… " + it); } };
+  rec.onerror = (e) => { if (e.error === "not-allowed" || e.error === "service-not-allowed") toast("Autorise le micro pour utiliser la voix."); else if (e.error === "no-speech") toast("Je n'ai rien entendu. Touche le micro et parle tout de suite."); else if (e.error === "network") toast("La voix a besoin d'Internet."); };
+  rec.onend = () => { listening = false; mic(false); const said = (final.trim() || interim.trim()); if (said) handleVoice(said); };
+  listening = true; mic(true); toast("Je t'écoute…");
+  try { rec.start(); } catch (e) { listening = false; mic(false); toast("Le micro n'a pas pu démarrer."); }
 }
 function handleVoice(said) {
   const t = norm(said).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();

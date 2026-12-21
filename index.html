@@ -281,7 +281,7 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
 @media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sum div:first-child{grid-column:1/3}}
 @media(prefers-reduced-motion:no-preference){.item,.meal{transition:opacity .2s}.sheet .in{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.5}}@media(min-width:900px){.sheet .in{animation:none}}}
 details.fold{margin:12px 0}details.fold>summary{cursor:pointer;list-style:none;padding:8px 0;border-bottom:1px solid #ddd}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::before{content:"▸ ";font-size:1.2em}details.fold[open]>summary::before{content:"▾ "}
-#jumpBtn{position:fixed;right:14px;bottom:84px;z-index:50;width:46px;height:46px;border-radius:50%;border:0;background:var(--redbg);color:#fff;font-size:22px;box-shadow:0 2px 8px #0004}
+#jumpBtn{position:fixed;right:14px;bottom:calc(var(--navh,84px) + 14px);z-index:50;width:46px;height:46px;border-radius:50%;border:0;background:var(--redbg);color:#fff;font-size:22px;box-shadow:0 2px 8px #0004}
 
 .kring{display:flex;align-items:center;gap:16px;margin:12px 0 6px}
 .kring .kr{position:relative;width:128px;height:128px;flex:none}.kring svg{width:100%;height:100%}
@@ -2679,6 +2679,9 @@ const foldOpen = (k, def = true) => ((S.fold || {})[k] ?? (def ? 1 : 0)) ? " ope
 document.addEventListener("toggle", (e) => { const d = e.target; if (!d || !d.dataset || !d.dataset.fold) return; S.fold = S.fold || {}; S.fold[d.dataset.fold] = d.open ? 1 : 0; try { save(false); } catch (x) {} }, true);
 // one button to jump to the bottom of a long page (and back up)
 addEventListener("load", () => {
+  // the jump button sits above the bottom tab bar, whatever its height on this phone
+  const navH = () => { const n = document.querySelector("nav.tabs"); if (n) document.documentElement.style.setProperty("--navh", n.offsetHeight + "px"); };
+  navH(); window.addEventListener("resize", navH); setTimeout(navH, 1500);
   const b = document.createElement("button"); b.id = "jumpBtn"; b.setAttribute("aria-label", "Aller en bas ou en haut de la page"); b.hidden = true; document.body.appendChild(b);
   const upd = () => { const long = document.documentElement.scrollHeight > innerHeight * 2.5; b.hidden = !long || !!document.getElementById("fv"); b.textContent = scrollY > (document.documentElement.scrollHeight - innerHeight) / 2 ? "⬆" : "⬇"; };
   b.addEventListener("click", () => scrollTo({ top: b.textContent === "⬆" ? 0 : document.documentElement.scrollHeight, behavior: "smooth" }));
@@ -6605,23 +6608,30 @@ function hydratePhotos() {
 
 // ---------- voice commands ("ajoute du lait", "minuterie 10 minutes", "qu'est-ce que je fais pour souper") ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let listening = false, recObj = null;
+let listening = false, recObj = null, voiceStop = null;
 // in the Android app: Google's speech dialog (reliable). In the browser: one listening session that waits for you (no on/off loop)
 window.pfVoice = (said) => { listening = false; const b = $("#micBtn"); if (b) b.classList.remove("on"); if (said == null) return toast("Le micro n'a pas pu démarrer."); if (said.trim()) handleVoice(said.trim()); };
 function voice() {
   if (IN_APP && window.PFAndroid.listen) { try { if (!window.PFAndroid.canListen || window.PFAndroid.canListen()) { window.PFAndroid.listen(); return; } } catch (e) {} }
   if (!SR) return toast("La commande vocale ne marche pas ici. Mets à jour l'app Android (Réglages) ou ouvre le site dans Chrome.");
-  if (listening) { try { recObj && recObj.stop(); } catch (e) {} return; }
-  let final = "", interim = "", gotSpeech = false;
-  const mic = (on) => { const b = $("#micBtn"); if (b) b.classList.toggle("on", on); };
-  const rec = new SR(); recObj = rec;
-  rec.lang = "fr-CA"; rec.continuous = false; rec.interimResults = true; rec.maxAlternatives = 1;
-  rec.onspeechstart = () => { gotSpeech = true; };
-  rec.onresult = (e) => { let it = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) final += " " + r[0].transcript; else it += r[0].transcript; } if (it) { interim = it; toast("… " + it); } };
-  rec.onerror = (e) => { if (e.error === "not-allowed" || e.error === "service-not-allowed") toast("Autorise le micro pour utiliser la voix."); else if (e.error === "no-speech") toast("Je n'ai rien entendu. Touche le micro et parle tout de suite."); else if (e.error === "network") toast("La voix a besoin d'Internet."); };
-  rec.onend = () => { listening = false; mic(false); const said = (final.trim() || interim.trim()); if (said) handleVoice(said); };
-  listening = true; mic(true); toast("Je t'écoute…");
-  try { rec.start(); } catch (e) { listening = false; mic(false); toast("Le micro n'a pas pu démarrer."); }
+  if (listening) { if (voiceStop) voiceStop(); return; }
+  // one listening session (never reopened): up to 6 s to start talking, closes 1.5 s after you stop
+  let final = "", interim = "", lastT = 0, ended = false;
+  const t0 = Date.now(), mic = (on) => { const b = $("#micBtn"); if (b) b.classList.toggle("on", on); };
+  const finish = () => { if (ended) return; ended = true; clearInterval(timer); listening = false; mic(false); voiceStop = null;
+    const said = (final.trim() || interim.trim()); if (said) handleVoice(said); else toast("Je n'ai rien entendu. Touche le micro et parle."); };
+  const open = () => {
+    const rec = new SR(); recObj = rec;
+    rec.lang = "fr-CA"; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+    rec.onresult = (e) => { let it = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) { const t = r[0].transcript.trim(), f = final.trim(); final = f && t.toLowerCase().startsWith(f.toLowerCase()) ? t : (f + " " + t).trim(); interim = ""; } else it += r[0].transcript; } if (it) { interim = it; toast("… " + it); } lastT = Date.now(); };
+    rec.onerror = (e) => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { toast("Autorise le micro pour utiliser la voix (le site doit être en https)."); ended = true; clearInterval(timer); listening = false; mic(false); } else if (e.error === "network") toast("La voix a besoin d'Internet."); };
+    rec.onend = () => { if (ended) return; finish(); };
+    rec.start();
+  };
+  const stopNow = () => { try { recObj && recObj.stop(); } catch (e) {} setTimeout(finish, 600); };
+  const timer = setInterval(() => { const now = Date.now(); if (lastT ? now - lastT > 1500 : now - t0 > 6000) stopNow(); else if (now - t0 > 25000) stopNow(); }, 250);
+  listening = true; voiceStop = stopNow; mic(true); toast("Je t'écoute…");
+  try { open(); } catch (e) { clearInterval(timer); listening = false; mic(false); toast("Le micro n'a pas pu démarrer."); }
 }
 function handleVoice(said) {
   const t = norm(said).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
@@ -8517,7 +8527,7 @@ document.addEventListener("click", (e) => {
   if (d.sptab) { S.spTab = d.sptab; save(false); return rSpec(); }
   if (d.insthide) { S.instHide = 1; save(false); return render(S.view); }
   if (d.lookp) { const k = d.lookp;
-    if (k === "classic") { document.documentElement.dataset.look = "classic"; document.documentElement.removeAttribute("style"); try { localStorage.setItem("panierfute.look", "classic"); } catch (e) {} const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.content = "#d4241b"; return render(S.view); }
+    if (k === "classic") { document.documentElement.dataset.look = "classic"; ["--pf-navy", "--pf-bg2", "--pf-teal", "--pf-navy-deep", "--pf-solid", "--pf-bg-rgb", "--pf-deep-rgb", "--pf-mint", "--pf-mint-rgb", "--green", "--pf-teal-bright", "--pf-amber", "--pf-amber-rgb", "--yel"].forEach((k) => document.documentElement.style.removeProperty(k)); try { localStorage.setItem("panierfute.look", "classic"); } catch (e) {} const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.content = "#d4241b"; return render(S.view); }
     document.documentElement.dataset.look = "glass"; try { localStorage.setItem("panierfute.look", "glass"); } catch (e) {}
     const cur = lookCur(); const t = k === "perso" ? { p: "perso", c: (cur.p === "perso" && cur.c) || (window.PF_THEMES[cur.p] || window.PF_THEMES.nuit).c.slice() } : { p: k };
     lookSave(t); lookEdit = 0; return render(S.view); }

@@ -460,6 +460,8 @@ details.kgoal>summary{list-style:none;display:flex;justify-content:space-between
 :root[data-look=glass] nav.tabs button[aria-current=page] svg{transform:translateY(-2px);filter:drop-shadow(0 0 8px rgba(var(--pf-mint-rgb),.75))}
 :root[data-look=glass] nav.tabs button[aria-current=page]::after{content:"";position:absolute;bottom:4px;width:18px;height:2.5px;border-radius:4px;background:linear-gradient(90deg,var(--pf-mint),var(--pf-amber));box-shadow:0 0 8px var(--pf-mint)}
 nav.tabs button:has(.ticon) svg{display:none}
+.chip[data-dip][aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+:root[data-look=glass] .chip[data-dip][aria-pressed=true]{background:rgba(var(--pf-mint-rgb),.22);border-color:var(--pf-mint);color:var(--pf-mint)}
 nav.tabs .ticon{display:block;width:32px;height:32px;object-fit:contain;opacity:.8;filter:saturate(.85);transition:transform var(--pf-ease),filter var(--pf-ease),opacity var(--pf-ease)}
 nav.tabs button[aria-current=page] .ticon{opacity:1;filter:saturate(1.15) drop-shadow(0 0 6px rgba(220,40,40,.45));transform:translateY(-3px) scale(1.12)}
 :root[data-look=glass] nav.tabs button[aria-current=page] .ticon{opacity:1;filter:saturate(1.15) drop-shadow(0 0 7px rgba(var(--pf-mint-rgb),.65));transform:translateY(-3px) scale(1.12)}
@@ -4412,7 +4414,7 @@ function rList() {
     const ing = ING[it.id], a = ch.assign[it.id], done = !!S.coches[it.id];
     return `<button class="item ${done ? "done" : ""}" data-ck="${it.id}" aria-pressed="${done}">
       <span class="bx">${done ? "✓" : ""}</span>
-      <span><span class="nm">${esc(ing.n)}</span><span class="q">${cartQty(it, ing, a)}${it.partial ? ` (il en manque; tu en as déjà ${L.fmtQty(ing, it.partial)})` : ""}${done ? " · " + esc(a.mag) : ""}</span></span>
+      <span><span class="nm">${esc(ing.n)}</span>${PICK[it.id] ? `<span class="q">${PICK[it.id]}</span>` : ""}<span class="q">${cartQty(it, ing, a)}${it.partial ? ` (il en manque; tu en as déjà ${L.fmtQty(ing, it.partial)})` : ""}${done ? " · " + esc(a.mag) : ""}</span></span>
       <span class="p">${a.sp ? `<span class="tag mini ${noteCls(a.sp.cote)}">${noteTxt(a.sp.cote)}</span> ` : ""}${a.cost >= 0.5 ? "≈ " + L.FR(a.cost) + " $" : ""}</span></button>`;
   };
   const todo = list.filter((it) => !S.coches[it.id]);
@@ -6280,9 +6282,10 @@ function openRec(id) {
     ${(() => { const n = nutrition(r), x = kcalOf(r); return `<p class="small" style="margin:10px 0 0"><b>Par portion (environ) :</b> ${Math.round(n.kcal)} calories · ${Math.round(n.prot)} g de protéines${x.w && !r.col ? ` · une assiette d'environ ${x.w} g` : x.w ? ` · une portion d'environ ${x.w} g · <b>${per100(r)} cal pour 100 g</b>` : ""}${isMince(r) ? ` <span class="chip" style="background:#e3f4e6;border-color:#2e8b47;color:#1d6332">Minceur</span>` : ""}</p>${!r.col && x.ok && myNumbers() ? `<p style="margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#fff4d6;color:#6b4e00">🍽️ <b>Pour toi</b> (ton repas ≈ ${myNumbers().meal} cal) : <b>${youTxt(r)}</b></p>` : ""}${x.w && !r.col && densityTxt(r) ? `<p class="small" style="margin:4px 0 0">${densityTxt(r)}</p>` : ""}`; })()}
     ${rotiCalc(r)}
     <button class="btn red" id="cookGo" style="margin-top:12px;width:100%">Mode cuisine pas à pas</button>
+    ${dipCard(r)}
     <h3 style="margin:22px 0 4px;font-weight:900">Ingrédients</h3>
     <ul class="ings">${lines.map(([k, q, isAj]) => { const sp = ix[k]; const mix = k === "cannelle" && r.s.some((t) => /\{Σ/.test(t)) ? lines.filter((l) => ["cannelle", "gingembre_moulu", "muscade", "girofle"].includes(l[0])).reduce((t, l) => t + l[1], 0) : 0;
-      return `<li><span>${esc(ING[k].n)}${k === "citrouille_puree" ? `<br><span class="small mute">ou ${freshPumpkinTxt(q)} : cuite et en purée, pas râpée (voir plus haut)</span>` : ""}${mix ? `<br><span class="small mute">ou ${L.fmtQty(ING.cannelle, mix)} d'épices pour tarte à la citrouille toutes prêtes à la place des ${lines.filter((l) => ["cannelle", "gingembre_moulu", "muscade", "girofle"].includes(l[0])).length} épices</span>` : ""}${sp ? ` <span class="tag mini ${noteCls(sp[0].cote)}">${noteTxt(sp[0].cote)}</span> <span class="small mute">${esc(sp[0].mag)}</span>` : ""}</span><span class="q">${L.fmtQty(ING[k], q, ING[k].u !== "u", true)}${ING[k].u === "g" && cupTxt(k, q) ? `<br><span class="small mute">${cupTxt(k, q)}</span>` : ""}${isAj ? ` <span class="chip sp">IA</span>` : ""}</span></li>`; }).join("")}</ul>
+      return `<li><span>${esc(ING[k].n)}${k === "citrouille_puree" ? `<br><span class="small mute">ou ${freshPumpkinTxt(q)} : cuite et en purée, pas râpée (voir plus haut)</span>` : ""}${PICK[k] ? `<br><span class="small mute">${PICK[k]}</span>` : ""}${mix ? `<br><span class="small mute">ou ${L.fmtQty(ING.cannelle, mix)} d'épices pour tarte à la citrouille toutes prêtes à la place des ${lines.filter((l) => ["cannelle", "gingembre_moulu", "muscade", "girofle"].includes(l[0])).length} épices</span>` : ""}${sp ? ` <span class="tag mini ${noteCls(sp[0].cote)}">${noteTxt(sp[0].cote)}</span> <span class="small mute">${esc(sp[0].mag)}</span>` : ""}</span><span class="q">${L.fmtQty(ING[k], q, ING[k].u !== "u", true)}${ING[k].u === "g" && cupTxt(k, q) ? `<br><span class="small mute">${cupTxt(k, q)}</span>` : ""}${isAj ? ` <span class="chip sp">IA</span>` : ""}</span></li>`; }).join("")}</ul>
     <h3 style="margin:22px 0 4px;font-weight:900">Étapes</h3>
     <p class="small mute" style="margin:0 0 8px">${r.plat ? (r.plat2 ? "Les quantités entre parenthèses sont pour " + (platsOf(id) === 2 ? r.plat2[1] : r.plat2[0]) + "." : platsOf(id) === 2 ? "Les quantités entre parenthèses sont doublées : monte 2 plats pareils." : "Les quantités entre parenthèses sont pour 1 plat.") : r.lot ? "Les quantités sont pour une citrouille : multiplie-les par le nombre de citrouilles." : r.col ? "Les étapes sont écrites pour 12 collations ; les quantités entre parenthèses suivent ton nombre de collations." : "Les étapes sont écrites pour 12 portions ; pour une plus grosse recette, prends une plus grande casserole ou cuis en 2 fois."}</p>
     <div class="row" style="margin:0 0 8px"><label class="chk"><input type="checkbox" id="awake" ${wakeOn ? "checked" : ""}>Garder l'écran allumé pendant que je cuisine</label></div>
@@ -6309,6 +6312,34 @@ function toggleMenu(id, stock) {
   else { setStock(id, false); setMenu(S.menu.concat(id)); updateBadge(); toast(weekMenu().includes(id) ? "Ajoutée : tous ses ingrédients sont dans la liste d'épicerie" : "Ajoutée, mais la semaine est déjà pleine : elle attend la semaine prochaine (pas dans la liste d'épicerie)"); return afterChange(); }
   save(); afterChange();
 }
+// the products Benoit picked for some ingredients (shown in recipes and in the grocery list)
+// cheese fondue: things to dip and to serve with it, picked per recipe (S.dip[recipe id] = keys); they join the recipe, its calories and the grocery list
+const FDIPS = [
+  ["pain", "🥖 Pain baguette", "baguette", 1], ["brocoli", "🥦 Brocoli blanchi", "brocoli", 1], ["choufleur", "Chou-fleur blanchi", "chou_fleur", 0.5],
+  ["carotte", "🥕 Petites carottes blanchies", "carotte", 300], ["champ", "🍄 Champignons", "champignons", 250], ["poivron", "🫑 Poivrons", "poivron", 2],
+  ["tomate", "🍅 Tomates cerises", "tomate_cerise", 250], ["patate", "🥔 Petites patates grelots cuites", "patate", 600], ["pomme", "🍏 Pommes vertes", "pomme", 2],
+  ["poire", "🍐 Poires", "poire", 2], ["jambon", "Jambon en cubes", "jambon", 250], ["saucisson", "Saucisson", "saucisson", 150],
+  ["crevettes", "🍤 Crevettes cuites", "crevettes", 300], ["salade", "🥗 Salade verte (à côté)", "laitue", 1], ["cornichons", "Cornichons", "cornichons", 150],
+  ["oignons", "Petits oignons marinés", "oignons_perles", 150]];
+const isCheeseFondue = (r) => r.k === "fondue" && !r.col && (r._base || r.i).some(([k]) => ["gruyere", "emmental", "vacherin_fr"].includes(k)) && (r._base || r.i).some(([k]) => k === "vin_blanc");
+const dipOpts = (r) => FDIPS.filter((d) => ING[d[2]] && !r._base.some(([k]) => k === d[2]));
+const dipLines = (r) => { const on = (S.dip && S.dip[r.id]) || []; return dipOpts(r).filter((d) => on.includes(d[0])).map((d) => [d[2], d[3]]); };
+function applyDips() { // the recipe's ingredients = its own + the picked dippers
+  for (const r of REC) if (!r._base && isCheeseFondue(r)) { Object.defineProperty(r, "_base", { value: r.i, writable: true, enumerable: false });
+    Object.defineProperty(r, "i", { get() { return this._base.concat(dipLines(this)); }, set(v) { this._base = v; }, enumerable: true, configurable: true }); }
+}
+function toggleDip(rid, key) {
+  S.dip = S.dip || {}; const on = new Set(S.dip[rid] || []); on.has(key) ? on.delete(key) : on.add(key); S.dip[rid] = [...on];
+  kcalCache.delete(rid); sidesCache.delete(rid); rankCache = null; save(); updateBadge(); afterChange();
+}
+function dipCard(r) {
+  if (!r._base) return "";
+  const on = (S.dip && S.dip[r.id]) || [];
+  return `<div class="card" style="margin:14px 0 4px"><b>🫕 Accompagnements au choix</b>
+    <p class="small mute" style="margin:4px 0 8px">Touche ce que tu veux tremper ou servir avec. Ça s'ajoute aux ingrédients, aux calories et à la liste d'épicerie. Pour un repas équilibré : surtout des légumes et des fruits, un peu de pain, une salade à côté.</p>
+    <div class="chips">${dipOpts(r).map((d) => `<button class="chip" data-dip="${r.id}|${d[0]}" aria-pressed="${on.includes(d[0])}">${on.includes(d[0]) ? "✓ " : ""}${d[1]}</button>`).join("")}</div></div>`;
+}
+const PICK = { vin_rouge: "🍷 Mon choix : Wallaroo Trail Shiraz (Australie, 1 L)" };
 function afterChange() { render(S.view); if (S.open) openRec(S.open); }
 // ---------- SNACKS (Collations): healthy, nut-free, keep at room temperature in the lunch bag ----------
 const COL_F = ["Fruits et légumes", "Sans cuisson", "Maison au four"], DRINK_F = ["Breuvages", "Boissons alcoolisées"];
@@ -6711,7 +6742,7 @@ function renderShop() {
   const mine = list.filter((it) => ch.assign[it.id] && ch.assign[it.id].mag === shop.store);
   const left = mine.filter((it) => !S.coches[it.id]), done = mine.filter((it) => S.coches[it.id]);
   const row = (it) => { const ing = ING[it.id], d = !!S.coches[it.id];
-    return `<button class="srow ${d ? "done" : ""}" data-ck="${it.id}"><span class="bx">${d ? "✓" : ""}</span><span><b>${esc(ing.n)}</b><span class="q">${L.fmtQty(ing, it.buy)}${ch.assign[it.id].sp ? " · en spécial" : ""}</span></span></button>`; };
+    return `<button class="srow ${d ? "done" : ""}" data-ck="${it.id}"><span class="bx">${d ? "✓" : ""}</span><span><b>${esc(ing.n)}</b>${PICK[it.id] ? `<span class="q">${PICK[it.id]}</span>` : ""}<span class="q">${L.fmtQty(ing, it.buy)}${ch.assign[it.id].sp ? " · en spécial" : ""}</span></span></button>`; };
   el.innerHTML = `<div class="ctop"><b>Mode épicerie</b><button class="close" id="shopOut" aria-label="Quitter">×</button></div>
     <div class="seg" style="padding:10px max(4vw,14px)">${ch.stores.map((s) => `<button data-shop="${esc(s)}" aria-pressed="${s === shop.store}">${esc(s)} (${list.filter((it) => ch.assign[it.id] && ch.assign[it.id].mag === s && !S.coches[it.id]).length})</button>`).join("")}</div>
     <div class="cbody">${left.length ? aisleOrder().map((al) => { const g = left.filter((it) => aisleOf(it.id) === al); return g.length ? `<h3>${al}</h3>` + g.map(row).join("") : ""; }).join("") : `<p class="step">Tout est dans le panier chez ${esc(shop.store)} !</p>`}
@@ -8539,6 +8570,7 @@ document.addEventListener("click", (e) => {
   if (d.spai) { const k = d.spai, m = $("#spMsg"); if (m) m.textContent = "🤖 L'IA regarde la photo…"; if (S.spChk && S.spChk.ok) delete S.spChk.ok[k]; aiCheckSpecials([k], false).then(() => { if ($("#sheet").classList.contains("on") && $("#spFixForm") && spByKey(k)) openSpCheck(k); }); return; }
   if (d.tg) return toggleMenu(d.tg);
   if (d.tgs) return toggleMenu(d.tgs, true);
+  if (d.dip) { const [a, b] = d.dip.split("|"); return toggleDip(a, b); }
   if (d.tgstock) return toggleStock(d.tgstock);
   if (d.coltg) return toggleCol(d.coltg);
   if (d.colhide) { S.colHide = [...new Set(S.colHide.concat(d.colhide))]; S.col = S.col.filter((x) => x !== d.colhide); save(); updateBadge(); toast("Enlevée : elle ne sera plus proposée (tu peux la remettre en bas)"); return rCol(); }
@@ -9000,7 +9032,7 @@ function start() {
 const getJSON = (name, inline) => (inline ? Promise.resolve(inline) : fetch(name).then((r) => r.json()));
 Promise.all([getJSON("recettes.json", window.DATA_RECETTES), getJSON("speciaux.json", window.DATA_SPECIAUX).catch(() => null)])
   .then(([d, sp]) => {
-    DATA = d; ING = d.ing; REC = d.rec; COL = d.col || [];
+    DATA = d; ING = d.ing; REC = d.rec; COL = d.col || []; applyDips();
     BYID = Object.fromEntries(REC.concat(COL).map((r) => [r.id, r]));
     for (const k in UNIT_G) if (ING[k] && ING[k].u === "u" && /^Fruits/.test(ING[k].r) && !/^(?:citron|lime)$/.test(k)) ING[k].w = UNIT_G[k]; // lemons and limes are for juice: a count says it better // "1 botte ou ≈ 60 g"
     if (sp && (!SPEC || sp.debut > SPEC.debut)) SPEC = sp;

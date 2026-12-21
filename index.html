@@ -2418,6 +2418,7 @@ function rSpec() {
     ${[3, 4].includes(new Date().getDay()) && S.bannerWk !== weekKey() + new Date().getDay() && (new Date().getDay() === 3 || flyerState().ok) ? `<div class="warn">${new Date().getDay() === 3 ? "Les nouvelles circulaires arrivent demain : c'est le bon moment pour vider le frigo." : "Les nouvelles circulaires sont là : fais ton menu de la semaine !"} <button class="btn sm" id="bannerOk" style="margin-left:6px">OK</button></div>` : ""}
     ${S.reg.postalSet ? "" : `<div class="warn">Pour voir les circulaires et les épiceries de <b>ton coin</b> : <button class="btn sm red" id="geoGo">📍 Utiliser ma position</button> ou mets ton code postal dans Réglages.</div>`}
     <h1>Les spéciaux de la semaine</h1>
+    ${(() => { try { return installCard("top"); } catch (e) { return ""; } })()}
     ${(() => { try { return pepsiCard(); } catch (e) { return ""; } })()}
     <details class="fold" data-fold="semaine"${foldOpen("semaine")}><summary><h2 style="display:inline">🏷️ Meilleurs deals et notes de la semaine</h2></summary>
     ${(() => { try { return dealsMinceCard(); } catch (e) { return ""; } })()}
@@ -2873,9 +2874,47 @@ const frDate = (d) => FRDATE.format(new Date(d + "T12:00"));
 
 
 // ---------- SETTINGS ----------
+// ---------- the Android app (Panier futé in a real app: same site + the steps of Samsung Health) ----------
+const IN_APP = !!window.PFAndroid;
+const APP_VERSION = "1.0.0", APP_APK = "apps/PanierFute-v" + APP_VERSION + ".apk";
+let apkReady = null; // does the app file exist on the site yet?
+function checkApk() {
+  if (apkReady !== null || IN_APP) return;
+  apkReady = false;
+  fetch(APP_APK, { method: "HEAD", cache: "no-store" }).then((r) => { apkReady = r.ok; if (r.ok && ["speciaux", "reglages"].includes(S.view)) render(S.view); }).catch(() => {});
+}
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isAndroid = () => /android/i.test(navigator.userAgent);
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+function installCard(where) {
+  if (IN_APP) return where === "reglages" ? `<h2>App Android</h2><p class="small">Tu utilises l'app Panier futé ${esc(window.PFAndroid.version ? window.PFAndroid.version() : "")}. Tes pas viennent de Samsung Health.</p>` : "";
+  checkApk();
+  if (where === "top" && (S.instHide || standalone() || !(isAndroid() || isIOS()) || (isAndroid() && !apkReady))) return "";
+  const android = `${apkReady ? `<a class="btn red" href="${APP_APK}" download style="display:inline-block;text-decoration:none">📲 Télécharger l'app Android</a>
+      <p class="small" style="margin:6px 0 0">Ouvre le fichier téléchargé → <b>Paramètres</b> → permettre <b>cette source</b> → <b>Installer</b>. Avec l'app, tes pas de Samsung Health se mettent tout seuls.</p>` : `<p class="small mute" style="margin:0">L'app Android s'en vient.</p>`}`;
+  const ios = `<p class="small" style="margin:0"><b>Sur iPhone :</b> dans Safari, touche <b>Partager</b> (le carré avec la flèche ⬆️), puis <b>« Sur l'écran d'accueil »</b>. Panier futé s'ouvre ensuite comme une app.</p>`;
+  const body = isIOS() ? ios : isAndroid() ? android : android + `<div style="margin-top:8px">${ios}</div>`;
+  return `<div class="card" style="margin:10px 0;border:2px solid var(--red)">
+    <div class="row" style="justify-content:space-between;align-items:center"><b>📲 Installer Panier futé sur ton cell</b>${where === "top" ? `<button class="btn sm" data-insthide="1" aria-label="Ne plus afficher">✕</button>` : ""}</div>
+    <div style="margin-top:8px">${body}</div></div>`;
+}
+if (IN_APP) {
+  window.pfSteps = (r) => {
+    if (!r || r.error) return;
+    if (r.perm === false) { if (S.pasApp !== "off") { S.pasApp = "off"; save(false); if (S.view === "suivi") render("suivi"); } return; }
+    let ch = S.pasApp !== "on"; S.pasApp = "on"; S.pas = S.pas || {};
+    for (const [d, n] of Object.entries(r.days || {})) if (n > 0 && S.pas[d] !== n) { S.pas[d] = n; ch = true; }
+    if (ch) { save(); if (S.view === "suivi") render("suivi"); }
+  };
+  window.pfStepsPermission = (ok) => { if (ok) window.PFAndroid.loadSteps(7); else toast("Sans la permission, écris tes pas à la main dans Suivi."); };
+  window.pfAppResume = () => { try { window.PFAndroid.loadSteps(7); } catch (e) {} };
+  setTimeout(window.pfAppResume, 1500);
+  setInterval(() => { if (!document.hidden) try { window.PFAndroid.loadSteps(1); } catch (e) {} }, 60 * 1000);
+}
 function rReg() {
   const P = AI.PROVIDERS;
   $("#v-reglages").innerHTML = `<h1>Réglages</h1>
+  ${installCard("reglages")}
   <div class="split"><div>
     <h2 style="margin-top:8px">Intelligence artificielle</h2>
     <div class="card">
@@ -4754,10 +4793,12 @@ function exoCard(d) {
 
     <div style="margin-top:10px"><b>👣 Mes pas ${d === today() ? "aujourd'hui" : "du " + suDate(d)}</b>
       <form id="pasForm" class="row" style="margin-top:6px;align-items:center;flex-wrap:nowrap"><input type="number" id="pasVal" inputmode="numeric" min="0" max="80000" step="1" value="${steps || ""}" placeholder="ex. 6500" style="max-width:120px"><span class="small">pas</span><button class="btn sm">OK</button>
-        ${d === today() ? `<button type="button" class="btn sm ${pedo.on ? "" : "red"}" data-pedo="1">${pedo.on ? "⏹ Arrêter" : "▶ Compter mes pas"}</button>` : ""}</form>
+        ${d === today() && !IN_APP ? `<button type="button" class="btn sm ${pedo.on ? "" : "red"}" data-pedo="1">${pedo.on ? "⏹ Arrêter" : "▶ Compter mes pas"}</button>` : ""}</form>
       ${pedo.on && d === today() ? `<p style="margin:6px 0 0;font-size:22px;font-weight:900">${L.FR(pedo.n, 0)} pas comptés</p><p class="small mute" style="margin:0">Garde le cell dans ta poche, l'app ouverte : l'écran reste allumé. Les pas s'ajoutent à ta journée quand tu arrêtes.</p>` : ""}
       ${steps ? `<p class="small" style="margin:6px 0 0">≈ <b>${L.FR(stepKcal(steps), 0)} cal</b> en marchant${us ? ` · ton habitude : ${L.FR(us, 0)} pas${steps > us ? ` → <b style="color:var(--green)">+${L.FR(stepKcal(steps - us), 0)} cal de plus</b> que d'habitude` : steps < us ? ` → ${L.FR(stepKcal(us - steps), 0)} cal de moins que d'habitude` : ""}` : ""}.</p>` : ""}
-      <p class="small mute" style="margin:4px 0 0">Le plus juste : écris le nombre de pas de Samsung Health (il compte toute la journée, même l'app fermée). Le bouton « Compter mes pas » compte seulement pendant que Panier futé est ouvert.</p></div>
+      ${IN_APP ? (S.pasApp === "on" ? `<p class="small" style="margin:4px 0 0;color:var(--green)">✓ Tes pas viennent tout seuls de Samsung Health (Health Connect), mis à jour chaque minute quand l'app est ouverte.</p>`
+        : `<p class="small" style="margin:6px 0 0">Ton app peut lire tes pas de Samsung Health toute seule. <button type="button" class="btn sm red" data-pfsteps="1">👣 Autoriser la lecture des pas</button></p><p class="small mute" style="margin:4px 0 0">Dans Samsung Health : Paramètres → Health Connect → permettre de partager les pas.</p>`)
+        : `<p class="small mute" style="margin:4px 0 0">Le plus juste : écris le nombre de pas de Samsung Health (il compte toute la journée, même l'app fermée). Le bouton « Compter mes pas » compte seulement pendant que Panier futé est ouvert.${APP_APK ? " Avec l'app Android, tes pas se mettent tout seuls." : ""}</p>`}</div>
 
     <hr style="border:0;border-top:1px solid var(--line,#ddd);margin:12px 0">
     <b>${EXO_DOW[exoDow(d)]} · ${p.day.t}</b> <span class="small mute">· semaine ${p.w + 1} du mois${p.day.stretch ? "" : ` (${p.on} s d'effort, ${p.off} s de repos)`}</span>
@@ -7995,6 +8036,8 @@ document.addEventListener("click", (e) => {
   if (d.colg) { S.colG = d.colg; S.colF = d.colg === "drink" ? "Breuvages" : ""; S.drF = ""; colLimit = 40; save(false); return rCol(); }
   if (d.drf !== undefined) { S.drF = d.drf; colLimit = 40; save(false); return rCol(); }
   if (d.colmore) { colLimit += 40; return rCol(); }
+  if (d.insthide) { S.instHide = 1; save(false); return render(S.view); }
+  if (d.pfsteps && IN_APP) { window.PFAndroid.askSteps(); return; }
   if (t.id === "colClear") { S.col = []; save(); updateBadge(); return rCol(); }
   if (d.ck && shop) { S.coches[d.ck] = !S.coches[d.ck]; if (!S.coches[d.ck]) delete S.coches[d.ck]; pendingCk[d.ck] = 1; save(); if (Sync.on() && !Sync.local) { clearTimeout(saveTimer); saveTimer = setTimeout(() => syncNow(), 600); } return renderShop(); }
   if (d.ck) { S.coches[d.ck] = !S.coches[d.ck]; if (!S.coches[d.ck]) delete S.coches[d.ck]; pendingCk[d.ck] = 1; save(); if (Sync.on() && !Sync.local) { clearTimeout(saveTimer); saveTimer = setTimeout(() => syncNow(), 600); } return rList(), updateBadge(); }

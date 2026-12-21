@@ -25,7 +25,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body::before{content:"";position:absolute;top:calc(58px + var(--sat));left:0;right:0;height:min(44vw,210px);background:url(fond-haut.webp) center top/contain no-repeat;opacity:.35;pointer-events:none;z-index:-1;-webkit-mask-image:radial-gradient(circle min(24vw,115px) at 50% 46%,#000 45%,transparent);mask-image:radial-gradient(circle min(24vw,115px) at 50% 46%,#000 45%,transparent)}
+body::before{content:"";position:absolute;top:calc(110px + var(--sat));left:0;right:0;height:min(44vw,210px);background:url(fond-haut.webp) center top/contain no-repeat;opacity:.35;pointer-events:none;z-index:-1;-webkit-mask-image:radial-gradient(circle min(24vw,115px) at 50% 46%,#000 45%,transparent);mask-image:radial-gradient(circle min(24vw,115px) at 50% 46%,#000 45%,transparent)}
 main{padding-top:min(34vw,160px)!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + var(--sab))}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -253,6 +253,56 @@ ol.steps{padding-left:22px}ol.steps li{margin:0 0 10px}
 details.fold{margin:12px 0}details.fold>summary{cursor:pointer;list-style:none;padding:8px 0;border-bottom:1px solid #ddd}details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::before{content:"▸ ";font-size:1.2em}details.fold[open]>summary::before{content:"▾ "}
 #jumpBtn{position:fixed;right:14px;bottom:84px;z-index:50;width:46px;height:46px;border-radius:50%;border:0;background:var(--redbg);color:#fff;font-size:22px;box-shadow:0 2px 8px #0004}
 
+.kring{display:flex;align-items:center;gap:16px;margin:12px 0 6px}
+.kring .kr{position:relative;width:128px;height:128px;flex:none}.kring svg{width:100%;height:100%}
+.kring .kv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.kring .kv b{font-size:28px;font-weight:900}.kring .kv small{font-size:12px;color:var(--mute)}
+.kring .km{flex:1;display:flex;flex-direction:column;gap:9px}
+.mrow .mtop{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}.mrow .mtop b{font-size:13px}
+.mtrack{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.mtrack span{display:block;height:100%;border-radius:99px;transition:width .5s}
+@media (max-width:360px){.kring{flex-direction:column}}
+/* header: calories badge + search bar that stays at the top on every page */
+header.top{flex-wrap:wrap;row-gap:8px;column-gap:8px}
+header.top .logo{min-width:0;flex:1 1 0}header.top .logo>span{min-width:0;overflow:hidden}header.top .logo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:430px){.kbadge span{display:none}header.top .gear{width:40px;height:40px}}
+.kbadge{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:5px 11px;min-height:36px;font-size:13px;flex:none;margin-left:auto}
+.kbadge[hidden]{display:none}
+.kbadge svg{width:16px;height:16px;color:#fbbf24}.kbadge b{font-weight:800}.kbadge span{opacity:.8}
+.kbadge.over svg{color:#fb923c}
+.kbadge:not([hidden])~.gear:first-of-type{margin-left:0}
+header.top .sync:has(+.kbadge:not([hidden])){display:none}
+.gsearch{flex:1 0 100%;position:relative;display:flex;align-items:center}
+.gsearch svg{position:absolute;left:13px;width:18px;height:18px;color:currentColor;opacity:.75;pointer-events:none}
+.gsearch input{width:100%;min-height:42px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:#fff;padding:8px 14px 8px 40px;font-size:16px}
+.gsearch input::placeholder{color:rgba(255,255,255,.75)}
+#v-recettes .card:has(#q){display:none}
+html{scroll-padding-top:128px}
+/* Spéciaux: calm layout + segmented tabs + deal cards + big price-tag */
+.spwrap{max-width:760px;margin:0 auto}
+.sphead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.weekpill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--green)}
+.weekpill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.textlink{border:0;background:none;color:var(--mute);font-weight:600;font-size:14px;padding:6px 0;min-height:36px}
+.btn.wide{width:100%;min-height:50px;font-size:17px;margin:6px 0 2px}
+.segtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--paper);border:1px solid var(--line);margin:14px 0 16px;position:sticky;top:calc(var(--hdr,116px) + 4px);z-index:15}
+.segtabs button{border:1px solid transparent;background:none;border-radius:10px;min-height:40px;font-weight:700;font-size:13.5px;color:var(--mute);padding:0 4px}
+.segtabs button[aria-selected=true]{background:var(--bg);color:var(--ink);border-color:var(--line);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:20px 0 10px}.sechead h2{margin:0}
+.card.deal{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px;padding:14px 16px 14px 12px}
+.deal .dbody{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.deal .dstore{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--red)}
+.deal .dname{font-weight:700;line-height:1.3}
+.deal .dbot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.deal .dprice{font-weight:900;font-size:19px}
+details.fold2>summary{font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:30px}
+details.fold2>summary::-webkit-details-marker{display:none}
+details.fold2>summary::after{content:"▾";color:var(--mute);transition:transform .2s}
+details.fold2[open]>summary::after{transform:rotate(180deg)}
+details.fold2{margin:10px 0}
+/* the big price tag (classic: flyer tag; 2070: holographic tag by Gemini) */
+.tag.big{width:64px;height:68px;min-width:64px;font-size:26px;flex-direction:column;gap:0;border-radius:8px 8px 12px 12px;clip-path:polygon(18% 0,82% 0,100% 22%,100% 100%,0 100%,0 22%);padding-top:12px}
+.tag.big::before{content:"";position:absolute;top:6px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.tag.big b{font-weight:900;line-height:1}.tag.big small{position:static;font-size:10px;margin-top:2px}
 /* LOOK "2070" (default; design by Gemini for Benoit, adapted to this app's classes). Réglages → Apparence → Classique brings back the red flyer look */
 :root[data-look=glass]{color-scheme:dark;
  --pf-navy:#0d1b3e;--pf-navy-deep:#070f24;--pf-teal:#0f766e;--pf-teal-bright:#14b8a6;--pf-mint:#34d399;--pf-amber:#fbbf24;--pf-amber-warm:#f59e0b;
@@ -346,6 +396,25 @@ details.fold{margin:12px 0}details.fold>summary{cursor:pointer;list-style:none;p
 :root[data-look=glass] .chip.sp{background:rgba(251,191,36,.14);border-color:var(--pf-border-amber);color:#fde68a}
 :root[data-look=glass] .chip[style*="#e3f4e6"]{background:rgba(52,211,153,.14)!important;border-color:var(--pf-border-mint)!important;color:#a7f3d0!important}
 :root[data-look=glass] .chip[style*="#fff4d6"]{background:rgba(251,191,36,.14)!important;border-color:var(--pf-border-amber)!important;color:#fde68a!important}
+:root[data-look=glass] .kbadge{background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(52,211,153,.12));border-color:var(--pf-border)}
+:root[data-look=glass] .gsearch svg{color:var(--pf-mint);opacity:.9}
+:root[data-look=glass] .gsearch input{background:var(--pf-glass-inset);border-color:var(--pf-border);box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+:root[data-look=glass] .gsearch input:focus{border-color:var(--pf-mint);box-shadow:var(--pf-glow-mint),inset 0 2px 6px rgba(0,0,0,.35)}
+:root[data-look=glass] .gsearch input::placeholder{color:#94a3b8}
+:root[data-look=glass] .weekpill{color:var(--pf-mint)}
+:root[data-look=glass] .segtabs{background:var(--pf-glass-inset);border-color:var(--pf-border);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:root[data-look=glass] .segtabs button[aria-selected=true]{background:rgba(52,211,153,.16);color:var(--pf-mint);border-color:var(--pf-border-mint);box-shadow:0 0 12px rgba(52,211,153,.18)}
+:root[data-look=glass] .deal .dstore{color:var(--pf-amber)}
+/* Gemini's holographic price tag: notched tag, eyelet, cord, diagonal shine, colour by note */
+:root[data-look=glass] .tag.big{--tc:#34d399;--tbg:rgba(52,211,153,.20);--tbd:rgba(52,211,153,.72);--tgl:rgba(52,211,153,.36);clip-path:none;background:none;color:#fff;isolation:isolate;overflow:visible;border-radius:0;filter:drop-shadow(0 6px 12px rgba(2,6,23,.55)) drop-shadow(0 0 8px var(--tgl));margin-top:6px}
+:root[data-look=glass] .tag.big::before{top:-7px;left:50%;width:14px;height:11px;margin-left:-7px;border-radius:99px 99px 0 0;background:none;box-shadow:none;border:1.5px solid var(--tbd);border-bottom:none;z-index:-1}
+:root[data-look=glass] .tag.big::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:6px 6px 10px 10px;background:radial-gradient(circle at 50% 9.5px,#070f24 0 2.6px,var(--tc) 2.8px 3.8px,transparent 4px),linear-gradient(128deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.04) 36%,transparent 55%,rgba(255,255,255,.08) 100%),var(--tbg);border:1.25px solid var(--tbd);clip-path:polygon(16% 0,84% 0,100% 24%,100% 100%,0 100%,0 24%)}
+:root[data-look=glass] .tag.big b{font-size:27px;letter-spacing:-.04em;text-shadow:0 0 10px var(--tgl)}
+:root[data-look=glass] .tag.big small{color:var(--tc)}
+:root[data-look=glass] .tag.big.c-y{--tc:#fbbf24;--tbg:rgba(251,191,36,.18);--tbd:rgba(251,191,36,.72);--tgl:rgba(251,191,36,.28)}
+:root[data-look=glass] .tag.big.c-o,:root[data-look=glass] .tag.big.c-r{--tc:#fb923c;--tbg:rgba(249,115,22,.20);--tbd:rgba(251,146,60,.74);--tgl:rgba(249,115,22,.30)}
+:root[data-look=glass] .tag.big.c-n{--tc:#94a3b8;--tbg:rgba(148,163,184,.16);--tbd:rgba(148,163,184,.45);--tgl:rgba(148,163,184,.12)}
+:root[data-look=glass] details.fold2>summary::after{color:var(--pf-mint)}
 </style>
 </head>
 <body><script>
@@ -368,8 +437,10 @@ details.fold{margin:12px 0}details.fold>summary{cursor:pointer;list-style:none;p
 <header class="top">
   <div class="logo"><span>Panier <b>futé</b><small>Spéciaux • Recettes • Calories</small></span></div>
   <div class="sync" id="sync"></div>
+  <button class="kbadge" id="kBadge" data-v="suivi" aria-label="Calories d'aujourd'hui" hidden></button>
   <button class="gear" id="micBtn" aria-label="Commande vocale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></button>
   <button class="gear" data-v="reglages" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <div class="gsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="gq" placeholder="Rechercher une recette, un aliment…" aria-label="Rechercher une recette ou un aliment" enterkeyhint="search" autocomplete="off"></div>
 </header>
 <nav class="tabs" aria-label="Sections">
   <button data-v="speciaux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 3.6a2 2 0 0 1 1.4-.6h5a2 2 0 0 1 2 2v5a2 2 0 0 1-.6 1.4l-8.3 8.3a2 2 0 0 1-2.8 0l-5-5a2 2 0 0 1 0-2.8l8.3-8.3Z"/><circle cx="16.5" cy="7.5" r="1.25"/></svg>Spéciaux</button>
@@ -2426,8 +2497,17 @@ function show(v, keepScroll) {
   requestAnimationFrame(() => window.scrollTo(0, keepScroll === false ? 0 : S.scroll[v] || 0));
   save();
 }
+// header badge: today's calories / goal (touch it: Suivi)
+function kBadge() {
+  const b = $("#kBadge"); if (!b) return;
+  const goal = suGoal(), tot = suTot(today());
+  if (!goal && !tot) { b.hidden = true; return; }
+  b.hidden = false; b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2.3-4.8.2 1.6 1 2.6 2 2.8C10.8 8.4 11 5.6 12 3z"/></svg><b>${L.FR(tot, 0)}</b>${goal ? `<span>/ ${L.FR(goal, 0)}</span>` : ""}`;
+  b.classList.toggle("over", !!goal && tot > goal);
+}
 function render(v) {
   if (!DATA) return;
+  try { kBadge(); } catch (e) {}
   ({ speciaux: rSpec, menu: rMenu, epicerie: rList, recettes: rRec, minceur: rMince, suivi: rSuivi, collations: rCol, maison: rHome, reglages: rReg })[v]();
   setTimeout(hydratePhotos, 50);
   updateBadge();
@@ -2470,6 +2550,17 @@ function pepsiCard() {
       <b style="white-space:nowrap${i ? "" : ";color:var(--green)"}">${L1(x.pu)}</b></div>`).join("") : `<p class="small mute" style="margin:0">Pas de Pepsi en spécial dans tes épiceries cette semaine.</p>`}
   </details>`;
 }
+// Spéciaux page shows one part at a time (calmer): top deals, minceur, flyers, all
+const spTab = () => (["top", "mince", "livres", "tous"].includes(S.spTab) ? S.spTab : "top");
+function topDeals(rows) {
+  const seen = new Set(), list = rows.filter((x) => x.ing && x.on && !x.sp.perso && (x.costco ? x.w : x.c) != null).filter((x) => { const k = x.sp.ing; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 12);
+  if (!list.length) return `<p class="mute">Les deals apparaissent dès que les circulaires de la semaine sont lues.</p>`;
+  return list.map((x) => { const v = x.costco ? x.w : x.c;
+    return `<article class="card deal"><span class="tag big ${noteCls(v)}"><b>${noteTxt(v)}</b><small>/10</small></span>
+      <div class="dbody"><span class="dstore">${esc(x.sp.mag)}</span><span class="dname">${esc(x.sp.txt || x.ing.n)}</span>
+        ${x.h ? `<span class="small mute">${x.h.lowest ? "<b style='color:var(--green)'>Plus bas prix de l'année</b>" : `Déjà été moins cher (${esc(x.h.min[1])})`}</span>` : ""}
+        <div class="dbot"><span class="dprice">${L.fmtSpecial(x.sp)}</span>${x.n ? `<button class="btn sm" data-ing="${x.sp.ing}">${x.n} recette${x.n > 1 ? "s" : ""} →</button>` : x.nc ? `<button class="btn sm" data-go="collations">Collations →</button>` : ""}</div></div></article>`; }).join("");
+}
 function rSpec() {
   const items = allSpecials().filter((sp) => sp.perso || !S.reg.stores.length || S.reg.stores.includes(sp.mag)); // unchecked stores are hidden
   L.setWeek(items, ING, S.reg.stores); BOOKSP = null; BOOKCMP = null;
@@ -2510,38 +2601,39 @@ function rSpec() {
   rSpec.list = () => shown.map(row).join(""); // the detailed list is drawn when it is opened
   if (!BOOKS || BOOKS_WK !== (robotDir() || "") + (SPEC && SPEC.debut)) setTimeout(loadBooks, 0);
   $("#v-speciaux").innerHTML = `
-  <div class="split"><div>
+  <div class="spwrap">
     ${(() => { const f = flyerState(); return f.ok ? "" : `<div class="warn"${f.lvl === "err" ? ' style="background:#fde3e1;border-color:#d4241b;color:#8a1510"' : ""}>${f.lvl === "err" ? "⚠️ " : ""}${f.txt}.${SPEC && SPEC.debut ? ` Tu vois encore les spéciaux du ${frDate(SPEC.debut)} au ${frDate(SPEC.fin)}.` : ""}${f.run && !robotBusy ? ` <button class="btn sm red" id="robotGo" style="margin-top:6px">🔄 Chercher les circulaires maintenant</button>` : ""}${f.lvl === "err" || f.drop ? ` <button class="btn sm${f.run ? "" : " red"}" id="dropGo" style="margin-top:6px">Déposer la circulaire moi-même</button>` : ""}</div>`; })()}
     ${[3, 4].includes(new Date().getDay()) && S.bannerWk !== weekKey() + new Date().getDay() && (new Date().getDay() === 3 || flyerState().ok) ? `<div class="warn">${new Date().getDay() === 3 ? "Les nouvelles circulaires arrivent demain : c'est le bon moment pour vider le frigo." : "Les nouvelles circulaires sont là : fais ton menu de la semaine !"} <button class="btn sm" id="bannerOk" style="margin-left:6px">OK</button></div>` : ""}
     ${S.reg.postalSet ? "" : `<div class="warn">Pour voir les circulaires et les épiceries de <b>ton coin</b> : <button class="btn sm red" id="geoGo">📍 Utiliser ma position</button> ou mets ton code postal dans Réglages.</div>`}
+    <div class="sphead"><span class="weekpill">${SPEC ? "Du " + frDate(SPEC.debut) + " au " + frDate(SPEC.fin) : "Aucune circulaire chargée"}</span><button class="textlink" id="majNow">↻ Mettre à jour</button></div>
     <h1>Les spéciaux de la semaine</h1>
+    ${dropMags().length ? `<p class="small mute" style="margin:0 0 6px">✋ Déposées à la main cette semaine : ${dropWeekTxt()}</p>` : ""}
+    ${exp && flyerState().ok ? `<div class="warn">Ces spéciaux sont terminés. Touche « Mettre à jour » pour voir ceux de la semaine.</div>` : ""}
+    <button class="btn red wide" data-go="menu-auto">Faire mon menu avec les spéciaux</button>
+    ${Sync.local && flyerState().ok && !robotBusy ? `<button class="textlink" id="robotGo" style="margin-top:6px">🔄 Relancer la recherche sur l'ordi</button>` : ""}<p class="small mute" id="majMsg"></p>
     ${(() => { try { return installCard("top"); } catch (e) { return ""; } })()}
+    <div class="segtabs" role="tablist" aria-label="Affichage des spéciaux">${[["top", "Top deals"], ["mince", "Minceur"], ["livres", "Circulaires"], ["tous", `Tous (${shown.length})`]].map(([k, t]) => `<button role="tab" data-sptab="${k}" aria-selected="${spTab() === k}">${t}</button>`).join("")}</div>
+    ${spTab() === "top" ? `
     ${(() => { try { return pepsiCard(); } catch (e) { return ""; } })()}
-    <details class="fold" data-fold="semaine"${foldOpen("semaine")}><summary><h2 style="display:inline">🏷️ Meilleurs deals et notes de la semaine</h2></summary>
-    ${(() => { try { return dealsMinceCard(); } catch (e) { return ""; } })()}
-    <div class="week"><b>${SPEC ? "Du " + frDate(SPEC.debut) + " au " + frDate(SPEC.fin) : "Aucune circulaire chargée"}</b><span class="mute small">${esc(SPEC ? SPEC.source : "")}</span>${dropMags().length ? `<span class="small">✋ Déposées à la main cette semaine : ${dropWeekTxt()}</span>` : ""}</div>
-    ${exp && flyerState().ok ? `<div class="warn">Ces spéciaux sont terminés. Touche « Mettre à jour les circulaires » pour voir ceux de la semaine.</div>` : ""}
-    <details class="small" style="margin:6px 0"><summary>Comment lire les notes</summary><p class="lead">Deux notes de 1 à 10 :<br><b>sem</b> : 10 = le moins cher de toutes les circulaires de la semaine, seulement dans tes épiceries cochées. −1 point par 5 % plus cher.<br><b>an</b> : 10 = le plus bas prix vu cette année dans tes épiceries cochées. S'il a déjà été moins cher, la note baisse de 1 point par 5 % plus cher (ex. 10 % plus cher = 8). Historique : ${S.histWeeks.length} semaine${S.histWeeks.length > 1 ? "s" : ""}.<br>${COTE_LEG}</p></details>
-    </details>
-    <div class="row"><button class="btn red" data-go="menu-auto">Faire mon menu avec les spéciaux</button><button class="btn" id="majNow">Mettre à jour les circulaires</button>${Sync.local && flyerState().ok && !robotBusy ? `<button class="btn" id="robotGo">🔄 Relancer la recherche sur l'ordi</button>` : ""}</div><p class="small mute" id="majMsg"></p>
-    <details class="fold" data-fold="livres"${foldOpen("livres")}><summary><h2 style="display:inline">📖 Feuilleter les circulaires</h2></summary>${booksGrid()}</details>
-    <details class="fold" data-fold="rabais"${foldOpen("rabais")}><summary><h2 style="display:inline">🛒 Tous les rabais de la semaine</h2> <span class="small mute" style="margin-left:8px">${shown.length} articles</span></summary>
+    <div class="sechead"><h2>Meilleurs deals de la semaine</h2><span class="small mute">10 = plus bas en 12 mois</span></div>
+    ${topDeals(rows)}
+    <details class="card fold2"><summary>Comment lire les notes</summary><p class="small" style="margin:8px 0 0">Deux notes de 1 à 10 :<br><b>sem</b> : 10 = le moins cher de toutes les circulaires de la semaine, seulement dans tes épiceries cochées. −1 point par 5 % plus cher.<br><b>an</b> : 10 = le plus bas prix vu cette année dans tes épiceries cochées. S'il a déjà été moins cher, la note baisse de 1 point par 5 % plus cher (ex. 10 % plus cher = 8). Historique : ${S.histWeeks.length} semaine${S.histWeeks.length > 1 ? "s" : ""}.<br>${COTE_LEG}</p></details>` : ""}
+    ${spTab() === "mince" ? (() => { try { return dealsMinceCard(); } catch (e) { return ""; } })() : ""}
+    ${spTab() === "livres" ? `<div class="sechead"><h2>Feuilleter les circulaires</h2><span class="small mute">${esc(SPEC ? SPEC.source : "")}</span></div>${booksGrid()}` : ""}
+    ${spTab() === "tous" ? `
     <div class="seg" role="group" aria-label="Épicerie">${[""].concat(storesHere).map((s) => `<button data-store-f="${esc(s)}" aria-pressed="${S.store === s}">${s || "Toutes"}</button>`).join("")}</div>
     <p class="small mute" style="margin:8px 0">Touche un article pour le choisir, puis « Voir les recettes ».${S.store && FLYER[S.store] ? ` <a href="${FLYER[S.store]}" target="_blank" rel="noopener">Voir la vraie circulaire ${esc(S.store)} →</a>` : ""}</p>
     ${selBar}
     ${costcoBox()}
     <div class="flyer">${shown.map((x) => `<div class="artw">${card(x)}${x.sp.k ? `<button class="spchk" data-spchk="${esc(x.sp.k)}" aria-label="Vérifier ce spécial" title="Vérifier ce spécial">${x.sp.fix === "ia" ? "🤖" : x.sp.fix ? "✎" : S.spChk && S.spChk.wk === spWk() && S.spChk.ok[x.sp.k] ? "✓" : "🔍"}</button>` : ""}</div>`).join("") || (S.store === "Costco" ? "" : `<p class="mute">Aucun spécial pour ce magasin cette semaine.</p>`)}</div>
-    <details id="specList" style="margin-top:14px"><summary>Voir en liste détaillée (historique des prix)</summary></details>
-    </details>
-  </div><div>
-    <h2 style="margin-top:8px">Historique des prix (12 mois)</h2>
-    <div class="card" style="margin-bottom:8px">
-      <div class="sum" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div style="background:var(--bg)"><span class="small mute">Semaines</span><b>${S.histWeeks.length} / 52</b></div><div style="background:var(--bg)"><span class="small mute">Prix gardés</span><b>${histCount()}</b></div></div>
+    <details id="specList" style="margin-top:14px"><summary>Voir en liste détaillée (historique des prix)</summary></details>` : ""}
+    <details class="card fold2" style="margin-top:22px"><summary>Historique des prix (12 mois)</summary>
+      <div class="sum" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px"><div style="background:var(--bg)"><span class="small mute">Semaines</span><b>${S.histWeeks.length} / 52</b></div><div style="background:var(--bg)"><span class="small mute">Prix gardés</span><b>${histCount()}</b></div></div>
       <p class="small" style="margin:10px 0 6px">Prix de 2026 seulement, jamais inventés : les vraies circulaires des épiceries (Flipp), les spéciaux de la semaine relevés par Noovo Moi (prix et épicerie écrits mot pour mot) et les prix des sites de Maxi et Provigo. Un robot gratuit sur GitHub les ramasse chaque jeudi, même si l'app est fermée.${S.siteRegDate ? ` Prix normaux de Maxi et Provigo du ${frDate(S.siteRegDate)}.` : ""}</p>
       <p class="small mute">Tant qu'il y a moins de 4 prix pour un produit, sa note compare avec son prix régulier.</p>
-    </div>
-    <h2>Ajouter des spéciaux</h2>
-    <div class="card">
+    </details>
+    <details class="card fold2"><summary>Ajouter des spéciaux</summary>
+    <div style="margin-top:10px">
       ${aiOn() ? `<p class="small" style="margin-top:0">Prends une photo d'une circulaire d'épicerie, ou colle son texte : l'app lit les produits et les prix.</p>
       <div class="row">${aiOn() ? `<label class="btn sm red" for="photo">Lire une photo ou capture</label><input type="file" id="photo" accept="image/*" hidden>` : ""}
       <button class="btn sm" id="pasteBtn">Coller du texte</button></div>
@@ -2558,7 +2650,8 @@ function rSpec() {
           <button class="btn red" style="margin-top:12px">Ajouter</button>
         </form></details>
     </div>
-  </div></div>`;
+    </details>
+  </div>`;
 }
 // ---------- The flyers themselves, page by page (like a paper flyer), with the notes on the items ----------
 // The robot keeps each store's flyer (cover, pages, where every item sits): data/flyers/<region>/<week>-livres.json
@@ -4593,6 +4686,18 @@ const suWeights = () => (S.poids || []).slice().sort((a, b) => a.d.localeCompare
 const suDayName = (d) => d === today() ? "Aujourd'hui" : d === addDays(today(), -1) ? "Hier" : new Intl.DateTimeFormat("fr-CA", { weekday: "long", day: "numeric", month: "long" }).format(new Date(d + "T12:00"));
 function suIds() { let ch = false; (S.repas || []).forEach((x, i) => { if (!x.id) { x.id = x.d + "-" + i + "-" + Math.random().toString(36).slice(2, 6); ch = true; } }); if (ch) save(false); }
 
+// daily goal ring + macro bars (the look Benoit liked in Jimmy's page)
+function suRing(tot, goal, over, prot, mac, n) {
+  const C = 2 * Math.PI * 50, f = Math.min(1, tot / goal), off = C * (1 - f);
+  const pT = (n && n.prot) || Math.round((goal * 0.25) / 4), cT = Math.round((goal * 0.45) / 4), lT = Math.round((goal * 0.3) / 9);
+  const bar = (lbl, v, t, col) => `<div class="mrow"><div class="mtop"><span>${lbl}</span><b>${L.FR(v, 0)} g <span class="mute">/ ${L.FR(t, 0)} g</span></b></div><div class="mtrack"><span style="width:${Math.min(100, (v / t) * 100)}%;background:${col}"></span></div></div>`;
+  return `<div class="kring">
+    <div class="kr"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="krg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${over ? "#f97316" : "#34d399"}"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="11"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="url(#krg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .7s"/></svg>
+      <div class="kv"><b>${L.FR(tot, 0)}</b><small>/ ${L.FR(goal, 0)} cal</small></div></div>
+    <div class="km">${bar("Protéines", prot, pT, "#34d399")}${mac.n ? bar("Glucides", mac.c, cT, "#fbbf24") + bar("Lipides", mac.l, lT, "#38bdf8") : ""}</div></div>`;
+}
 function rSuivi() {
   suIds(); autoGoalRun();
   const d = suDay || today(), goal = suGoal(), meals = suMeals(d), tot = suTot(d), prot = meals.reduce((t, x) => t + (Number(x.p) || 0), 0), mac = suMac(meals);
@@ -4607,11 +4712,11 @@ function rSuivi() {
         <b style="font-size:18px;text-align:center;text-transform:capitalize">${suDayName(d)}</b>
         <button class="btn sm" data-sud="1" aria-label="Jour d'après" ${d >= today() ? "disabled" : ""}>›</button></div>
       ${d !== today() ? `<div style="text-align:center;margin-top:4px"><button class="btn sm" data-sud="0">Revenir à aujourd'hui</button></div>` : ""}
-      <div style="margin-top:10px;font-size:26px;font-weight:900;text-align:center">${L.FR(tot, 0)}${goal ? ` <span style="font-size:16px;font-weight:600">/ ${L.FR(goal, 0)} cal</span>` : " cal"}</div>
-      ${goal ? `<div style="height:12px;border-radius:6px;background:#e4e0d8;overflow:hidden;margin:6px 0"><div style="height:100%;width:${pct}%;background:${over ? "var(--red)" : "#2e8b47"}"></div></div>
+      ${goal ? suRing(tot, goal, over, prot, mac, n) : `<div style="margin-top:10px;font-size:26px;font-weight:900;text-align:center">${L.FR(tot, 0)} cal</div>`}
+      ${goal ? `
         <p class="small" style="margin:0;text-align:center">${over && n && n.kid ? `<b style="color:#b7791f">${L.FR(tot - goal, 0)} cal de plus que le repère</b> <span class="mute">(correct si c\u2019est la faim et de bons aliments)</span>` : over ? `<b style="color:var(--red)">${L.FR(tot - goal, 0)} cal de trop</b>` : `<b style="color:var(--green)">Il reste ${L.FR(goal - tot, 0)} cal</b>`} · ${L.FR(prot, 0)} g de protéines${n ? ` (vise ≈ ${n.prot} g)` : ""}</p>`
         : `<p class="small mute" style="margin:4px 0 0;text-align:center">Mets ton objectif de calories dans l'onglet Minceur pour voir ce qui reste.</p>`}
-      ${mac.n ? `<p class="small" style="margin:4px 0 0;text-align:center">Glucides <b>${L.FR(mac.c, 0)} g</b> · lipides <b>${L.FR(mac.l, 0)} g</b> · fibres <b>${L.FR(mac.fb, 0)} g</b> <span class="mute">(vise ≈ 30 g)</span>${mac.n < meals.length ? `<span class="mute"> · ${meals.length - mac.n} repas sans détail</span>` : ""}</p>` : ""}
+      ${mac.n ? `<p class="small" style="margin:4px 0 0;text-align:center">${goal ? "" : `Glucides <b>${L.FR(mac.c, 0)} g</b> · lipides <b>${L.FR(mac.l, 0)} g</b> · `}Fibres <b>${L.FR(mac.fb, 0)} g</b> <span class="mute">(vise ≈ 30 g)</span>${mac.n < meals.length ? `<span class="mute"> · ${meals.length - mac.n} repas sans détail</span>` : ""}</p>` : ""}
       ${suCoach(d)}
       ${suNet(d)}${suWater(d)}
       ${aiOn() ? suHintBox() : ""}
@@ -5669,6 +5774,7 @@ function rRec() {
   const selNames = (r) => S.rf === "sel" ? r.i.filter((l) => S.sel.includes(l[0])).map((l) => ING[l[0]].n.split(" (")[0]) : [];
   const card = (r) => recCard(r, selNames(r), true);
   const searching = !!S.q.trim();
+  { const g = $("#gq"); if (g && document.activeElement !== g) g.value = S.q || ""; }
   $("#v-recettes").innerHTML = `<h1>Recettes</h1>
     <div class="card" style="margin-bottom:12px;border:3px solid var(--red);padding:12px">
       <label for="q" style="display:block;font-weight:800;font-size:18px;margin-bottom:6px">🔍 Chercher dans les ${REC.length} recettes de l'app</label>
@@ -8134,6 +8240,7 @@ document.addEventListener("click", (e) => {
   if (d.colg) { S.colG = d.colg; S.colF = d.colg === "drink" ? "Breuvages" : ""; S.drF = ""; colLimit = 40; save(false); return rCol(); }
   if (d.drf !== undefined) { S.drF = d.drf; colLimit = 40; save(false); return rCol(); }
   if (d.colmore) { colLimit += 40; return rCol(); }
+  if (d.sptab) { S.spTab = d.sptab; save(false); return rSpec(); }
   if (d.insthide) { S.instHide = 1; save(false); return render(S.view); }
   if (d.setlook) { document.documentElement.dataset.look = d.setlook; try { localStorage.setItem("panierfute.look", d.setlook); } catch (e) {} return render(S.view); }
   if (d.pfsteps && IN_APP) { window.PFAndroid.askSteps(); return; }
@@ -8506,6 +8613,7 @@ document.addEventListener("input", (e) => {
   if (e.target.id === "mcQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.mcQ = e.target.value; save(false); keepTyping("v-minceur", rMince); }, 250); return; }
   if (e.target.id === "mQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.mQ = e.target.value; save(false); keepTyping("v-minceur", rMince); }, 250); return; }
   if (e.target.id === "colQ") { clearTimeout(qTimer); qTimer = setTimeout(() => { S.colQ = e.target.value; save(false); keepTyping("v-collations", rCol); }, 250); return; }
+  if (e.target.id === "gq") { clearTimeout(qTimer); const v = e.target.value; qTimer = setTimeout(() => { S.q = v; S.rf = "all"; recLimit = 40; if (S.view !== "recettes") show("recettes", false); else { save(); rRec(); } }, 300); return; }
   if (e.target.id !== "q") return;
   clearTimeout(qTimer);
   qTimer = setTimeout(() => { S.q = e.target.value; recLimit = 40; save(); keepTyping("v-recettes", rRec); }, 250);

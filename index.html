@@ -349,6 +349,32 @@ details.kgoal>summary{list-style:none;display:flex;justify-content:space-between
 .rfilt{margin:10px 0 4px}
 .savebadge{position:absolute;left:10px;bottom:10px;background:rgba(7,15,36,.78);color:#34d399;font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid rgba(52,211,153,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .recs{gap:14px}
+/* Menu 2070 (Gemini): day cards with photo slots */
+.mbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 14px}.mbtns .btn{width:100%}
+.day .dtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.day .dtop h3{margin:0}
+.dleft{font-size:13px;font-weight:800;color:var(--green)}.dleft.low{color:var(--red)}
+.meal.slot{grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:10px;border-top:0;border-radius:12px;background:var(--bg);padding:7px 9px;margin-top:6px}
+.meal.slot .mthumb{width:48px;height:48px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:var(--paper);font-size:20px;color:var(--mute)}
+.meal.slot .mthumb .ph,.meal.slot .mthumb img,.meal.slot .mthumb svg{width:48px;height:48px;aspect-ratio:1;object-fit:cover;display:block}
+.meal.slot .mthumb .cred{display:none}
+.meal.slot .mtxt{display:flex;flex-direction:column;min-width:0}.meal.slot .mtxt b{padding:0;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.meal.slot .mn{font-weight:700;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.meal.slot .mk{font-weight:800;font-size:14px;white-space:nowrap}.meal.slot .mk small{font-weight:600;color:var(--mute);font-size:11px}
+/* Collations / Maison / Minceur (Gemini): calmer chips and tiles */
+.colset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ztiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 4px}
+.ztile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:18px;border:1px solid var(--line);background:var(--paper);color:inherit;font-size:13px;font-weight:600}
+.ztile .zi{font-size:22px;line-height:1}.ztile b{font-size:24px;font-weight:900;line-height:1.1}
+.ztile[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+#v-maison .xrow{border-radius:14px;background:var(--paper);padding:10px 12px;margin:6px 0;border:1px solid var(--line)}
+.rgroup{margin:0 0 10px;padding:0}
+.rgroup>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;font-weight:700}
+.rgroup>summary::-webkit-details-marker{display:none}
+.rgroup>summary::after{content:"▾";margin-left:auto;color:var(--mute);transition:transform .2s}
+.rgroup[open]>summary::after{transform:rotate(180deg)}
+.rgi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--bg);font-size:18px;flex:none}
+.rgbody{padding:0 16px 14px}.rgbody>.card{background:none;padding:0;border:0;box-shadow:none}
+.rgbody>.card::after{display:none}
 /* LOOK "2070" (default; design by Gemini for Benoit, adapted to this app's classes). Réglages → Apparence → Classique brings back the red flyer look */
 :root[data-look=glass]{color-scheme:dark;
  --pf-navy:#0d1b3e;--pf-navy-deep:#070f24;--pf-teal:#0f766e;--pf-teal-bright:#14b8a6;--pf-mint:#34d399;--pf-amber:#fbbf24;--pf-amber-warm:#f59e0b;
@@ -483,6 +509,21 @@ details.kgoal>summary{list-style:none;display:flex;justify-content:space-between
 :root[data-look=glass] .rec .nm{font-family:"Plus Jakarta Sans",Archivo,system-ui,sans-serif}
 :root[data-look=glass] .seg button{background:var(--pf-glass-elevated);border-color:var(--pf-border);color:#cbd5e1}
 :root[data-look=glass] .seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--pf-mint),#2dd4bf);color:#04131c;border-color:transparent;box-shadow:var(--pf-glow-mint)}
+:root[data-look=glass] .day{background:var(--pf-glass);border:1px solid var(--pf-border);border-radius:18px;box-shadow:var(--pf-shadow-card);padding:12px}
+:root[data-look=glass] .day h3{font-family:"Plus Jakarta Sans",Archivo,system-ui,sans-serif}
+:root[data-look=glass] .dleft{color:var(--pf-amber)}:root[data-look=glass] .dleft.low{color:#fb923c}
+:root[data-look=glass] .meal.slot{background:var(--pf-glass-inset);border:1px solid rgba(255,255,255,.06)}
+:root[data-look=glass] .meal.slot .mtxt b{color:var(--pf-mint)}
+:root[data-look=glass] .meal.slot .mk{color:var(--pf-amber)}
+:root[data-look=glass] .cook{background:var(--pf-glass);border:1px solid var(--pf-border);border-radius:18px;padding:12px;margin-bottom:10px}
+:root[data-look=glass] .ztile{background:var(--pf-glass);border-color:var(--pf-border);box-shadow:var(--pf-shadow-card)}
+:root[data-look=glass] .ztile[aria-pressed=true]{border-color:var(--pf-mint);box-shadow:var(--pf-glow-mint);background:rgba(15,118,110,.35)}
+:root[data-look=glass] .ztile b{color:#fff}
+:root[data-look=glass] #v-maison .xrow{background:var(--pf-glass);border-color:var(--pf-border)}
+:root[data-look=glass] .card.rgroup{padding:0}
+:root[data-look=glass] .rgi{background:rgba(52,211,153,.12);border:1px solid var(--pf-border-mint)}
+:root[data-look=glass] .rgroup>summary::after{color:var(--pf-mint)}
+:root[data-look=glass] .rgbody>.card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 </style>
 </head>
 <body><script>
@@ -3199,6 +3240,23 @@ if (IN_APP) {
   setTimeout(window.pfAppResume, 1500);
   setInterval(() => { if (!document.hidden) try { window.PFAndroid.loadSteps(1); } catch (e) {} }, 60 * 1000);
 }
+// Réglages (Gemini): every section folds into a neat group with an icon; the open ones are remembered
+const REG_ICO = [[/intelligence/i, "🤖"], [/photos/i, "🖼️"], [/famille/i, "👨‍👩‍👧"], [/magasins/i, "🏪"], [/circulaire/i, "📰"], [/rappel/i, "🔔"], [/allées/i, "🛒"], [/synchro/i, "🔄"], [/transférer/i, "📦"], [/app android/i, "📲"]];
+function regGroups() {
+  const root = $("#v-reglages"); if (!root) return;
+  S.regOpen = S.regOpen || {};
+  for (const h of [...root.querySelectorAll("h2")]) {
+    const parent = h.parentNode, grab = [];
+    for (let n = h.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) grab.push(n);
+    if (!grab.length) continue;
+    const t = h.textContent.trim(), ico = (REG_ICO.find(([re]) => re.test(t)) || [0, "⚙️"])[1];
+    const d = document.createElement("details"); d.className = "card rgroup"; d.dataset.rg = t; if (S.regOpen[t]) d.open = true;
+    const sm = document.createElement("summary"); sm.innerHTML = `<span class="rgi">${ico}</span><span class="rgt">${esc(t)}</span>`; if (h.id) sm.id = h.id;
+    d.appendChild(sm); const body = document.createElement("div"); body.className = "rgbody"; grab.forEach((n) => body.appendChild(n)); d.appendChild(body);
+    parent.replaceChild(d, h);
+  }
+}
+document.addEventListener("toggle", (e) => { const d = e.target; if (d && d.classList && d.classList.contains("rgroup")) { S.regOpen = S.regOpen || {}; if (d.open) S.regOpen[d.dataset.rg] = 1; else delete S.regOpen[d.dataset.rg]; save(false); } }, true);
 function rReg() {
   const P = AI.PROVIDERS;
   $("#v-reglages").innerHTML = `<h1>Réglages</h1>
@@ -3314,6 +3372,7 @@ function rReg() {
       <button class="btn sm red" id="impBtn" style="margin-top:8px">Importer</button>
     </div>
   </div></div>`;
+  regGroups();
 }
 
 // ---------- freezer and leftovers ----------
@@ -3758,7 +3817,8 @@ function rHome() {
   keepInvReview();
   const z = S.invTab || "frigo", items = zoneList(z);
   const rec = stockRecipes();
-  const tabs = Object.entries(ZONES).map(([k, n]) => `<button data-invtab="${k}" aria-pressed="${z === k}">${n} (${zoneList(k).length})</button>`).join("");
+  const ZI = { frigo: "❄️", congel: "🧊", garde: "🥫" };
+  const tabs = Object.entries(ZONES).map(([k, n]) => `<button class="ztile" data-invtab="${k}" aria-pressed="${z === k}"><span class="zi">${ZI[k] || "📦"}</span><b>${zoneList(k).length}</b><span>${n}</span></button>`).join("");
   const review = invReview ? `<div class="card" style="border:2px solid var(--red);margin:12px 0">
       <b>Articles trouvés sur la photo</b>
       ${invReview.map((x, i) => `<div class="xrow" ${x.dup ? `style="opacity:.55;text-decoration:line-through"` : ""}><label class="chk" style="flex:1;min-width:0"><input type="checkbox" data-rvk="${i}" ${x.keep ? "checked" : ""} ${x.dup ? "disabled" : ""}><span>${esc(x.n)}${x.qte ? ` <span class="small mute">· ${esc(x.qte)}</span>` : ""}${x.prix ? ` <span class="small mute">· ${L.FR(x.prix)} $${rebateTxt(x)}</span>` : ""}</span></label>
@@ -3767,8 +3827,7 @@ function rHome() {
       ${invReview.receipts ? `<p class="small mute" style="margin:6px 0 0">Compare avec le montant au bas de chaque facture et corrige-le au besoin.</p>` : ""}
       <div class="row" style="margin-top:10px"><button class="btn red" id="rvAdd">Ajouter à l'inventaire</button>${invReview.receipts ? `<button class="btn sm" id="rvPrices" title="Facture déjà entrée : apprend seulement les prix">Seulement les prix</button>` : ""}<button class="btn sm" id="rvCancel">Annuler</button></div></div>` : "";
   $("#v-maison").innerHTML = `<h1>À la maison</h1>
-    <p class="lead">Prends en photo ton frigo, ton congélateur ou ton garde-manger : l'IA reconnaît tout et le classe. L'app te propose ensuite des recettes avec ce que tu as.</p>
-    <div class="seg" role="group" aria-label="Endroit">${tabs}</div>
+    <div class="ztiles" role="group" aria-label="Endroit">${tabs}</div>
     <div class="card" style="margin-top:12px">
       ${aiOn() ? `<label class="btn red" for="invPhoto" style="display:inline-flex;align-items:center">Prendre en photo : ${ZONES[z].toLowerCase()}</label>
         <input type="file" id="invPhoto" accept="image/*" capture="environment" multiple hidden>
@@ -3835,8 +3894,9 @@ function rMenu() {
     const r = BYID[plan.slots[i]];
     const lunch = !(i & 1);
     const me = r && myNumbers() && isMince(r) ? `<i style="color:#6b4e00">Pour toi : ${fracTxt(myPortion(r))} ≈ ${Math.round(kcalOf(r).k * myPortion(r))} cal</i>` : "";
-    return `<button class="meal ${r ? "" : "empty"}" ${r ? `data-open="${r.id}"` : `data-go="recettes"`}><b>${lunch ? "Dîner" : "Souper"}</b>
-      <span>${r ? esc(r.n) : "À choisir"}${r && lunch ? `<i>${LUNCH[r.l][0]}${r.l === "froid" ? " · sac réfrigérant" : ""}</i>` : ""}${me}</span></button>`;
+    const kc = r ? kcalOf(r) : null;
+    return `<button class="meal slot ${r ? "" : "empty"}" ${r ? `data-open="${r.id}"` : `data-go="recettes"`}><span class="mthumb">${r ? pic(r) : "＋"}</span>
+      <span class="mtxt"><b>${lunch ? "Dîner" : "Souper"}</b><span class="mn">${r ? esc(r.n) : "À choisir"}</span>${r && lunch ? `<i>${LUNCH[r.l][0]}${r.l === "froid" ? " · sac réfrigérant" : ""}</i>` : ""}${me}</span>${kc && kc.ok ? `<span class="mk">${L.FR(Math.round(kc.k * pf(r)), 0)}<small> cal</small></span>` : ""}</button>`;
   };
   const nums = myNumbers(), goal = Number(S.kcalJour) || (nums ? nums.goal : 0);
   // with my numbers: my portion of each meal (1, 1 1/2 or 2 portions of a Minceur recipe)
@@ -3847,7 +3907,8 @@ function rMenu() {
     const wc = !!colOfDay(d);
     return `<p class="small" style="margin:4px 0 0">≈ ${k} cal (dîner + souper${wc ? " + collation" : ""})${goal ? ` · <span style="color:${left < 300 ? "var(--red)" : "var(--green)"}">reste ${Math.max(0, left)} pour le déjeuner${wc ? "" : " et les collations"}</span>` : ""}</p>`; };
   const colLine = (d) => { const r = colOfDay(d); return r ? `<button class="meal" data-open="${r.id}" style="min-height:0"><b>Collation</b><span>${esc(r.n)}</span></button>` : ""; };
-  const days = [...Array(7)].map((_, d) => `<div class="day"><h3>${dayName(d)}</h3>${cell(d * 2)}${cell(d * 2 + 1)}${colLine(d)}${kcalLine(d)}</div>`).join("");
+  const dayLeft = (d) => { const k = dayKcal(d); if (!k) return ""; const left = goal - k; return goal ? `<span class="dleft ${left < 300 ? "low" : ""}">Reste ${L.FR(Math.max(0, left), 0)} cal</span>` : `<span class="dleft">≈ ${L.FR(k, 0)} cal</span>`; };
+  const days = [...Array(7)].map((_, d) => `<div class="day"><div class="dtop"><h3>${dayName(d)}</h3>${dayLeft(d)}</div>${cell(d * 2)}${cell(d * 2 + 1)}${colLine(d)}</div>`).join("");
   const cooks = plan.info.map((x) => {
     const r = BYID[x.id];
     const when = x.cook.day < 0 ? dayName(-1) + " soir (avant le début)" : dayName(x.cook.day) + " soir";
@@ -3862,8 +3923,8 @@ function rMenu() {
     ${expiryBox()}
     ${(() => { const c = menuCost(), b = Number(S.reg.budget) || 0; return `<p style="margin:0 0 10px"><b>Coût estimé de la semaine : ${L.FR(c, 0)} $</b>${b ? ` <span style="color:${c > b ? "var(--red)" : "var(--green)"};font-weight:700">(budget ${L.FR(b, 0)} $${c > b ? " — dépassé de " + L.FR(c - b, 0) + " $" : " — respecté"})</span>` : ""}</p>`; })()}
     ${frigoNote()}
-    <div class="row" style="margin-bottom:14px">${plan.empty ? `<button class="btn red" data-go="menu-auto">Compléter automatiquement</button>` : ""}
-      <button class="btn" data-go="epicerie">Voir la liste d'épicerie</button><button class="btn sm" data-go="menu-clear">Recommencer</button></div>
+    <div class="mbtns">${plan.empty ? `<button class="btn red" data-go="menu-auto">Compléter automatiquement</button>` : ""}
+      <button class="btn" data-go="menu-mince">🥗 Menu Minceur</button><button class="btn" data-go="epicerie">Voir la liste d'épicerie</button><button class="btn" data-go="menu-clear">Recommencer</button></div>
     <div class="days">${days}</div>
     <h2>Quoi cuisiner, et quand</h2>${cooks}
     ${colMenuBox()}
@@ -6164,7 +6225,7 @@ function rCol() {
       <span class="row" style="gap:6px"><button class="btn sm" data-colate="${r.id}" title="Ajouter 1 portion à ce que j'ai mangé aujourd'hui (Suivi)">🍴 J'en mange</button><button class="btn sm" data-colhide="${r.id}" title="Ne plus me la proposer">Enlever</button>
       <button class="btn sm ${on ? "" : "red"}" data-coltg="${r.id}">${on ? "✓ Dans ma liste" : "+ Ajouter"}</button></span></div></article>`; };
   // while searching, the results come right under the search bar
-  const colTop = `    <p class="lead">Pour le sac à lunch : des collations simples qui <b>se gardent à la température de la pièce</b>, <b>sans noix ni arachides</b> (permis à l'école), faites d'aliments vrais, sans rien de chimique. Celles qui profitent des spéciaux de la semaine sont en premier. Touche « Enlever » pour celles qui ne te conviennent pas.</p>
+  const colTop = `    <details class="small mute" style="margin:0 0 10px"><summary>Pour le sac à lunch : sans noix, se gardent à la température de la pièce</summary><p class="small mute" style="margin:4px 0 0">Faites d'aliments vrais, sans rien de chimique. Celles qui profitent des spéciaux de la semaine sont en premier. Touche « Enlever » pour celles qui ne te conviennent pas.</p></details>
     <div class="card" style="margin-bottom:12px">
       <div class="grid3">
         <div><label class="f" for="colPers">Personnes</label><select id="colPers" data-colcfg="pers">${opts(1, 12, c.pers)}</select></div>
@@ -8560,7 +8621,7 @@ document.addEventListener("click", (e) => {
   }
   if (t.id === "syncGo") return syncNow(true);
   if (t.id === "syncOff") { Sync.disconnect(); syncState = ""; toast("Synchro arrêtée sur cet appareil"); return rReg(); }
-  if (t.id === "dropGo") { show("reglages", false); return setTimeout(() => { const el = $("#dropTop"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 120); }
+  if (t.id === "dropGo") { show("reglages", false); return setTimeout(() => { const el = $("#dropTop"); if (el && el.parentNode.tagName === "DETAILS") el.parentNode.open = true; if (el) el.scrollIntoView({ behavior: "smooth" }); }, 120); }
   if (t.dataset.dropdel) {
     const [wk, mag] = t.dataset.dropdel.split("|"), w = (S.drop || {})[wk];
     if (w && confirm(`Enlever la circulaire déposée de ${mag} ?`)) { w.items = w.items.filter((x) => x.mag !== mag); delete w.mags[mag]; if (!Object.keys(w.mags).length) delete S.drop[wk]; rankCache = null; save(); rReg(); toast(`Circulaire de ${mag} enlevée`); }

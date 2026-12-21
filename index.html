@@ -2707,21 +2707,18 @@ function pepsiCard() {
 }
 // picture of a special: the item cut from the flyer, else the flyer's photo, else the ingredient's photo
 function spPic(sp) {
-  // a real photo: the item cut from the flyer (when ready, it replaces the fallback), the flyer's own photo,
-  // the ingredient's photo, else the photo of a recipe made with it (never an empty box)
-  const fallback = () => {
-    const r = REC.find((x) => x.p === sp.ing && (REPO_PH.has(x.id) || Photos.url(x.id))) || REC.find((x) => (x.i || []).some(([k]) => k === sp.ing) && (REPO_PH.has(x.id) || Photos.url(x.id)));
-    const ru = r ? Photos.url(r.id) || "photos/" + r.id + ".jpg" : "";
-    const recImg = ru ? `<img src="${ru}" alt="" loading="lazy" style="object-fit:cover;padding:0">` : `<span>${esc(sp.txt || (ING[sp.ing] || {}).n || "")}</span>`;
-    const onerr = ru ? `this.onerror=null;this.style.objectFit='cover';this.style.padding='0';this.src='${ru}'` : `this.remove()`;
-    if (sp.img && AIS.photos !== "off") return `<img src="${esc(sp.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="${onerr}">`;
-    const w = WEB["ing:" + sp.ing]; if (w && w.url && AIS.photos !== "off") return `<img src="${esc(w.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="${onerr}">`;
-    return recImg;
-  };
+  // only the flyer's own picture of the item (never a dish); if it does not load, it is reloaded a few times
+  const fallback = () => sp.img && AIS.photos !== "off"
+    ? `<img src="${esc(sp.img)}" alt="${esc(sp.txt || "")}" loading="lazy" referrerpolicy="no-referrer" onerror="pfImgRetry(this)">`
+    : `<span>${esc(sp.txt || (ING[sp.ing] || {}).n || "")}</span>`;
   if (sp.box && sp.pdf) { const u = flyerImg(sp); return u ? `<div class="ph fl"><img src="${u}" alt=""></div>` : `<div class="ph fl" data-crop="${cropKey(sp)}">${fallback()}</div>`; }
   const f = fallback();
   return `<div class="ph fl${f.startsWith("<span") ? " ph-empty" : ""}">${f}</div>`;
 }
+// a flyer picture that failed: try again after 2, 6 then 15 s (a weak network or a slow flyer server), then show the name
+window.pfImgRetry = (img) => { const n = Number(img.dataset.retry || 0); if (n >= 3) { const sp = document.createElement("span"); sp.textContent = img.alt || ""; img.replaceWith(sp); return; }
+  img.dataset.retry = n + 1; const src = img.src.replace(/([?&])pfr=\d+/, "").replace(/[?&]$/, "");
+  setTimeout(() => { img.src = src + (src.includes("?") ? "&" : "?") + "pfr=" + (n + 1); }, [2000, 6000, 15000][n]); };
 // one special as a card: picture, store, name, price, button, and the big price tag with its note
 function dealCard(sp, v, sub, btn) {
   const ing = ING[sp.ing];

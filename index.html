@@ -311,6 +311,23 @@ details.fold2{margin:10px 0}
 .deal .tag.big{margin-top:4px}
 @media (max-width:380px){.card.deal{grid-template-columns:72px minmax(0,1fr) auto}.deal .dpic{width:72px;height:72px}}
 details.kgoal>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;cursor:pointer}details.kgoal>summary::-webkit-details-marker{display:none}
+/* Suivi 2070 layout (Gemini): day bar, calories card, tabs, tiles */
+.daybar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.daymid{text-align:center;flex:1}.daymid h1{margin:0;font-size:clamp(24px,6vw,32px)}
+.daylbl{font-weight:700;color:var(--green);text-transform:capitalize;font-size:14px}
+.daynav{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-size:24px;font-weight:700;color:inherit;flex:none}
+.daynav:disabled{opacity:.3}
+.card.sucal{margin-bottom:4px}
+.tiles2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.card.tile{display:flex;flex-direction:column;gap:4px;padding:14px}
+.tile .tlbl{font-size:13px;font-weight:700;color:var(--mute)}
+.tile .tval{font-size:28px;font-weight:900;line-height:1.1}.tile .tval small{font-size:14px;font-weight:600;color:var(--mute)}
+.drops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.drop{height:26px;border-radius:8px 8px 12px 12px;border:1px solid var(--line);background:transparent}
+.drop.on{background:linear-gradient(180deg,#7dd3fc,#38bdf8);border-color:#38bdf8;box-shadow:0 0 8px rgba(56,189,248,.45)}
+.pills{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.pill{border:1px solid var(--line);background:transparent;border-radius:999px;min-height:32px;font-weight:700;font-size:13px;color:inherit;opacity:.7}
+.pill.on{background:rgba(52,211,153,.18);border-color:var(--green);color:var(--green);opacity:1}
 /* LOOK "2070" (default; design by Gemini for Benoit, adapted to this app's classes). Réglages → Apparence → Classique brings back the red flyer look */
 :root[data-look=glass]{color-scheme:dark;
  --pf-navy:#0d1b3e;--pf-navy-deep:#070f24;--pf-teal:#0f766e;--pf-teal-bright:#14b8a6;--pf-mint:#34d399;--pf-amber:#fbbf24;--pf-amber-warm:#f59e0b;
@@ -423,6 +440,11 @@ details.kgoal>summary{list-style:none;display:flex;justify-content:space-between
 :root[data-look=glass] .tag.big.c-o,:root[data-look=glass] .tag.big.c-r{--tc:#fb923c;--tbg:rgba(249,115,22,.20);--tbd:rgba(251,146,60,.74);--tgl:rgba(249,115,22,.30)}
 :root[data-look=glass] .tag.big.c-n{--tc:#94a3b8;--tbg:rgba(148,163,184,.16);--tbd:rgba(148,163,184,.45);--tgl:rgba(148,163,184,.12)}
 :root[data-look=glass] details.fold2>summary::after{color:var(--pf-mint)}
+:root[data-look=glass] .daylbl{color:var(--pf-mint)}
+:root[data-look=glass] .daynav{background:var(--pf-glass-elevated);border-color:var(--pf-border);box-shadow:var(--pf-shine-top)}
+:root[data-look=glass] .tile .tval{background:linear-gradient(90deg,#fff 40%,#a7f3d0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+:root[data-look=glass] .tile .tval small{-webkit-text-fill-color:#94a3b8}
+:root[data-look=glass] .pill.on{box-shadow:0 0 10px rgba(52,211,153,.25)}
 </style>
 </head>
 <body><script>
@@ -3103,14 +3125,25 @@ function checkApk() {
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const isAndroid = () => /android/i.test(navigator.userAgent);
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+// one-touch install (Chrome / Samsung Internet on Android, computers): the browser's own "Install app" prompt
+let PWA_PROMPT = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); PWA_PROMPT = e; if (["reglages", "speciaux"].includes(S.view)) render(S.view); });
+window.addEventListener("appinstalled", () => { PWA_PROMPT = null; toast("Panier futé est installé : il est dans tes applications"); if (["reglages", "speciaux"].includes(S.view)) render(S.view); });
+async function pwaInstall() {
+  if (!PWA_PROMPT) return toast("Ouvre le menu ⋮ du navigateur, puis « Installer l'application »");
+  const p = PWA_PROMPT; PWA_PROMPT = null;
+  try { p.prompt(); const r = await p.userChoice; if (r && r.outcome !== "accepted") PWA_PROMPT = p; } catch (e) {}
+  render(S.view);
+}
 function installCard(where) {
   if (IN_APP) return where === "reglages" ? `<h2>App Android</h2><p class="small">Tu utilises l'app Panier futé ${esc(window.PFAndroid.version ? window.PFAndroid.version() : "")}. Tes pas viennent de Samsung Health.</p>` : "";
   checkApk();
-  if (where === "top" && (S.instHide || standalone() || !(isAndroid() || isIOS()) || (isAndroid() && !apkReady))) return "";
-  const android = `${apkReady ? `<a class="btn red" href="${APP_APK}" download style="display:inline-block;text-decoration:none">📲 Télécharger l'app Android</a>
-      <p class="small" style="margin:6px 0 0">Ouvre le fichier téléchargé → <b>Paramètres</b> → permettre <b>cette source</b> → <b>Installer</b>. Avec l'app, tes pas de Samsung Health se mettent tout seuls.</p>` : `<p class="small mute" style="margin:0">L'app Android s'en vient.</p>`}`;
+  if (where === "top" && (S.instHide || standalone() || !(isAndroid() || isIOS()) || (isAndroid() && !apkReady && !PWA_PROMPT))) return "";
+  const one = PWA_PROMPT && !standalone() ? `<button class="btn red wide" data-pwainst="1" style="margin:0 0 6px">📲 Installer en 1 clic</button><p class="small mute" style="margin:0 0 10px">Panier futé s'ajoute tout seul dans tes applications, avec son icône.</p>` : "";
+  const android = one + `${apkReady ? `<a class="btn ${one ? "" : "red"}" href="${APP_APK}" download style="display:inline-block;text-decoration:none">📲 Télécharger l'app Android</a>
+      <p class="small" style="margin:6px 0 0">${one ? "<b>Ou</b> la vraie app Android (pour les pas de Samsung Health) : " : ""}Ouvre le fichier téléchargé → <b>Paramètres</b> → permettre <b>cette source</b> → <b>Installer</b>. Avec l'app, tes pas de Samsung Health se mettent tout seuls.</p>` : `<p class="small mute" style="margin:0">L'app Android s'en vient.</p>`}`;
   const ios = `<p class="small" style="margin:0"><b>Sur iPhone :</b> dans Safari, touche <b>Partager</b> (le carré avec la flèche ⬆️), puis <b>« Sur l'écran d'accueil »</b>. Panier futé s'ouvre ensuite comme une app.</p>`;
-  const body = isIOS() ? ios : isAndroid() ? android : android + `<div style="margin-top:8px">${ios}</div>`;
+  const body = isIOS() ? ios : isAndroid() ? android : (one || android) + `<div style="margin-top:8px">${ios}</div>`;
   return `<div class="card" style="margin:10px 0;border:2px solid var(--red)">
     <div class="row" style="justify-content:space-between;align-items:center"><b>📲 Installer Panier futé sur ton cell</b>${where === "top" ? `<button class="btn sm" data-insthide="1" aria-label="Ne plus afficher">✕</button>` : ""}</div>
     <div style="margin-top:8px">${body}</div></div>`;
@@ -4725,27 +4758,51 @@ function suRing(tot, goal, over, prot, mac, n) {
       <div class="kv"><b>${L.FR(tot, 0)}</b><small>/ ${L.FR(goal, 0)} cal</small></div></div>
     <div class="km">${bar("Protéines", prot, pT, "#34d399")}${mac.n ? bar("Glucides", mac.c, cT, "#fbbf24") + bar("Lipides", mac.l, lT, "#38bdf8") : ""}</div></div>`;
 }
+// Suivi tiles (design by Gemini): water + pills today, weight + goal for the body, steps + burn for moving
+function suTiles(d) {
+  const n = suEau(d), t = (S.pil || {})[d] || {}, np = PILLS.filter(([k]) => t[k]).length;
+  return `<div class="tiles2">
+    <div class="card tile"><span class="tlbl">💧 Eau · 250 ml</span><div class="tval">${n} <small>/ 8</small></div>
+      <div class="drops">${Array.from({ length: Math.max(8, n + 1) }, (_, i) => `<button class="drop ${i < n ? "on" : ""}" data-sueau="${i + 1}" aria-label="${i + 1} verres"></button>`).join("")}</div></div>
+    <div class="card tile"><span class="tlbl">💊 Pilules</span><div class="tval">${np} <small>/ 3</small></div>
+      <div class="pills">${PILLS.map(([k, nm]) => `<button class="pill ${t[k] ? "on" : ""}" data-supil="${k}" aria-pressed="${!!t[k]}">${nm}</button>`).join("")}</div></div></div>
+    ${suNet(d) ? `<div class="card" style="margin-bottom:12px;padding:10px 14px">${suNet(d)}</div>` : ""}`;
+}
+function suBodyTiles(W, u) {
+  const last = W[W.length - 1], m = W.filter((x) => x.d >= addDays(today(), -30)), diff = m.length > 1 ? m[m.length - 1].v - m[0].v : 0;
+  const T = (S.taille || []).slice().sort((a, b) => a.d.localeCompare(b.d)), tl = T[T.length - 1], n = myNumbers();
+  return `<div class="tiles2">
+    <div class="card tile"><span class="tlbl">⚖️ Poids</span><div class="tval">${last ? suFmt(last.v) + ` <small>${u}</small>` : "—"}</div><span class="small mute">${m.length > 1 ? `${diff <= 0 ? "−" : "+"}${suFmt(Math.abs(diff))} ${u} en 30 jours` : last ? frDate(last.d) : "pèse-toi le matin"}</span></div>
+    <div class="card tile"><span class="tlbl">🎯 Objectif</span><div class="tval">${Number(S.kcalJour) ? L.FR(S.kcalJour, 0) + " <small>cal</small>" : "—"}</div><span class="small mute">${tl ? `Taille : ${suFmt(tl.v)} ${waistU()}` : n ? `Maintien ≈ ${L.FR(n.maint, 0)} cal` : "par jour"}</span></div></div>`;
+}
+function suMoveTiles(d) {
+  const st = (S.pas || {})[d], burn = dayBurn(d), ex = exoDone(d);
+  return `<div class="tiles2">
+    <div class="card tile"><span class="tlbl">👣 Pas</span><div class="tval">${st ? L.FR(st, 0) : "—"}</div><span class="small mute">${S.pasApp === "on" ? "Samsung Health" : st ? "aujourd'hui" : "pas encore notés"}</span></div>
+    <div class="card tile"><span class="tlbl">🔥 Brûlé</span><div class="tval">${burn ? L.FR(burn, 0) + " <small>cal</small>" : "—"}</div><span class="small mute">${ex ? "avec l'exercice" : "corps + pas"}</span></div></div>`;
+}
 function rSuivi() {
   suIds(); autoGoalRun();
   const d = suDay || today(), goal = suGoal(), meals = suMeals(d), tot = suTot(d), prot = meals.reduce((t, x) => t + (Number(x.p) || 0), 0), mac = suMac(meals);
   const u = S.poidsU || "lb", W = suWeights(), wDay = W.find((x) => x.d === d), n = myNumbers();
   const pct = goal ? Math.min(100, Math.round((tot / goal) * 100)) : 0, over = goal && tot > goal;
   const r = suRes;
-  $("#v-suivi").innerHTML = `<h1>Suivi</h1>
-    <p class="lead">Prends en photo tout ce que tu manges : l'IA compte les calories. Pèse-toi chaque matin. Le tableau et le bilan de l'année se font tout seuls.</p>
-    <div class="card" data-fold="jour" data-ft="🍽️ Ce que je mange" style="border:3px solid #2e8b47;padding:12px;margin-bottom:12px">
-      <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap">
-        <button class="btn sm" data-sud="-1" aria-label="Jour d'avant">‹</button>
-        <b style="font-size:18px;text-align:center;text-transform:capitalize">${suDayName(d)}</b>
-        <button class="btn sm" data-sud="1" aria-label="Jour d'après" ${d >= today() ? "disabled" : ""}>›</button></div>
-      ${d !== today() ? `<div style="text-align:center;margin-top:4px"><button class="btn sm" data-sud="0">Revenir à aujourd'hui</button></div>` : ""}
+  const tab = ["jour", "corps", "bouger", "tend"].includes(S.suTab) ? S.suTab : "jour";
+  $("#v-suivi").innerHTML = `<div class="daybar"><button class="daynav" data-sud="-1" aria-label="Jour d'avant">‹</button>
+      <div class="daymid"><h1>Suivi</h1><div class="daylbl">${suDayName(d)}</div>${d !== today() ? `<button class="textlink" data-sud="0" style="min-height:0;padding:2px 0">Revenir à aujourd'hui</button>` : ""}</div>
+      <button class="daynav" data-sud="1" aria-label="Jour d'après" ${d >= today() ? "disabled" : ""}>›</button></div>
+    <div class="card sucal">
       ${goal ? suRing(tot, goal, over, prot, mac, n) : `<div style="margin-top:10px;font-size:26px;font-weight:900;text-align:center">${L.FR(tot, 0)} cal</div>`}
       ${goal ? `
         <p class="small" style="margin:0;text-align:center">${over && n && n.kid ? `<b style="color:#b7791f">${L.FR(tot - goal, 0)} cal de plus que le repère</b> <span class="mute">(correct si c\u2019est la faim et de bons aliments)</span>` : over ? `<b style="color:var(--red)">${L.FR(tot - goal, 0)} cal de trop</b>` : `<b style="color:var(--green)">Il reste ${L.FR(goal - tot, 0)} cal</b>`} · ${L.FR(prot, 0)} g de protéines${n ? ` (vise ≈ ${n.prot} g)` : ""}</p>`
-        : `<p class="small mute" style="margin:4px 0 0;text-align:center">Mets ton objectif de calories dans l'onglet Minceur pour voir ce qui reste.</p>`}
+        : `<p class="small mute" style="margin:4px 0 0;text-align:center">Mets ton objectif de calories dans Suivi → Corps pour voir ce qui reste.</p>`}
       ${mac.n ? `<p class="small" style="margin:4px 0 0;text-align:center">${goal ? "" : `Glucides <b>${L.FR(mac.c, 0)} g</b> · lipides <b>${L.FR(mac.l, 0)} g</b> · `}Fibres <b>${L.FR(mac.fb, 0)} g</b> <span class="mute">(vise ≈ 30 g)</span>${mac.n < meals.length ? `<span class="mute"> · ${meals.length - mac.n} repas sans détail</span>` : ""}</p>` : ""}
+    </div>
+    <div class="segtabs" role="tablist" aria-label="Suivi">${[["jour", "Aujourd'hui"], ["corps", "Corps"], ["bouger", "Bouger"], ["tend", "Tendances"]].map(([k, t]) => `<button role="tab" data-sutab="${k}" aria-selected="${tab === k}">${t}</button>`).join("")}</div>
+    ${tab === "jour" ? `${suTiles(d)}
+    <div class="card" style="margin-bottom:12px">
+      <h2 style="margin:0 0 6px">Ce que je mange</h2>
       ${suCoach(d)}
-      ${suNet(d)}${suWater(d)}
       ${aiOn() ? suHintBox() : ""}
       ${aiOn() ? `<div class="row" style="gap:8px;margin-top:12px;justify-content:center"><label class="btn red" for="suShot">${suBusy ? "L'IA regarde…" : "📷 Photo de ce que je mange"}</label><input type="file" id="suShot" accept="image/*" capture="environment" hidden ${suBusy ? "disabled" : ""}>
         <label class="btn sm" for="suPick">🖼️ Choisir une photo</label><input type="file" id="suPick" accept="image/*" hidden ${suBusy ? "disabled" : ""}></div>`
@@ -4781,9 +4838,9 @@ function rSuivi() {
           <label class="small" style="flex:1;min-width:70px">Lipides (g)<input type="number" id="suMl" inputmode="numeric" min="0" max="500" placeholder="option"></label>
           <label class="small" style="flex:1;min-width:70px">Fibres (g)<input type="number" id="suMf" inputmode="numeric" min="0" max="150" placeholder="option"></label>
           <button class="btn sm red">Ajouter</button></form></details>
-    </div>
-
-    <div class="card" data-fold="poids" data-ft="⚖️ Mon profil, mon poids et mon but" style="margin-bottom:12px">
+    </div>` : ""}
+    ${tab === "corps" ? `${suBodyTiles(W, u)}
+    <div class="card" style="margin-bottom:12px">
 
       <b>Mon poids ${d === today() ? "ce matin" : "du " + frDate(d)}</b>
       <form id="suPoids" class="row" style="margin-top:8px;align-items:center;flex-wrap:nowrap"><input type="number" id="suPv" inputmode="decimal" step="0.1" min="40" max="900" value="${wDay ? suFmt(wDay.v) : ""}" placeholder="${W.length ? suFmt(W[W.length - 1].v) : u === "lb" ? "ex. 210" : "ex. 95"}" style="max-width:120px">
@@ -4797,13 +4854,9 @@ function rSuivi() {
       ${Number(S.kcalJour) ? `<details class="kgoal"><summary><span><b style="font-size:20px">${L.FR(S.kcalJour, 0)}</b> calories par jour</span><span class="textlink" style="min-height:0;padding:0">Modifier</span></summary>` : ""}
       <form id="kcalForm" class="row" style="margin:8px 0 4px;align-items:center;flex-wrap:nowrap"><input type="number" id="kcalJour" inputmode="numeric" min="1000" max="4000" step="50" placeholder="ex. 1800" value="${Number(S.kcalJour) || ""}" style="max-width:110px"><span class="small">calories par jour</span><button class="btn sm red">OK</button></form>
       ${Number(S.kcalJour) ? "</details>" : `<p class="small mute" style="margin:0">Mets-le une fois : il sert au cercle de calories, au menu Minceur et à ce qui reste chaque jour.</p>`}`}
-    </div>
-    ${exoCard(d)}
-    ${realBurnCard()}
-    ${suWeekCard()}
-    ${suCharts()}
-    ${suTable()}
-    ${suYearCard()}
+    </div>` : ""}
+    ${tab === "bouger" ? `${suMoveTiles(d)}${exoCard(d)}${realBurnCard()}` : ""}
+    ${tab === "tend" ? `${suWeekCard()}${suCharts()}${suTable()}${suYearCard()}` : ""}
     ${suTools()}`;
   suFolds(tot, goal);
   suHydrate();
@@ -4814,7 +4867,7 @@ function suFolds(tot, goal) {
   foldCards("suivi", { jour: `${L.FR(tot, 0)}${goal ? " / " + L.FR(goal, 0) : ""} cal`, poids: lw ? `${suFmt(lw.v)} ${u}` : "" });
 }
 // cards with data-fold in a tab fold to a title bar; open[k] is kept in S.folds[tab]; FOLD_OPEN: open the first time
-const FOLD_OPEN = { suivi: ["jour"], minceur: [] };
+const FOLD_OPEN = { suivi: ["jour", "burn", "sem", "courbes"], minceur: [] };
 const foldIsOpen = (tab, k) => { const o = (S.folds || {})[tab] || {}; return k in o ? o[k] : FOLD_OPEN[tab].includes(k); };
 function foldCards(tab, sum) {
   for (const el of document.querySelectorAll(`#v-${tab} [data-fold]`)) {
@@ -8264,6 +8317,8 @@ document.addEventListener("click", (e) => {
   if (d.colg) { S.colG = d.colg; S.colF = d.colg === "drink" ? "Breuvages" : ""; S.drF = ""; colLimit = 40; save(false); return rCol(); }
   if (d.drf !== undefined) { S.drF = d.drf; colLimit = 40; save(false); return rCol(); }
   if (d.colmore) { colLimit += 40; return rCol(); }
+  if (d.pwainst) return pwaInstall();
+  if (d.sutab) { S.suTab = d.sutab; save(false); return rSuivi(); }
   if (d.sptab) { S.spTab = d.sptab; save(false); return rSpec(); }
   if (d.insthide) { S.instHide = 1; save(false); return render(S.view); }
   if (d.setlook) { document.documentElement.dataset.look = d.setlook; try { localStorage.setItem("panierfute.look", d.setlook); } catch (e) {} return render(S.view); }

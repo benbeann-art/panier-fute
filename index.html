@@ -5032,7 +5032,7 @@ function rSuivi() {
       ${meals.length ? `<div style="margin-top:12px">${meals.map((x) => `<div class="row" style="align-items:center;gap:8px;flex-wrap:nowrap;padding:6px 0;border-top:1px solid var(--line,#ddd)">
           ${x.ph ? `<button class="suth" data-suzoom="${x.id}" aria-label="Voir la photo" style="border:0;padding:0;background:none;flex:none"><img data-mph="${x.id}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:8px;background:#ddd"></button>` : `<span style="width:56px;height:56px;border-radius:8px;background:#eee;display:flex;align-items:center;justify-content:center;flex:none">🍽️</span>`}
           <div style="flex:1;min-width:0"><b>${esc(x.n || "Repas")}</b><div class="small mute">${x.t ? x.t + " · " : ""}${x.g ? L.FR(x.g, 0) + " g · " : ""}${L.FR(Number(x.k) || 0, 0)} cal · ${L.FR(Number(x.p) || 0, 0)} g prot.</div>${x.c != null ? `<div class="small mute">${L.FR(x.c, 0)} g gluc. · ${L.FR(x.l || 0, 0)} g lip. · ${L.FR(x.fb || 0, 0)} g fibres</div>` : ""}${x.c != null && kcalOff(Number(x.k) || 0, macroKcal(x)) ? `<div class="small" style="color:#b7791f;margin-top:2px">⚠️ Ces protéines, glucides et lipides font ≈ ${L.FR(macroKcal(x), 0)} cal, pas ${L.FR(Number(x.k) || 0, 0)}. <button class="btn sm" data-sufixk="${x.id}" style="min-height:30px;padding:2px 10px">Mettre ${L.FR(macroKcal(x), 0)} cal</button></div>` : ""}</div>
-          <button class="btn sm" data-sudel="${x.id}" aria-label="Enlever">✕</button></div>`).join("")}</div>` : `<p class="small mute" style="margin:10px 0 0;text-align:center">Rien de noté ${d === today() ? "aujourd'hui" : "cette journée-là"}.</p>`}
+          <button class="btn sm" data-suedit="${x.id}" aria-label="Modifier">✏️</button><button class="btn sm" data-sudel="${x.id}" aria-label="Enlever">✕</button></div>${suEditId === x.id ? suEditForm(x) : ""}`).join("")}</div>` : `<p class="small mute" style="margin:10px 0 0;text-align:center">Rien de noté ${d === today() ? "aujourd'hui" : "cette journée-là"}.</p>`}
       ${suFrequent(d)}${suRecipePicker(d)}
       <details style="margin-top:10px"><summary class="btn sm" style="display:inline-block">✏️ Écrire un repas sans photo</summary>
         <form id="suManual" class="row" style="gap:8px;margin-top:8px;align-items:end"><label class="small" style="flex:2;min-width:140px">Ce que j'ai mangé<input id="suMn" maxlength="80" placeholder="ex. 2 toasts au beurre d'arachide" required></label>
@@ -6340,6 +6340,17 @@ function dipCard(r) {
     <div class="chips">${dipOpts(r).map((d) => `<button class="chip" data-dip="${r.id}|${d[0]}" aria-pressed="${on.includes(d[0])}">${on.includes(d[0]) ? "✓ " : ""}${d[1]}</button>`).join("")}</div></div>`;
 }
 const PICK = { vin_rouge: "🍷 Mon choix : Wallaroo Trail Shiraz (Australie, 1 L)" };
+// ---------- edit a meal already noted in Suivi ----------
+let suEditId = null;
+function suEditForm(x) {
+  const v = (n) => (n == null || n === "" ? "" : Math.round(Number(n) || 0));
+  const f = (id, lab, val, max) => `<label class="small" style="flex:1;min-width:80px">${lab}<input type="number" id="${id}" inputmode="numeric" min="0" max="${max}" value="${val}"></label>`;
+  return `<form id="suEdit" class="card" style="margin:4px 0 8px;padding:10px"><b>✏️ Modifier ce repas</b>
+    <div class="row" style="gap:8px;margin-top:6px;align-items:end"><label class="small" style="flex:2;min-width:140px">Nom<input id="suEn" maxlength="80" value="${esc(x.n || "")}" required></label>${f("suEg", "Poids (g)", v(x.g), 5000)}</div>
+    <div class="row" style="gap:8px;margin-top:6px;align-items:end">${f("suEk", "Calories", v(x.k), 5000)}${f("suEp", "Protéines (g)", v(x.p), 300)}</div>
+    <div class="row" style="gap:8px;margin-top:6px;align-items:end">${f("suEc", "Glucides (g)", v(x.c), 600)}${f("suEl", "Lipides (g)", v(x.l), 300)}${f("suEf", "Fibres (g)", v(x.fb), 150)}</div>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm red" type="submit">Enregistrer</button><button class="btn sm" type="button" data-sueditno="1">Annuler</button></div></form>`;
+}
 function afterChange() { render(S.view); if (S.open) openRec(S.open); }
 // ---------- SNACKS (Collations): healthy, nut-free, keep at room temperature in the lunch bag ----------
 const COL_F = ["Fruits et légumes", "Sans cuisson", "Maison au four"], DRINK_F = ["Breuvages", "Boissons alcoolisées"];
@@ -8616,6 +8627,8 @@ document.addEventListener("click", (e) => {
   if (d.suadd) return suAdd();
   if (d.suclear) { suRes = null; suPhoto = null; suMsg = ""; return rSuivi(); }
   if (d.sufixk) { const x = (S.repas || []).find((m) => m.id === d.sufixk), mk = x && macroKcal(x); if (x && mk != null) { x.k = mk; save(); toast(`Corrigé : ${L.FR(mk, 0)} cal`); rSuivi(); } return; }
+  if (d.suedit) { suEditId = suEditId === d.suedit ? null : d.suedit; return rSuivi(); }
+  if (d.sueditno) { suEditId = null; return rSuivi(); }
   if (d.sudel) { const x = (S.repas || []).find((m) => m.id === d.sudel); if (!x || !confirm(`Enlever « ${x.n || "ce repas"} » (${L.FR(Number(x.k) || 0, 0)} cal) ?`)) return; S.repas = S.repas.filter((m) => m.id !== d.sudel); if (x.ph && !x.phid && !S.repas.some((m) => m.phid === x.id)) MealPh.del(x.id); save(); return rSuivi(); }
   if (d.super) { suPer = Number(d.super); return rSuivi(); }
   if (d.suall) { suAll = !suAll; return rSuivi(); }
@@ -8991,6 +9004,13 @@ document.addEventListener("submit", (e) => {
     const nm = ($("#kNom").value || "").trim().slice(0, 20); if (nm) S.nomProfil = nm; profOpen = false; keepProfile(); save();
     toast(`≈ ${L.FR(kidNeeds(S.prof).kcal, 0)} calories par jour pour grandir en santé`); return render(S.view); }
   if (e.target.id === "kcalForm") { e.preventDefault(); const v = Math.round(Number($("#kcalJour").value) || 0); S.kcalJour = v >= 800 && v <= 5000 ? v : 0; save(); toast(S.kcalJour ? `Objectif : ${S.kcalJour} calories par jour` : "Objectif enlevé"); return render(S.view); }
+  if (e.target.id === "suEdit") { e.preventDefault(); const x = (S.repas || []).find((m) => m.id === suEditId); if (!x) return;
+    const num = (id) => { const t = $(id).value; return t === "" ? null : Math.max(0, Math.round(Number(t) || 0)); };
+    x.n = $("#suEn").value.trim().slice(0, 80) || x.n; x.k = num("#suEk") || 0; x.p = num("#suEp") || 0;
+    const g = num("#suEg"); if (g) x.g = g; else delete x.g;
+    const c = num("#suEc"), l = num("#suEl"), fb = num("#suEf");
+    if (c != null || l != null || fb != null) { x.c = c || 0; x.l = l || 0; x.fb = fb || 0; } else { delete x.c; delete x.l; delete x.fb; }
+    suEditId = null; save(); toast(`Repas corrigé : ${L.FR(x.k, 0)} cal`); return rSuivi(); }
   if (e.target.id === "suManual") { e.preventDefault(); const d = suDay || today(), n = $("#suMn").value.trim().slice(0, 80), k = Math.round(Number($("#suMk").value) || 0), p = Math.round(Number($("#suMp").value) || 0); if (!n) return;
     const mc = ["#suMc", "#suMl", "#suMf"].map((x) => $(x).value), hasM = mc.some((v) => v !== ""), [c, l, fb] = mc.map((v) => Math.max(0, Math.round(Number(v) || 0)));
     S.repas = (S.repas || []).concat({ id: d + "-" + Date.now().toString(36), d, t: d === today() ? new Date().toTimeString().slice(0, 5) : "", n, k, p, ...(hasM ? { c, l, fb } : {}) }); save(); toast(`Ajouté : ${L.FR(k, 0)} cal`); return rSuivi(); }

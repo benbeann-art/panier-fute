@@ -2,7 +2,7 @@
 // The app is served by Benoit's computer: when it is off or asleep, the phone gets no answer at all, so a request that takes
 // more than a few seconds falls back to the saved copy instead of leaving the app hanging.
 // Two caches: the app itself (renewed with each version) and the files it reads (specials, photos, videos: kept between versions).
-const CACHE = "panierfute-v3.26.51", FILES_CACHE = "panierfute-files";
+const CACHE = "panierfute-v3.26.52", FILES_CACHE = "panierfute-files";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "fond-haut.webp", "icons/tab-speciaux.webp", "icons/tab-menu.webp", "icons/tab-epicerie.webp", "icons/tab-recettes.webp", "icons/tab-minceur.webp", "icons/tab-suivi.webp", "icons/tab-collations.webp", "icons/tab-maison.webp"];
 const WAIT_MS = 3000;
 let downAt = 0; // last time the computer did not answer: for a while, answer from the copy right away (the network still updates it)

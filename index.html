@@ -460,6 +460,8 @@ details.kgoal>summary{list-style:none;display:flex;justify-content:space-between
 :root[data-look=glass] nav.tabs button[aria-current=page] svg{transform:translateY(-2px);filter:drop-shadow(0 0 8px rgba(var(--pf-mint-rgb),.75))}
 :root[data-look=glass] nav.tabs button[aria-current=page]::after{content:"";position:absolute;bottom:4px;width:18px;height:2.5px;border-radius:4px;background:linear-gradient(90deg,var(--pf-mint),var(--pf-amber));box-shadow:0 0 8px var(--pf-mint)}
 nav.tabs button:has(.ticon) svg{display:none}
+.chip.hc-foie{background:#fde7ea;border-color:#e8a1ad;color:#8a1c2e}.chip.hc-mince{background:#e3f5e8;border-color:#8fcf9f;color:#1d6b33}
+:root[data-look=glass] .chip.hc-foie{background:rgba(255,120,140,.16);border-color:rgba(255,140,160,.5);color:#ffb3c0}:root[data-look=glass] .chip.hc-mince{background:rgba(var(--pf-mint-rgb),.16);border-color:rgba(var(--pf-mint-rgb),.5);color:var(--pf-mint)}
 .chip[data-dip][aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 :root[data-look=glass] .chip[data-dip][aria-pressed=true]{background:rgba(var(--pf-mint-rgb),.22);border-color:var(--pf-mint);color:var(--pf-mint)}
 nav.tabs .ticon{display:block;width:32px;height:32px;object-fit:contain;opacity:.8;filter:saturate(.85);transition:transform var(--pf-ease),filter var(--pf-ease),opacity var(--pf-ease)}
@@ -4656,6 +4658,7 @@ const FOIE_BAD = new Set(["vin_rouge", "vin_blanc", "vin_rose", "biere", "rhum_b
   "saumon", "truite", "crevettes", "tofu", "amandes_moulues", "fromage_raclette", "kd"]); // the last row: what Benoit doesn't eat
 const SWEET = { sucre: 2, cassonade: 1, miel: 1 }; // more than this (in the 12-portion recipe) = too sweet for the liver
 const foieBad = (r) => (r._base || r.i).some(([k, q]) => FOIE_BAD.has(k) || (SWEET[k] != null && q > SWEET[k]));
+const healthChips = (r) => (isFoie(r) ? `<span class="chip hc-foie">🫀 Foie</span>` : "") + (!r.col && isMince(r) ? `<span class="chip hc-mince">🥗 Minceur</span>` : "");
 const isFoie = (r) => !foieBad(r) && ((r.g || []).includes("foie") || (!r.col && (r.g || []).includes("minceur")));
 function tagsOf(r) {
   if (r._g) return r._g;
@@ -6049,7 +6052,7 @@ function recCard(r, mine, you) {
   mine = mine || [];
     const s = scoreOf(r.id), on = S.menu.includes(r.id);
     return `<article class="rec"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button>${s.save > 0.5 ? `<span class="savebadge">−${L.FR(s.save, 0)} $ avec les spéciaux</span>` : ""}</div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
-      <div class="chips">${r.ia ? `<span class="chip sp">Nouvelle (IA)</span>` : ""}${S.aime[r.id] === 1 ? `<span class="chip">J'aime</span>` : ""}<span class="chip">${esc(r.c)}</span><span class="chip">Lunch : ${LUNCH[r.l][0]}</span><span class="chip">${fmtTime(r.t)}</span>${kcalChip(r)}${you ? youChip(r) : ""}
+      <div class="chips">${r.ia ? `<span class="chip sp">Nouvelle (IA)</span>` : ""}${S.aime[r.id] === 1 ? `<span class="chip">J'aime</span>` : ""}<span class="chip">${esc(r.c)}</span><span class="chip">Lunch : ${LUNCH[r.l][0]}</span><span class="chip">${fmtTime(r.t)}</span>${kcalChip(r)}${healthChips(r)}${you ? youChip(r) : ""}
       ${mine.map((n) => `<span class="chip" style="background:var(--red);color:#fff;border-color:var(--red)">✓ ${esc(n)}</span>`).join("")}
       ${s.hits.filter((h) => !mine.includes(ING[h.id].n.split(" (")[0])).slice(0, 3).map((h) => `<span class="chip sp">${esc(ING[h.id].n.split(" (")[0])} ${noteTxt(h.cote)}/10</span>`).join("")}</div>
       <div class="foot"><span class="small">${s.save > 0.5 ? "" : `<span class="mute">Pas de spécial</span>`}</span>
@@ -6085,6 +6088,7 @@ function rRec() {
   if (S.cat) pool = pool.filter((r) => r.c === S.cat);
   if (S.cuis) pool = pool.filter((r) => (r.o || "Monde") === S.cuis);
   if (S.tag === "sg") pool = pool.filter((r) => !isBanned(r, new Set(BANS.gluten[1])));
+  else if (S.tag === "foiemince") pool = pool.filter((r) => isFoie(r) && isMince(r));
   else if (S.tag) pool = pool.filter((r) => tagsOf(r).includes(S.tag));
   const selNames = (r) => S.rf === "sel" ? r.i.filter((l) => S.sel.includes(l[0])).map((l) => ING[l[0]].n.split(" (")[0]) : [];
   const card = (r) => recCard(r, selNames(r), true);
@@ -6104,11 +6108,11 @@ function rRec() {
       <div class="chips"><span class="chip">${esc(r.c)}</span><span class="chip">Lunch : ${LUNCH[r.l][0]}</span><span class="chip">${fmtTime(r.t)}</span></div>
       <div class="foot"><button class="btn sm" data-open="${r.id}">Voir</button><button class="btn sm red" data-keep="${r.id}">Garder dans l'app</button></div></article>`).join("")}</div>` : ""}
     <div class="seg" role="group" aria-label="Quelles recettes">${(S.sel.length ? [["sel", `Avec mes choix (${S.sel.length})`]] : []).concat([["spec", "Avec les spéciaux"]]).concat([["ia", `Nouvelles IA (${REC.filter((r) => r.ia).length})`], ["mes", `Mes recettes (${S.mes.length})`], ["aime", "J'aime"], ["all", `Toutes (${REC.length})`]]).map(([k, t]) => `<button data-rf="${k}" aria-pressed="${S.rf === k}">${t}</button>`).join("")}</div>
-    <details class="card fold2 rfilt" ${S.cat || S.cuis || S.tag ? "open" : ""}><summary>Filtres${S.cat || S.cuis || S.tag ? ` <span class="small" style="color:var(--green)">· ${[S.cat, S.cuis, S.tag && { vite: "Vite fait", sante: "Santé", foie: "Foie en santé", vege: "Végé", sg: "Sans gluten" }[S.tag]].filter(Boolean).map(esc).join(" · ")}</span>` : ` <span class="small mute">catégorie, cuisine, genre</span>`}</summary>
+    <details class="card fold2 rfilt" ${S.cat || S.cuis || S.tag ? "open" : ""}><summary>Filtres${S.cat || S.cuis || S.tag ? ` <span class="small" style="color:var(--green)">· ${[S.cat, S.cuis, S.tag && { vite: "Vite fait", sante: "Santé", foie: "Foie en santé", foiemince: "Foie + minceur", vege: "Végé", sg: "Sans gluten" }[S.tag]].filter(Boolean).map(esc).join(" · ")}</span>` : ` <span class="small mute">catégorie, cuisine, genre</span>`}</summary>
     <div class="grid2" style="margin-top:10px">
       <select id="cat" aria-label="Catégorie"><option value="">Toutes les catégories</option>${cats.map((c) => `<option ${c === S.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
       <select id="cuis" aria-label="Cuisine"><option value="">Toutes les cuisines</option>${CUIS.map((c) => `<option ${c === S.cuis ? "selected" : ""}>${c}</option>`).join("")}</select></div>
-    <div class="seg" role="group" aria-label="Genre de recette" style="margin-top:8px">${[["", "Toutes"], ["vite", "Vite fait (30 min)"], ["sante", "Santé"], ["foie", "🫀 Foie en santé"], ["vege", "Végé"], ["sg", "Sans gluten"]].map(([k, t]) => `<button data-tagf="${k}" aria-pressed="${(S.tag || "") === k}">${t}</button>`).join("")}</div></details>
+    <div class="seg" role="group" aria-label="Genre de recette" style="margin-top:8px">${[["", "Toutes"], ["vite", "Vite fait (30 min)"], ["sante", "Santé"], ["foie", "🫀 Foie en santé"], ["foiemince", "🫀🥗 Foie + minceur"], ["vege", "Végé"], ["sg", "Sans gluten"]].map(([k, t]) => `<button data-tagf="${k}" aria-pressed="${(S.tag || "") === k}">${t}</button>`).join("")}</div></details>
     ${S.rf === "mes" && !pool.length ? `<div class="empty" style="margin-top:12px">Les recettes que tu mets au menu restent ici.</div>` : ""}
     ${S.rf === "sel" ? `<p class="small" style="margin:10px 0 0">Recettes qui utilisent tes articles choisis, celles qui en utilisent le plus en premier. « + Ajouter » met la recette au menu et tous ses ingrédients dans la liste d'épicerie.</p>` : ""}
     ${S.rf === "ia" && !pool.length ? `<div class="empty" style="margin-top:12px">Pas encore de recettes inventées. Elles arrivent chaque semaine${aiOn() ? ", ou appuie sur « Me suggérer » ci-dessus" : ""}.</div>` : ""}
@@ -6276,7 +6280,7 @@ function openRec(id) {
       <label class="btn sm" for="myPhoto" title="Ou glisse une photo sur l'image">📷 Mettre ma photo</label><input type="file" id="myPhoto" accept="image/*" hidden>
       ${MYPH[r.id] && Photos.url(r.id) ? `<button class="btn sm" id="myPhotoDel">Enlever ma photo</button>` : ""}
       ${AI.imageReady(AIS).length ? `<button class="btn sm" id="photoNew">${Photos.url(r.id) ? "Refaire la photo IA" : "Photo faite par l'IA"}</button>` : ""}<span class="mute" id="photoMsg"></span></div>
-    <div class="chips">${r.imp ? `<span class="chip sp">Importée${r.src && r.src !== "Importée" ? " : " + esc(r.src) : ""}</span>` : r.ia ? `<span class="chip sp">Nouvelle recette (IA)</span>` : ""}<span class="chip">${esc(r.col ? r.sc : r.c)}</span><span class="chip">${fmtTime(r.t)}</span>${r.col ? `<span class="chip">Sans noix</span>` : ""}${s.save > 0.5 ? `<span class="chip sp">−${L.FR(s.save, 0)} $ avec les spéciaux</span>` : ""}</div>
+    <div class="chips">${r.imp ? `<span class="chip sp">Importée${r.src && r.src !== "Importée" ? " : " + esc(r.src) : ""}</span>` : r.ia ? `<span class="chip sp">Nouvelle recette (IA)</span>` : ""}<span class="chip">${esc(r.col ? r.sc : r.c)}</span>${healthChips(r)}<span class="chip">${fmtTime(r.t)}</span>${r.col ? `<span class="chip">Sans noix</span>` : ""}${s.save > 0.5 ? `<span class="chip sp">−${L.FR(s.save, 0)} $ avec les spéciaux</span>` : ""}</div>
     <h2>${esc(r.n)}</h2>
     <p class="small" style="margin:-4px 0 8px">Voir d'autres versions de ce plat : <a href="${webSearch("ricardocuisine.com", r.n)}" target="_blank" rel="noopener">Ricardo</a> · <a href="${webSearch("recettes.qc.ca", r.n)}" target="_blank" rel="noopener">Recettes du Québec</a></p>
     ${r.why ? `<p class="small" style="margin:0 0 8px"><b>Pourquoi pour toi :</b> ${esc(r.why)}</p>` : ""}

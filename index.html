@@ -460,6 +460,7 @@ details.kgoal>summary{list-style:none;display:flex;justify-content:space-between
 :root[data-look=glass] nav.tabs button[aria-current=page] svg{transform:translateY(-2px);filter:drop-shadow(0 0 8px rgba(var(--pf-mint-rgb),.75))}
 :root[data-look=glass] nav.tabs button[aria-current=page]::after{content:"";position:absolute;bottom:4px;width:18px;height:2.5px;border-radius:4px;background:linear-gradient(90deg,var(--pf-mint),var(--pf-amber));box-shadow:0 0 8px var(--pf-mint)}
 nav.tabs button:has(.ticon) svg{display:none}
+.hcx{margin-left:6px;white-space:nowrap;font-size:.95em;letter-spacing:1px}
 .chip.hc-foie{background:#fde7ea;border-color:#e8a1ad;color:#8a1c2e}.chip.hc-mince{background:#e3f5e8;border-color:#8fcf9f;color:#1d6b33}
 :root[data-look=glass] .chip.hc-foie{background:rgba(255,120,140,.16);border-color:rgba(255,140,160,.5);color:#ffb3c0}:root[data-look=glass] .chip.hc-mince{background:rgba(var(--pf-mint-rgb),.16);border-color:rgba(var(--pf-mint-rgb),.5);color:var(--pf-mint)}
 .chip[data-dip][aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -4658,8 +4659,22 @@ const FOIE_BAD = new Set(["vin_rouge", "vin_blanc", "vin_rose", "biere", "rhum_b
   "saumon", "truite", "crevettes", "tofu", "amandes_moulues", "fromage_raclette", "kd"]); // the last row: what Benoit doesn't eat
 const SWEET = { sucre: 2, cassonade: 1, miel: 1 }; // more than this (in the 12-portion recipe) = too sweet for the liver
 const foieBad = (r) => (r._base || r.i).some(([k, q]) => FOIE_BAD.has(k) || (SWEET[k] != null && q > SWEET[k]));
-const healthChips = (r) => (isFoie(r) ? `<span class="chip hc-foie">🫀 Foie</span>` : "") + (!r.col && isMince(r) ? `<span class="chip hc-mince">🥗 Minceur</span>` : "");
-const isFoie = (r) => !foieBad(r) && ((r.g || []).includes("foie") || (!r.col && (r.g || []).includes("minceur")));
+// snacks and drinks: light (150 cal or less) and no alcohol = minceur; that and nothing bad for the liver = foie
+const colLight = (r) => r.col && !isAlcool(r) && (() => { const x = kcalOf(r); return x.ok && x.k <= 150; })();
+const isFoie = (r) => !foieBad(r) && ((r.g || []).includes("foie") || (!r.col && (r.g || []).includes("minceur")) || colLight(r));
+const isMinceAny = (r) => (r.col ? colLight(r) : isMince(r));
+const healthChips = (r) => (isFoie(r) ? `<span class="chip hc-foie">🫀 Foie</span>` : "") + (isMinceAny(r) ? `<span class="chip hc-mince">🥗 Minceur</span>` : "");
+// the 🫀 / 🥗 marks next to every recipe, snack or drink name anywhere in the app
+function markHealth() {
+  for (const el of document.querySelectorAll("[data-open]:not(.pic):not(.thumb):not(.zbtn):not(.btn):not([data-hc])")) {
+    const r = BYID[el.dataset.open]; el.dataset.hc = "1"; if (!r) continue;
+    const f = isFoie(r), m = isMinceAny(r); if (!f && !m) continue;
+    const t = el.classList.contains("meal") ? el.querySelector("b") || el : el; // menu slots: next to "Dîner / Souper / Collation" (the name is cut to 2 lines)
+    t.insertAdjacentHTML("beforeend", `<span class="hcx" aria-label="${[f && "bonne pour le foie", m && "minceur"].filter(Boolean).join(" et ")}">${f ? "🫀" : ""}${m ? "🥗" : ""}</span>`);
+  }
+}
+let hcRaf = 0;
+new MutationObserver(() => { if (!hcRaf && BYID && Object.keys(BYID).length) hcRaf = requestAnimationFrame(() => { hcRaf = 0; markHealth(); }); }).observe(document.documentElement, { childList: true, subtree: true });
 function tagsOf(r) {
   if (r._g) return r._g;
   const g = new Set(r.g || []);
@@ -6052,7 +6067,7 @@ function recCard(r, mine, you) {
   mine = mine || [];
     const s = scoreOf(r.id), on = S.menu.includes(r.id);
     return `<article class="rec"><div class="picw picw"><button class="pic" data-open="${r.id}" aria-label="Ouvrir la recette">${pic(r)}</button><button class="zbtn" data-zoom="${r.id}" aria-label="Agrandir la photo"><span>⤢</span></button>${s.save > 0.5 ? `<span class="savebadge">−${L.FR(s.save, 0)} $ avec les spéciaux</span>` : ""}</div><button class="nm" data-open="${r.id}">${esc(r.n)}</button>
-      <div class="chips">${r.ia ? `<span class="chip sp">Nouvelle (IA)</span>` : ""}${S.aime[r.id] === 1 ? `<span class="chip">J'aime</span>` : ""}<span class="chip">${esc(r.c)}</span><span class="chip">Lunch : ${LUNCH[r.l][0]}</span><span class="chip">${fmtTime(r.t)}</span>${kcalChip(r)}${healthChips(r)}${you ? youChip(r) : ""}
+      <div class="chips">${r.ia ? `<span class="chip sp">Nouvelle (IA)</span>` : ""}${S.aime[r.id] === 1 ? `<span class="chip">J'aime</span>` : ""}<span class="chip">${esc(r.c)}</span><span class="chip">Lunch : ${LUNCH[r.l][0]}</span><span class="chip">${fmtTime(r.t)}</span>${kcalChip(r)}${you ? youChip(r) : ""}
       ${mine.map((n) => `<span class="chip" style="background:var(--red);color:#fff;border-color:var(--red)">✓ ${esc(n)}</span>`).join("")}
       ${s.hits.filter((h) => !mine.includes(ING[h.id].n.split(" (")[0])).slice(0, 3).map((h) => `<span class="chip sp">${esc(ING[h.id].n.split(" (")[0])} ${noteTxt(h.cote)}/10</span>`).join("")}</div>
       <div class="foot"><span class="small">${s.save > 0.5 ? "" : `<span class="mute">Pas de spécial</span>`}</span>

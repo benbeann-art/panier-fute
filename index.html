@@ -3259,7 +3259,7 @@ const frDate = (d) => FRDATE.format(new Date(d + "T12:00"));
 // ---------- SETTINGS ----------
 // ---------- the Android app (Panier futé in a real app: same site + the steps of Samsung Health) ----------
 const IN_APP = !!window.PFAndroid;
-const APP_VERSION = "1.0.2", APP_APK = "apps/PanierFute-v" + APP_VERSION + ".apk";
+const APP_VERSION = "1.0.3", APP_APK = "apps/PanierFute-v" + APP_VERSION + ".apk";
 let apkReady = null; // does the app file exist on the site yet?
 function checkApk() {
   if (apkReady !== null || IN_APP) return;

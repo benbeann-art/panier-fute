@@ -3259,7 +3259,21 @@ const frDate = (d) => FRDATE.format(new Date(d + "T12:00"));
 // ---------- SETTINGS ----------
 // ---------- the Android app (Panier futé in a real app: same site + the steps of Samsung Health) ----------
 const IN_APP = !!window.PFAndroid;
-const APP_VERSION = "1.0.4", APP_APK = "apps/PanierFute-v" + APP_VERSION + ".apk";
+const APP_VERSION = "1.0.5", APP_APK = "apps/PanierFute-v" + APP_VERSION + ".apk";
+// in-app update (app 1.0.5+): the app downloads the new version itself, then Android asks to confirm
+let appUpdTxt = "";
+window.pfUpdate = (st, v) => {
+  appUpdTxt = st === "progress" ? `⬇️ Téléchargement… ${v} %` : st === "ready" ? "✅ Téléchargée : confirme « Mettre à jour »" : "";
+  if (st === "error") toast("La mise à jour n'a pas pu se télécharger : " + (v || "erreur") + ". Réessaie.", 6000);
+  document.querySelectorAll("[data-appupd]").forEach((b) => { b.textContent = appUpdTxt || `⬆️ Mettre à jour l'app (${APP_VERSION})`; });
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-appupd]");
+  if (!b || !(window.PFAndroid && window.PFAndroid.update)) return; // older app: the link opens Chrome
+  e.preventDefault(); e.stopPropagation();
+  if (appUpdTxt) return;
+  window.pfUpdate("progress", 0); window.PFAndroid.update(APP_APK_URL);
+}, true);
 const APP_APK_URL = "https://github.com/benbeann-art/panier-fute/raw/main/" + APP_APK;
 const appInstalledVersion = () => { try { return String(window.PFAndroid.version() || ""); } catch (e) { return ""; } };
 const verLess = (a, b) => { const x = String(a || "0").split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
@@ -3286,8 +3300,9 @@ function installCard(where) {
   if (IN_APP) {
     const have = appInstalledVersion(), old = verLess(have, APP_VERSION);
     // the WebView can't download files itself: the github.com link opens in Chrome, which downloads the new app
-    const upd = old ? `<a class="btn red wide" href="${APP_APK_URL}" style="display:block;text-align:center;text-decoration:none;margin:6px 0">⬆️ Mettre à jour l'app (${APP_VERSION})</a>
-      <p class="small" style="margin:4px 0 0">Chrome télécharge la nouvelle version. Touche ensuite le fichier téléchargé → <b>Mettre à jour</b>. Tes recettes et ton suivi restent là.</p>` : "";
+    const native = !!(window.PFAndroid && window.PFAndroid.update);
+    const upd = old ? `<a class="btn red wide" href="${APP_APK_URL}" data-appupd="1" style="display:block;text-align:center;text-decoration:none;margin:6px 0">${appUpdTxt || `⬆️ Mettre à jour l'app (${APP_VERSION})`}</a>
+      <p class="small" style="margin:4px 0 0">${native ? "La nouvelle version se télécharge toute seule ; Android te demande juste de confirmer <b>Mettre à jour</b>. La 1re fois, il demande aussi de permettre <b>cette source</b> : active-le, puis reviens." : "Chrome télécharge la nouvelle version. Touche ensuite le fichier téléchargé → <b>Mettre à jour</b>. À partir de la prochaine version, ce bouton fera tout seul."} Tes recettes et ton suivi restent là.</p>` : "";
     if (where === "top") return old && S.view !== "reglages" ? `<div class="card" style="margin:10px 0;border:2px solid var(--red)"><b>⬆️ Nouvelle version de l'app : ${APP_VERSION}</b> <span class="small mute">(tu as ${esc(have || "une ancienne")})</span>${upd}</div>` : "";
     return where === "reglages" ? `<h2>App Android</h2><p class="small">Tu utilises l'app Panier futé ${esc(have)}${old ? "" : " (la plus récente)"}. Tes pas viennent de Samsung Health.</p>${upd}` : "";
   }
@@ -3317,6 +3332,8 @@ if (IN_APP) {
 }
 // Réglages (Gemini): every section folds into a neat group with an icon; the open ones are remembered
 const REG_ICO = [[/intelligence/i, "🤖"], [/photos/i, "🖼️"], [/famille/i, "👨‍👩‍👧"], [/magasins/i, "🏪"], [/circulaire/i, "📰"], [/rappel/i, "🔔"], [/allées/i, "🛒"], [/synchro/i, "🔄"], [/transférer/i, "📦"], [/app android/i, "📲"]];
+// a waiting app update is never hidden in a closed group
+const body0HasUpd = (nodes) => nodes.some((n) => n.matches && (n.matches("[data-appupd]") || n.querySelector("[data-appupd]")));
 function regGroups() {
   const root = $("#v-reglages"); if (!root) return;
   S.regOpen = S.regOpen || {};
@@ -3325,7 +3342,7 @@ function regGroups() {
     for (let n = h.nextElementSibling; n && n.tagName !== "H2"; n = n.nextElementSibling) grab.push(n);
     if (!grab.length) continue;
     const t = h.textContent.trim(), ico = (REG_ICO.find(([re]) => re.test(t)) || [0, "⚙️"])[1];
-    const d = document.createElement("details"); d.className = "card rgroup"; d.dataset.rg = t; if (S.regOpen[t]) d.open = true;
+    const d = document.createElement("details"); d.className = "card rgroup"; d.dataset.rg = t; if (S.regOpen[t] || body0HasUpd(grab)) d.open = true;
     const sm = document.createElement("summary"); sm.innerHTML = `<span class="rgi">${ico}</span><span class="rgt">${esc(t)}</span>`; if (h.id) sm.id = h.id;
     d.appendChild(sm); const body = document.createElement("div"); body.className = "rgbody"; grab.forEach((n) => body.appendChild(n)); d.appendChild(body);
     parent.replaceChild(d, h);

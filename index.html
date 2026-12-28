@@ -3260,6 +3260,9 @@ const frDate = (d) => FRDATE.format(new Date(d + "T12:00"));
 // ---------- the Android app (Panier futé in a real app: same site + the steps of Samsung Health) ----------
 const IN_APP = !!window.PFAndroid;
 const APP_VERSION = "1.0.4", APP_APK = "apps/PanierFute-v" + APP_VERSION + ".apk";
+const APP_APK_URL = "https://github.com/benbeann-art/panier-fute/raw/main/" + APP_APK;
+const appInstalledVersion = () => { try { return String(window.PFAndroid.version() || ""); } catch (e) { return ""; } };
+const verLess = (a, b) => { const x = String(a || "0").split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
 let apkReady = null; // does the app file exist on the site yet?
 function checkApk() {
   if (apkReady !== null || IN_APP) return;
@@ -3280,7 +3283,14 @@ async function pwaInstall() {
   render(S.view);
 }
 function installCard(where) {
-  if (IN_APP) return where === "reglages" ? `<h2>App Android</h2><p class="small">Tu utilises l'app Panier futé ${esc(window.PFAndroid.version ? window.PFAndroid.version() : "")}. Tes pas viennent de Samsung Health.</p>` : "";
+  if (IN_APP) {
+    const have = appInstalledVersion(), old = verLess(have, APP_VERSION);
+    // the WebView can't download files itself: the github.com link opens in Chrome, which downloads the new app
+    const upd = old ? `<a class="btn red wide" href="${APP_APK_URL}" style="display:block;text-align:center;text-decoration:none;margin:6px 0">⬆️ Mettre à jour l'app (${APP_VERSION})</a>
+      <p class="small" style="margin:4px 0 0">Chrome télécharge la nouvelle version. Touche ensuite le fichier téléchargé → <b>Mettre à jour</b>. Tes recettes et ton suivi restent là.</p>` : "";
+    if (where === "top") return old && S.view !== "reglages" ? `<div class="card" style="margin:10px 0;border:2px solid var(--red)"><b>⬆️ Nouvelle version de l'app : ${APP_VERSION}</b> <span class="small mute">(tu as ${esc(have || "une ancienne")})</span>${upd}</div>` : "";
+    return where === "reglages" ? `<h2>App Android</h2><p class="small">Tu utilises l'app Panier futé ${esc(have)}${old ? "" : " (la plus récente)"}. Tes pas viennent de Samsung Health.</p>${upd}` : "";
+  }
   checkApk();
   if (where === "top" && (S.instHide || standalone() || !(isAndroid() || isIOS()) || (isAndroid() && !apkReady && !PWA_PROMPT))) return "";
   const one = PWA_PROMPT && !standalone() ? `<button class="btn red wide" data-pwainst="1" style="margin:0 0 6px">📲 Installer en 1 clic</button><p class="small mute" style="margin:0 0 10px">Panier futé s'ajoute tout seul dans tes applications, avec son icône.</p>` : "";

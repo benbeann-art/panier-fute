@@ -6438,12 +6438,33 @@ let suEstBusy = false;
 let suManOpen = false; // the "write a meal" box stays open while you use it
 document.addEventListener("toggle", (e) => { if (e.target && e.target.id === "suManBox") suManOpen = e.target.open; }, true);
 document.addEventListener("mousedown", (e) => { const b = e.target.closest && e.target.closest("form button:not([type=button])"); if (b && document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) e.preventDefault(); }, true);
+// what the app already knows about the words written (labels, its own recipes) goes to the AI first
+const SU_PIECE = { jambon_fn: "1 tranche ≈ 11 g (étiquette : 5 tranches = 55 g = 50 cal, 9 g de protéines)" };
+const SU_SKIP = new Set(["tranche", "tranches", "avec", "mange", "manger", "jai", "morceau", "morceaux", "petit", "petite", "grand", "grande", "gros", "grosse", "verre", "assiette", "sans", "pour", "dans", "une", "des", "les", "sur", "tasse", "cuillere", "portion", "demi", "moitie", "bout", "fait", "maison", "avec", "nature", "leger", "legere"]);
+function suRefs(text) {
+  const words = (t) => norm(t).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !SU_SKIP.has(w)).map((w) => w.replace(/(s|x)$/, ""));
+  const tw = new Set(words(text)); if (!tw.size) return [];
+  const score = (name) => { const nw = words(name); let n = 0; nw.forEach((w) => { if (tw.has(w)) n++; }); return nw.length ? Math.max(n / Math.max(1, Math.min(nw.length, 3)), tw.has(nw[0]) ? 0.6 : 0) + n * 0.01 : 0; };
+  const out = [];
+  Object.keys(ING).forEach((k) => { if (!NUT[k]) return; const sc = score(ING[k].n); if (sc >= 0.6) out.push([sc, k]); });
+  out.sort((a, b) => b[0] - a[0]);
+  const lines = out.slice(0, 6).map(([, k]) => { const [kc, pr] = NUT[k], u = ING[k].u; const per = u === "g" ? "par gramme" : u === "ml" ? "par ml" : u === "cs" ? "par cuillère à soupe" : u === "ct" ? "par cuillère à thé" : "par " + (u || "unité");
+    return `- ${ING[k].n} : ${Math.round(kc * 1000) / 1000} cal et ${Math.round(pr * 1000) / 1000} g de protéines ${per}${SU_PIECE[k] ? " ; " + SU_PIECE[k] : ""}`; });
+  const recs = [];
+  [...REC, ...(COL || [])].forEach((r) => { const sc = score(r.n); if (sc >= 0.75) recs.push([sc, r]); });
+  recs.sort((a, b) => b[0] - a[0]);
+  recs.slice(0, 3).forEach(([, r]) => { try { const k = kcalOf(r); if (k && k.k) lines.push(`- Recette de l'app « ${r.n} » : ${Math.round(k.k)} cal par portion${k.w ? ` (environ ${Math.round(k.w)} g)` : ""}`); } catch (e) {} });
+  return lines;
+}
 async function suEstimate(text, grams) {
   suEstBusy = true;
+  const refs = suRefs(text);
   const btn = document.querySelector("#suManual button.red"); if (btn) { btn.disabled = true; btn.innerHTML = '<span class="aispin"></span>L\'IA calcule…'; }
   try {
     const prompt = `Estime les valeurs nutritives de ce repas (Québec, portions normales) : « ${text} »${grams ? `, environ ${grams} g en tout` : ""}.
-Si des quantités sont écrites (ex. « 2 tranches », « 500 g »), utilise-les. Sinon, une portion normale pour un adulte.
+Si des quantités sont écrites (ex. « 2 tranches », « 500 g »), utilise-les et multiplie. Sinon, une portion normale pour un adulte.${refs.length ? `
+Valeurs connues de l'app (elles viennent des étiquettes des produits achetés : utilise-les en priorité au lieu de deviner) :
+${refs.join("\n")}` : ""}
 Réponds UNIQUEMENT par un objet JSON : {"g": grammes au total, "k": calories, "p": protéines en g, "c": glucides en g, "l": lipides en g, "fb": fibres en g}`;
     const j = AI.extractJSON(await askAI(prompt, { maxTokens: 600, json: true }), "object") || {};
     const num = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));

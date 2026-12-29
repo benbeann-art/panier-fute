@@ -576,6 +576,23 @@ nav.tabs button[aria-current=page] .ticon{opacity:1;filter:saturate(1.15) drop-s
 :root[data-look=glass] .rgi{background:rgba(var(--pf-mint-rgb),.12);border:1px solid var(--pf-border-mint)}
 :root[data-look=glass] .rgroup>summary::after{color:var(--pf-mint)}
 :root[data-look=glass] .rgbody>.card{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+/* AI working: a ring in the macro colors (protéines / glucides / lipides, 1/3 each) that turns */
+.aispin{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:6px;flex:none;
+  background:conic-gradient(#34d399 0 33.33%,#fbbf24 0 66.66%,#38bdf8 0);
+  -webkit-mask:radial-gradient(circle,transparent 40%,#000 42%);mask:radial-gradient(circle,transparent 40%,#000 42%);
+  animation:aispin .9s linear infinite}
+.aispin.big{width:44px;height:44px;vertical-align:middle;margin:0}
+@keyframes aispin{to{transform:rotate(360deg)}}
+.btn:has(>.aispin),label:has(>.aispin){background:#0b1a2e!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important;opacity:1!important}
+/* 🎤 dictation button inside every field you can write in (not in Réglages) */
+.micw{position:relative;display:block;min-width:0}
+.micw>input,.micw>textarea{width:100%;box-sizing:border-box;padding-right:44px!important}
+.fmic{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:inherit;font-size:19px;line-height:1;cursor:pointer;padding:0;opacity:.85;z-index:2}
+.micw.ta>.fmic{top:6px;transform:none}
+.micw.sm>input{padding-right:28px!important}
+.micw.sm>.fmic{width:26px;height:26px;font-size:14px;right:1px}
+.fmic.on{background:var(--red,#e33);opacity:1;animation:fmicP 1s ease-in-out infinite}
+@keyframes fmicP{50%{box-shadow:0 0 0 6px rgba(230,50,50,.25)}}
 </style>
 </head>
 <body><script>
@@ -3567,7 +3584,7 @@ async function readReceipt(files) {
   if (!files.length) return;
   if (invBusy && Date.now() - invBusyAt < 380000) return toast("L'IA lit déjà une photo, attends un peu");
   invBusy = true; invBusyAt = Date.now(); invMsg = "L'IA lit ton reçu… (1 à 4 minutes pour une longue facture)"; rHome();
-  const tick = setInterval(() => { const m = $("#invMsg"); if (!invBusy) return clearInterval(tick); if (m) m.innerHTML = `<b>L'IA lit ton reçu… ${Math.round((Date.now() - invBusyAt) / 1000)} s</b> (1 à 4 minutes pour une longue facture, garde l'app ouverte)`; }, 1000);
+  const tick = setInterval(() => { const m = $("#invMsg"); if (!invBusy) return clearInterval(tick); if (m) m.innerHTML = `<span class="aispin"></span><b>L'IA lit ton reçu… ${Math.round((Date.now() - invBusyAt) / 1000)} s</b> (1 à 4 minutes pour une longue facture, garde l'app ouverte)`; }, 1000);
   toast("Photo reçue : l'IA lit ta facture…", 5000);
   setTimeout(() => { const m = $("#invMsg"); if (m) m.scrollIntoView({ block: "center", behavior: "smooth" }); }, 50);
   const prompt = `Voici la photo d'un reçu d'épicerie du Québec. Lis chaque article acheté (sans en inventer), avec :
@@ -3973,7 +3990,7 @@ function rHome() {
         <input type="file" id="rcPhoto" accept="image/*" multiple hidden>
         <p class="small mute" style="margin:6px 0 0">Une photo par tablette. Pour en mettre plusieurs d'un coup, prends-les avec l'appareil photo du cell, puis « Choisir des photos ». Rien n'entre dans l'inventaire avant que tu touches « Ajouter à l'inventaire ». Le reçu ajoute tes achats et garde les vrais prix payés.</p>`
         : `<p class="small" style="margin:0">Ajoute ta clé Gemini dans Réglages pour que l'IA reconnaisse tes photos. En attendant, ajoute tes articles à la main.</p>`}
-      ${invMsg ? `<p class="small" id="invMsg" style="margin:8px 0 0"><b>${esc(invMsg)}</b></p>` : ""}
+      ${invMsg ? `<p class="small" id="invMsg" style="margin:8px 0 0">${invBusy ? '<span class="aispin"></span>' : ""}<b>${esc(invMsg)}</b></p>` : ""}
       <form id="invForm" class="row" style="margin-top:12px;flex-wrap:nowrap"><input type="text" id="invTxt" placeholder="Ajouter à la main : ex. lait, poulet, riz…" aria-label="Article"><button class="btn sm">Ajouter</button></form>
     </div>
     ${expiryBox().replace('<button class="btn sm" data-go="maison" style="margin-left:6px">Recettes pour les utiliser</button>', "")}
@@ -4237,7 +4254,7 @@ async function aiAddItem(text) {
   text = String(text || "").trim().slice(0, 80);
   if (!text || aiItemBusy) return;
   aiItemBusy = true;
-  const el = $("#sugg"); if (el) el.innerHTML = `<p class="small" style="margin:8px 0">L'IA cherche « ${esc(text)} » : nom, prix et spéciaux dans tes épiceries…</p>`;
+  const el = $("#sugg"); if (el) el.innerHTML = `<p class="small" style="margin:8px 0"><span class="aispin"></span>L'IA cherche « ${esc(text)} » : nom, prix et spéciaux dans tes épiceries…</p>`;
   const wk = weekKey(), stores = S.reg.stores.length ? S.reg.stores : L.STORES;
   const prompt = `Article d'épicerie demandé (peut être mal écrit) : « ${text} ».
 Cherche sur le web, pour la région de Montréal au Québec, aujourd'hui le ${today()} :
@@ -4953,7 +4970,7 @@ function plateCard() {
   return `<div class="card" id="plateCard" data-fold="photo" data-ft="📷 Calories de mon assiette" style="margin-bottom:12px;border:3px solid #2e8b47;padding:12px">
     <div style="font-weight:800;font-size:18px;margin-bottom:6px">📷 Combien de calories dans mon assiette ?</div>
     <p class="small mute" style="margin:0 0 8px">Prends ton plat en photo avant de manger : l'IA estime les calories et les protéines, et te dit si ça entre dans ton objectif.</p>
-    ${aiOn() ? `<div class="row" style="gap:8px"><label class="btn red" for="plateShot">${plateBusy ? "L'IA regarde ton assiette…" : "📷 Photo de mon assiette"}</label><input type="file" id="plateShot" accept="image/*" capture="environment" hidden ${plateBusy ? "disabled" : ""}>
+    ${aiOn() ? `<div class="row" style="gap:8px"><label class="btn red" for="plateShot">${plateBusy ? `<span class="aispin"></span>L'IA regarde ton assiette…` : "📷 Photo de mon assiette"}</label><input type="file" id="plateShot" accept="image/*" capture="environment" hidden ${plateBusy ? "disabled" : ""}>
       <label class="btn sm" for="platePick">🖼️ Choisir une photo</label><input type="file" id="platePick" accept="image/*" hidden ${plateBusy ? "disabled" : ""}></div>`
     : `<p class="small mute" style="margin:0">Ajoute ta clé Gemini dans Réglages (roue dentée) pour utiliser la photo.</p>`}
     ${plateMsg ? `<p class="small" style="margin:8px 0 0">${esc(plateMsg)}</p>` : ""}
@@ -5073,7 +5090,7 @@ function rSuivi() {
       <h2 style="margin:0 0 6px">Ce que je mange</h2>
       ${suCoach(d)}
       ${aiOn() ? suHintBox() : ""}
-      ${aiOn() ? `<div class="row" style="gap:8px;margin-top:12px;justify-content:center"><label class="btn red" for="suShot">${suBusy ? "L'IA regarde…" : "📷 Photo de ce que je mange"}</label><input type="file" id="suShot" accept="image/*" capture="environment" hidden ${suBusy ? "disabled" : ""}>
+      ${aiOn() ? `<div class="row" style="gap:8px;margin-top:12px;justify-content:center"><label class="btn red" for="suShot">${suBusy ? `<span class="aispin"></span>L'IA regarde…` : "📷 Photo de ce que je mange"}</label><input type="file" id="suShot" accept="image/*" capture="environment" hidden ${suBusy ? "disabled" : ""}>
         <label class="btn sm" for="suPick">🖼️ Choisir une photo</label><input type="file" id="suPick" accept="image/*" hidden ${suBusy ? "disabled" : ""}></div>`
         : `<p class="small mute" style="margin:10px 0 0">Ajoute ta clé Gemini dans Réglages (roue dentée) pour calculer avec une photo. Tu peux quand même écrire tes repas plus bas.</p>`}
       ${suMsg ? `<p class="small" style="margin:8px 0 0">${esc(suMsg)}</p>` : ""}
@@ -5099,7 +5116,7 @@ function rSuivi() {
           <div style="flex:1;min-width:0"><b>${esc(x.n || "Repas")}</b><div class="small mute">${x.t ? x.t + " · " : ""}${x.g ? L.FR(x.g, 0) + " g · " : ""}${L.FR(Number(x.k) || 0, 0)} cal · ${L.FR(Number(x.p) || 0, 0)} g prot.</div>${x.c != null ? `<div class="small mute">${L.FR(x.c, 0)} g gluc. · ${L.FR(x.l || 0, 0)} g lip. · ${L.FR(x.fb || 0, 0)} g fibres</div>` : ""}${x.c != null && kcalOff(Number(x.k) || 0, macroKcal(x)) ? `<div class="small" style="color:#b7791f;margin-top:2px">⚠️ Ces protéines, glucides et lipides font ≈ ${L.FR(macroKcal(x), 0)} cal, pas ${L.FR(Number(x.k) || 0, 0)}. <button class="btn sm" data-sufixk="${x.id}" style="min-height:30px;padding:2px 10px">Mettre ${L.FR(macroKcal(x), 0)} cal</button></div>` : ""}</div>
           <button class="btn sm" data-suedit="${x.id}" aria-label="Modifier">✏️</button><button class="btn sm" data-sudel="${x.id}" aria-label="Enlever">✕</button></div>${suEditId === x.id ? suEditForm(x) : ""}`).join("")}</div>` : `<p class="small mute" style="margin:10px 0 0;text-align:center">Rien de noté ${d === today() ? "aujourd'hui" : "cette journée-là"}.</p>`}
       ${suFrequent(d)}${suRecipePicker(d)}
-      <details style="margin-top:10px"><summary class="btn sm" style="display:inline-block">✏️ Écrire un repas sans photo</summary>
+      <details id="suManBox" style="margin-top:10px"${suManOpen ? " open" : ""}><summary class="btn sm" style="display:inline-block">✏️ Écrire un repas sans photo</summary>
         <form id="suManual" class="row" style="gap:8px;margin-top:8px;align-items:end"><label class="small" style="flex:2;min-width:140px">Ce que j'ai mangé<input id="suMn" maxlength="80" placeholder="ex. 2 toasts au beurre d'arachide" required></label>
           <label class="small" style="flex:1;min-width:80px">Grammes<input type="number" id="suMg" inputmode="numeric" min="0" max="5000" placeholder="option"></label>
           <label class="small" style="flex:1;min-width:80px">Calories<input type="number" id="suMk" inputmode="numeric" min="0" max="5000" placeholder="auto"></label>
@@ -5107,8 +5124,8 @@ function rSuivi() {
           <label class="small" style="flex:1;min-width:70px">Glucides (g)<input type="number" id="suMc" inputmode="numeric" min="0" max="900" placeholder="option"></label>
           <label class="small" style="flex:1;min-width:70px">Lipides (g)<input type="number" id="suMl" inputmode="numeric" min="0" max="500" placeholder="option"></label>
           <label class="small" style="flex:1;min-width:70px">Fibres (g)<input type="number" id="suMf" inputmode="numeric" min="0" max="150" placeholder="option"></label>
-          <button class="btn sm red">${suEstBusy ? "L'IA calcule…" : "Ajouter"}</button></form>
-        <p class="small mute" style="margin:6px 0 0">Pas de calories ? Laisse vide : l'IA calcule les calories, les protéines et le reste d'après ce que tu as écrit (et les grammes si tu les mets).</p></details>
+          <button class="btn sm red"${suEstBusy ? " disabled" : ""}>${suEstBusy ? `<span class="aispin"></span>L'IA calcule…` : "🤖 L'IA calcule"}</button></form>
+        <p class="small mute" style="margin:6px 0 0">Écris ce que tu as mangé et touche « L'IA calcule » : elle trouve les calories, les protéines et le reste d'après ce que tu as écrit (et les grammes si tu les mets). Si tu écris toi-même les calories, elle les garde.</p></details>
     </div>` : ""}
     ${tab === "corps" ? `${suBodyTiles(W, u)}
     <div class="card" style="margin-bottom:12px">
@@ -6418,8 +6435,12 @@ function dipCard(r) {
 const PICK = { vin_rouge: "🍷 Mon choix : Wallaroo Trail Shiraz (Australie, 1 L)" };
 // ---------- "Écrire un repas sans photo" without calories: the AI estimates them from the words (and the grams if given) ----------
 let suEstBusy = false;
+let suManOpen = false; // the "write a meal" box stays open while you use it
+document.addEventListener("toggle", (e) => { if (e.target && e.target.id === "suManBox") suManOpen = e.target.open; }, true);
+document.addEventListener("mousedown", (e) => { const b = e.target.closest && e.target.closest("form button:not([type=button])"); if (b && document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) e.preventDefault(); }, true);
 async function suEstimate(text, grams) {
-  suEstBusy = true; rSuivi();
+  suEstBusy = true;
+  const btn = document.querySelector("#suManual button.red"); if (btn) { btn.disabled = true; btn.innerHTML = '<span class="aispin"></span>L\'IA calcule…'; }
   try {
     const prompt = `Estime les valeurs nutritives de ce repas (Québec, portions normales) : « ${text} »${grams ? `, environ ${grams} g en tout` : ""}.
 Si des quantités sont écrites (ex. « 2 tranches », « 500 g »), utilise-les. Sinon, une portion normale pour un adulte.
@@ -6431,7 +6452,7 @@ Réponds UNIQUEMENT par un objet JSON : {"g": grammes au total, "k": calories, "
     if (!x.g) delete x.g;
     x.est = 1; // calculated by the AI: can be corrected with ✏️
     return x;
-  } finally { suEstBusy = false; }
+  } finally { suEstBusy = false; const b = document.querySelector("#suManual button.red"); if (b) { b.disabled = false; b.textContent = "🤖 L'IA calcule"; } }
 }
 // ---------- edit a meal already noted in Suivi ----------
 let suEditId = null;
@@ -6766,30 +6787,67 @@ function hydratePhotos() {
 
 // ---------- voice commands ("ajoute du lait", "minuterie 10 minutes", "qu'est-ce que je fais pour souper") ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let listening = false, recObj = null, voiceStop = null;
+let listening = false, recObj = null, voiceStop = null, dictField = null;
+// what was said goes into the field whose 🎤 was touched, otherwise it's a voice command
+const micOn = (on) => { const b = $("#micBtn"); if (b) b.classList.toggle("on", on && !dictField); document.querySelectorAll(".fmic.on").forEach((x) => x.classList.remove("on")); if (on && dictField && dictField.__mic) dictField.__mic.classList.add("on"); };
+function voiceDone(said) {
+  const f = dictField; dictField = null; micOn(false);
+  if (!said) return;
+  if (f && document.contains(f)) return fillField(f, said);
+  handleVoice(said);
+}
+function fillField(f, said) {
+  let v = said.trim();
+  if (f.type === "number") { const m = v.replace(/\s+(?=\d{3}\b)/g, "").match(/-?\d+(?:[.,]\d+)?/); if (!m) return toast("« " + said + " » : je n'ai pas entendu de chiffre."); v = m[0].replace(",", "."); f.value = v; }
+  else { if (f.tagName !== "TEXTAREA" && f.type !== "search") v = v.charAt(0).toUpperCase() + v.slice(1); const old = f.type === "search" ? "" : f.value.trim(); f.value = (old ? old + " " : "") + v; if (f.maxLength > 0) f.value = f.value.slice(0, f.maxLength); }
+  f.dispatchEvent(new Event("input", { bubbles: true })); f.dispatchEvent(new Event("change", { bubbles: true }));
+  try { f.focus({ preventScroll: true }); f.setSelectionRange && f.type !== "number" && f.setSelectionRange(f.value.length, f.value.length); } catch (e) {}
+}
+// fields that get a 🎤 : everything you can type in, except Réglages (keys, codes) and secret fields
+const MIC_SKIP = /cle|clé|key|token|pass|code|secret|sync/i;
+function addFieldMics() {
+  document.querySelectorAll('input:not([data-mic]), textarea:not([data-mic])').forEach((f) => {
+    f.dataset.mic = "1";
+    if (f.tagName === "INPUT" && !["text", "search", "number", ""].includes(f.getAttribute("type") || "")) return;
+    if (f.closest("#v-reglages, [data-nomic], .micw") || f.readOnly || f.disabled || MIC_SKIP.test((f.id || "") + " " + (f.name || "") + " " + (f.placeholder || "") + " " + (f.autocomplete || ""))) return;
+    const w = document.createElement("span"); w.className = "micw" + (f.tagName === "TEXTAREA" ? " ta" : "");
+    const pd = f.parentElement ? getComputedStyle(f.parentElement).display : "block";
+    if (pd.includes("flex")) { const fl = f.style.flex || getComputedStyle(f).flex || ""; w.style.flex = parseFloat(fl) > 0 ? fl : "1 1 auto"; }
+    if (f.type === "number") w.classList.add("sm");
+    if (f.style.minWidth) w.style.minWidth = f.style.minWidth;
+    if (f.style.width && !/%/.test(f.style.width)) { w.style.width = f.style.width; }
+    if (f.style.margin) { w.style.margin = f.style.margin; f.style.margin = "0"; }
+    f.parentNode.insertBefore(w, f); w.appendChild(f);
+    const b = document.createElement("button"); b.type = "button"; b.className = "fmic"; b.textContent = "🎤"; b.setAttribute("aria-label", "Dicter"); b.tabIndex = -1;
+    b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); if (listening) { if (voiceStop) voiceStop(); return; } dictField = f; voice(); });
+    f.__mic = b; w.appendChild(b);
+  });
+}
+let micRaf = 0;
+new MutationObserver(() => { if (!micRaf) micRaf = requestAnimationFrame(() => { micRaf = 0; addFieldMics(); }); }).observe(document.documentElement, { childList: true, subtree: true });
 // in the Android app: Google's speech dialog (reliable). In the browser: one listening session that waits for you (no on/off loop)
-window.pfVoice = (said) => { listening = false; const b = $("#micBtn"); if (b) b.classList.remove("on"); if (said == null) return toast("Le micro n'a pas pu démarrer."); if (said.trim()) handleVoice(said.trim()); };
+window.pfVoice = (said) => { listening = false; if (said == null) { dictField = null; micOn(false); return toast("Le micro n'a pas pu démarrer."); } voiceDone(said.trim()); };
 function voice() {
-  if (IN_APP && window.PFAndroid.listen) { try { if (!window.PFAndroid.canListen || window.PFAndroid.canListen()) { window.PFAndroid.listen(); return; } } catch (e) {} }
-  if (!SR) return toast("La commande vocale ne marche pas ici. Mets à jour l'app Android (Réglages) ou ouvre le site dans Chrome.");
+  if (IN_APP && window.PFAndroid.listen) { try { if (!window.PFAndroid.canListen || window.PFAndroid.canListen()) { micOn(true); window.PFAndroid.listen(); return; } } catch (e) {} }
+  if (!SR) { dictField = null; return toast("La commande vocale ne marche pas ici. Mets à jour l'app Android (Réglages) ou ouvre le site dans Chrome."); }
   if (listening) { if (voiceStop) voiceStop(); return; }
   // one listening session (never reopened): up to 6 s to start talking, closes 1.5 s after you stop
   let final = "", interim = "", lastT = 0, ended = false;
-  const t0 = Date.now(), mic = (on) => { const b = $("#micBtn"); if (b) b.classList.toggle("on", on); };
+  const t0 = Date.now(), mic = (on) => { if (on) micOn(true); else { const b = $("#micBtn"); if (b) b.classList.remove("on"); document.querySelectorAll(".fmic.on").forEach((x) => x.classList.remove("on")); } };
   const finish = () => { if (ended) return; ended = true; clearInterval(timer); listening = false; mic(false); voiceStop = null;
-    const said = (final.trim() || interim.trim()); if (said) handleVoice(said); else toast("Je n'ai rien entendu. Touche le micro et parle."); };
+    const said = (final.trim() || interim.trim()); if (said) voiceDone(said); else { dictField = null; toast("Je n'ai rien entendu. Touche le micro et parle."); } };
   const open = () => {
     const rec = new SR(); recObj = rec;
     rec.lang = "fr-CA"; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
     rec.onresult = (e) => { let it = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) { const t = r[0].transcript.trim(), f = final.trim(); final = f && t.toLowerCase().startsWith(f.toLowerCase()) ? t : (f + " " + t).trim(); interim = ""; } else it += r[0].transcript; } if (it) { interim = it; toast("… " + it); } lastT = Date.now(); };
-    rec.onerror = (e) => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { toast("Autorise le micro pour utiliser la voix (le site doit être en https)."); ended = true; clearInterval(timer); listening = false; mic(false); } else if (e.error === "network") toast("La voix a besoin d'Internet."); };
+    rec.onerror = (e) => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { toast("Autorise le micro pour utiliser la voix (le site doit être en https)."); dictField = null; ended = true; clearInterval(timer); listening = false; mic(false); } else if (e.error === "network") toast("La voix a besoin d'Internet."); };
     rec.onend = () => { if (ended) return; finish(); };
     rec.start();
   };
   const stopNow = () => { try { recObj && recObj.stop(); } catch (e) {} setTimeout(finish, 600); };
   const timer = setInterval(() => { const now = Date.now(); if (lastT ? now - lastT > 1500 : now - t0 > 6000) stopNow(); else if (now - t0 > 25000) stopNow(); }, 250);
-  listening = true; voiceStop = stopNow; mic(true); toast("Je t'écoute…");
-  try { open(); } catch (e) { clearInterval(timer); listening = false; mic(false); toast("Le micro n'a pas pu démarrer."); }
+  listening = true; voiceStop = stopNow; mic(true); toast(dictField ? "Parle, j'écris…" : "Je t'écoute…");
+  try { open(); } catch (e) { clearInterval(timer); listening = false; dictField = null; mic(false); toast("Le micro n'a pas pu démarrer."); }
 }
 function handleVoice(said) {
   const t = norm(said).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
@@ -9114,7 +9172,7 @@ document.addEventListener("submit", (e) => {
     const add = (x) => { S.repas = (S.repas || []).concat({ id: d + "-" + Date.now().toString(36), d, t: d === today() ? new Date().toTimeString().slice(0, 5) : "", n, ...x }); save(); toast(`Ajouté : ${L.FR(x.k, 0)} cal${x.p ? `, ${x.p} g prot.` : ""}`); rSuivi(); };
     if (kTxt !== "") return add({ k: Math.round(Number(kTxt) || 0), p: Math.round(Number($("#suMp").value) || 0), ...(g ? { g } : {}), ...(hasM ? { c, l, fb } : {}) });
     if (!aiOn()) return toast("Écris les calories, ou ajoute ta clé Gemini dans Réglages pour que l'IA les calcule", 5000);
-    suEstimate(n, g).then((x) => add(x)).catch((err) => toast("L'IA n'a pas pu calculer : " + (err.message || "erreur") + ". Écris les calories.", 6000));
+    suEstimate(n, g).then((x) => add(x)).catch((err) => { const f = $("#suMn"); if (f && !f.value) f.value = n; toast("L'IA n'a pas pu calculer : " + (err.message || "erreur") + ". Écris les calories.", 6000); });
     return; }
   if (e.target.id === "pasForm") { e.preventDefault(); const v = Math.round(Number($("#pasVal").value) || 0), d = suDay || today(); S.pas = S.pas || {}; if (v > 0) S.pas[d] = v; else delete S.pas[d]; save(); toast(v ? `${L.FR(v, 0)} pas : ≈ ${L.FR(stepKcal(v), 0)} cal` : "Pas effacés"); return rSuivi(); }
   if (e.target.id === "suRecForm") { e.preventDefault(); const r = BYID[suRecId], kc = r && kcalOf(r), g = Math.round(Number($("#suRecG").value) || 0), sg = r ? sideVals(r) : [], sgt = sg.reduce((t, v) => t + v, 0); if (!r || !kc || !kc.w || (!g && !sgt)) return;

@@ -4890,17 +4890,15 @@ function suCoach(d) {
   if (d !== today()) return "";
   const goal = suGoal(), r = tonightRecipe(); if (!goal || !r) return "";
   const meals = suMeals(d); if (meals.some((x) => x.rec === r.id)) return "";
-  const box = (inner) => `<div style="margin-top:10px;padding:10px;border-radius:12px;background:#eef6ff;border:1px solid #1f6fb2">${inner}</div>`;
-  if (new Date().getHours() < 15) return box(`<p class="small" style="margin:0">🍽️ <b>Ce soir : ${esc(r.n)}</b>. À partir de 15 h, le coach te dira combien de grammes te servir pour finir la journée pile sur ton objectif.</p>`);
+  // one small line: the name, the amount, and a little square to add it
+  const line = (sub, add) => `<div class="row" style="margin-top:10px;gap:10px;align-items:center;flex-wrap:nowrap;padding:8px 10px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.35))">
+    <div style="flex:1;min-width:0"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🍽️ <b>${esc(r.n)}</b></div><div class="small mute" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sub}</div></div>
+    ${add ? `<button class="btn sm red" data-coachok="${r.id}" aria-label="J'ai mangé ça" title="J'ai mangé ça" style="flex:none;width:40px;height:40px;min-height:0;padding:0;font-size:22px;line-height:1;border-radius:10px">＋</button>` : ""}</div>`;
+  if (new Date().getHours() < 15) return line("Ce soir · à 15 h, je te dis combien t'en servir", false);
   const left = goal - suTot(d);
-  if (left < 150) return box(`<p class="small" style="margin:0">🍽️ <b>Ce soir : ${esc(r.n)}</b><br>Il te reste ${left > 0 ? `seulement ${L.FR(left, 0)} cal` : "0 cal"}. Si tu as faim : une très petite portion avec une grosse salade verte ou des légumes (presque pas de calories), et un grand verre d'eau.</p>`);
+  if (left < 150) return line(`Ce soir · il te reste ${left > 0 ? L.FR(left, 0) : 0} cal : petite portion + légumes`, false);
   const c = coachPlan(r, left);
-  return box(`<b>🍽️ Coach du souper</b>
-    <p style="margin:4px 0 0">Ce soir : <b>${esc(r.n)}</b>. Il te reste <b>${L.FR(left, 0)} cal</b>.</p>
-    <p style="margin:4px 0 0;font-size:18px">Sers-toi <b>${L.FR(c.g, 0)} g</b>${c.sd ? c.sd.sides.map((x, i) => ` + <b>${L.FR(c.sg[i], 0)} g</b> de ${esc(x.name.toLowerCase())}`).join("") : ""}</p>
-    <p class="small" style="margin:2px 0 0">≈ ${c.x.k} cal · ${c.x.p} g prot. · ${c.x.c} g gluc. · ${c.x.l} g lip. · ${c.x.fb} g fibres${c.f >= 2 && c.rest > 100 ? `<br>C'est 2 portions (le maximum conseillé) : il te restera environ ${L.FR(c.rest, 0)} cal pour une collation.` : c.f <= 0.4 ? `<br>Petite portion : complète avec une grosse salade ou des légumes.` : ""}</p>
-    <p class="small mute" style="margin:2px 0 0">Pèse sur la balance de cuisine (mets l'assiette, fais zéro, puis sers).</p>
-    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm red" data-coachok="${r.id}">✓ J'ai mangé ça</button><button class="btn sm" data-coachedit="${r.id}">Autre poids</button></div>`);
+  return line(`Ce soir · sers-toi ${L.FR(c.g, 0)} g${c.sd ? c.sd.sides.map((x, i) => ` + ${L.FR(c.sg[i], 0)} g`).join("") : ""} · ≈ ${c.x.k} cal`, true);
 }
 // ---------- Deals for losing weight: this week's real specials ranked by lean protein per dollar and filling vegetables per dollar ----------
 function dealsMince() {
